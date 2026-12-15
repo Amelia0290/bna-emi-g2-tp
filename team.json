@@ -1,0 +1,87 @@
+{
+  "display": {
+    "ratio": "16:9",
+    "fit": "contain",
+    "one_at_a_time": true
+  },
+  "team": [
+    {
+      "order": 1,
+      "name_zh": "唐瑀謙",
+      "name_en": "Christine Tang",
+      "id": "114251024",
+      "dept": "管理學院學士班",
+      "year": 2,
+      "video": {
+        "file": "team_media/member1.mp4",
+        "poster": "team_media/member1.jpg",
+        "youtube_url": null
+      }
+    },
+    {
+      "order": 2,
+      "name_zh": "謝健遠",
+      "name_en": "Chian Yuan Chieh",
+      "id": "112251017",
+      "dept": "管理學院學士班",
+      "year": 4,
+      "video": {
+        "file": null,
+        "poster": null,
+        "youtube_url": "https://youtu.be/qVs0Me99P1o"
+      }
+    },
+    {
+      "order": 3,
+      "name_zh": "蔡宜臻",
+      "name_en": "Alisa Tsai",
+      "id": "113212022",
+      "dept": "國際企業學系",
+      "year": 3,
+      "video": {
+        "file": null,
+        "poster": null,
+        "youtube_url": "https://youtu.be/H-gope7kt-E"
+      }
+    },
+    {
+      "order": 4,
+      "name_zh": "陳佳妮",
+      "name_en": "Jinni Chen",
+      "id": "110105019",
+      "dept": "管理學院學士班",
+      "year": 6,
+      "video": {
+        "file": "team_media/member4.mp4",
+        "poster": "team_media/member4.jpg",
+        "youtube_url": null
+      }
+    },
+    {
+      "order": 5,
+      "name_zh": "洪紫容",
+      "name_en": "Amelia Hong",
+      "id": "113212007",
+      "dept": "國際企業學系",
+      "year": 3,
+      "video": {
+        "file": null,
+        "poster": null,
+        "youtube_url": "https://youtu.be/-OQa1sGl7Vo"
+      }
+    },
+    {
+      "order": 6,
+      "name_zh": "許安淇",
+      "name_en": "Angel Hsu",
+      "id": "114251012",
+      "dept": "管理學院學士班",
+      "year": 2,
+      "video": {
+        "file": "team_media/member6.mp4",
+        "poster": "team_media/member6.jpg",
+        "youtube_url": null
+      }
+    }
+  ]
+}
