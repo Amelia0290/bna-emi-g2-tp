@@ -1,0 +1,50 @@
+{
+  "rss": [
+    {
+      "media": "聯合新聞網",
+      "grade": "C",
+      "url": "https://udn.com/news/rssfeed/6644"
+    },
+    {
+      "media": "ETtoday",
+      "grade": "C",
+      "url": "https://www.ettoday.net/rssfeed/finance.xml"
+    },
+    {
+      "media": "自由時報",
+      "grade": "C",
+      "url": "https://news.ltn.com.tw/rss/business.xml"
+    },
+    {
+      "media": "中央社",
+      "grade": "B",
+      "url": "https://feeds.feedburner.com/rsscna/finance"
+    }
+  ],
+  "official_api": [
+    {
+      "media": "櫃買中心",
+      "grade": "A",
+      "url": "https://www.tpex.org.tw/openapi/v1/mopsfin_t187ap04_O",
+      "code_field": "SecuritiesCompanyCode",
+      "codes": [
+        "5903"
+      ],
+      "title_field": null,
+      "date_field": null,
+      "note": "TODO(verify): 主旨與日期欄位名稱要看實際回傳後填，未填前不收集"
+    },
+    {
+      "media": "證交所",
+      "grade": "A",
+      "url": "https://openapi.twse.com.tw/v1/opendata/t187ap04_L",
+      "code_field": "公司代號",
+      "codes": [
+        "2912"
+      ],
+      "title_field": null,
+      "date_field": null,
+      "note": "TODO(verify): 主旨與日期欄位名稱要看實際回傳後填，未填前不收集"
+    }
+  ]
+}

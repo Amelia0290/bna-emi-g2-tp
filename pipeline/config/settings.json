@@ -1,0 +1,155 @@
+{
+  "company": {
+    "name_zh": "全家便利商店",
+    "name_en": "Taiwan FamilyMart",
+    "ticker": "5903",
+    "market": "TPEx"
+  },
+  "timezone": "Asia/Taipei",
+  "news": {
+    "queries": [
+      "全家便利商店",
+      "全家 FamilyMart 台灣",
+      "全家 5903"
+    ],
+    "backfill_rss_template": "https://news.google.com/rss/search?q={q}&hl=zh-TW&gl=TW&ceid=TW:zh-Hant",
+    "relevance": {
+      "version": "1.0",
+      "strong_terms": [
+        "全家便利商店"
+      ],
+      "weak_terms": [
+        "全家",
+        "FamilyMart",
+        "5903"
+      ],
+      "noise_hint_terms": [
+        "全家福",
+        "全家大小"
+      ],
+      "require_target_context": true,
+      "drop_unconfirmed_relevance": true
+    },
+    "dedupe": {
+      "window_days": 3,
+      "title_similarity_min": 0.6,
+      "allow_explicit_event_identity_across_windows": true,
+      "merge_uncertain": false
+    },
+    "max_llm_items_per_run": 5,
+    "llm_item_unit": "report",
+    "llm_batch_size": 5,
+    "pending_max_age_days": 45,
+    "pending_order": "new_first_then_recent",
+    "backfill_exempt_from_run_limit": true
+  },
+  "trends": {
+    "quarters_complete": 8,
+    "streak_quarters": 3,
+    "spike_ratio": 2,
+    "spike_min_count": 5
+  },
+  "stock": {
+    "endpoint_path": null,
+    "field_map_file": "config/stock_field_map.json"
+  },
+  "financials": {
+    "endpoint_path": "/openapi/v1/mopsfin_t187ap06_O_ci",
+    "endpoint_verified": true,
+    "field_map_file": "config/financial_field_map.json",
+    "company_code": "5903",
+    "backfill_from": "2020Q1"
+  },
+  "revenue": {
+    "endpoint_path": "/openapi/v1/mopsfin_t187ap05_O",
+    "endpoint_verified": false,
+    "field_map_file": "config/revenue_field_map.json",
+    "company_code": "5903",
+    "backfill_from": "2025-01"
+  },
+  "verification": {
+    "http_timeout_seconds": 20,
+    "title_similarity_min": 0.6,
+    "date_tolerance_days": 1,
+    "required_http_status": 200,
+    "price_jump_max_pct": 10,
+    "max_exclusion_rate": 0.5,
+    "daily_no_verified_due_to_fault_days": 2,
+    "competitor_news_fault_days": 2,
+    "competitor_stores_total_source_fault_notify_immediately": true,
+    "llm_second_opinion_sample": 0.2,
+    "domain_rate_limit_seconds": 1
+  },
+  "http": {
+    "timeout_seconds": 20,
+    "retries": 2,
+    "user_agent": "bna-emi-g2-tp-pipeline (course project)"
+  },
+  "competitor": {
+    "version": "1.0",
+    "companies": [
+      "統一超商",
+      "萊爾富",
+      "OK mart"
+    ],
+    "queries": {
+      "統一超商": [
+        "統一超商",
+        "7-ELEVEN 台灣",
+        "7-11 台灣"
+      ],
+      "萊爾富": [
+        "萊爾富",
+        "Hi-Life 台灣"
+      ],
+      "OK mart": [
+        "OK mart",
+        "OK超商"
+      ]
+    },
+    "query_hints": {
+      "news_marketing": [
+        "新品",
+        "行銷活動",
+        "促銷",
+        "會員優惠"
+      ],
+      "stores": [
+        "門市數",
+        "展店",
+        "關店",
+        "營運規模"
+      ],
+      "partnerships": [
+        "異業合作",
+        "策略聯盟",
+        "聯名合作"
+      ]
+    },
+    "news_frequency": "daily",
+    "stores_frequency": "weekly",
+    "news_local_schedule": "daily 08:00",
+    "stores_local_schedule": "Monday 10:00",
+    "news_cron": "0 0 * * *",
+    "stores_cron": "0 2 * * 1",
+    "initial_news_backfill_months": 6,
+    "initial_marketing_backfill_months": 6,
+    "initial_stores_backfill_months": 12,
+    "initial_partnership_backfill_months": 12,
+    "overlap_days": 2,
+    "include_ongoing_older_marketing_and_partnerships": true
+  },
+  "llm": {
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "note": "TODO(verify): 實際免費額度以 Google AI Studio 顯示為準，與 Worker 共用"
+  },
+  "collect": {
+    "queue_max_age_days": 45,
+    "industry_terms": [
+      "超商",
+      "便利商店",
+      "零售業"
+    ]
+  }
+}

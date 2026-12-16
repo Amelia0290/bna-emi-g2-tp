@@ -1,0 +1,144 @@
+{
+  "version": "2.0",
+  "palette_version": "1.1",
+  "fallback": null,
+  "topics": [
+    {
+      "code": "N1",
+      "name_zh": "財務表現",
+      "name_en": "Financial performance",
+      "color": "#AA705C",
+      "bmc": [
+        "Revenue Streams",
+        "Cost Structure"
+      ],
+      "keywords": [
+        "營收",
+        "獲利",
+        "毛利",
+        "財報",
+        "EPS",
+        "股利",
+        "成本",
+        "法說會"
+      ]
+    },
+    {
+      "code": "N2",
+      "name_zh": "店舖與店型",
+      "name_en": "Stores and formats",
+      "color": "#527A9B",
+      "bmc": [
+        "Channels"
+      ],
+      "keywords": [
+        "門市",
+        "展店",
+        "關店",
+        "店型",
+        "智慧門市",
+        "自助結帳",
+        "複合店"
+      ]
+    },
+    {
+      "code": "N3",
+      "name_zh": "產品與行銷",
+      "name_en": "Products and marketing",
+      "color": "#806A99",
+      "bmc": [
+        "Value Propositions"
+      ],
+      "keywords": [
+        "鮮食",
+        "便當",
+        "飯糰",
+        "咖啡",
+        "霜淇淋",
+        "新品",
+        "聯名",
+        "促銷",
+        "行銷活動"
+      ]
+    },
+    {
+      "code": "N4",
+      "name_zh": "會員與數位服務",
+      "name_en": "Members and digital services",
+      "color": "#438A8E",
+      "bmc": [
+        "Customer Relationships"
+      ],
+      "keywords": [
+        "會員",
+        "點數",
+        "集點",
+        "APP",
+        "電子支付",
+        "行動支付",
+        "FamiPay",
+        "FamiPort",
+        "繳費",
+        "售票",
+        "列印"
+      ]
+    },
+    {
+      "code": "N5",
+      "name_zh": "供應鏈與物流",
+      "name_en": "Supply chain and logistics",
+      "color": "#638563",
+      "bmc": [
+        "Key Activities",
+        "Key Resources"
+      ],
+      "keywords": [
+        "物流",
+        "配送",
+        "冷鏈",
+        "倉儲",
+        "物流中心",
+        "寄件",
+        "取件",
+        "供應鏈"
+      ]
+    },
+    {
+      "code": "N6",
+      "name_zh": "投資與結盟",
+      "name_en": "Investment and alliances",
+      "color": "#A48745",
+      "bmc": [
+        "Key Partnerships"
+      ],
+      "keywords": [
+        "合作",
+        "結盟",
+        "異業合作",
+        "投資",
+        "收購",
+        "併購",
+        "入股"
+      ]
+    },
+    {
+      "code": "N7",
+      "name_zh": "永續與外部環境",
+      "name_en": "Sustainability and external environment",
+      "color": "#85858B",
+      "bmc": [],
+      "keywords": [
+        "永續",
+        "減碳",
+        "節能",
+        "公益",
+        "公司治理",
+        "食物浪費",
+        "法規",
+        "政策",
+        "電價",
+        "缺工"
+      ]
+    }
+  ]
+}

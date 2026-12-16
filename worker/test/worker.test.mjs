@@ -1,0 +1,100 @@
+// 本機測試：node --test worker/test  （假的 KV、限流與資料檔，不連網）
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import worker, { recentNewsBmc, competitorCompare } from "../src/index.js";
+
+const NOW = "2026-12-16T10:00:00+08:00";
+const ev = (id, company, date, topic, bmc, extra = {}) => ({
+  id, company, published_at: `${date}T09:00:00+08:00`, updated_at: `${date}T09:00:00+08:00`, topic, bmc_element: bmc,
+  status: "tagged", fact_status: "已查證", url: `https://www.ettoday.net/news/${id}`, title: id,
+  summary: { zh: `${company}的事件 ${id}`, en: `event ${id}` }, ...extra
+});
+const NEWS = [
+  ev("NEWS_0001", "全家便利商店", "2026-12-10", "N4", "Customer Relationships"),
+  ev("NEWS_0002", "全家便利商店", "2026-12-01", "N3", "Value Propositions", { fact_status: "尚未獨立證實" }),
+  ev("NEWS_0003", "全家便利商店", "2026-11-20", "N7", null),
+  ev("NEWS_0004", "全家便利商店", "2026-11-01", "N4", "Customer Relationships"), // 前 30 天
+  ev("NEWS_0005", "全家便利商店", "2026-12-12", "N3", "Value Propositions", { status: "needs_review" })
+];
+const RIVALS = [
+  ev("COMP_0001", "統一超商", "2026-12-14", "N3", "Value Propositions"),
+  ev("COMP_0002", "萊爾富", "2026-12-02", "N2", "Channels")
+];
+const store = (company, n, d) => ({ company, store_count: n, as_of_date: d, store_source_ids: ["S"], sources: [{ source_id: "S", url: "https://x.example/" + n }] });
+
+test("recent_news_bmc groups last 30 days by BMC", () => {
+  const r = recentNewsBmc(NEWS, "zh", NOW);
+  assert.deepEqual(r.coverage, { from: "2026-11-17", to: "2026-12-16" });
+  assert.equal(r.metrics.length, 3);
+  const cr = r.metrics.find((m) => m.name.startsWith("Customer Relationships"));
+  assert.equal(cr.current, 1);
+  assert.equal(cr.previous, 1);
+  assert.ok(r.metrics.some((m) => m.name.startsWith("未對應 BMC")));
+  assert.deepEqual(r.bmc_elements.sort(), ["Customer Relationships", "Value Propositions"]);
+  assert.equal(r.sources[0].id, "NEWS_0001");
+  assert.equal(r.context.events_with_unverified_facts, 1);
+  assert.equal(r.type, "分析推論");
+});
+
+test("recent_news_bmc no data", () => {
+  assert.equal(recentNewsBmc([], "zh", NOW), null);
+  assert.equal(recentNewsBmc([ev("N", "全家便利商店", "2026-10-01", "N3", "Value Propositions")], "en", NOW), null);
+});
+
+test("competitor_compare counts four chains, omits stores when months differ", () => {
+  const r = competitorCompare(NEWS, RIVALS, [store("全家便利商店", 4200, "2026-11-30"), store("統一超商", 7000, "2026-10-31"),
+    store("萊爾富", 1500, "2026-11-30"), store("OK mart", 900, "2026-11-30")], "zh", NOW);
+  assert.equal(r.metrics.length, 4);
+  assert.deepEqual(r.metrics.map((m) => m.current), [3, 1, 1, 0]);
+  assert.match(r.note, /門市數/);
+  const ok = competitorCompare(NEWS, RIVALS, [store("全家便利商店", 4200, "2026-11-30"), store("統一超商", 7000, "2026-11-30"),
+    store("萊爾富", 1500, "2026-11-30"), store("OK mart", 900, "2026-11-30")], "en", NOW);
+  assert.equal(ok.metrics.length, 8);
+  assert.equal(ok.note, null);
+  assert.equal(ok.metrics[4].previous, null);
+  assert.equal(competitorCompare([], [], [], "zh", NOW), null);
+});
+
+function env(files, llmText = "近 30 天的事件集中在顧客關係與價值主張。") {
+  const kv = new Map();
+  globalThis.fetch = async (url, opts) => {
+    if (String(url).includes("generativelanguage")) {
+      const body = JSON.parse(opts.body);
+      assert.match(body.contents[0].parts[0].text, /<data>/);
+      return new Response(JSON.stringify({ candidates: [{ content: { parts: [{ text: llmText }] } }] }));
+    }
+    const name = String(url).split("/data/")[1];
+    return name in files ? new Response(JSON.stringify(files[name])) : new Response("nf", { status: 404 });
+  };
+  return {
+    ALLOWED_ORIGIN: "https://hongcherry405-web.github.io", SITE_BASE_URL: "https://site.example", GEMINI_MODEL: "m",
+    LLM_API_KEY: "test", DAILY_TOTAL_LIMIT: "100",
+    IP_LIMITER: { limit: async () => ({ success: true }) },
+    COUNTER: { get: async (k) => kv.get(k) ?? null, put: async (k, v) => kv.set(k, v) }, kv
+  };
+}
+const ask = (e, task, lang = "zh") => worker.fetch(new Request("https://w.example/api/analyze", {
+  method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ task, lang }) }), e);
+
+test("endpoint answers both news tasks", async () => {
+  const e = env({ "auto_news.json": NEWS, "competitor_news.json": RIVALS, "competitor_stores.json": [] });
+  let r = await (await ask(e, "recent_news_bmc")).json();
+  assert.equal(r.status, "ok");
+  assert.equal(r.question, "近 30 天的動作影響 BMC 哪一格？");
+  assert.equal(r.context, undefined, "內部資料不回傳");
+  r = await (await ask(e, "competitor_compare")).json();
+  assert.equal(r.status, "ok");
+  assert.match(r.answer, /不比較門市數/);
+  assert.equal(e.kv.get("count:2026-12-16") ?? [...e.kv.values()][0], "2");
+});
+
+test("endpoint no_data, causal answer, rate limit", async () => {
+  let e = env({});
+  assert.equal((await (await ask(e, "recent_news_bmc")).json()).status, "no_data");
+  assert.equal(e.kv.size, 0, "沒有資料不計入每日次數");
+  e = env({ "auto_news.json": NEWS }, "會員事件增加導致營收成長。");
+  assert.equal((await (await ask(e, "recent_news_bmc", "zh")).json()).status, "llm_unavailable");
+  e = env({ "auto_news.json": NEWS });
+  e.IP_LIMITER = { limit: async () => ({ success: false }) };
+  assert.equal((await ask(e, "recent_news_bmc")).status, 429);
+});

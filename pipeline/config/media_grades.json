@@ -1,0 +1,136 @@
+{
+  "version": "1.0",
+  "A": [
+    {
+      "name": "公開資訊觀測站",
+      "domains": [
+        "mops.twse.com.tw"
+      ],
+      "verified": {
+        "date": "2026-12-16",
+        "level": "homepage"
+      }
+    },
+    {
+      "name": "證交所",
+      "domains": [
+        "www.twse.com.tw",
+        "openapi.twse.com.tw"
+      ],
+      "verified": {
+        "date": "2026-12-16",
+        "level": "api"
+      }
+    },
+    {
+      "name": "櫃買中心",
+      "domains": [
+        "www.tpex.org.tw"
+      ],
+      "verified": {
+        "date": "2026-12-16",
+        "level": "api"
+      }
+    },
+    {
+      "name": "企業官方網站/投資人關係（逐公司）",
+      "domains": [
+        "family.com.tw",
+        "7-11.com.tw",
+        "hilife.com.tw",
+        "okmart.com.tw"
+      ],
+      "verified": {
+        "date": "2026-12-16",
+        "level": "homepage"
+      }
+    },
+    {
+      "name": "政府統計（逐機關）",
+      "domains": [],
+      "pending_domain_verification": true
+    }
+  ],
+  "B": [
+    {
+      "name": "經濟日報",
+      "domains": [
+        "money.udn.com"
+      ]
+    },
+    {
+      "name": "工商時報",
+      "domains": [
+        "ctee.com.tw"
+      ]
+    },
+    {
+      "name": "數位時代",
+      "domains": [
+        "bnext.com.tw"
+      ]
+    },
+    {
+      "name": "商業周刊",
+      "domains": [
+        "businessweekly.com.tw"
+      ]
+    },
+    {
+      "name": "天下雜誌",
+      "domains": [
+        "cw.com.tw"
+      ]
+    },
+    {
+      "name": "中央社",
+      "domains": [
+        "cna.com.tw"
+      ]
+    }
+  ],
+  "C": [
+    {
+      "name": "聯合新聞網",
+      "domains": [
+        "udn.com"
+      ],
+      "verified": {
+        "date": "2026-12-16",
+        "level": "rss"
+      }
+    },
+    {
+      "name": "自由時報",
+      "domains": [
+        "ltn.com.tw"
+      ],
+      "verified": {
+        "date": "2026-12-16",
+        "level": "rss"
+      }
+    },
+    {
+      "name": "TVBS",
+      "domains": [
+        "news.tvbs.com.tw"
+      ],
+      "verified": {
+        "date": "2026-12-16",
+        "level": "homepage"
+      }
+    },
+    {
+      "name": "ETtoday",
+      "domains": [
+        "ettoday.net"
+      ],
+      "verified": {
+        "date": "2026-12-16",
+        "level": "rss"
+      }
+    }
+  ],
+  "D": [],
+  "blocked": []
+}

@@ -1,0 +1,533 @@
+"""新聞處理共用流程（PRD E.6 步驟 4～12、E.7.2～E.7.7、E.9、S19）。
+
+同一套流程跑三個任務：
+- familymart_daily：全家新聞，每天 06:00，輸出 data/auto_news.json
+- competitor_daily：競爭者新聞與行銷活動，每天 08:00，輸出 data/competitor_news.json
+- competitor_weekly：門市數與異業合作，每週一 10:00，輸出 data/competitor_stores.json
+
+每個任務每次 AI 最多處理 5 篇個別報導；來源與關聯查核通過但未完成者存
+data/auto_news_pending.json（job_scope 區分任務），最多 45 天。
+"""
+import copy
+from datetime import timedelta
+
+from llm_client import LLMInvalid, LLMUnavailable
+from news_lib import (DATA, FM, GRADE_ORDER, VERSIONS, check_source, fingerprint, host_of, iso, load_json,
+                      parse_dt, similarity, title_noise, write_json)
+
+PENDING = DATA / "auto_news_pending.json"
+QUEUE = DATA / "collect_queue.json"
+OFFICIAL_DOMAINS = {FM: "family.com.tw", "統一超商": "7-11.com.tw", "萊爾富": "hilife.com.tw", "OK mart": "okmart.com.tw"}
+FACT_STATUSES = ["已查證", "尚未獨立證實", "來源資訊矛盾", "分析推論"]
+
+JOBS = {
+    "familymart_daily": {"output": "auto_news.json", "prefix": "NEWS_", "seq": "next_news_seq", "mode": "events",
+                         "companies": [FM]},
+    "competitor_daily": {"output": "competitor_news.json", "prefix": "COMP_", "seq": "next_competitor_seq",
+                         "mode": "events", "companies": ["統一超商", "萊爾富", "OK mart"]},
+    "competitor_weekly": {"output": "competitor_stores.json", "prefix": "PART_", "seq": "next_partnership_seq",
+                          "mode": "stores", "companies": [FM, "統一超商", "萊爾富", "OK mart"]},
+}
+
+
+def jobs_for(item, settings):
+    """這筆收集到的報導要由哪些任務處理。"""
+    if item["scope"] == "familymart":
+        hints = settings["competitor"]["query_hints"]
+        weekly = any(h in item["title"] for h in hints["stores"] + hints["partnerships"])
+        return ["familymart_daily"] + (["competitor_weekly"] if weekly else [])
+    if item["scope"] == "competitor":
+        return ["competitor_weekly"] if item.get("kind") == "stores_partnerships" else ["competitor_daily"]
+    return []
+
+
+# ---------------- LLM 提示與 schema ----------------
+def event_schema(companies, topics):
+    codes = [t["code"] for t in topics["topics"]]
+    fact = {"type": "object", "required": ["zh", "en", "value", "unit", "period", "scope", "is_financial"],
+            "properties": {"zh": {"type": "string", "minLength": 2}, "en": {"type": "string", "minLength": 2},
+                           "value": {"type": ["number", "null"]}, "unit": {"type": ["string", "null"]},
+                           "period": {"type": ["string", "null"]}, "scope": {"type": ["string", "null"]},
+                           "is_financial": {"type": "boolean"}}}
+    event = {"type": "object",
+             "required": ["company", "action", "object", "event_time", "location", "summary_zh", "summary_en",
+                          "topic", "related_topics", "topic_basis", "bmc_element", "sentiment", "origin",
+                          "activity_from", "activity_to", "facts"],
+             "properties": {
+                 "company": {"enum": companies}, "action": {"type": "string", "minLength": 2},
+                 "object": {"type": "string"}, "event_time": {"type": ["string", "null"]},
+                 "location": {"type": ["string", "null"]},
+                 "summary_zh": {"type": "string", "minLength": 10, "maxLength": 200},
+                 "summary_en": {"type": "string", "minLength": 10, "maxLength": 400},
+                 "topic": {"enum": codes}, "related_topics": {"type": "array", "items": {"enum": codes}},
+                 "topic_basis": {"type": "string", "minLength": 2, "maxLength": 60},
+                 "bmc_element": {"type": ["string", "null"]}, "sentiment": {"enum": ["positive", "negative", None]},
+                 "origin": {"enum": ["company_announcement", "own_reporting", "unknown"]},
+                 "activity_from": {"type": ["string", "null"]}, "activity_to": {"type": ["string", "null"]},
+                 "facts": {"type": "array", "maxItems": 5, "items": fact}}}
+    term = {"type": "object", "required": ["term", "suggested_topic", "reason"],
+            "properties": {"term": {"type": "string"}, "suggested_topic": {"enum": codes}, "reason": {"type": "string"}}}
+    return {"type": "object", "required": ["relevant", "events", "new_terms"],
+            "properties": {"relevant": {"type": "boolean"},
+                           "events": {"type": "array", "maxItems": 3, "items": event},
+                           "new_terms": {"type": "array", "maxItems": 3, "items": term}}}
+
+
+def event_instruction(companies, topics):
+    lines = [f"{t['code']} {t['name_zh']}：BMC 只能選 {t['bmc'] or '[null]'}；線索詞 {('、'.join(t['keywords']))}"
+             for t in topics["topics"]]
+    return "\n".join([
+        f"任務：閱讀一篇台灣新聞，找出目標企業（{'、'.join(companies)}）在報導中的核心商業行動。",
+        "relevant：內文確實在講目標企業的台灣業務（或與其有直接商業關聯的事件）才填 true；家庭用語如『全家大小』不算。",
+        "events：每個真正獨立的商業行動一筆，最多 3 筆；同一行動的不同面向不要拆開。無法歸入下列七類時回傳空陣列。",
+        "主題只能從下列七類選一個主要主題（topic），依核心商業行動判斷，不依詞頻：",
+        *lines,
+        "bmc_element 必須是該主題允許的值之一，N7 填 null。topic_basis 用 40 字內說明歸類理由。",
+        "summary_zh 用繁體中文（台灣）自己的話改寫 1 到 2 句，summary_en 為對應英文；不可照抄原文，不可寫因果推論。",
+        "origin：報導內容主要來自公司公告或新聞稿填 company_announcement；記者自行採訪填 own_reporting；看不出來填 unknown。",
+        "activity_from、activity_to：行銷活動或合作的有效期間，報導有寫才填 YYYY-MM-DD，否則 null。",
+        "facts：最多 5 項重要事實，每項中英各一句；有數字才填 value、unit、period、scope（合併/個體/全台等口徑），否則 null。",
+        "is_financial：營收、獲利、毛利等財務數字填 true。只能寫報導裡明確寫出的事實。",
+        "sentiment：對該企業商業影響方向 positive 或 negative，判斷不出填 null。",
+        "new_terms：若出現七類詞彙表沒有、但能幫助分類的新詞，最多 3 個，附建議主題與理由；沒有就空陣列。",
+    ])
+
+
+def stores_schema(companies):
+    store = {"type": "object", "required": ["company", "store_count", "as_of_date", "count_basis"],
+             "properties": {"company": {"enum": companies}, "store_count": {"type": ["integer", "null"], "minimum": 1},
+                            "as_of_date": {"type": ["string", "null"], "pattern": r"^\d{4}-\d{2}-\d{2}$"},
+                            "count_basis": {"type": ["string", "null"]}}}
+    part = {"type": "object", "required": ["company", "partner", "summary_zh", "summary_en", "valid_from", "valid_to"],
+            "properties": {"company": {"enum": companies}, "partner": {"type": "string", "minLength": 1},
+                           "summary_zh": {"type": "string", "minLength": 5, "maxLength": 200},
+                           "summary_en": {"type": "string", "minLength": 5, "maxLength": 400},
+                           "valid_from": {"type": ["string", "null"]}, "valid_to": {"type": ["string", "null"]}}}
+    return {"type": "object", "required": ["relevant", "store_counts", "partnerships", "origin"],
+            "properties": {"relevant": {"type": "boolean"},
+                           "store_counts": {"type": "array", "maxItems": 4, "items": store},
+                           "partnerships": {"type": "array", "maxItems": 3, "items": part},
+                           "origin": {"enum": ["company_announcement", "own_reporting", "unknown"]}}}
+
+
+def stores_instruction(companies):
+    return "\n".join([
+        f"任務：閱讀一篇台灣新聞，只擷取這些便利商店的門市數與異業合作：{'、'.join(companies)}。",
+        "store_counts：報導明確寫出的全台門市數才填。as_of_date 只能用報導明寫的統計基準日（例如『截至 11 月底』填該月最後一天），",
+        "報導沒有寫統計基準日就填 null，不可用報導日期代替。count_basis 寫口徑，例如『全台門市』。",
+        "partnerships：報導明確寫出的異業合作、策略聯盟或聯名合作；summary 用自己的話改寫 1 句；有效期間有寫才填 YYYY-MM-DD。",
+        "origin：內容主要來自公司公告填 company_announcement；記者自行採訪填 own_reporting；看不出來填 unknown。",
+        "relevant：報導確實提到上述企業的門市數或合作才填 true。只能寫報導裡明確寫出的內容。",
+    ])
+
+
+def validate_events(result, topics):
+    """E.9 輸出驗證：BMC 必須屬於主題清單；有任何不合法值整篇留待處理（T45）。"""
+    allowed = {t["code"]: t["bmc"] for t in topics["topics"]}
+    for ev in result["events"]:
+        bmc = allowed[ev["topic"]]
+        if (not bmc and ev["bmc_element"] is not None) or (bmc and ev["bmc_element"] not in bmc):
+            raise LLMInvalid(f"bmc {ev['bmc_element']} not allowed for {ev['topic']}")
+        if ev["topic"] in ev["related_topics"]:
+            ev["related_topics"] = [t for t in ev["related_topics"] if t != ev["topic"]]
+
+
+# ---------------- 事件合併與事實查證 ----------------
+def official_source(source, company):
+    dom = OFFICIAL_DOMAINS.get(company)
+    host = host_of(source["url"])
+    return source["grade"] == "A" and dom and (host == dom or host.endswith("." + dom))
+
+
+def fact_status(fact, sources_by_id, company):
+    """V7～V10（保守版）：
+    - 有直接支持的 A 級官方來源 → 已查證
+    - 有 2 個以上可確認獨立（記者自行採訪、不同媒體）的 A/B 來源 → 已查證
+    - 其他 → 尚未獨立證實；有矛盾者維持『來源資訊矛盾』
+    無法確認獨立性的來源（公告轉載、看不出來源）不算第二個獨立來源（V9）。"""
+    if fact.get("conflicting_claims"):
+        return "來源資訊矛盾"
+    srcs = [sources_by_id[s] for s in fact["source_ids"] if s in sources_by_id]
+    if any(official_source(s, company) for s in srcs):
+        return "已查證"
+    independent = {s["media"] for s in srcs if s["grade"] in ("A", "B") and s.get("origin") == "own_reporting"}
+    return "已查證" if len(independent) >= 2 else "尚未獨立證實"
+
+
+def refresh_facts(ev):
+    by_id = {s["source_id"]: s for s in ev["sources"]}
+    for f in ev["facts"]:
+        f["independent_origin_ids"] = sorted({by_id[s]["original_origin_id"] for s in f["source_ids"] if s in by_id
+                                              and by_id[s].get("origin") == "own_reporting"})
+        f["fact_status"] = fact_status(f, by_id, ev["company"])
+        f["checks"] = {"V7": "pass", "V8": "pass" if f.get("value") is not None else None,
+                       "V9": "pass", "V10": "fail" if f.get("conflicting_claims") else ("pass" if len(f["source_ids"]) > 1 else None)}
+    statuses = [f["fact_status"] for f in ev["facts"]]
+    ev["fact_status"] = ("來源資訊矛盾" if "來源資訊矛盾" in statuses else
+                         "已查證" if statuses and all(s == "已查證" for s in statuses) else "尚未獨立證實")
+    ev["verification"]["corroboration"] = len({s["original_origin_id"] for s in ev["sources"]
+                                               if s.get("origin") == "own_reporting"}) or 1
+
+
+def find_merge(events, company, cand, published):
+    """E.7.3：標題 60%/3 天只是初篩；要主體、核心行動、對象相容才合併，無法確認不合併。"""
+    for ev in events:
+        if ev["company"] != company:
+            continue
+        ident = ev["event_identity"]
+        d = parse_dt(ev["published_at"])
+        near = d and published and abs((d - published).days) <= 3
+        title_hit = near and similarity(ev["title"], cand["title"]) >= 0.6
+        object_hit = bool(cand["object"]) and len(cand["object"]) >= 2 and similarity(ident["object"], cand["object"]) >= 0.6
+        if not (title_hit or object_hit):
+            continue
+        same_action = similarity(ident["action"], cand["action"]) >= 0.3
+        time_ok = not (ident.get("event_time") and cand.get("event_time")) or ident["event_time"] == cand["event_time"]
+        if object_hit and same_action and time_ok:
+            return ev, "同一企業、相同事件對象與相近核心行動" + ("，標題相近" if title_hit else "，跨期間依事件對象比對")
+    return None, None
+
+
+def merge_facts(ev, new_facts, source_id):
+    for nf in new_facts:
+        same = next((f for f in ev["facts"] if similarity(f["content"]["zh"], nf["zh"]) >= 0.6), None)
+        if same is None:
+            ev["facts"].append(make_fact(ev, nf, source_id))
+            continue
+        if source_id not in same["source_ids"]:
+            same["source_ids"].append(source_id)
+        if (nf["value"] is not None and same.get("value") is not None and nf["unit"] == same.get("unit")
+                and nf["period"] == same.get("period") and nf["value"] != same["value"]):
+            same.setdefault("conflicting_claims", []).append({"value": nf["value"], "source_ids": [source_id]})
+
+
+def make_fact(ev, nf, source_id):
+    n = len(ev["facts"]) + 1
+    return {"fact_id": f"{ev['id']}_F{n:02d}", "content": {"zh": nf["zh"], "en": nf["en"]}, "topic": ev["topic"],
+            "source_ids": [source_id], "independent_origin_ids": [], "fact_status": "尚未獨立證實",
+            "value": nf["value"], "unit": nf["unit"], "period": nf["period"], "scope": nf["scope"],
+            "is_financial": nf["is_financial"], "checks": {}, "conflicting_claims": [],
+            "checked_at": None, "versions_ref": None, "ai_model": None}
+
+
+# ---------------- 主流程 ----------------
+def quarter_of(dt):
+    return f"{dt.year}Q{(dt.month - 1) // 3 + 1}"
+
+
+def blank_quality():
+    return {"news_checked": 0, "news_verified": 0, "news_excluded": 0, "noise_excluded": 0, "news_pending": 0,
+            "pending_expired": 0, "technical_warnings": 0, "job_status": None, "company_status": {},
+            "exclusion_reasons": {k: 0 for k in ["not_public", "domain_mismatch", "title_mismatch", "date_mismatch",
+                                                 "content_unavailable", "unresolved_url", "timeout"]},
+            "label_agreement_rate": None}
+
+
+def run_job(job_name, ctx):
+    """ctx：settings、topics、grades、fetcher、llm、now、state、queue、pending、output（現有資料）。
+    回傳 dict：report、output、pending、queue、state、stop（是否停損）、candidates。"""
+    job = JOBS[job_name]
+    s, now, llm = ctx["settings"], ctx["now"], ctx["llm"]
+    state = copy.deepcopy(ctx["state"])
+    queue = copy.deepcopy(ctx["queue"])
+    pending = copy.deepcopy(ctx["pending"])
+    output = copy.deepcopy(ctx["output"])
+    q = blank_quality()
+    warnings, new_ids, new_terms = [], [], []
+    limit = s["news"]["max_llm_items_per_run"]
+    max_age = timedelta(days=s["news"]["pending_max_age_days"])
+    model = s["llm"]["model"]
+
+    known_urls = set()
+    if job["mode"] == "events":
+        for ev in output:
+            known_urls.update(src["url"] for src in ev["sources"])
+    else:
+        for rec in output:
+            known_urls.update(src["url"] for src in rec.get("sources", []))
+    known_urls.update(p["url"] for p in pending if p["job_scope"] == job_name)
+
+    # 步驟 4～7：本次新收集的候選報導 → 標題初篩 → 去重 → V1～V5
+    bodies = {}
+    fresh = []
+    for item in queue:
+        if job_name not in jobs_for(item, s) or job_name in item.get("done_jobs", []):
+            continue
+        item.setdefault("done_jobs", []).append(job_name)
+        companies = [c for c in item["companies"] if c in job["companies"]] or job["companies"]
+        if item["url"] in known_urls:
+            continue  # 正常去重，不算查核失敗
+        if all(title_noise(item["title"], s, c) for c in companies):
+            q["noise_excluded"] += 1
+            continue
+        if item["grade"] not in ("A", "B", "C"):
+            q["news_checked"] += 1
+            q["news_excluded"] += 1
+            continue
+        q["news_checked"] += 1
+        res = None
+        for c in companies:
+            res = check_source(item, ctx["fetcher"], ctx["grades"], s, c)
+            if res["outcome"] != "noise":
+                break
+        if res["outcome"] == "exclude":
+            q["news_excluded"] += 1
+            q["exclusion_reasons"][res["reason"]] = q["exclusion_reasons"].get(res["reason"], 0) + 1
+            continue
+        if res["outcome"] == "noise":
+            q["news_checked"] -= 1  # 雜訊不計入來源查核分母（E.7.7）
+            q["noise_excluded"] += 1
+            continue
+        q["news_verified"] += 1
+        rid = "SRC_" + fingerprint(item["url"] + item["title"])
+        rec = {"report_id": rid, "company": companies[0], "companies": companies, "job_scope": job_name,
+               "media": item["media"], "url": res.get("final_url") or item["url"], "rss_url": item["url"],
+               "title": item["title"], "published_at": item["published_at"], "grade": item["grade"],
+               "verification": {"status": "verified", "access": "open", "checks": res["checks"]},
+               "status": "pending_llm", "processing_stage": "extract",
+               "first_pending_at": iso(now), "expires_at": iso(now + max_age), "updated_at": iso(now),
+               "versions": {k: VERSIONS[k] for k in ("source_verification_version", "source_grading_version",
+                                                      "relevance_version", "pending_version")},
+               "ai_model": None, "new_today": True}
+        pending.append(rec)
+        known_urls.add(item["url"])
+        bodies[rid] = (res["page_title"], res["body"])
+        fresh.append(rid)
+
+    # 待處理 45 天到期（不重設起算時間）
+    keep = []
+    for p in pending:
+        if p["job_scope"] == job_name and (parse_dt(p["expires_at"]) or now) <= now:
+            q["pending_expired"] += 1
+        else:
+            keep.append(p)
+    pending = keep
+
+    # 步驟 8：挑選本次 AI 處理的報導（當天新聞優先，其餘由最近一天往回，同一天 A、B、C）
+    mine = [p for p in pending if p["job_scope"] == job_name]
+
+    def day_key(p):
+        d = parse_dt(p["published_at"])
+        return d.date().toordinal() if d else 0
+
+    today_new = sorted([p for p in mine if p.get("new_today")], key=lambda p: (GRADE_ORDER[p["grade"]], -day_key(p)))
+    older = sorted([p for p in mine if not p.get("new_today")], key=lambda p: (-day_key(p), GRADE_ORDER[p["grade"]]))
+    ordered, reps, rest = today_new + older, [], []
+    for p in ordered:  # 同組（標題相似、3 天內）先取一篇代表
+        dup = any(similarity(p["title"], r["title"]) >= s["news"]["dedupe"]["title_similarity_min"]
+                  and abs(day_key(p) - day_key(r)) <= s["news"]["dedupe"]["window_days"] for r in reps)
+        (rest if dup else reps).append(p)
+    selected = (reps + rest)[:limit]
+
+    llm_stopped = False
+    topics = ctx["topics"]
+    for p in selected:
+        if llm_stopped:
+            break
+        rid = p["report_id"]
+        if rid not in bodies:  # 舊的待處理報導要重新讀取（內文不存檔）
+            item = {"url": p["rss_url"], "title": p["title"], "media": p["media"], "published_at": p["published_at"]}
+            res = check_source(item, ctx["fetcher"], ctx["grades"], s, p["company"])
+            if res["outcome"] != "pass":
+                pending.remove(p)
+                if res["outcome"] == "noise":
+                    q["noise_excluded"] += 1
+                else:
+                    q["news_excluded"] += 1
+                    q["exclusion_reasons"][res["reason"]] = q["exclusion_reasons"].get(res["reason"], 0) + 1
+                continue
+            bodies[rid] = (res["page_title"], res["body"])
+        title, body = bodies[rid]
+        data = f"標題：{title}\n媒體：{p['media']}\n發布時間：{p['published_at']}\n內文：\n{body[:6000]}"
+        try:
+            if job["mode"] == "events":
+                result = llm.generate_json(event_instruction(p["companies"], topics), data,
+                                           event_schema(p["companies"], topics))
+                validate_events(result, topics)
+            else:
+                result = llm.generate_json(stores_instruction(job["companies"]), data, stores_schema(job["companies"]))
+        except LLMUnavailable as e:
+            warnings.append(f"llm_unavailable: {e}；剩餘報導留在待處理檔")
+            llm_stopped = True
+            break
+        except LLMInvalid as e:
+            warnings.append(f"llm_invalid {rid}: {e}")
+            p["status"], p["processing_stage"], p["updated_at"] = "pending_llm", "extract", iso(now)
+            p["ai_model"] = model
+            continue
+
+        if not result["relevant"]:
+            pending.remove(p)
+            q["noise_excluded"] += 1
+            continue
+        source = {"source_id": rid, "media": p["media"], "url": p["url"], "title": p["title"],
+                  "date": (p["published_at"] or "")[:10] or None, "grade": p["grade"],
+                  "verification": {"status": "verified", "access": "open", "checks": p["verification"]["checks"]},
+                  "processed_at": iso(now), "ai_model": model}
+        if job["mode"] == "events":
+            if not result["events"]:
+                p["status"], p["processing_stage"], p["updated_at"] = "pending_llm", "classify", iso(now)
+                warnings.append(f"no_topic {rid}: 七類都無法歸入，留待處理")
+                continue
+            for e in result["events"]:
+                if e["company"] not in job["companies"]:
+                    continue
+                ev_id = apply_event(output, e, source, p, job, state, now, model)
+                if ev_id not in new_ids:
+                    new_ids.append(ev_id)
+            for t in result["new_terms"]:
+                new_terms.append({"term": t["term"], "suggested_topic": t["suggested_topic"], "reason": t["reason"],
+                                  "source_ids": [rid], "discovered_at": iso(now), "topics_version": topics["version"],
+                                  "status": "proposed"})
+        else:
+            new_ids.extend(apply_stores(output, result, source, p, job, state, now, model))
+        pending.remove(p)
+
+    for p in pending:
+        p.pop("new_today", None)
+    # 佇列：處理過的報導保留網址與 done_jobs 作為去重紀錄（不存內文），收集時滿 45 天才移除
+
+    q["news_pending"] = sum(1 for p in pending if p["job_scope"] == job_name)
+    q["technical_warnings"] = len([w for w in warnings if w.startswith("llm_unavailable")])
+    for c in job["companies"]:
+        q["company_status"][c] = "ok"
+
+    # 自動停損（E.7.7）
+    stop = None
+    if q["news_checked"] and q["news_excluded"] / q["news_checked"] > s["verification"]["max_exclusion_rate"]:
+        stop = "exclusion_rate"
+    fault_reasons = q["exclusion_reasons"]["timeout"] + q["exclusion_reasons"]["unresolved_url"]
+    fault_day = bool(ctx.get("collect_failed")) or (q["news_checked"] > 0 and fault_reasons == q["news_checked"])
+    streak_key = f"{job_name}_fault_streak"
+    state[streak_key] = state.get(streak_key, 0) + 1 if fault_day and not q["news_verified"] else 0
+    if job_name != "competitor_weekly" and state[streak_key] >= s["verification"]["daily_no_verified_due_to_fault_days"]:
+        stop = stop or "fault_days"
+    if job_name == "competitor_weekly" and fault_day:
+        stop = stop or "weekly_source_fault"
+    q["job_status"] = f"stopped_{stop}" if stop else "ok"
+
+    if not stop:
+        state.setdefault("jobs", {})[job_name] = {"last_success_at": iso(now)}
+    report = {"job": job_name, "as_of": now.date().isoformat(), "generated_at": iso(now),
+              "covered": {"from": state.get("jobs", {}).get(job_name, {}).get("last_success_at"), "to": iso(now)},
+              "new_ids": new_ids, "llm_calls_reports": len(selected), "warnings": warnings,
+              "ai_model": model, "versions": VERSIONS, "quality": q}
+    return {"report": report, "output": output, "pending": pending, "queue": queue, "state": state, "stop": stop,
+            "new_terms": new_terms, "candidates": len(fresh)}
+
+
+def apply_event(events, e, source, p, job, state, now, model):
+    published = parse_dt(p["published_at"]) or now
+    source = dict(source)
+    cand = {"title": p["title"], "action": e["action"], "object": e["object"], "event_time": e["event_time"]}
+    ev, basis = find_merge(events, e["company"], cand, published)
+    origin_id = (f"ORIGIN_{e['company']}_ANNOUNCE_{fingerprint(e['object'] or e['action'])}"
+                 if e["origin"] == "company_announcement" else f"ORIGIN_{source['source_id']}")
+    source.update(origin=e["origin"], original_origin_id=origin_id,
+                  original_origin_note={"company_announcement": "內容來自公司公告或新聞稿", "own_reporting": "記者自行採訪",
+                                        "unknown": "無法確認原始消息"}[e["origin"]])
+    if ev is None:
+        seq = state.get(job["seq"], 1)
+        state[job["seq"]] = seq + 1
+        ev_id = f"{job['prefix']}{seq:04d}"
+        ev = {"id": ev_id, "revision_id": f"{ev_id}_REV1", "company": e["company"], "scope":
+              "familymart" if e["company"] == FM else "competitor", "companies": [e["company"]],
+              "event_identity": {"action": e["action"], "object": e["object"], "event_time": e["event_time"],
+                                 "location": e["location"], "merge_basis": "新事件"},
+              "event_status": "reported", "ai_model": model, "updated_at": iso(now), "revision_history": [],
+              "published_at": iso(published), "event_date": iso(published)[:10], "quarter": quarter_of(published),
+              "title": p["title"], "summary": {"zh": e["summary_zh"], "en": e["summary_en"]},
+              "media": source["media"], "url": source["url"], "url_resolved": True,
+              "citation": f"{source['media']},{iso(published)[:10]},{p['title']}", "grade": source["grade"],
+              "topic": e["topic"], "related_topics": e["related_topics"], "topic_versions": VERSIONS,
+              "report_count": 0, "topic_method": "llm", "topic_basis": e["topic_basis"], "sentiment": e["sentiment"],
+              "bmc_element": e["bmc_element"],
+              "activity_period": {"from": e["activity_from"], "to": e["activity_to"]},
+              "sources": [], "facts": [],
+              "verification": {"status": "verified", "checks": source["verification"]["checks"], "corroboration": 1,
+                               "access": "open"},
+              "fingerprint": fingerprint(p["title"]), "status": "tagged", "type": "分析推論",
+              "added_run_id": now.date().isoformat()}
+        events.append(ev)
+    else:
+        rev = len(ev["revision_history"]) + 2
+        change = {"revision_id": f"{ev['id']}_REV{rev}", "change": "add_source", "source_id": source["source_id"],
+                  "merge_basis": basis, "updated_at": iso(now), "versions": VERSIONS}
+        first = parse_dt(ev["published_at"])
+        if first and published < first:  # 更早的合規報導：修正首次日期與季度並留紀錄（S16、T46）
+            change.update(previous={"published_at": ev["published_at"], "quarter": ev["quarter"]})
+            ev.update(published_at=iso(published), event_date=iso(published)[:10], quarter=quarter_of(published))
+        ev["revision_history"].append(change)
+        ev["revision_id"] = change["revision_id"]
+        ev["event_identity"]["merge_basis"] = basis
+        ev["updated_at"] = iso(now)
+    if source["source_id"] not in {x["source_id"] for x in ev["sources"]}:
+        source["versions_ref"] = ev["revision_id"]
+        ev["sources"].append(source)
+        ev["report_count"] = len(ev["sources"])
+    merge_facts(ev, e["facts"], source["source_id"])
+    for f in ev["facts"]:
+        f["checked_at"], f["ai_model"] = iso(now), model
+        f["versions_ref"] = f["versions_ref"] or ev["revision_id"]
+    refresh_facts(ev)
+    return ev["id"]
+
+
+def apply_stores(records, result, source, p, job, state, now, model):
+    """competitor_stores.json：每家公司一筆，store_history 保留每個統計基準日的快照，不覆寫歷史。"""
+    source = dict(source, origin=result["origin"])
+    ids = []
+
+    def rec_for(company):
+        rec = next((r for r in records if r["company"] == company), None)
+        if rec is None:
+            rec = {"company": company, "store_count": None, "as_of_date": None, "count_basis": None,
+                   "store_fact_status": None, "store_source_ids": [], "store_history": [], "alliances": [],
+                   "sources": [], "updated_at": iso(now), "versions": VERSIONS}
+            records.append(rec)
+        if source["source_id"] not in {x["source_id"] for x in rec["sources"]}:
+            rec["sources"].append(source)
+        rec["updated_at"] = iso(now)
+        return rec
+
+    for sc in result["store_counts"]:
+        if sc["store_count"] is None:
+            continue
+        rec = rec_for(sc["company"])
+        status = "已查證" if official_source(source, sc["company"]) else "尚未獨立證實"
+        snap = {"store_count": sc["store_count"], "as_of_date": sc["as_of_date"], "count_basis": sc["count_basis"],
+                "source_ids": [source["source_id"]], "fact_status": status, "recorded_at": iso(now), "ai_model": model}
+        same = next((h for h in rec["store_history"] if h["as_of_date"] == sc["as_of_date"]
+                     and h["count_basis"] == sc["count_basis"] and sc["as_of_date"]), None)
+        if same and same["store_count"] != sc["store_count"]:
+            same["fact_status"] = snap["fact_status"] = "來源資訊矛盾"
+            same.setdefault("conflicting_claims", []).append({"store_count": sc["store_count"], "source_ids": [source["source_id"]]})
+        elif same:
+            same["source_ids"].append(source["source_id"])
+        else:
+            rec["store_history"].append(snap)
+        dated = [h for h in rec["store_history"] if h["as_of_date"]]
+        if dated:  # 對外顯示最新且有統計基準日的一筆；沒有基準日的不拿來比較
+            latest = max(dated, key=lambda h: h["as_of_date"])
+            rec.update(store_count=latest["store_count"], as_of_date=latest["as_of_date"],
+                       count_basis=latest["count_basis"], store_fact_status=latest["fact_status"],
+                       store_source_ids=latest["source_ids"])
+    for pt in result["partnerships"]:
+        rec = rec_for(pt["company"])
+        dup = next((a for a in rec["alliances"] if similarity(a["partner"], pt["partner"]) >= 0.6
+                    and similarity(a["summary"]["zh"], pt["summary_zh"]) >= 0.4), None)
+        if dup:
+            if source["source_id"] not in dup["source_ids"]:
+                dup["source_ids"].append(source["source_id"])
+            continue
+        seq = state.get(job["seq"], 1)
+        state[job["seq"]] = seq + 1
+        pid = f"{job['prefix']}{seq:04d}"
+        rec["alliances"].insert(0, {"event_id": pid, "partner": pt["partner"],
+                                    "summary": {"zh": pt["summary_zh"], "en": pt["summary_en"]},
+                                    "valid_from": pt["valid_from"], "valid_to": pt["valid_to"],
+                                    "published_at": p["published_at"], "source_ids": [source["source_id"]],
+                                    "fact_status": "已查證" if official_source(source, pt["company"]) else "尚未獨立證實",
+                                    "versions": VERSIONS, "ai_model": model})
+        ids.append(pid)
+    return ids

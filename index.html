@@ -908,7 +908,7 @@ html[lang="en"] #hub .zh,html:not([lang="en"]) #hub .en{display:none}
     if(q){
       add('檢查則數','Checked',q.news_checked);add('通過則數','Passed',q.news_verified);
       add('排除則數','Excluded',q.news_excluded??q.news_quarantined,Object.entries(q.quarantine_reasons||q.exclusion_reasons||{}).filter(x=>x[1]).map(x=>x[0]+' '+x[1]).join('、'));
-      add('雜訊總數','Noise filtered',q.noise_total??q.news_noise);
+      add('雜訊總數','Noise filtered',q.noise_excluded??q.noise_total??q.news_noise);
     }
     if(Array.isArray(D.pending))add('待處理','Pending',D.pending.length);
     $('hub-quality').replaceChildren(...out);
@@ -1643,7 +1643,7 @@ const onLang=fn=>{new MutationObserver(fn).observe(document.documentElement,{att
 (function(){
   const box=$('ask');if(!box)return;
   const ASK_ENDPOINT='https://bna-g2-agent.bna-g2-tp.workers.dev/api/analyze';        // Cloudflare Worker 網址，例如 https://xxx.workers.dev/api/analyze
-  const NEWS_READY=false;       // M8b 完成後改 true
+  const NEWS_READY=true;        // 新聞管線與 Worker 兩題已上線
   const TASKS=[['profit_quality','營收成長有沒有帶來獲利改善？','Did revenue growth improve profit?'],
     ['recent_news_bmc','近 30 天的動作影響 BMC 哪一格？','Which BMC blocks did the last 30 days affect?'],
     ['competitor_compare','和其他三大超商相比差在哪？','How does FamilyMart differ from the other three chains?']];
@@ -1663,7 +1663,7 @@ const onLang=fn=>{new MutationObserver(fn).observe(document.documentElement,{att
     meta.filter(x=>x[1]).forEach(x=>card.append(el('p',x[0]+T('：',': ')+x[1],'source')));
     if(s==='llm_unavailable'){card.append(el('p',T('AI 說明暫時無法產生','The AI explanation is unavailable right now')));retry()}
     else card.append(el('p',data.answer||''));
-    (data.metrics||[]).forEach(m=>card.append(el('p',`${m.name}${T('：',': ')}${m.current} ${m.unit}（${T('前期','previous')} ${m.previous} ${m.unit}）`)));
+    (data.metrics||[]).forEach(m=>card.append(el('p',`${m.name}${T('：',': ')}${m.current} ${m.unit}`+(m.previous==null?'':`（${T('前期','previous')} ${m.previous} ${m.unit}）`))));
     if((data.bmc_elements||[]).length)card.append(el('p',T('BMC 要素：','BMC blocks: ')+data.bmc_elements.join(T('、',', '))));
     (data.sources||[]).forEach(x=>{const p=el('p',null,'source');p.append(link(x.url,x.id));card.append(p)});
     card.append(el('p',T('分析推論','Analytical inference'),'source'));

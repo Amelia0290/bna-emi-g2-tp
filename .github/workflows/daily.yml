@@ -23,6 +23,14 @@ jobs:
         with: {python-version: "3.11"}
       - name: Fetch quarterly financials
         run: python pipeline/fetch_financials.py
+      - name: Install news packages
+        if: always()
+        run: pip install -r pipeline/requirements.txt
+      - name: FamilyMart news (collect, check, AI extract max 5 reports)
+        if: always()
+        env:
+          LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+        run: python pipeline/run_news.py --job familymart_daily
       - name: Commit data and rebuild site
         if: always()
         env:
@@ -31,6 +39,7 @@ jobs:
           git config user.name "bna-data-bot"
           git config user.email "bot@users.noreply.github.com"
           git add data
+          if [ -d reports ]; then git add reports; fi
           if git diff --cached --quiet; then echo "no data change"; exit 0; fi
           git commit -m "daily data $(date +%F)"
           git pull --rebase

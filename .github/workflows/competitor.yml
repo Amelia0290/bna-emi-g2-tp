@@ -1,0 +1,51 @@
+name: competitor-data
+on:
+  schedule:
+    - cron: "0 0 * * *"    # UTC 00:00 = 台灣時間每天 08:00，競爭者新聞與行銷活動
+    - cron: "0 2 * * 1"    # UTC 02:00 週一 = 台灣時間週一 10:00，門市數與異業合作
+  workflow_dispatch:
+    inputs:
+      job:
+        description: "competitor_daily 或 competitor_weekly"
+        required: true
+        default: competitor_daily
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: daily-data
+  cancel-in-progress: false
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    env:
+      TZ: Asia/Taipei
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: pip install -r pipeline/requirements.txt
+      - name: Pick job
+        id: pick
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then echo "job=${{ inputs.job }}" >> "$GITHUB_OUTPUT";
+          elif [ "${{ github.event.schedule }}" = "0 2 * * 1" ]; then echo "job=competitor_weekly" >> "$GITHUB_OUTPUT";
+          else echo "job=competitor_daily" >> "$GITHUB_OUTPUT"; fi
+      - name: Run competitor job
+        env:
+          LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+        run: python pipeline/run_news.py --job "${{ steps.pick.outputs.job }}"
+      - name: Commit data and rebuild site
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "bna-data-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add data
+          if [ -d reports ]; then git add reports; fi
+          if git diff --cached --quiet; then echo "no data change"; exit 0; fi
+          git commit -m "${{ steps.pick.outputs.job }} $(date +%F)"
+          git pull --rebase
+          git push
+          gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
