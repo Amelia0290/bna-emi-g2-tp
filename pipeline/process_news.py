@@ -67,7 +67,7 @@ def event_schema(companies, topics):
                  "facts": {"type": "array", "maxItems": 5, "items": fact}}}
     term = {"type": "object", "required": ["term", "suggested_topic", "reason"],
             "properties": {"term": {"type": "string"}, "suggested_topic": {"enum": codes}, "reason": {"type": "string"}}}
-    return {"type": "object", "required": ["relevant", "events", "new_terms"],
+    return {"type": "object", "required": ["relevant", "events"],
             "properties": {"relevant": {"type": "boolean"},
                            "events": {"type": "array", "maxItems": 3, "items": event},
                            "new_terms": {"type": "array", "maxItems": 3, "items": term}}}
@@ -375,7 +375,7 @@ def run_job(job_name, ctx):
                 ev_id = apply_event(output, e, source, p, job, state, now, model)
                 if ev_id not in new_ids:
                     new_ids.append(ev_id)
-            for t in result["new_terms"]:
+            for t in result.get("new_terms") or []:
                 new_terms.append({"term": t["term"], "suggested_topic": t["suggested_topic"], "reason": t["reason"],
                                   "source_ids": [rid], "discovered_at": iso(now), "topics_version": topics["version"],
                                   "status": "proposed"})
