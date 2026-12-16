@@ -27,13 +27,13 @@
     "processing_stage": "extract",
     "first_pending_at": "2026-12-17T02:30:37+08:00",
     "expires_at": "2027-01-31T02:30:37+08:00",
-    "updated_at": "2026-12-17T02:30:37+08:00",
+    "updated_at": "2026-12-17T02:46:49+08:00",
     "versions": {
       "source_verification_version": "1.0",
       "source_grading_version": "1.0",
       "relevance_version": "1.0",
       "pending_version": "1.0"
     },
-    "ai_model": null
+    "ai_model": "gemini-3.5-flash-lite"
   }
 ]
