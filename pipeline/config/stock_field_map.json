@@ -1,0 +1,13 @@
+{
+ "date": "Date",
+ "code": "SecuritiesCompanyCode",
+ "close": "Close",
+ "change": "Change",
+ "open": "Open",
+ "high": "High",
+ "low": "Low",
+ "volume_shares": "TradingShares",
+ "turnover_twd": "TransactionAmount",
+ "date_format": "roc_yyymmdd",
+ "next_reference_price": "NextReferencePrice"
+}

@@ -1,0 +1,38 @@
+name: daily-stock
+on:
+  schedule:
+    - cron: "30 7 * * 1-5"    # 台灣時間 15:30(收盤後)
+    - cron: "30 10 * * 1-5"   # 台灣時間 18:30 再抓一次,避免來源較晚更新
+  workflow_dispatch: {}
+  push:                    # 股價程式有修改時立刻跑一次
+    branches: [main]
+    paths: ["pipeline/fetch_stock.py", "pipeline/config/stock_field_map.json", ".github/workflows/stock.yml"]
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: daily-data
+  cancel-in-progress: false
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    env:
+      TZ: Asia/Taipei
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: python pipeline/fetch_stock.py
+      - name: Commit data and rebuild site
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "bna-data-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add data
+          if git diff --cached --quiet; then echo "no data change"; exit 0; fi
+          git commit -m "daily stock $(date +%F)"
+          git pull --rebase
+          git push
+          # GITHUB_TOKEN 推送不會自動觸發 Pages 建置，需主動要求
+          gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
