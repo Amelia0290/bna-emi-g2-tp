@@ -14,5 +14,7 @@
       "last_success_at": "2026-12-17T02:54:33+08:00"
     }
   },
-  "familymart_daily_fault_streak": 0
+  "familymart_daily_fault_streak": 0,
+  "competitor_daily_fault_streak": 0,
+  "competitor_weekly_fault_streak": 0
 }
