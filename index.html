@@ -1684,7 +1684,7 @@ const onLang=fn=>{new MutationObserver(fn).observe(document.documentElement,{att
   const side=$('ask-nav');
   const go=()=>{if(location.hash!=='#ask')location.hash='ask';setTimeout(()=>box.scrollIntoView({block:'center'}),120);if(matchMedia('(max-width:700px)').matches&&$('side-toggle').getAttribute('aria-expanded')==='true')$('side-toggle').click()};
   side.onclick=go;
-  onLang(()=>{side.textContent=T('問','Ask');draw()});
+  const label=()=>{side.textContent=document.body.classList.contains('side-collapsed')?T('問','Ask'):T('問 Agent','Ask Agent')};new MutationObserver(label).observe(document.body,{attributes:true,attributeFilter:['class']});label();onLang(()=>{label();draw()});
 })();
 
 /* ===== 新聞：快照、則數圖、篩選 PRD 3.4.12、F.4、E.12 ===== */
