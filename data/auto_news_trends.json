@@ -1,15 +1,15 @@
 {
   "as_of": "2026-12-17",
-  "collection_started": "2026-12-17T02:55:57+08:00",
+  "collection_started": null,
   "quarters": [
     {
       "quarter": "2026Q4",
       "status": "in_progress",
-      "total": 0,
+      "total": 1,
       "by_topic": {
         "N1": 0,
         "N2": 0,
-        "N3": 0,
+        "N3": 1,
         "N4": 0,
         "N5": 0,
         "N6": 0,
@@ -21,11 +21,5 @@
   "versions": {
     "trend_version": "1.0",
     "topics_version": "2.0"
-  },
-  "backfill": {
-    "from": "2026-12-10",
-    "to": "2026-12-17",
-    "method": "PRD F.6",
-    "note": "此期間含一次性回補，來源為 Google News 搜尋，與每日收集方式不同，則數不宜直接比較"
   }
 }
