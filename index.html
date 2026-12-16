@@ -1642,7 +1642,7 @@ const onLang=fn=>{new MutationObserver(fn).observe(document.documentElement,{att
 /* ===== 問 Agent PRD E.13（前端） ===== */
 (function(){
   const box=$('ask');if(!box)return;
-  const ASK_ENDPOINT='';        // Cloudflare Worker 網址，例如 https://xxx.workers.dev/api/analyze
+  const ASK_ENDPOINT='https://bna-g2-agent.bna-g2-tp.workers.dev/api/analyze';        // Cloudflare Worker 網址，例如 https://xxx.workers.dev/api/analyze
   const NEWS_READY=false;       // M8b 完成後改 true
   const TASKS=[['profit_quality','營收成長有沒有帶來獲利改善？','Did revenue growth improve profit?'],
     ['recent_news_bmc','近 30 天的動作影響 BMC 哪一格？','Which BMC blocks did the last 30 days affect?'],
