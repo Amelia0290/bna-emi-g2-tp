@@ -1,0 +1,39 @@
+name: daily-data
+on:
+  schedule:
+    - cron: "0 22 * * *"   # UTC 22:00 = 台灣時間 06:00
+  workflow_dispatch: {}
+  push:                    # 抓取程式有修改時立刻跑一次
+    branches: [main]
+    paths: ["pipeline/**", ".github/workflows/daily.yml"]
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: daily-data
+  cancel-in-progress: false
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    env:
+      TZ: Asia/Taipei
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - name: Fetch quarterly financials
+        run: python pipeline/fetch_financials.py
+      - name: Commit data and rebuild site
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "bna-data-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add data
+          if git diff --cached --quiet; then echo "no data change"; exit 0; fi
+          git commit -m "daily data $(date +%F)"
+          git pull --rebase
+          git push
+          # GITHUB_TOKEN 推送不會自動觸發 Pages 建置，需主動要求
+          gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"

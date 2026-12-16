@@ -1,5 +1,705 @@
 [
  {
+  "period": "2020Q1",
+  "year": 2020,
+  "season": 1,
+  "unit": "TWD_thousand",
+  "basis": "合併,IFRS",
+  "ytd": {
+   "revenue": 19791948,
+   "cost": 12664726,
+   "gross_profit": 7127222,
+   "operating_income": 495920
+  },
+  "single": {
+   "revenue": 19791948,
+   "cost": 12664726,
+   "gross_profit": 7127222,
+   "operating_income": 495920
+  },
+  "single_data_type": "直接引用",
+  "restated": false,
+  "history": [],
+  "source_name": "公開資訊觀測站 合併綜合損益表",
+  "source_url": "https://mopsov.twse.com.tw/mops/web/t164sb04",
+  "grade": "A",
+  "verification": {
+   "status": "verified",
+   "checks": {
+    "F1": "pass",
+    "F2": "pass",
+    "F3": "pass",
+    "F4": "pass"
+   }
+  },
+  "fetched_at": "2026-12-16T23:30:00+08:00"
+ },
+ {
+  "period": "2020Q2",
+  "year": 2020,
+  "season": 2,
+  "unit": "TWD_thousand",
+  "basis": "合併,IFRS",
+  "ytd": {
+   "revenue": 40902491,
+   "cost": 26065540,
+   "gross_profit": 14836951,
+   "operating_income": 1231696
+  },
+  "single": {
+   "revenue": 21110543,
+   "cost": 13400814,
+   "gross_profit": 7709729,
+   "operating_income": 735776
+  },
+  "single_data_type": "直接引用",
+  "restated": false,
+  "history": [],
+  "source_name": "公開資訊觀測站 合併綜合損益表",
+  "source_url": "https://mopsov.twse.com.tw/mops/web/t164sb04",
+  "grade": "A",
+  "verification": {
+   "status": "verified",
+   "checks": {
+    "F1": "pass",
+    "F2": "pass",
+    "F3": "pass",
+    "F4": "pass"
+   }
+  },
+  "fetched_at": "2026-12-16T23:30:00+08:00"
+ },
+ {
+  "period": "2020Q3",
+  "year": 2020,
+  "season": 3,
+  "unit": "TWD_thousand",
+  "basis": "合併,IFRS",
+  "ytd": {
+   "revenue": 63635076,
+   "cost": 40520448,
+   "gross_profit": 23114628,
+   "operating_income": 2127802
+  },
+  "single": {
+   "revenue": 22732585,
+   "cost": 14454908,
+   "gross_profit": 8277677,
+   "operating_income": 896106
+  },
+  "single_data_type": "直接引用",
+  "restated": false,
+  "history": [],
+  "source_name": "公開資訊觀測站 合併綜合損益表",
+  "source_url": "https://mopsov.twse.com.tw/mops/web/t164sb04",
+  "grade": "A",
+  "verification": {
+   "status": "verified",
+   "checks": {
+    "F1": "pass",
+    "F2": "pass",
+    "F3": "pass",
+    "F4": "pass"
+   }
+  },
+  "fetched_at": "2026-12-16T23:30:00+08:00"
+ },
+ {
+  "period": "2020Q4",
+  "year": 2020,
+  "season": 4,
+  "unit": "TWD_thousand",
+  "basis": "合併,IFRS",
+  "ytd": {
+   "revenue": 85365675,
+   "cost": 54298665,
+   "gross_profit": 31067010,
+   "operating_income": 2821616
+  },
+  "single": {
+   "revenue": 21730599,
+   "cost": 13778217,
+   "gross_profit": 7952382,
+   "operating_income": 693814
+  },
+  "single_data_type": "公式計算",
+  "restated": false,
+  "history": [],
+  "source_name": "公開資訊觀測站 合併綜合損益表",
+  "source_url": "https://mopsov.twse.com.tw/mops/web/t164sb04",
+  "grade": "A",
+  "verification": {
+   "status": "verified",
+   "checks": {
+    "F1": "pass",
+    "F2": "pass",
+    "F3": "pass",
+    "F4": "pass"
+   }
+  },
+  "fetched_at": "2026-12-16T23:30:00+08:00"
+ },
+ {
+  "period": "2021Q1",
+  "year": 2021,
+  "season": 1,
+  "unit": "TWD_thousand",
+  "basis": "合併,IFRS",
+  "ytd": {
+   "revenue": 20841953,
+   "cost": 13451376,
+   "gross_profit": 7390577,
+   "operating_income": 419276
+  },
+  "single": {
+   "revenue": 20841953,
+   "cost": 13451376,
+   "gross_profit": 7390577,
+   "operating_income": 419276
+  },
+  "single_data_type": "直接引用",
+  "restated": false,
+  "history": [],
+  "source_name": "公開資訊觀測站 合併綜合損益表",
+  "source_url": "https://mopsov.twse.com.tw/mops/web/t164sb04",
+  "grade": "A",
+  "verification": {
+   "status": "verified",
+   "checks": {
+    "F1": "pass",
+    "F2": "pass",
+    "F3": "pass",
+    "F4": "pass"
+   }
+  },
+  "fetched_at": "2026-12-16T23:30:00+08:00"
+ },
+ {
+  "period": "2021Q2",
+  "year": 2021,
+  "season": 2,
+  "unit": "TWD_thousand",
+  "basis": "合併,IFRS",
+  "ytd": {
+   "revenue": 41342941,
+   "cost": 26532374,
+   "gross_profit": 14810567,
+   "operating_income": 840761
+  },
+  "single": {
+   "revenue": 20500988,
+   "cost": 13080998,
+   "gross_profit": 7419990,
+   "operating_income": 421485
+  },
+  "single_data_type": "直接引用",
+  "restated": false,
+  "history": [],
+  "source_name": "公開資訊觀測站 合併綜合損益表",
+  "source_url": "https://mopsov.twse.com.tw/mops/web/t164sb04",
+  "grade": "A",
+  "verification": {
+   "status": "verified",
+   "checks": {
+    "F1": "pass",
+    "F2": "pass",
+    "F3": "pass",
+    "F4": "pass"
+   }
+  },
+  "fetched_at": "2026-12-16T23:30:00+08:00"
+ },
+ {
+  "period": "2021Q3",
+  "year": 2021,
+  "season": 3,
+  "unit": "TWD_thousand",
+  "basis": "合併,IFRS",
+  "ytd": {
+   "revenue": 62005183,
+   "cost": 39796939,
+   "gross_profit": 22208244,
+   "operating_income": 1174717
+  },
+  "single": {
+   "revenue": 20662242,
+   "cost": 13264565,
+   "gross_profit": 7397677,
+   "operating_income": 333956
+  },
+  "single_data_type": "直接引用",
+  "restated": false,
+  "history": [],
+  "source_name": "公開資訊觀測站 合併綜合損益表",
+  "source_url": "https://mopsov.twse.com.tw/mops/web/t164sb04",
+  "grade": "A",
+  "verification": {
+   "status": "verified",
+   "checks": {
+    "F1": "pass",
+    "F2": "pass",
+    "F3": "pass",
+    "F4": "pass"
+   }
+  },
+  "fetched_at": "2026-12-16T23:30:00+08:00"
+ },
+ {
+  "period": "2021Q4",
+  "year": 2021,
+  "season": 4,
+  "unit": "TWD_thousand",
+  "basis": "合併,IFRS",
+  "ytd": {
+   "revenue": 83659512,
+   "cost": 53449527,
+   "gross_profit": 30209985,
+   "operating_income": 1666521
+  },
+  "single": {
+   "revenue": 21654329,
+   "cost": 13652588,
+   "gross_profit": 8001741,
+   "operating_income": 491804
+  },
+  "single_data_type": "公式計算",
+  "restated": false,
+  "history": [],
+  "source_name": "公開資訊觀測站 合併綜合損益表",
+  "source_url": "https://mopsov.twse.com.tw/mops/web/t164sb04",
+  "grade": "A",
+  "verification": {
+   "status": "verified",
+   "checks": {
+    "F1": "pass",
+    "F2": "pass",
+    "F3": "pass",
+    "F4": "pass"
+   }
+  },
+  "fetched_at": "2026-12-16T23:30:00+08:00"
+ },
+ {
+  "period": "2022Q1",
+  "year": 2022,
+  "season": 1,
+  "unit": "TWD_thousand",
+  "basis": "合併,IFRS",
+  "ytd": {
+   "revenue": 20993529,
+   "cost": 13494025,
+   "gross_profit": 7499504,
+   "operating_income": 225228
+  },
+  "single": {
+   "revenue": 20993529,
+   "cost": 13494025,
+   "gross_profit": 7499504,
+   "operating_income": 225228
+  },
+  "single_data_type": "直接引用",
+  "restated": false,
+  "history": [],
+  "source_name": "公開資訊觀測站 合併綜合損益表",
+  "source_url": "https://mopsov.twse.com.tw/mops/web/t164sb04",
+  "grade": "A",
+  "verification": {
+   "status": "verified",
+   "checks": {
+    "F1": "pass",
+    "F2": "pass",
+    "F3": "pass",
+    "F4": "pass"
+   }
+  },
+  "fetched_at": "2026-12-16T23:30:00+08:00"
+ },
+ {
+  "period": "2022Q2",
+  "year": 2022,
+  "season": 2,
+  "unit": "TWD_thousand",
+  "basis": "合併,IFRS",
+  "ytd": {
+   "revenue": 43187481,
+   "cost": 27637465,
+   "gross_profit": 15550016,
+   "operating_income": 668958
+  },
+  "single": {
+   "revenue": 22193952,
+   "cost": 14143440,
+   "gross_profit": 8050512,
+   "operating_income": 443730
+  },
+  "single_data_type": "直接引用",
+  "restated": false,
+  "history": [],
+  "source_name": "公開資訊觀測站 合併綜合損益表",
+  "source_url": "https://mopsov.twse.com.tw/mops/web/t164sb04",
+  "grade": "A",
+  "verification": {
+   "status": "verified",
+   "checks": {
+    "F1": "pass",
+    "F2": "pass",
+    "F3": "pass",
+    "F4": "pass"
+   }
+  },
+  "fetched_at": "2026-12-16T23:30:00+08:00"
+ },
+ {
+  "period": "2022Q3",
+  "year": 2022,
+  "season": 3,
+  "unit": "TWD_thousand",
+  "basis": "合併,IFRS",
+  "ytd": {
+   "revenue": 67200010,
+   "cost": 42907672,
+   "gross_profit": 24292338,
+   "operating_income": 1245383
+  },
+  "single": {
+   "revenue": 24012529,
+   "cost": 15270207,
+   "gross_profit": 8742322,
+   "operating_income": 576425
+  },
+  "single_data_type": "直接引用",
+  "restated": false,
+  "history": [],
+  "source_name": "公開資訊觀測站 合併綜合損益表",
+  "source_url": "https://mopsov.twse.com.tw/mops/web/t164sb04",
+  "grade": "A",
+  "verification": {
+   "status": "verified",
+   "checks": {
+    "F1": "pass",
+    "F2": "pass",
+    "F3": "pass",
+    "F4": "pass"
+   }
+  },
+  "fetched_at": "2026-12-16T23:30:00+08:00"
+ },
+ {
+  "period": "2022Q4",
+  "year": 2022,
+  "season": 4,
+  "unit": "TWD_thousand",
+  "basis": "合併,IFRS",
+  "ytd": {
+   "revenue": 90742893,
+   "cost": 57830899,
+   "gross_profit": 32911994,
+   "operating_income": 1682326
+  },
+  "single": {
+   "revenue": 23542883,
+   "cost": 14923227,
+   "gross_profit": 8619656,
+   "operating_income": 436943
+  },
+  "single_data_type": "公式計算",
+  "restated": false,
+  "history": [],
+  "source_name": "公開資訊觀測站 合併綜合損益表",
+  "source_url": "https://mopsov.twse.com.tw/mops/web/t164sb04",
+  "grade": "A",
+  "verification": {
+   "status": "verified",
+   "checks": {
+    "F1": "pass",
+    "F2": "pass",
+    "F3": "pass",
+    "F4": "pass"
+   }
+  },
+  "fetched_at": "2026-12-16T23:30:00+08:00"
+ },
+ {
+  "period": "2023Q1",
+  "year": 2023,
+  "season": 1,
+  "unit": "TWD_thousand",
+  "basis": "合併,IFRS",
+  "ytd": {
+   "revenue": 23126247,
+   "cost": 14794552,
+   "gross_profit": 8331695,
+   "operating_income": 299301
+  },
+  "single": {
+   "revenue": 23126247,
+   "cost": 14794552,
+   "gross_profit": 8331695,
+   "operating_income": 299301
+  },
+  "single_data_type": "直接引用",
+  "restated": false,
+  "history": [],
+  "source_name": "公開資訊觀測站 合併綜合損益表",
+  "source_url": "https://mopsov.twse.com.tw/mops/web/t164sb04",
+  "grade": "A",
+  "verification": {
+   "status": "verified",
+   "checks": {
+    "F1": "pass",
+    "F2": "pass",
+    "F3": "pass",
+    "F4": "pass"
+   }
+  },
+  "fetched_at": "2026-12-16T23:30:00+08:00"
+ },
+ {
+  "period": "2023Q2",
+  "year": 2023,
+  "season": 2,
+  "unit": "TWD_thousand",
+  "basis": "合併,IFRS",
+  "ytd": {
+   "revenue": 47844452,
+   "cost": 30440607,
+   "gross_profit": 17403845,
+   "operating_income": 868862
+  },
+  "single": {
+   "revenue": 24718205,
+   "cost": 15646055,
+   "gross_profit": 9072150,
+   "operating_income": 569561
+  },
+  "single_data_type": "直接引用",
+  "restated": false,
+  "history": [],
+  "source_name": "公開資訊觀測站 合併綜合損益表",
+  "source_url": "https://mopsov.twse.com.tw/mops/web/t164sb04",
+  "grade": "A",
+  "verification": {
+   "status": "verified",
+   "checks": {
+    "F1": "pass",
+    "F2": "pass",
+    "F3": "pass",
+    "F4": "pass"
+   }
+  },
+  "fetched_at": "2026-12-16T23:30:00+08:00"
+ },
+ {
+  "period": "2023Q3",
+  "year": 2023,
+  "season": 3,
+  "unit": "TWD_thousand",
+  "basis": "合併,IFRS",
+  "ytd": {
+   "revenue": 74125917,
+   "cost": 47098233,
+   "gross_profit": 27027684,
+   "operating_income": 1502211
+  },
+  "single": {
+   "revenue": 26281465,
+   "cost": 16657626,
+   "gross_profit": 9623839,
+   "operating_income": 633349
+  },
+  "single_data_type": "直接引用",
+  "restated": false,
+  "history": [],
+  "source_name": "公開資訊觀測站 合併綜合損益表",
+  "source_url": "https://mopsov.twse.com.tw/mops/web/t164sb04",
+  "grade": "A",
+  "verification": {
+   "status": "verified",
+   "checks": {
+    "F1": "pass",
+    "F2": "pass",
+    "F3": "pass",
+    "F4": "pass"
+   }
+  },
+  "fetched_at": "2026-12-16T23:30:00+08:00"
+ },
+ {
+  "period": "2023Q4",
+  "year": 2023,
+  "season": 4,
+  "unit": "TWD_thousand",
+  "basis": "合併,IFRS",
+  "ytd": {
+   "revenue": 99610211,
+   "cost": 63253312,
+   "gross_profit": 36356899,
+   "operating_income": 2011915
+  },
+  "single": {
+   "revenue": 25484294,
+   "cost": 16155079,
+   "gross_profit": 9329215,
+   "operating_income": 509704
+  },
+  "single_data_type": "公式計算",
+  "restated": false,
+  "history": [],
+  "source_name": "公開資訊觀測站 合併綜合損益表",
+  "source_url": "https://mopsov.twse.com.tw/mops/web/t164sb04",
+  "grade": "A",
+  "verification": {
+   "status": "verified",
+   "checks": {
+    "F1": "pass",
+    "F2": "pass",
+    "F3": "pass",
+    "F4": "pass"
+   }
+  },
+  "fetched_at": "2026-12-16T23:30:00+08:00"
+ },
+ {
+  "period": "2024Q1",
+  "year": 2024,
+  "season": 1,
+  "unit": "TWD_thousand",
+  "basis": "合併,IFRS",
+  "ytd": {
+   "revenue": 24876399,
+   "cost": 15952415,
+   "gross_profit": 8923984,
+   "operating_income": 343098
+  },
+  "single": {
+   "revenue": 24876399,
+   "cost": 15952415,
+   "gross_profit": 8923984,
+   "operating_income": 343098
+  },
+  "single_data_type": "直接引用",
+  "restated": false,
+  "history": [],
+  "source_name": "公開資訊觀測站 合併綜合損益表",
+  "source_url": "https://mopsov.twse.com.tw/mops/web/t164sb04",
+  "grade": "A",
+  "verification": {
+   "status": "verified",
+   "checks": {
+    "F1": "pass",
+    "F2": "pass",
+    "F3": "pass",
+    "F4": "pass"
+   }
+  },
+  "fetched_at": "2026-12-16T23:30:00+08:00"
+ },
+ {
+  "period": "2024Q2",
+  "year": 2024,
+  "season": 2,
+  "unit": "TWD_thousand",
+  "basis": "合併,IFRS",
+  "ytd": {
+   "revenue": 51022195,
+   "cost": 32531930,
+   "gross_profit": 18490265,
+   "operating_income": 960110
+  },
+  "single": {
+   "revenue": 26145796,
+   "cost": 16579515,
+   "gross_profit": 9566281,
+   "operating_income": 617012
+  },
+  "single_data_type": "直接引用",
+  "restated": false,
+  "history": [],
+  "source_name": "公開資訊觀測站 合併綜合損益表",
+  "source_url": "https://mopsov.twse.com.tw/mops/web/t164sb04",
+  "grade": "A",
+  "verification": {
+   "status": "verified",
+   "checks": {
+    "F1": "pass",
+    "F2": "pass",
+    "F3": "pass",
+    "F4": "pass"
+   }
+  },
+  "fetched_at": "2026-12-16T23:30:00+08:00"
+ },
+ {
+  "period": "2024Q3",
+  "year": 2024,
+  "season": 3,
+  "unit": "TWD_thousand",
+  "basis": "合併,IFRS",
+  "ytd": {
+   "revenue": 78449282,
+   "cost": 49909219,
+   "gross_profit": 28540063,
+   "operating_income": 1478557
+  },
+  "single": {
+   "revenue": 27427087,
+   "cost": 17377289,
+   "gross_profit": 10049798,
+   "operating_income": 518447
+  },
+  "single_data_type": "直接引用",
+  "restated": false,
+  "history": [],
+  "source_name": "公開資訊觀測站 合併綜合損益表",
+  "source_url": "https://mopsov.twse.com.tw/mops/web/t164sb04",
+  "grade": "A",
+  "verification": {
+   "status": "verified",
+   "checks": {
+    "F1": "pass",
+    "F2": "pass",
+    "F3": "pass",
+    "F4": "pass"
+   }
+  },
+  "fetched_at": "2026-12-16T23:30:00+08:00"
+ },
+ {
+  "period": "2024Q4",
+  "year": 2024,
+  "season": 4,
+  "unit": "TWD_thousand",
+  "basis": "合併,IFRS",
+  "ytd": {
+   "revenue": 105104290,
+   "cost": 66715542,
+   "gross_profit": 38388748,
+   "operating_income": 2058295
+  },
+  "single": {
+   "revenue": 26655008,
+   "cost": 16806323,
+   "gross_profit": 9848685,
+   "operating_income": 579738
+  },
+  "single_data_type": "公式計算",
+  "restated": false,
+  "history": [],
+  "source_name": "公開資訊觀測站 合併綜合損益表",
+  "source_url": "https://mopsov.twse.com.tw/mops/web/t164sb04",
+  "grade": "A",
+  "verification": {
+   "status": "verified",
+   "checks": {
+    "F1": "pass",
+    "F2": "pass",
+    "F3": "pass",
+    "F4": "pass"
+   }
+  },
+  "fetched_at": "2026-12-16T23:30:00+08:00"
+ },
+ {
   "period": "2025Q1",
   "year": 2025,
   "season": 1,

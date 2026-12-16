@@ -1,0 +1,3 @@
+{"report_date": "Date", "year": "Year", "season": "Season", "code": "SecuritiesCompanyCode",
+ "revenue": "營業收入", "cost": "營業成本", "gross_profit": "營業毛利（毛損）",
+ "operating_income": "營業利益（損失）", "amount_unit": "TWD_thousand"}
