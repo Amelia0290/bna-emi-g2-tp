@@ -12,7 +12,7 @@ import copy
 from datetime import timedelta
 
 from llm_client import LLMInvalid, LLMUnavailable
-from news_lib import (DATA, FM, GRADE_ORDER, VERSIONS, check_source, fingerprint, host_of, iso, load_json,
+from news_lib import (DATA, FM, GRADE_ORDER, VERSIONS, bigrams, check_source, fingerprint, host_of, iso, load_json,
                       parse_dt, similarity, title_noise, write_json)
 
 PENDING = DATA / "auto_news_pending.json"
@@ -169,22 +169,51 @@ def refresh_facts(ev):
                                                if s.get("origin") == "own_reporting"}) or 1
 
 
+def overlap(a, b):
+    """字元雙字組的重疊係數（交集 / 較短的一方），適合比較長短不同的事件對象。"""
+    x, y = bigrams(a), bigrams(b)
+    if len(x) < 3 or len(y) < 3:
+        return 0.0
+    return len(x & y) / min(len(x), len(y))
+
+
+def same_event(a, b):
+    """E.7.3 事件同一性（v1.1）：a、b 為 {title, object, summary, event_time, published, urls}，同一企業。
+    - 3 天內才比較；同一篇報導拆出的不同事件不合併
+    - 標題相近（≥60%）且對象或摘要也相近；或對象高度重疊（≥50%）且摘要有共同內容（≥15%）；或摘要高度相近（≥45%）
+    回傳 (是否同一事件, 依據)。"""
+    if not (a["published"] and b["published"]) or abs((a["published"] - b["published"]).days) > 3:
+        return False, None
+    if a["urls"] & b["urls"]:
+        return False, None
+    title = similarity(a["title"], b["title"])
+    obj = overlap(a["object"], b["object"])
+    summ = similarity(a["summary"], b["summary"])
+    if title >= 0.6 and (obj >= 0.3 or summ >= 0.3):
+        return True, f"同一企業、標題相近（{title:.0%}），事件對象或摘要相符"
+    if obj >= 0.5 and summ >= 0.15:
+        return True, f"同一企業、3 天內、事件對象重疊 {obj:.0%}、摘要相近 {summ:.0%}"
+    if summ >= 0.45:
+        return True, f"同一企業、3 天內、摘要相近 {summ:.0%}"
+    return False, None
+
+
+def identity_of(ev):
+    return {"title": ev["title"], "object": ev["event_identity"]["object"], "summary": ev["summary"]["zh"],
+            "event_time": ev["event_identity"].get("event_time"), "published": parse_dt(ev["published_at"]),
+            "urls": {s["url"] for s in ev["sources"]}}
+
+
 def find_merge(events, company, cand, published):
-    """E.7.3：標題 60%/3 天只是初篩；要主體、核心行動、對象相容才合併，無法確認不合併。"""
+    """cand：title、action、object、event_time、summary、url。找不到可確認的同一事件就不合併。"""
+    me = {"title": cand["title"], "object": cand["object"] or "", "summary": cand.get("summary") or "",
+          "event_time": cand.get("event_time"), "published": published, "urls": {cand.get("url")} - {None}}
     for ev in events:
         if ev["company"] != company:
             continue
-        ident = ev["event_identity"]
-        d = parse_dt(ev["published_at"])
-        near = d and published and abs((d - published).days) <= 3
-        title_hit = near and similarity(ev["title"], cand["title"]) >= 0.6
-        object_hit = bool(cand["object"]) and len(cand["object"]) >= 2 and similarity(ident["object"], cand["object"]) >= 0.6
-        if not (title_hit or object_hit):
-            continue
-        same_action = similarity(ident["action"], cand["action"]) >= 0.3
-        time_ok = not (ident.get("event_time") and cand.get("event_time")) or ident["event_time"] == cand["event_time"]
-        if object_hit and same_action and time_ok:
-            return ev, "同一企業、相同事件對象與相近核心行動" + ("，標題相近" if title_hit else "，跨期間依事件對象比對")
+        ok, basis = same_event(identity_of(ev), me)
+        if ok:
+            return ev, basis
     return None, None
 
 
@@ -419,7 +448,8 @@ def run_job(job_name, ctx):
 def apply_event(events, e, source, p, job, state, now, model):
     published = parse_dt(p["published_at"]) or now
     source = dict(source)
-    cand = {"title": p["title"], "action": e["action"], "object": e["object"], "event_time": e["event_time"]}
+    cand = {"title": p["title"], "action": e["action"], "object": e["object"], "event_time": e["event_time"],
+            "summary": e["summary_zh"], "url": source["url"]}
     ev, basis = find_merge(events, e["company"], cand, published)
     origin_id = (f"ORIGIN_{e['company']}_ANNOUNCE_{fingerprint(e['object'] or e['action'])}"
                  if e["origin"] == "company_announcement" else f"ORIGIN_{source['source_id']}")
@@ -531,3 +561,82 @@ def apply_stores(records, result, source, p, job, state, now, model):
                                     "versions": VERSIONS, "ai_model": model})
         ids.append(pid)
     return ids
+
+
+def consolidate(events):
+    """把已存的事件依 same_event 重新合併（同一事件不同媒體報導合成一則），回傳 (新清單, 合併紀錄)。
+    保留最早發布的一則（同時間取編號小者）作為主事件，其他事件的來源與事實併入並記錄 merged_ids。"""
+    n = len(events)
+    parent = list(range(n))
+
+    def root(i):
+        while parent[i] != i:
+            parent[i] = parent[parent[i]]
+            i = parent[i]
+        return i
+
+    ids = [identity_of(e) for e in events]
+    basis = {}
+    for i in range(n):
+        for j in range(i + 1, n):
+            if events[i]["company"] != events[j]["company"]:
+                continue
+            ok, why = same_event(ids[i], ids[j])
+            if ok:
+                ri, rj = root(i), root(j)
+                if ri != rj:
+                    parent[rj] = ri
+                    basis[(i, j)] = why
+    groups = {}
+    for i in range(n):
+        groups.setdefault(root(i), []).append(i)
+    keep, log = [], []
+    for members in groups.values():
+        members.sort(key=lambda i: (events[i]["published_at"], events[i]["id"]))
+        main = copy.deepcopy(events[members[0]])
+        merged = []
+        for i in members[1:]:
+            other = events[i]
+            merged.append(other["id"])
+            for src in other["sources"]:
+                if src["source_id"] not in {x["source_id"] for x in main["sources"]}:
+                    main["sources"].append(dict(src, versions_ref=None))
+            for f in other["facts"]:
+                same = next((x for x in main["facts"] if similarity(x["content"]["zh"], f["content"]["zh"]) >= 0.6), None)
+                if same is None:
+                    nf = copy.deepcopy(f)
+                    nf["fact_id"] = f"{main['id']}_F{len(main['facts']) + 1:02d}"
+                    main["facts"].append(nf)
+                else:
+                    for sid in f["source_ids"]:
+                        if sid not in same["source_ids"]:
+                            same["source_ids"].append(sid)
+            if other["topic"] != main["topic"] and other["topic"] not in main["related_topics"]:
+                main["related_topics"].append(other["topic"])
+        if merged:
+            # 主要主題取多數（同票取最早發布者），其餘主題列為相關主題
+            votes = {}
+            for i in members:
+                votes.setdefault(events[i]["topic"], []).append(i)
+            top = min(votes.items(), key=lambda kv: (-len(kv[1]), members.index(kv[1][0])))[1][0]
+            if events[top]["topic"] != main["topic"]:
+                main["related_topics"] = [t for t in main["related_topics"] if t != events[top]["topic"]]
+                if main["topic"] not in main["related_topics"]:
+                    main["related_topics"].append(main["topic"])
+                main.update(topic=events[top]["topic"], bmc_element=events[top]["bmc_element"],
+                            topic_basis=events[top]["topic_basis"])
+                for f in main["facts"]:
+                    f["topic"] = main["topic"]
+            why = "；".join(sorted({b for (i, j), b in basis.items() if i in members and j in members}))
+            rev = len(main["revision_history"]) + 2
+            main["revision_history"].append({"revision_id": f"{main['id']}_REV{rev}", "change": "merge_events",
+                                             "merged_ids": merged, "merge_basis": why, "versions": VERSIONS})
+            main["revision_id"] = f"{main['id']}_REV{rev}"
+            main["merged_ids"] = sorted(set(main.get("merged_ids", []) + merged))
+            main["event_identity"]["merge_basis"] = why
+            main["report_count"] = len(main["sources"])
+            refresh_facts(main)
+            log.append({"kept": main["id"], "merged": merged, "basis": why})
+        keep.append((members[0], main))
+    keep.sort(key=lambda x: x[0])  # 維持原本的排列順序
+    return [e for _, e in keep], log

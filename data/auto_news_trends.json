@@ -1,15 +1,15 @@
 {
   "as_of": "2026-12-17",
-  "collection_started": "2026-12-17T03:01:59+08:00",
+  "collection_started": "2026-12-17T03:13:55+08:00",
   "quarters": [
     {
       "quarter": "2026Q4",
       "status": "in_progress",
-      "total": 13,
+      "total": 10,
       "by_topic": {
         "N1": 1,
         "N2": 1,
-        "N3": 8,
+        "N3": 5,
         "N4": 2,
         "N5": 1,
         "N6": 0,

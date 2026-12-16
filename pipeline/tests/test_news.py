@@ -313,3 +313,30 @@ class BackfillTests(Base):
 
 def iso_day(dt):
     return dt.isoformat(timespec="seconds")
+
+
+class MergeRuleTests(unittest.TestCase):
+    """E.7.3 v1.1：不同媒體報導同一件事合併；同一篇報導拆出的不同事件、相隔超過 3 天的不合併。"""
+
+    def ev(self, eid, title, obj, summary, day, url):
+        return {"id": eid, "company": "統一超商", "title": title, "published_at": f"2026-12-{day}T10:00:00+08:00",
+                "event_identity": {"object": obj, "event_time": None, "action": "開設"}, "topic": "N2",
+                "related_topics": [], "summary": {"zh": summary, "en": ""}, "revision_history": [],
+                "sources": [{"source_id": "S" + eid, "url": url, "media": "工商時報", "grade": "B",
+                             "origin": "own_reporting", "original_origin_id": "O" + eid}],
+                "facts": [], "verification": {}, "report_count": 1}
+
+    def test_same_story_merges_and_others_stay(self):
+        a = self.ev("COMP_0001", "統一超商拓高雄航站搶旅運財", "高雄國際航站商場及高航門市",
+                    "統一超商於高雄國際航站開出全新商場與高航門市，打造雙店布局。", 16, "https://a.example/1")
+        b = self.ev("COMP_0002", "統一超商擴大機場版圖！高雄國際航站雙店布局", "高雄國際航站商場",
+                    "統一超商於高雄國際航站開設商場，並設置出入境雙店布局。", 15, "https://b.example/2")
+        c = self.ev("COMP_0003", "統一超商擴大機場版圖！高雄國際航站雙店布局", "Simple Fit冷藏專區",
+                    "統一超商拓展健康冷藏專區至兩千間門市。", 15, "https://b.example/2")  # 同一篇的另一事件
+        d = self.ev("COMP_0004", "統一超商高雄航站商場", "高雄國際航站商場",
+                    "統一超商於高雄國際航站開設商場。", 1, "https://c.example/3")  # 超過 3 天
+        out, log = process_news.consolidate([a, b, c, d])
+        self.assertEqual([e["id"] for e in out], ["COMP_0002", "COMP_0003", "COMP_0004"])
+        self.assertEqual(out[0]["merged_ids"], ["COMP_0001"])
+        self.assertEqual(out[0]["report_count"], 2)
+        self.assertEqual(len(log), 1)

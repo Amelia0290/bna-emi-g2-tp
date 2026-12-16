@@ -1,0 +1,78 @@
+{
+  "job": "consolidate_events",
+  "generated_at": "2026-12-17T03:13:55+08:00",
+  "versions": {
+    "search_version": "1.0",
+    "source_grading_version": "1.0",
+    "media_whitelist_version": "1.0",
+    "cross_validation_version": "1.0",
+    "extraction_version": "1.0",
+    "topics_version": "2.0",
+    "event_merge_version": "1.1",
+    "source_verification_version": "1.0",
+    "fact_check_version": "1.0",
+    "exclusion_version": "1.0",
+    "model_config_version": "1.0",
+    "prompt_version": "1.0",
+    "framework_version": "1.0",
+    "trend_version": "1.0",
+    "schema_version": "1.0",
+    "pipeline_version": "1.0",
+    "palette_version": "1.1",
+    "competitor_schedule_version": "1.0",
+    "pending_version": "1.0",
+    "relevance_version": "1.0"
+  },
+  "files": {
+    "auto_news.json": {
+      "before": 13,
+      "after": 10,
+      "merges": [
+        {
+          "kept": "NEWS_0001",
+          "merged": [
+            "NEWS_0003"
+          ],
+          "basis": "同一企業、標題相近（100%），事件對象或摘要相符"
+        },
+        {
+          "kept": "NEWS_0006",
+          "merged": [
+            "NEWS_0007"
+          ],
+          "basis": "同一企業、3 天內、事件對象重疊 100%、摘要相近 28%"
+        },
+        {
+          "kept": "NEWS_0009",
+          "merged": [
+            "NEWS_0011"
+          ],
+          "basis": "同一企業、3 天內、事件對象重疊 100%、摘要相近 56%"
+        }
+      ]
+    },
+    "competitor_news.json": {
+      "before": 18,
+      "after": 14,
+      "merges": [
+        {
+          "kept": "COMP_0006",
+          "merged": [
+            "COMP_0012",
+            "COMP_0001"
+          ],
+          "basis": "同一企業、3 天內、事件對象重疊 100%、摘要相近 16%；同一企業、3 天內、事件對象重疊 100%、摘要相近 36%"
+        },
+        {
+          "kept": "COMP_0013",
+          "merged": [
+            "COMP_0011",
+            "COMP_0005"
+          ],
+          "basis": "同一企業、3 天內、事件對象重疊 50%、摘要相近 24%；同一企業、3 天內、事件對象重疊 50%、摘要相近 34%"
+        }
+      ]
+    }
+  },
+  "run_id": "2026-12-17_07"
+}

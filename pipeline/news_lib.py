@@ -23,7 +23,7 @@ GRADE_ORDER = {"A": 0, "B": 1, "C": 2}
 VERSIONS = {
     "search_version": "1.0", "source_grading_version": "1.0", "media_whitelist_version": "1.0",
     "cross_validation_version": "1.0", "extraction_version": "1.0", "topics_version": "2.0",
-    "event_merge_version": "1.0", "source_verification_version": "1.0", "fact_check_version": "1.0",
+    "event_merge_version": "1.1", "source_verification_version": "1.0", "fact_check_version": "1.0",
     "exclusion_version": "1.0", "model_config_version": "1.0", "prompt_version": "1.0",
     "framework_version": "1.0", "trend_version": "1.0", "schema_version": "1.0",
     "pipeline_version": "1.0", "palette_version": "1.1", "competitor_schedule_version": "1.0",

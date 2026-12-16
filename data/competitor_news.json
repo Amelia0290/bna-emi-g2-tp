@@ -1,181 +1,5 @@
 [
   {
-    "id": "COMP_0001",
-    "revision_id": "COMP_0001_REV1",
-    "company": "統一超商",
-    "scope": "competitor",
-    "companies": [
-      "統一超商"
-    ],
-    "event_identity": {
-      "action": "開出",
-      "object": "高雄國際航站商場及高航門市",
-      "event_time": "2026-12-15",
-      "location": "高雄國際機場",
-      "merge_basis": "新事件"
-    },
-    "event_status": "reported",
-    "ai_model": "gemini-3.5-flash-lite",
-    "updated_at": "2026-12-17T03:01:59+08:00",
-    "revision_history": [],
-    "published_at": "2026-12-16T03:00:00+08:00",
-    "event_date": "2026-12-16",
-    "quarter": "2026Q4",
-    "title": "統一超商拓高雄航站搶旅運財- 日報",
-    "summary": {
-      "zh": "統一超商於高雄國際航站開出全新商場與高航門市，串聯入境與出境打造雙店布局，搶攻每年約700萬人次旅運商機。",
-      "en": "President Chain Store Corp opened a new shopping mall and the Gao-Hang store at Kaohsiung International Airport, connecting arrival and departure areas to capture travel business opportunities."
-    },
-    "media": "工商時報",
-    "url": "https://www.ctee.com.tw/news/20261216700199-439901",
-    "url_resolved": true,
-    "citation": "工商時報,2026-12-16,統一超商拓高雄航站搶旅運財- 日報",
-    "grade": "B",
-    "topic": "N2",
-    "related_topics": [
-      "N3"
-    ],
-    "topic_versions": {
-      "search_version": "1.0",
-      "source_grading_version": "1.0",
-      "media_whitelist_version": "1.0",
-      "cross_validation_version": "1.0",
-      "extraction_version": "1.0",
-      "topics_version": "2.0",
-      "event_merge_version": "1.0",
-      "source_verification_version": "1.0",
-      "fact_check_version": "1.0",
-      "exclusion_version": "1.0",
-      "model_config_version": "1.0",
-      "prompt_version": "1.0",
-      "framework_version": "1.0",
-      "trend_version": "1.0",
-      "schema_version": "1.0",
-      "pipeline_version": "1.0",
-      "palette_version": "1.1",
-      "competitor_schedule_version": "1.0",
-      "pending_version": "1.0",
-      "relevance_version": "1.0"
-    },
-    "report_count": 1,
-    "topic_method": "llm",
-    "topic_basis": "開設新門市與機場商場屬於店舖與店型擴展",
-    "sentiment": "positive",
-    "bmc_element": "Channels",
-    "activity_period": {
-      "from": null,
-      "to": null
-    },
-    "sources": [
-      {
-        "source_id": "SRC_4f2aeefac069f5ea",
-        "media": "工商時報",
-        "url": "https://www.ctee.com.tw/news/20261216700199-439901",
-        "title": "統一超商拓高雄航站搶旅運財- 日報",
-        "date": "2026-12-16",
-        "grade": "B",
-        "verification": {
-          "status": "verified",
-          "access": "open",
-          "checks": {
-            "V1": "pass",
-            "V2": "pass",
-            "V3": "pass",
-            "V4": "pass",
-            "V5": "pass"
-          }
-        },
-        "processed_at": "2026-12-17T03:01:59+08:00",
-        "ai_model": "gemini-3.5-flash-lite",
-        "origin": "own_reporting",
-        "original_origin_id": "ORIGIN_SRC_4f2aeefac069f5ea",
-        "original_origin_note": "記者自行採訪",
-        "versions_ref": "COMP_0001_REV1",
-        "collection": "backfill"
-      }
-    ],
-    "facts": [
-      {
-        "fact_id": "COMP_0001_F01",
-        "content": {
-          "zh": "統一超商全台機場店已達9家。",
-          "en": "President Chain Store Corp has reached 9 airport stores across Taiwan."
-        },
-        "topic": "N2",
-        "source_ids": [
-          "SRC_4f2aeefac069f5ea"
-        ],
-        "independent_origin_ids": [
-          "ORIGIN_SRC_4f2aeefac069f5ea"
-        ],
-        "fact_status": "尚未獨立證實",
-        "value": 9,
-        "unit": "家",
-        "period": null,
-        "scope": "全台",
-        "is_financial": false,
-        "checks": {
-          "V7": "pass",
-          "V8": "pass",
-          "V9": "pass",
-          "V10": null
-        },
-        "conflicting_claims": [],
-        "checked_at": "2026-12-17T03:01:59+08:00",
-        "versions_ref": "COMP_0001_REV1",
-        "ai_model": "gemini-3.5-flash-lite"
-      },
-      {
-        "fact_id": "COMP_0001_F02",
-        "content": {
-          "zh": "高雄國際機場每年約有700萬人次旅運商機。",
-          "en": "Kaohsiung International Airport has an annual travel business opportunity of about 7 million passenger trips."
-        },
-        "topic": "N2",
-        "source_ids": [
-          "SRC_4f2aeefac069f5ea"
-        ],
-        "independent_origin_ids": [
-          "ORIGIN_SRC_4f2aeefac069f5ea"
-        ],
-        "fact_status": "尚未獨立證實",
-        "value": 7000000,
-        "unit": "人次",
-        "period": "每年",
-        "scope": "高雄國際機場",
-        "is_financial": false,
-        "checks": {
-          "V7": "pass",
-          "V8": "pass",
-          "V9": "pass",
-          "V10": null
-        },
-        "conflicting_claims": [],
-        "checked_at": "2026-12-17T03:01:59+08:00",
-        "versions_ref": "COMP_0001_REV1",
-        "ai_model": "gemini-3.5-flash-lite"
-      }
-    ],
-    "verification": {
-      "status": "verified",
-      "checks": {
-        "V1": "pass",
-        "V2": "pass",
-        "V3": "pass",
-        "V4": "pass",
-        "V5": "pass"
-      },
-      "corroboration": 1,
-      "access": "open"
-    },
-    "fingerprint": "a513c87594428761",
-    "status": "tagged",
-    "type": "分析推論",
-    "added_run_id": "2026-12-17",
-    "fact_status": "尚未獨立證實",
-    "collection": "backfill"
-  },
-  {
     "id": "COMP_0002",
     "revision_id": "COMP_0002_REV1",
     "company": "統一超商",
@@ -614,123 +438,8 @@
     "collection": "backfill"
   },
   {
-    "id": "COMP_0005",
-    "revision_id": "COMP_0005_REV1",
-    "company": "萊爾富",
-    "scope": "competitor",
-    "companies": [
-      "萊爾富"
-    ],
-    "event_identity": {
-      "action": "提供",
-      "object": "緊急用醫療包",
-      "event_time": "2026-12-13",
-      "location": "台灣全台門市",
-      "merge_basis": "新事件"
-    },
-    "event_status": "reported",
-    "ai_model": "gemini-3.5-flash-lite",
-    "updated_at": "2026-12-17T03:01:59+08:00",
-    "revision_history": [],
-    "published_at": "2026-12-16T19:33:16+08:00",
-    "event_date": "2026-12-16",
-    "quarter": "2026Q4",
-    "title": "揪甘心！騎士摔車衝超商買藥 意外解鎖萊爾富「全台隱藏服務」",
-    "summary": {
-      "zh": "萊爾富全台門市提供緊急醫療包服務，因店員主動協助受傷騎士包紮而曝光，展現企業關懷。",
-      "en": "Hi-Life provides emergency medical kits across all stores in Taiwan, which was revealed after a clerk assisted an injured rider."
-    },
-    "media": "自由時報",
-    "url": "https://news.ltn.com.tw/news/life/breakingnews/5674616",
-    "url_resolved": true,
-    "citation": "自由時報,2026-12-16,揪甘心！騎士摔車衝超商買藥 意外解鎖萊爾富「全台隱藏服務」",
-    "grade": "C",
-    "topic": "N4",
-    "related_topics": [
-      "N7"
-    ],
-    "topic_versions": {
-      "search_version": "1.0",
-      "source_grading_version": "1.0",
-      "media_whitelist_version": "1.0",
-      "cross_validation_version": "1.0",
-      "extraction_version": "1.0",
-      "topics_version": "2.0",
-      "event_merge_version": "1.0",
-      "source_verification_version": "1.0",
-      "fact_check_version": "1.0",
-      "exclusion_version": "1.0",
-      "model_config_version": "1.0",
-      "prompt_version": "1.0",
-      "framework_version": "1.0",
-      "trend_version": "1.0",
-      "schema_version": "1.0",
-      "pipeline_version": "1.0",
-      "palette_version": "1.1",
-      "competitor_schedule_version": "1.0",
-      "pending_version": "1.0",
-      "relevance_version": "1.0"
-    },
-    "report_count": 1,
-    "topic_method": "llm",
-    "topic_basis": "屬於顧客服務與客戶關係的延伸體驗",
-    "sentiment": "positive",
-    "bmc_element": "Customer Relationships",
-    "activity_period": {
-      "from": null,
-      "to": null
-    },
-    "sources": [
-      {
-        "source_id": "SRC_8e577cdd0dd51600",
-        "media": "自由時報",
-        "url": "https://news.ltn.com.tw/news/life/breakingnews/5674616",
-        "title": "揪甘心！騎士摔車衝超商買藥 意外解鎖萊爾富「全台隱藏服務」",
-        "date": "2026-12-16",
-        "grade": "C",
-        "verification": {
-          "status": "verified",
-          "access": "open",
-          "checks": {
-            "V1": "pass",
-            "V2": "pass",
-            "V3": "pass",
-            "V4": "pass",
-            "V5": "pass"
-          }
-        },
-        "processed_at": "2026-12-17T03:01:59+08:00",
-        "ai_model": "gemini-3.5-flash-lite",
-        "origin": "own_reporting",
-        "original_origin_id": "ORIGIN_SRC_8e577cdd0dd51600",
-        "original_origin_note": "記者自行採訪",
-        "versions_ref": "COMP_0005_REV1",
-        "collection": "backfill"
-      }
-    ],
-    "facts": [],
-    "verification": {
-      "status": "verified",
-      "checks": {
-        "V1": "pass",
-        "V2": "pass",
-        "V3": "pass",
-        "V4": "pass",
-        "V5": "pass"
-      },
-      "corroboration": 1,
-      "access": "open"
-    },
-    "fingerprint": "5371ca9c93af2bc8",
-    "status": "tagged",
-    "type": "分析推論",
-    "added_run_id": "2026-12-17",
-    "fact_status": "尚未獨立證實",
-    "collection": "backfill"
-  },
-  {
     "id": "COMP_0006",
-    "revision_id": "COMP_0006_REV1",
+    "revision_id": "COMP_0006_REV2",
     "company": "統一超商",
     "scope": "competitor",
     "companies": [
@@ -741,12 +450,44 @@
       "object": "高雄國際航站商場及高航門市、飛航門市",
       "event_time": "2026-12-15",
       "location": "高雄國際機場",
-      "merge_basis": "新事件"
+      "merge_basis": "同一企業、3 天內、事件對象重疊 100%、摘要相近 16%；同一企業、3 天內、事件對象重疊 100%、摘要相近 36%"
     },
     "event_status": "reported",
     "ai_model": "gemini-3.5-flash-lite",
     "updated_at": "2026-12-17T03:01:59+08:00",
-    "revision_history": [],
+    "revision_history": [
+      {
+        "revision_id": "COMP_0006_REV2",
+        "change": "merge_events",
+        "merged_ids": [
+          "COMP_0012",
+          "COMP_0001"
+        ],
+        "merge_basis": "同一企業、3 天內、事件對象重疊 100%、摘要相近 16%；同一企業、3 天內、事件對象重疊 100%、摘要相近 36%",
+        "versions": {
+          "search_version": "1.0",
+          "source_grading_version": "1.0",
+          "media_whitelist_version": "1.0",
+          "cross_validation_version": "1.0",
+          "extraction_version": "1.0",
+          "topics_version": "2.0",
+          "event_merge_version": "1.1",
+          "source_verification_version": "1.0",
+          "fact_check_version": "1.0",
+          "exclusion_version": "1.0",
+          "model_config_version": "1.0",
+          "prompt_version": "1.0",
+          "framework_version": "1.0",
+          "trend_version": "1.0",
+          "schema_version": "1.0",
+          "pipeline_version": "1.0",
+          "palette_version": "1.1",
+          "competitor_schedule_version": "1.0",
+          "pending_version": "1.0",
+          "relevance_version": "1.0"
+        }
+      }
+    ],
     "published_at": "2026-12-15T14:46:00+08:00",
     "event_date": "2026-12-15",
     "quarter": "2026Q4",
@@ -786,7 +527,7 @@
       "pending_version": "1.0",
       "relevance_version": "1.0"
     },
-    "report_count": 1,
+    "report_count": 3,
     "topic_method": "llm",
     "topic_basis": "擴大交通樞紐通路布局與開設機場門市屬於店舖與店型範疇",
     "sentiment": "positive",
@@ -821,6 +562,58 @@
         "original_origin_note": "記者自行採訪",
         "versions_ref": "COMP_0006_REV1",
         "collection": "backfill"
+      },
+      {
+        "source_id": "SRC_764720beb28687cc",
+        "media": "聯合新聞網",
+        "url": "https://udn.com/news/story/7270/9941538",
+        "title": "統一超商擴大機場版圖！高雄國際航站商場開幕 集結在地美食、伴手禮",
+        "date": "2026-12-15",
+        "grade": "C",
+        "verification": {
+          "status": "verified",
+          "access": "open",
+          "checks": {
+            "V1": "pass",
+            "V2": "pass",
+            "V3": "pass",
+            "V4": "pass",
+            "V5": "pass"
+          }
+        },
+        "processed_at": "2026-12-17T03:01:59+08:00",
+        "ai_model": "gemini-3.5-flash-lite",
+        "origin": "own_reporting",
+        "original_origin_id": "ORIGIN_SRC_764720beb28687cc",
+        "original_origin_note": "記者自行採訪",
+        "versions_ref": null,
+        "collection": "backfill"
+      },
+      {
+        "source_id": "SRC_4f2aeefac069f5ea",
+        "media": "工商時報",
+        "url": "https://www.ctee.com.tw/news/20261216700199-439901",
+        "title": "統一超商拓高雄航站搶旅運財- 日報",
+        "date": "2026-12-16",
+        "grade": "B",
+        "verification": {
+          "status": "verified",
+          "access": "open",
+          "checks": {
+            "V1": "pass",
+            "V2": "pass",
+            "V3": "pass",
+            "V4": "pass",
+            "V5": "pass"
+          }
+        },
+        "processed_at": "2026-12-17T03:01:59+08:00",
+        "ai_model": "gemini-3.5-flash-lite",
+        "origin": "own_reporting",
+        "original_origin_id": "ORIGIN_SRC_4f2aeefac069f5ea",
+        "original_origin_note": "記者自行採訪",
+        "versions_ref": null,
+        "collection": "backfill"
       }
     ],
     "facts": [
@@ -832,9 +625,13 @@
         },
         "topic": "N2",
         "source_ids": [
-          "SRC_cd8434dd9b1e998d"
+          "SRC_cd8434dd9b1e998d",
+          "SRC_764720beb28687cc",
+          "SRC_4f2aeefac069f5ea"
         ],
         "independent_origin_ids": [
+          "ORIGIN_SRC_4f2aeefac069f5ea",
+          "ORIGIN_SRC_764720beb28687cc",
           "ORIGIN_SRC_cd8434dd9b1e998d"
         ],
         "fact_status": "尚未獨立證實",
@@ -847,7 +644,7 @@
           "V7": "pass",
           "V8": "pass",
           "V9": "pass",
-          "V10": null
+          "V10": "pass"
         },
         "conflicting_claims": [],
         "checked_at": "2026-12-17T03:01:59+08:00",
@@ -862,9 +659,11 @@
         },
         "topic": "N2",
         "source_ids": [
-          "SRC_cd8434dd9b1e998d"
+          "SRC_cd8434dd9b1e998d",
+          "SRC_764720beb28687cc"
         ],
         "independent_origin_ids": [
+          "ORIGIN_SRC_764720beb28687cc",
           "ORIGIN_SRC_cd8434dd9b1e998d"
         ],
         "fact_status": "尚未獨立證實",
@@ -877,7 +676,7 @@
           "V7": "pass",
           "V8": "pass",
           "V9": "pass",
-          "V10": null
+          "V10": "pass"
         },
         "conflicting_claims": [],
         "checked_at": "2026-12-17T03:01:59+08:00",
@@ -913,6 +712,36 @@
         "checked_at": "2026-12-17T03:01:59+08:00",
         "versions_ref": "COMP_0006_REV1",
         "ai_model": "gemini-3.5-flash-lite"
+      },
+      {
+        "fact_id": "COMP_0006_F04",
+        "content": {
+          "zh": "統一超商全台機場店已達9家。",
+          "en": "President Chain Store Corp has reached 9 airport stores across Taiwan."
+        },
+        "topic": "N2",
+        "source_ids": [
+          "SRC_4f2aeefac069f5ea"
+        ],
+        "independent_origin_ids": [
+          "ORIGIN_SRC_4f2aeefac069f5ea"
+        ],
+        "fact_status": "尚未獨立證實",
+        "value": 9,
+        "unit": "家",
+        "period": null,
+        "scope": "全台",
+        "is_financial": false,
+        "checks": {
+          "V7": "pass",
+          "V8": "pass",
+          "V9": "pass",
+          "V10": null
+        },
+        "conflicting_claims": [],
+        "checked_at": "2026-12-17T03:01:59+08:00",
+        "versions_ref": "COMP_0001_REV1",
+        "ai_model": "gemini-3.5-flash-lite"
       }
     ],
     "verification": {
@@ -924,7 +753,7 @@
         "V4": "pass",
         "V5": "pass"
       },
-      "corroboration": 1,
+      "corroboration": 3,
       "access": "open"
     },
     "fingerprint": "5b2185241aef2755",
@@ -932,7 +761,11 @@
     "type": "分析推論",
     "added_run_id": "2026-12-17",
     "fact_status": "尚未獨立證實",
-    "collection": "backfill"
+    "collection": "backfill",
+    "merged_ids": [
+      "COMP_0001",
+      "COMP_0012"
+    ]
   },
   {
     "id": "COMP_0007",
@@ -1609,40 +1442,73 @@
     "collection": "backfill"
   },
   {
-    "id": "COMP_0011",
-    "revision_id": "COMP_0011_REV1",
+    "id": "COMP_0013",
+    "revision_id": "COMP_0013_REV2",
     "company": "萊爾富",
     "scope": "competitor",
     "companies": [
       "萊爾富"
     ],
     "event_identity": {
-      "action": "提供緊急醫療包服務",
-      "object": "緊急醫療箱",
-      "event_time": "2026-12-15",
-      "location": "台灣全台門市",
-      "merge_basis": "新事件"
+      "action": "提供醫療箱服務",
+      "object": "全台門市醫療箱",
+      "event_time": "2026-12-14T16:52:00+08:00",
+      "location": "全台門市",
+      "merge_basis": "同一企業、3 天內、事件對象重疊 50%、摘要相近 24%；同一企業、3 天內、事件對象重疊 50%、摘要相近 34%"
     },
     "event_status": "reported",
     "ai_model": "gemini-3.5-flash-lite",
     "updated_at": "2026-12-17T03:01:59+08:00",
-    "revision_history": [],
-    "published_at": "2026-12-15T15:02:18+08:00",
-    "event_date": "2026-12-15",
+    "revision_history": [
+      {
+        "revision_id": "COMP_0013_REV2",
+        "change": "merge_events",
+        "merged_ids": [
+          "COMP_0011",
+          "COMP_0005"
+        ],
+        "merge_basis": "同一企業、3 天內、事件對象重疊 50%、摘要相近 24%；同一企業、3 天內、事件對象重疊 50%、摘要相近 34%",
+        "versions": {
+          "search_version": "1.0",
+          "source_grading_version": "1.0",
+          "media_whitelist_version": "1.0",
+          "cross_validation_version": "1.0",
+          "extraction_version": "1.0",
+          "topics_version": "2.0",
+          "event_merge_version": "1.1",
+          "source_verification_version": "1.0",
+          "fact_check_version": "1.0",
+          "exclusion_version": "1.0",
+          "model_config_version": "1.0",
+          "prompt_version": "1.0",
+          "framework_version": "1.0",
+          "trend_version": "1.0",
+          "schema_version": "1.0",
+          "pipeline_version": "1.0",
+          "palette_version": "1.1",
+          "competitor_schedule_version": "1.0",
+          "pending_version": "1.0",
+          "relevance_version": "1.0"
+        }
+      }
+    ],
+    "published_at": "2026-12-14T16:52:00+08:00",
+    "event_date": "2026-12-14",
     "quarter": "2026Q4",
-    "title": "他摔車意外揭萊爾富「隱藏服務」 小編揭老闆暖心一句話狂吸12萬讚",
+    "title": "萊爾富「1隱藏服務」能救命！全台門市都有 12萬人讚爆：良心企業",
     "summary": {
-      "zh": "萊爾富全台門市提供緊急醫療箱與包紮服務，展現貼心企業理念。",
-      "en": "Hilife provides emergency medical kits and bandaging services across all its stores in Taiwan, demonstrating a caring corporate philosophy."
+      "zh": "萊爾富全台門市皆配備醫療箱，提供民眾緊急包紮的服務，受到民眾讚賞並引發網路熱議。",
+      "en": "Hi-Life stores nationwide are equipped with medical kits to provide emergency bandage services for customers, receiving high praise and sparking online discussions."
     },
-    "media": "聯合新聞網",
-    "url": "https://travel.udn.com/travel/story/7160/9941322?from=udn-catehotnews_ch2",
+    "media": "TVBS",
+    "url": "https://news.tvbs.com.tw/life/4065141",
     "url_resolved": true,
-    "citation": "聯合新聞網,2026-12-15,他摔車意外揭萊爾富「隱藏服務」 小編揭老闆暖心一句話狂吸12萬讚",
+    "citation": "TVBS,2026-12-14,萊爾富「1隱藏服務」能救命！全台門市都有 12萬人讚爆：良心企業",
     "grade": "C",
     "topic": "N4",
     "related_topics": [
-      "N7"
+      "N7",
+      "N3"
     ],
     "topic_versions": {
       "search_version": "1.0",
@@ -1666,7 +1532,7 @@
       "pending_version": "1.0",
       "relevance_version": "1.0"
     },
-    "report_count": 1,
+    "report_count": 3,
     "topic_method": "llm",
     "topic_basis": "門市提供醫療箱與急救服務屬於貼心顧客服務與互動範疇。",
     "sentiment": "positive",
@@ -1676,6 +1542,32 @@
       "to": null
     },
     "sources": [
+      {
+        "source_id": "SRC_0513583263a16438",
+        "media": "TVBS",
+        "url": "https://news.tvbs.com.tw/life/4065141",
+        "title": "萊爾富「1隱藏服務」能救命！全台門市都有 12萬人讚爆：良心企業",
+        "date": "2026-12-14",
+        "grade": "C",
+        "verification": {
+          "status": "verified",
+          "access": "open",
+          "checks": {
+            "V1": "pass",
+            "V2": "pass",
+            "V3": "pass",
+            "V4": "pass",
+            "V5": "pass"
+          }
+        },
+        "processed_at": "2026-12-17T03:01:59+08:00",
+        "ai_model": "gemini-3.5-flash-lite",
+        "origin": "own_reporting",
+        "original_origin_id": "ORIGIN_SRC_0513583263a16438",
+        "original_origin_note": "記者自行採訪",
+        "versions_ref": "COMP_0013_REV1",
+        "collection": "backfill"
+      },
       {
         "source_id": "SRC_8546ae9e50633bb9",
         "media": "聯合新聞網",
@@ -1699,13 +1591,39 @@
         "origin": "own_reporting",
         "original_origin_id": "ORIGIN_SRC_8546ae9e50633bb9",
         "original_origin_note": "記者自行採訪",
-        "versions_ref": "COMP_0011_REV1",
+        "versions_ref": null,
+        "collection": "backfill"
+      },
+      {
+        "source_id": "SRC_8e577cdd0dd51600",
+        "media": "自由時報",
+        "url": "https://news.ltn.com.tw/news/life/breakingnews/5674616",
+        "title": "揪甘心！騎士摔車衝超商買藥 意外解鎖萊爾富「全台隱藏服務」",
+        "date": "2026-12-16",
+        "grade": "C",
+        "verification": {
+          "status": "verified",
+          "access": "open",
+          "checks": {
+            "V1": "pass",
+            "V2": "pass",
+            "V3": "pass",
+            "V4": "pass",
+            "V5": "pass"
+          }
+        },
+        "processed_at": "2026-12-17T03:01:59+08:00",
+        "ai_model": "gemini-3.5-flash-lite",
+        "origin": "own_reporting",
+        "original_origin_id": "ORIGIN_SRC_8e577cdd0dd51600",
+        "original_origin_note": "記者自行採訪",
+        "versions_ref": null,
         "collection": "backfill"
       }
     ],
     "facts": [
       {
-        "fact_id": "COMP_0011_F01",
+        "fact_id": "COMP_0013_F01",
         "content": {
           "zh": "全台萊爾富門市皆配置緊急醫療箱供民眾急需時使用。",
           "en": "All Hilife stores across Taiwan are equipped with emergency medical kits for public use in times of urgent need."
@@ -1744,298 +1662,7 @@
         "V4": "pass",
         "V5": "pass"
       },
-      "corroboration": 1,
-      "access": "open"
-    },
-    "fingerprint": "5033fae37dbbfaeb",
-    "status": "tagged",
-    "type": "分析推論",
-    "added_run_id": "2026-12-17",
-    "fact_status": "尚未獨立證實",
-    "collection": "backfill"
-  },
-  {
-    "id": "COMP_0012",
-    "revision_id": "COMP_0012_REV1",
-    "company": "統一超商",
-    "scope": "competitor",
-    "companies": [
-      "統一超商"
-    ],
-    "event_identity": {
-      "action": "開幕",
-      "object": "高雄國際航站商場",
-      "event_time": "2026-12-15",
-      "location": "高雄國際機場",
-      "merge_basis": "新事件"
-    },
-    "event_status": "reported",
-    "ai_model": "gemini-3.5-flash-lite",
-    "updated_at": "2026-12-17T03:01:59+08:00",
-    "revision_history": [],
-    "published_at": "2026-12-15T15:37:38+08:00",
-    "event_date": "2026-12-15",
-    "quarter": "2026Q4",
-    "title": "統一超商擴大機場版圖！高雄國際航站商場開幕 集結在地美食、伴手禮",
-    "summary": {
-      "zh": "統一超商全新經營的高雄國際航站商場於12月15日正式開幕，集結多元品牌打造一站式旅運消費體驗。",
-      "en": "Uni-President Enterprise's newly operated Kaohsiung International Airport Terminal Mall officially opened on December 15, integrating diverse brands to create a one-stop travel consumption experience."
-    },
-    "media": "聯合新聞網",
-    "url": "https://udn.com/news/story/7270/9941538",
-    "url_resolved": true,
-    "citation": "聯合新聞網,2026-12-15,統一超商擴大機場版圖！高雄國際航站商場開幕 集結在地美食、伴手禮",
-    "grade": "C",
-    "topic": "N2",
-    "related_topics": [
-      "N6"
-    ],
-    "topic_versions": {
-      "search_version": "1.0",
-      "source_grading_version": "1.0",
-      "media_whitelist_version": "1.0",
-      "cross_validation_version": "1.0",
-      "extraction_version": "1.0",
-      "topics_version": "2.0",
-      "event_merge_version": "1.0",
-      "source_verification_version": "1.0",
-      "fact_check_version": "1.0",
-      "exclusion_version": "1.0",
-      "model_config_version": "1.0",
-      "prompt_version": "1.0",
-      "framework_version": "1.0",
-      "trend_version": "1.0",
-      "schema_version": "1.0",
-      "pipeline_version": "1.0",
-      "palette_version": "1.1",
-      "competitor_schedule_version": "1.0",
-      "pending_version": "1.0",
-      "relevance_version": "1.0"
-    },
-    "report_count": 1,
-    "topic_method": "llm",
-    "topic_basis": "擴大交通樞紐通路布局與商場經營，屬於店舖與店型擴展。",
-    "sentiment": "positive",
-    "bmc_element": "Channels",
-    "activity_period": {
-      "from": null,
-      "to": null
-    },
-    "sources": [
-      {
-        "source_id": "SRC_764720beb28687cc",
-        "media": "聯合新聞網",
-        "url": "https://udn.com/news/story/7270/9941538",
-        "title": "統一超商擴大機場版圖！高雄國際航站商場開幕 集結在地美食、伴手禮",
-        "date": "2026-12-15",
-        "grade": "C",
-        "verification": {
-          "status": "verified",
-          "access": "open",
-          "checks": {
-            "V1": "pass",
-            "V2": "pass",
-            "V3": "pass",
-            "V4": "pass",
-            "V5": "pass"
-          }
-        },
-        "processed_at": "2026-12-17T03:01:59+08:00",
-        "ai_model": "gemini-3.5-flash-lite",
-        "origin": "own_reporting",
-        "original_origin_id": "ORIGIN_SRC_764720beb28687cc",
-        "original_origin_note": "記者自行採訪",
-        "versions_ref": "COMP_0012_REV1",
-        "collection": "backfill"
-      }
-    ],
-    "facts": [
-      {
-        "fact_id": "COMP_0012_F01",
-        "content": {
-          "zh": "統一超商全台經營超過70座商場。",
-          "en": "Uni-President Enterprise operates over 70 shopping malls across Taiwan."
-        },
-        "topic": "N2",
-        "source_ids": [
-          "SRC_764720beb28687cc"
-        ],
-        "independent_origin_ids": [
-          "ORIGIN_SRC_764720beb28687cc"
-        ],
-        "fact_status": "尚未獨立證實",
-        "value": 70,
-        "unit": "座",
-        "period": null,
-        "scope": "全台",
-        "is_financial": false,
-        "checks": {
-          "V7": "pass",
-          "V8": "pass",
-          "V9": "pass",
-          "V10": null
-        },
-        "conflicting_claims": [],
-        "checked_at": "2026-12-17T03:01:59+08:00",
-        "versions_ref": "COMP_0012_REV1",
-        "ai_model": "gemini-3.5-flash-lite"
-      },
-      {
-        "fact_id": "COMP_0012_F02",
-        "content": {
-          "zh": "高雄國際機場每年約有700萬人次旅運商機。",
-          "en": "Kaohsiung International Airport has an annual passenger traffic business opportunity of about 7 million people."
-        },
-        "topic": "N2",
-        "source_ids": [
-          "SRC_764720beb28687cc"
-        ],
-        "independent_origin_ids": [
-          "ORIGIN_SRC_764720beb28687cc"
-        ],
-        "fact_status": "尚未獨立證實",
-        "value": 7000000,
-        "unit": "人次",
-        "period": "每年",
-        "scope": "高雄國際機場",
-        "is_financial": false,
-        "checks": {
-          "V7": "pass",
-          "V8": "pass",
-          "V9": "pass",
-          "V10": null
-        },
-        "conflicting_claims": [],
-        "checked_at": "2026-12-17T03:01:59+08:00",
-        "versions_ref": "COMP_0012_REV1",
-        "ai_model": "gemini-3.5-flash-lite"
-      }
-    ],
-    "verification": {
-      "status": "verified",
-      "checks": {
-        "V1": "pass",
-        "V2": "pass",
-        "V3": "pass",
-        "V4": "pass",
-        "V5": "pass"
-      },
-      "corroboration": 1,
-      "access": "open"
-    },
-    "fingerprint": "a867ced3804e8ce4",
-    "status": "tagged",
-    "type": "分析推論",
-    "added_run_id": "2026-12-17",
-    "fact_status": "尚未獨立證實",
-    "collection": "backfill"
-  },
-  {
-    "id": "COMP_0013",
-    "revision_id": "COMP_0013_REV1",
-    "company": "萊爾富",
-    "scope": "competitor",
-    "companies": [
-      "萊爾富"
-    ],
-    "event_identity": {
-      "action": "提供醫療箱服務",
-      "object": "全台門市醫療箱",
-      "event_time": "2026-12-14T16:52:00+08:00",
-      "location": "全台門市",
-      "merge_basis": "新事件"
-    },
-    "event_status": "reported",
-    "ai_model": "gemini-3.5-flash-lite",
-    "updated_at": "2026-12-17T03:01:59+08:00",
-    "revision_history": [],
-    "published_at": "2026-12-14T16:52:00+08:00",
-    "event_date": "2026-12-14",
-    "quarter": "2026Q4",
-    "title": "萊爾富「1隱藏服務」能救命！全台門市都有 12萬人讚爆：良心企業",
-    "summary": {
-      "zh": "萊爾富全台門市皆配備醫療箱，提供民眾緊急包紮的服務，受到民眾讚賞並引發網路熱議。",
-      "en": "Hi-Life stores nationwide are equipped with medical kits to provide emergency bandage services for customers, receiving high praise and sparking online discussions."
-    },
-    "media": "TVBS",
-    "url": "https://news.tvbs.com.tw/life/4065141",
-    "url_resolved": true,
-    "citation": "TVBS,2026-12-14,萊爾富「1隱藏服務」能救命！全台門市都有 12萬人讚爆：良心企業",
-    "grade": "C",
-    "topic": "N3",
-    "related_topics": [
-      "N7"
-    ],
-    "topic_versions": {
-      "search_version": "1.0",
-      "source_grading_version": "1.0",
-      "media_whitelist_version": "1.0",
-      "cross_validation_version": "1.0",
-      "extraction_version": "1.0",
-      "topics_version": "2.0",
-      "event_merge_version": "1.0",
-      "source_verification_version": "1.0",
-      "fact_check_version": "1.0",
-      "exclusion_version": "1.0",
-      "model_config_version": "1.0",
-      "prompt_version": "1.0",
-      "framework_version": "1.0",
-      "trend_version": "1.0",
-      "schema_version": "1.0",
-      "pipeline_version": "1.0",
-      "palette_version": "1.1",
-      "competitor_schedule_version": "1.0",
-      "pending_version": "1.0",
-      "relevance_version": "1.0"
-    },
-    "report_count": 1,
-    "topic_method": "llm",
-    "topic_basis": "醫療箱屬於提升顧客體驗的店內附加服務",
-    "sentiment": "positive",
-    "bmc_element": "Value Propositions",
-    "activity_period": {
-      "from": null,
-      "to": null
-    },
-    "sources": [
-      {
-        "source_id": "SRC_0513583263a16438",
-        "media": "TVBS",
-        "url": "https://news.tvbs.com.tw/life/4065141",
-        "title": "萊爾富「1隱藏服務」能救命！全台門市都有 12萬人讚爆：良心企業",
-        "date": "2026-12-14",
-        "grade": "C",
-        "verification": {
-          "status": "verified",
-          "access": "open",
-          "checks": {
-            "V1": "pass",
-            "V2": "pass",
-            "V3": "pass",
-            "V4": "pass",
-            "V5": "pass"
-          }
-        },
-        "processed_at": "2026-12-17T03:01:59+08:00",
-        "ai_model": "gemini-3.5-flash-lite",
-        "origin": "own_reporting",
-        "original_origin_id": "ORIGIN_SRC_0513583263a16438",
-        "original_origin_note": "記者自行採訪",
-        "versions_ref": "COMP_0013_REV1",
-        "collection": "backfill"
-      }
-    ],
-    "facts": [],
-    "verification": {
-      "status": "verified",
-      "checks": {
-        "V1": "pass",
-        "V2": "pass",
-        "V3": "pass",
-        "V4": "pass",
-        "V5": "pass"
-      },
-      "corroboration": 1,
+      "corroboration": 3,
       "access": "open"
     },
     "fingerprint": "c8d62a7e8c76bcb3",
@@ -2043,7 +1670,11 @@
     "type": "分析推論",
     "added_run_id": "2026-12-17",
     "fact_status": "尚未獨立證實",
-    "collection": "backfill"
+    "collection": "backfill",
+    "merged_ids": [
+      "COMP_0005",
+      "COMP_0011"
+    ]
   },
   {
     "id": "COMP_0014",
