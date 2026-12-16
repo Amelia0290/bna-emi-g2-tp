@@ -249,3 +249,67 @@ class CompetitorJobTests(Base):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class BackfillTests(Base):
+    """F.6 回補：白名單、期間、分組、轉址無法解析排除、與每日流程同一套查核，標 backfill。"""
+
+    def setUp(self):
+        super().setUp()
+        import backfill
+        self.bf = backfill
+        for name, value in [("DATA", self.data), ("BACKFILL_PENDING", self.data / "auto_news_backfill_pending.json"),
+                            ("PENDING", self.data / "auto_news_pending.json")]:
+            self.saved.append((backfill, name, getattr(backfill, name)))
+            setattr(backfill, name, value)
+
+    def test_backfill_week(self):
+        from datetime import date
+        s = news_lib.config("settings.json")
+        t1, t2, t3 = "全家便利商店推出會員集點活動 全台門市同步", "全家便利商店會員集點活動 全台門市同步上路", "全家便利商店推出年菜預購"
+        t4 = "統一超商推出聖誕促銷 會員優惠加碼"
+        g = lambda n: f"https://news.google.com/rss/articles/{n}"
+        u1, u3, u4 = "https://www.ettoday.net/news/b1", "https://www.ettoday.net/news/b3", "https://www.ettoday.net/news/b4"
+        when = NOW - timedelta(days=3)
+        src = {"title": "ETtoday新聞雲", "href": "https://www.ettoday.net"}
+
+        def entry(link, title, w=when, source=src):
+            return dict(feed_entry(link, f"{title} - {source['title']}", w), source=source)
+
+        searches = [
+            (news_lib.FM, "全家便利商店", {"entries": [
+                entry(g("a"), t1), entry(g("b"), t2),                      # 同組，取一篇
+                entry(g("c"), t3),                                         # 轉址無法解析
+                entry(g("d"), "全家便利商店新聞", source={"title": "某部落格", "href": "https://blog.example.com"}),
+                entry(g("e"), "全家便利商店舊聞", w=NOW - timedelta(days=30)),
+            ]}),
+            ("統一超商", "統一超商", {"entries": [entry(g("f"), t4)]}),
+        ]
+        resolved = {g("a"): u1, g("b"): u1, g("c"): None, g("f"): u4}
+        body4 = "統一超商今天宣布在全台門市推出聖誕節促銷活動，會員消費可以享有加碼優惠，活動到月底為止，涵蓋鮮食與飲品。"
+        pages = {u1: (u1, page(t1, iso_day(when), [LONG])), u4: (u4, page(t4, iso_day(when), [body4]))}
+        ev4 = fm_event(action="推出聖誕促銷", obj="聖誕促銷活動", topic="N3", bmc="Value Propositions")
+        ev4["company"] = "統一超商"
+        llm = FakeLLM({t1: {"relevant": True, "events": [fm_event()]}, t4: {"relevant": True, "events": [ev4]}})
+        rep = self.bf.run(date(2026, 12, 10), date(2026, 12, 17), fetcher=FakeFetcher(pages), llm=llm,
+                          searches=searches, resolver=lambda links: {k: resolved.get(k) for k in links}, now=NOW,
+                          gap=0)
+        self.assertEqual(rep["search"]["not_whitelisted"], 1)
+        self.assertEqual(rep["search"]["out_of_window"], 1)
+        self.assertEqual(rep["search"]["grouped_duplicates"], 1)
+        self.assertEqual(rep["search"]["unresolved_url"], 1)
+        news = self.load("auto_news.json")
+        self.assertEqual(len(news), 1)
+        self.assertEqual(news[0]["collection"], "backfill")
+        self.assertEqual(news[0]["sources"][0]["collection"], "backfill")
+        comp = self.load("competitor_news.json")
+        self.assertEqual([c["company"] for c in comp], ["統一超商"])
+        self.assertEqual(rep["jobs"]["familymart_daily"]["new_by_company_bmc"],
+                         {f"{news_lib.FM} | Customer Relationships": 1})
+        self.assertIn("backfill", self.load("auto_news_trends.json"))
+        st = self.load("state.json")
+        self.assertEqual(st.get("jobs"), {}, "回補不更新每日任務的成功時間")
+
+
+def iso_day(dt):
+    return dt.isoformat(timespec="seconds")

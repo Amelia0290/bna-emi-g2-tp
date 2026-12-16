@@ -1,0 +1,54 @@
+name: news-backfill
+# 一次性新聞回補（PRD 附錄 F.6），只能手動執行，不放進排程。
+on:
+  workflow_dispatch:
+    inputs:
+      date_from:
+        description: "開始日 YYYY-MM-DD（台灣時間）"
+        required: true
+        default: "2026-12-10"
+      date_to:
+        description: "結束日 YYYY-MM-DD（台灣時間，含當天）"
+        required: true
+        default: "2026-12-17"
+      max_llm:
+        description: "本次最多交給 AI 的報導數，其餘留在回補待處理檔"
+        required: true
+        default: "120"
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: daily-data
+  cancel-in-progress: false
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      TZ: Asia/Taipei
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: main}   # 排隊等待後取最新的 main，避免與其他排程的提交衝突
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: pip install -r pipeline/requirements.txt playwright==1.49.1
+      - run: python -m playwright install --with-deps chromium
+      - name: Backfill
+        env:
+          LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+        run: python pipeline/backfill.py --from "${{ inputs.date_from }}" --to "${{ inputs.date_to }}" --max-llm "${{ inputs.max_llm }}"
+      - name: Commit data and rebuild site
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "bna-data-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add data
+          if [ -d reports ]; then git add reports; fi
+          if git diff --cached --quiet; then echo "no data change"; exit 0; fi
+          git commit -m "news backfill ${{ inputs.date_from }} to ${{ inputs.date_to }}"
+          git pull --rebase
+          git push
+          gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
