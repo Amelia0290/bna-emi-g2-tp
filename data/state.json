@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "last_success_at": "2026-12-17T02:30:37+08:00",
+  "last_run_id": "2026-12-17_01",
+  "next_news_seq": 1,
+  "next_competitor_seq": 1,
+  "next_partnership_seq": 1,
+  "last_stock_date": null,
+  "no_verified_news_streak": 0,
+  "stock_quarantine_streak": 0,
+  "news_collect_started": null,
+  "jobs": {
+    "familymart_daily": {
+      "last_success_at": "2026-12-17T02:30:37+08:00"
+    }
+  },
+  "familymart_daily_fault_streak": 0
+}

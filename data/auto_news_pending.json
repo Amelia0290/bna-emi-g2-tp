@@ -1,0 +1,39 @@
+[
+  {
+    "report_id": "SRC_718931668ac55342",
+    "company": "全家便利商店",
+    "companies": [
+      "全家便利商店"
+    ],
+    "job_scope": "familymart_daily",
+    "media": "聯合新聞網",
+    "url": "https://udn.com/news/story/7241/9943039",
+    "rss_url": "https://udn.com/news/story/7241/9943039",
+    "title": "全家年菜業績年增三成！小家庭消費崛起 單品採購訂單增近十倍",
+    "published_at": "2026-12-16T10:52:38+08:00",
+    "grade": "C",
+    "verification": {
+      "status": "verified",
+      "access": "open",
+      "checks": {
+        "V1": "pass",
+        "V2": "pass",
+        "V3": "pass",
+        "V4": "pass",
+        "V5": "pass"
+      }
+    },
+    "status": "pending_llm",
+    "processing_stage": "extract",
+    "first_pending_at": "2026-12-17T02:30:37+08:00",
+    "expires_at": "2027-01-31T02:30:37+08:00",
+    "updated_at": "2026-12-17T02:30:37+08:00",
+    "versions": {
+      "source_verification_version": "1.0",
+      "source_grading_version": "1.0",
+      "relevance_version": "1.0",
+      "pending_version": "1.0"
+    },
+    "ai_model": null
+  }
+]
