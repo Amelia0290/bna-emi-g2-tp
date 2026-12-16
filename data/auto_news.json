@@ -172,5 +172,2234 @@
     "type": "分析推論",
     "added_run_id": "2026-12-17",
     "fact_status": "尚未獨立證實"
+  },
+  {
+    "id": "NEWS_0002",
+    "revision_id": "NEWS_0002_REV1",
+    "company": "全家便利商店",
+    "scope": "familymart",
+    "companies": [
+      "全家便利商店"
+    ],
+    "event_identity": {
+      "action": "遭冒用",
+      "object": "好賣＋與FamiPort",
+      "event_time": "2026-11-08",
+      "location": "台灣",
+      "merge_basis": "新事件"
+    },
+    "event_status": "reported",
+    "ai_model": "gemini-3.5-flash-lite",
+    "updated_at": "2026-12-17T03:01:59+08:00",
+    "revision_history": [],
+    "published_at": "2026-12-14T04:00:00+08:00",
+    "event_date": "2026-12-14",
+    "quarter": "2026Q4",
+    "title": "訂單簡訊別亂點！十大「詐團盜用通路」曝 全家、蝦皮都中招",
+    "summary": {
+      "zh": "全家便利商店旗下的好賣＋平台與FamiPort雲端發票遭詐騙集團頻繁冒用，引發社群討論與警政單位統計關注。",
+      "en": "FamilyMart's HamiMall and FamiPort services were frequently impersonated by fraud groups, attracting attention from social media discussions and police statistics."
+    },
+    "media": "TVBS",
+    "url": "https://news.tvbs.com.tw/life/4058123",
+    "url_resolved": true,
+    "citation": "TVBS,2026-12-14,訂單簡訊別亂點！十大「詐團盜用通路」曝 全家、蝦皮都中招",
+    "grade": "C",
+    "topic": "N4",
+    "related_topics": [
+      "N2"
+    ],
+    "topic_versions": {
+      "search_version": "1.0",
+      "source_grading_version": "1.0",
+      "media_whitelist_version": "1.0",
+      "cross_validation_version": "1.0",
+      "extraction_version": "1.0",
+      "topics_version": "2.0",
+      "event_merge_version": "1.0",
+      "source_verification_version": "1.0",
+      "fact_check_version": "1.0",
+      "exclusion_version": "1.0",
+      "model_config_version": "1.0",
+      "prompt_version": "1.0",
+      "framework_version": "1.0",
+      "trend_version": "1.0",
+      "schema_version": "1.0",
+      "pipeline_version": "1.0",
+      "palette_version": "1.1",
+      "competitor_schedule_version": "1.0",
+      "pending_version": "1.0",
+      "relevance_version": "1.0"
+    },
+    "report_count": 1,
+    "topic_method": "llm",
+    "topic_basis": "涉及全家旗下數位服務好賣＋與FamiPort遭冒用與詐騙情境",
+    "sentiment": "negative",
+    "bmc_element": "Customer Relationships",
+    "activity_period": {
+      "from": null,
+      "to": null
+    },
+    "sources": [
+      {
+        "source_id": "SRC_98cb321925da8c76",
+        "media": "TVBS",
+        "url": "https://news.tvbs.com.tw/life/4058123",
+        "title": "訂單簡訊別亂點！十大「詐團盜用通路」曝 全家、蝦皮都中招",
+        "date": "2026-12-14",
+        "grade": "C",
+        "verification": {
+          "status": "verified",
+          "access": "open",
+          "checks": {
+            "V1": "pass",
+            "V2": "pass",
+            "V3": "pass",
+            "V4": "pass",
+            "V5": "pass"
+          }
+        },
+        "processed_at": "2026-12-17T03:01:59+08:00",
+        "ai_model": "gemini-3.5-flash-lite",
+        "origin": "own_reporting",
+        "original_origin_id": "ORIGIN_SRC_98cb321925da8c76",
+        "original_origin_note": "記者自行採訪",
+        "versions_ref": "NEWS_0002_REV1",
+        "collection": "backfill"
+      }
+    ],
+    "facts": [
+      {
+        "fact_id": "NEWS_0002_F01",
+        "content": {
+          "zh": "根據刑事局統計，2026年1月至2月好賣＋遭冒用379件。",
+          "en": "According to Criminal Investigation Bureau statistics, HamiMall was impersonated 379 cases from January to February 2026."
+        },
+        "topic": "N4",
+        "source_ids": [
+          "SRC_98cb321925da8c76"
+        ],
+        "independent_origin_ids": [
+          "ORIGIN_SRC_98cb321925da8c76"
+        ],
+        "fact_status": "尚未獨立證實",
+        "value": 379,
+        "unit": "件",
+        "period": "2026年1月至2月",
+        "scope": "全台",
+        "is_financial": false,
+        "checks": {
+          "V7": "pass",
+          "V8": "pass",
+          "V9": "pass",
+          "V10": null
+        },
+        "conflicting_claims": [],
+        "checked_at": "2026-12-17T03:01:59+08:00",
+        "versions_ref": "NEWS_0002_REV1",
+        "ai_model": "gemini-3.5-flash-lite"
+      },
+      {
+        "fact_id": "NEWS_0002_F02",
+        "content": {
+          "zh": "2026年10月至11月上旬選舉小物詐騙案件中，好賣＋遭冒用比例達45.8%。",
+          "en": "In election merchandise scam cases from October to early November 2026, the impersonation proportion of HamiMall reached 45.8%."
+        },
+        "topic": "N4",
+        "source_ids": [
+          "SRC_98cb321925da8c76"
+        ],
+        "independent_origin_ids": [
+          "ORIGIN_SRC_98cb321925da8c76"
+        ],
+        "fact_status": "尚未獨立證實",
+        "value": 45.8,
+        "unit": "%",
+        "period": "2026年10月至11月上旬",
+        "scope": "全台",
+        "is_financial": false,
+        "checks": {
+          "V7": "pass",
+          "V8": "pass",
+          "V9": "pass",
+          "V10": null
+        },
+        "conflicting_claims": [],
+        "checked_at": "2026-12-17T03:01:59+08:00",
+        "versions_ref": "NEWS_0002_REV1",
+        "ai_model": "gemini-3.5-flash-lite"
+      }
+    ],
+    "verification": {
+      "status": "verified",
+      "checks": {
+        "V1": "pass",
+        "V2": "pass",
+        "V3": "pass",
+        "V4": "pass",
+        "V5": "pass"
+      },
+      "corroboration": 1,
+      "access": "open"
+    },
+    "fingerprint": "07452593d9d7bb73",
+    "status": "tagged",
+    "type": "分析推論",
+    "added_run_id": "2026-12-17",
+    "fact_status": "尚未獨立證實",
+    "collection": "backfill"
+  },
+  {
+    "id": "NEWS_0003",
+    "revision_id": "NEWS_0003_REV1",
+    "company": "全家便利商店",
+    "scope": "familymart",
+    "companies": [
+      "全家便利商店"
+    ],
+    "event_identity": {
+      "action": "推出",
+      "object": "2027年菜預購「金羊滿席」",
+      "event_time": "2026-12-16",
+      "location": "台灣",
+      "merge_basis": "新事件"
+    },
+    "event_status": "reported",
+    "ai_model": "gemini-3.5-flash-lite",
+    "updated_at": "2026-12-17T03:01:59+08:00",
+    "revision_history": [],
+    "published_at": "2026-12-16T10:52:39+08:00",
+    "event_date": "2026-12-16",
+    "quarter": "2026Q4",
+    "title": "全家年菜業績年增三成！小家庭消費崛起 單品採購訂單增近十倍",
+    "summary": {
+      "zh": "全家便利商店推出2027年菜預購活動，鎖定小家庭彈性備餐與圍爐需求，集結超過400款年節商品並提供早鳥優惠。",
+      "en": "FamilyMart launched its 2027 Chinese New Year pre-order campaign, targeting the flexible meal preparation and reunion needs of small households with over 400 festive products and early bird discounts."
+    },
+    "media": "經濟日報",
+    "url": "https://money.udn.com/money/amp/story/122328/9943039",
+    "url_resolved": true,
+    "citation": "經濟日報,2026-12-16,全家年菜業績年增三成！小家庭消費崛起 單品採購訂單增近十倍",
+    "grade": "B",
+    "topic": "N3",
+    "related_topics": [
+      "N1"
+    ],
+    "topic_versions": {
+      "search_version": "1.0",
+      "source_grading_version": "1.0",
+      "media_whitelist_version": "1.0",
+      "cross_validation_version": "1.0",
+      "extraction_version": "1.0",
+      "topics_version": "2.0",
+      "event_merge_version": "1.0",
+      "source_verification_version": "1.0",
+      "fact_check_version": "1.0",
+      "exclusion_version": "1.0",
+      "model_config_version": "1.0",
+      "prompt_version": "1.0",
+      "framework_version": "1.0",
+      "trend_version": "1.0",
+      "schema_version": "1.0",
+      "pipeline_version": "1.0",
+      "palette_version": "1.1",
+      "competitor_schedule_version": "1.0",
+      "pending_version": "1.0",
+      "relevance_version": "1.0"
+    },
+    "report_count": 1,
+    "topic_method": "llm",
+    "topic_basis": "報導介紹年菜新品預購與商品組合，符合產品與行銷主題。",
+    "sentiment": "positive",
+    "bmc_element": "Value Propositions",
+    "activity_period": {
+      "from": null,
+      "to": null
+    },
+    "sources": [
+      {
+        "source_id": "SRC_812a6b9c851c2e6a",
+        "media": "經濟日報",
+        "url": "https://money.udn.com/money/amp/story/122328/9943039",
+        "title": "全家年菜業績年增三成！小家庭消費崛起 單品採購訂單增近十倍",
+        "date": "2026-12-16",
+        "grade": "B",
+        "verification": {
+          "status": "verified",
+          "access": "open",
+          "checks": {
+            "V1": "pass",
+            "V2": "pass",
+            "V3": "pass",
+            "V4": "pass",
+            "V5": "pass"
+          }
+        },
+        "processed_at": "2026-12-17T03:01:59+08:00",
+        "ai_model": "gemini-3.5-flash-lite",
+        "origin": "own_reporting",
+        "original_origin_id": "ORIGIN_SRC_812a6b9c851c2e6a",
+        "original_origin_note": "記者自行採訪",
+        "versions_ref": "NEWS_0003_REV1",
+        "collection": "backfill"
+      }
+    ],
+    "facts": [
+      {
+        "fact_id": "NEWS_0003_F01",
+        "content": {
+          "zh": "全家去年年菜預購業績較前年成長三成。",
+          "en": "FamilyMart's New Year meal pre-order sales grew by 30% year-on-year last year."
+        },
+        "topic": "N3",
+        "source_ids": [
+          "SRC_812a6b9c851c2e6a"
+        ],
+        "independent_origin_ids": [
+          "ORIGIN_SRC_812a6b9c851c2e6a"
+        ],
+        "fact_status": "尚未獨立證實",
+        "value": 30,
+        "unit": "%",
+        "period": "去年",
+        "scope": "全台",
+        "is_financial": true,
+        "checks": {
+          "V7": "pass",
+          "V8": "pass",
+          "V9": "pass",
+          "V10": null
+        },
+        "conflicting_claims": [],
+        "checked_at": "2026-12-17T03:01:59+08:00",
+        "versions_ref": "NEWS_0003_REV1",
+        "ai_model": "gemini-3.5-flash-lite"
+      },
+      {
+        "fact_id": "NEWS_0003_F02",
+        "content": {
+          "zh": "單筆購買五件以上的訂單數增至近十倍。",
+          "en": "Single orders of five or more items increased to nearly ten times."
+        },
+        "topic": "N3",
+        "source_ids": [
+          "SRC_812a6b9c851c2e6a"
+        ],
+        "independent_origin_ids": [
+          "ORIGIN_SRC_812a6b9c851c2e6a"
+        ],
+        "fact_status": "尚未獨立證實",
+        "value": 10,
+        "unit": "倍",
+        "period": "去年",
+        "scope": "全台",
+        "is_financial": false,
+        "checks": {
+          "V7": "pass",
+          "V8": "pass",
+          "V9": "pass",
+          "V10": null
+        },
+        "conflicting_claims": [],
+        "checked_at": "2026-12-17T03:01:59+08:00",
+        "versions_ref": "NEWS_0003_REV1",
+        "ai_model": "gemini-3.5-flash-lite"
+      },
+      {
+        "fact_id": "NEWS_0003_F03",
+        "content": {
+          "zh": "今年金羊滿席年菜預購集結逾400款年節商品。",
+          "en": "This year's Golden Sheep Full Table pre-order brings together over 400 festive items."
+        },
+        "topic": "N3",
+        "source_ids": [
+          "SRC_812a6b9c851c2e6a"
+        ],
+        "independent_origin_ids": [
+          "ORIGIN_SRC_812a6b9c851c2e6a"
+        ],
+        "fact_status": "尚未獨立證實",
+        "value": 400,
+        "unit": "款",
+        "period": "今年",
+        "scope": "全台",
+        "is_financial": false,
+        "checks": {
+          "V7": "pass",
+          "V8": "pass",
+          "V9": "pass",
+          "V10": null
+        },
+        "conflicting_claims": [],
+        "checked_at": "2026-12-17T03:01:59+08:00",
+        "versions_ref": "NEWS_0003_REV1",
+        "ai_model": "gemini-3.5-flash-lite"
+      }
+    ],
+    "verification": {
+      "status": "verified",
+      "checks": {
+        "V1": "pass",
+        "V2": "pass",
+        "V3": "pass",
+        "V4": "pass",
+        "V5": "pass"
+      },
+      "corroboration": 1,
+      "access": "open"
+    },
+    "fingerprint": "7dbafb87e3563999",
+    "status": "tagged",
+    "type": "分析推論",
+    "added_run_id": "2026-12-17",
+    "fact_status": "尚未獨立證實",
+    "collection": "backfill"
+  },
+  {
+    "id": "NEWS_0004",
+    "revision_id": "NEWS_0004_REV1",
+    "company": "全家便利商店",
+    "scope": "familymart",
+    "companies": [
+      "全家便利商店"
+    ],
+    "event_identity": {
+      "action": "開設",
+      "object": "首間人機協作概念店全翔店",
+      "event_time": "2026-12",
+      "location": "台北車站商圈",
+      "merge_basis": "新事件"
+    },
+    "event_status": "reported",
+    "ai_model": "gemini-3.5-flash-lite",
+    "updated_at": "2026-12-17T03:01:59+08:00",
+    "revision_history": [],
+    "published_at": "2026-12-15T14:51:57+08:00",
+    "event_date": "2026-12-15",
+    "quarter": "2026Q4",
+    "title": "全家、7-11掀超商「工作大重組」！AI訂貨還不夠，為何連門市動線都要改？－數位時代",
+    "summary": {
+      "zh": "全家在台北車站商圈推出首間人機協作概念店全翔店，重新設計門市空間與結帳動線，並大幅增加自助結帳櫃檯數量。",
+      "en": "FamilyMart launched its first human-machine collaboration concept store in Taipei Main Station business district, featuring redesigned store space, checkout routes, and increased self-checkout counters."
+    },
+    "media": "商業周刊",
+    "url": "https://www.businessweekly.com.tw/business/blog/3023784",
+    "url_resolved": true,
+    "citation": "商業周刊,2026-12-15,全家、7-11掀超商「工作大重組」！AI訂貨還不夠，為何連門市動線都要改？－數位時代",
+    "grade": "B",
+    "topic": "N2",
+    "related_topics": [
+      "N3",
+      "N4"
+    ],
+    "topic_versions": {
+      "search_version": "1.0",
+      "source_grading_version": "1.0",
+      "media_whitelist_version": "1.0",
+      "cross_validation_version": "1.0",
+      "extraction_version": "1.0",
+      "topics_version": "2.0",
+      "event_merge_version": "1.0",
+      "source_verification_version": "1.0",
+      "fact_check_version": "1.0",
+      "exclusion_version": "1.0",
+      "model_config_version": "1.0",
+      "prompt_version": "1.0",
+      "framework_version": "1.0",
+      "trend_version": "1.0",
+      "schema_version": "1.0",
+      "pipeline_version": "1.0",
+      "palette_version": "1.1",
+      "competitor_schedule_version": "1.0",
+      "pending_version": "1.0",
+      "relevance_version": "1.0"
+    },
+    "report_count": 1,
+    "topic_method": "llm",
+    "topic_basis": "推出新店型與重新設計門市動線與自助結帳設備",
+    "sentiment": "positive",
+    "bmc_element": "Channels",
+    "activity_period": {
+      "from": null,
+      "to": null
+    },
+    "sources": [
+      {
+        "source_id": "SRC_d9e5811a0431f356",
+        "media": "商業周刊",
+        "url": "https://www.businessweekly.com.tw/business/blog/3023784",
+        "title": "全家、7-11掀超商「工作大重組」！AI訂貨還不夠，為何連門市動線都要改？－數位時代",
+        "date": "2026-12-15",
+        "grade": "B",
+        "verification": {
+          "status": "verified",
+          "access": "open",
+          "checks": {
+            "V1": "pass",
+            "V2": "pass",
+            "V3": "pass",
+            "V4": "pass",
+            "V5": "pass"
+          }
+        },
+        "processed_at": "2026-12-17T03:01:59+08:00",
+        "ai_model": "gemini-3.5-flash-lite",
+        "origin": "own_reporting",
+        "original_origin_id": "ORIGIN_SRC_d9e5811a0431f356",
+        "original_origin_note": "記者自行採訪",
+        "versions_ref": "NEWS_0004_REV1",
+        "collection": "backfill"
+      }
+    ],
+    "facts": [
+      {
+        "fact_id": "NEWS_0004_F01",
+        "content": {
+          "zh": "全家在台北車站商圈推出首間人機協作概念店全翔店。",
+          "en": "FamilyMart opened its first human-machine collaboration concept store in the Taipei Main Station business district."
+        },
+        "topic": "N2",
+        "source_ids": [
+          "SRC_d9e5811a0431f356"
+        ],
+        "independent_origin_ids": [
+          "ORIGIN_SRC_d9e5811a0431f356"
+        ],
+        "fact_status": "尚未獨立證實",
+        "value": null,
+        "unit": null,
+        "period": null,
+        "scope": "單店",
+        "is_financial": false,
+        "checks": {
+          "V7": "pass",
+          "V8": null,
+          "V9": "pass",
+          "V10": null
+        },
+        "conflicting_claims": [],
+        "checked_at": "2026-12-17T03:01:59+08:00",
+        "versions_ref": "NEWS_0004_REV1",
+        "ai_model": "gemini-3.5-flash-lite"
+      },
+      {
+        "fact_id": "NEWS_0004_F02",
+        "content": {
+          "zh": "全翔店試營運首月的自助結帳率已接近30%。",
+          "en": "The self-checkout rate at the Quanshiang store reached nearly 30% in its first month of trial operation."
+        },
+        "topic": "N2",
+        "source_ids": [
+          "SRC_d9e5811a0431f356"
+        ],
+        "independent_origin_ids": [
+          "ORIGIN_SRC_d9e5811a0431f356"
+        ],
+        "fact_status": "尚未獨立證實",
+        "value": 30,
+        "unit": "%",
+        "period": "首月",
+        "scope": "單店",
+        "is_financial": false,
+        "checks": {
+          "V7": "pass",
+          "V8": "pass",
+          "V9": "pass",
+          "V10": null
+        },
+        "conflicting_claims": [],
+        "checked_at": "2026-12-17T03:01:59+08:00",
+        "versions_ref": "NEWS_0004_REV1",
+        "ai_model": "gemini-3.5-flash-lite"
+      }
+    ],
+    "verification": {
+      "status": "verified",
+      "checks": {
+        "V1": "pass",
+        "V2": "pass",
+        "V3": "pass",
+        "V4": "pass",
+        "V5": "pass"
+      },
+      "corroboration": 1,
+      "access": "open"
+    },
+    "fingerprint": "5b9d17d4b1a3e94a",
+    "status": "tagged",
+    "type": "分析推論",
+    "added_run_id": "2026-12-17",
+    "fact_status": "尚未獨立證實",
+    "collection": "backfill"
+  },
+  {
+    "id": "NEWS_0005",
+    "revision_id": "NEWS_0005_REV1",
+    "company": "全家便利商店",
+    "scope": "familymart",
+    "companies": [
+      "全家便利商店"
+    ],
+    "event_identity": {
+      "action": "導入",
+      "object": "AI鮮食建議訂購系統",
+      "event_time": "2022",
+      "location": "全台",
+      "merge_basis": "新事件"
+    },
+    "event_status": "reported",
+    "ai_model": "gemini-3.5-flash-lite",
+    "updated_at": "2026-12-17T03:01:59+08:00",
+    "revision_history": [],
+    "published_at": "2026-12-15T14:51:57+08:00",
+    "event_date": "2026-12-15",
+    "quarter": "2026Q4",
+    "title": "全家、7-11掀超商「工作大重組」！AI訂貨還不夠，為何連門市動線都要改？－數位時代",
+    "summary": {
+      "zh": "全家導入AI鮮食建議訂購系統，透過數據分析協助店長訂貨，大幅減少店長處理訂貨的作業時間。",
+      "en": "FamilyMart introduced an AI fresh food ordering system to help store managers with inventory through data analysis, significantly reducing ordering time."
+    },
+    "media": "商業周刊",
+    "url": "https://www.businessweekly.com.tw/business/blog/3023784",
+    "url_resolved": true,
+    "citation": "商業周刊,2026-12-15,全家、7-11掀超商「工作大重組」！AI訂貨還不夠，為何連門市動線都要改？－數位時代",
+    "grade": "B",
+    "topic": "N5",
+    "related_topics": [
+      "N2"
+    ],
+    "topic_versions": {
+      "search_version": "1.0",
+      "source_grading_version": "1.0",
+      "media_whitelist_version": "1.0",
+      "cross_validation_version": "1.0",
+      "extraction_version": "1.0",
+      "topics_version": "2.0",
+      "event_merge_version": "1.0",
+      "source_verification_version": "1.0",
+      "fact_check_version": "1.0",
+      "exclusion_version": "1.0",
+      "model_config_version": "1.0",
+      "prompt_version": "1.0",
+      "framework_version": "1.0",
+      "trend_version": "1.0",
+      "schema_version": "1.0",
+      "pipeline_version": "1.0",
+      "palette_version": "1.1",
+      "competitor_schedule_version": "1.0",
+      "pending_version": "1.0",
+      "relevance_version": "1.0"
+    },
+    "report_count": 1,
+    "topic_method": "llm",
+    "topic_basis": "導入AI系統協助店舖訂貨與供應鏈管理相關作業",
+    "sentiment": "positive",
+    "bmc_element": "Key Activities",
+    "activity_period": {
+      "from": null,
+      "to": null
+    },
+    "sources": [
+      {
+        "source_id": "SRC_d9e5811a0431f356",
+        "media": "商業周刊",
+        "url": "https://www.businessweekly.com.tw/business/blog/3023784",
+        "title": "全家、7-11掀超商「工作大重組」！AI訂貨還不夠，為何連門市動線都要改？－數位時代",
+        "date": "2026-12-15",
+        "grade": "B",
+        "verification": {
+          "status": "verified",
+          "access": "open",
+          "checks": {
+            "V1": "pass",
+            "V2": "pass",
+            "V3": "pass",
+            "V4": "pass",
+            "V5": "pass"
+          }
+        },
+        "processed_at": "2026-12-17T03:01:59+08:00",
+        "ai_model": "gemini-3.5-flash-lite",
+        "origin": "own_reporting",
+        "original_origin_id": "ORIGIN_SRC_d9e5811a0431f356",
+        "original_origin_note": "記者自行採訪",
+        "versions_ref": "NEWS_0005_REV1",
+        "collection": "backfill"
+      }
+    ],
+    "facts": [
+      {
+        "fact_id": "NEWS_0005_F01",
+        "content": {
+          "zh": "AI鮮食建議訂購系統可減少店長逾75%的訂貨作業時間。",
+          "en": "The AI fresh food suggestion ordering system reduces store managers' ordering work time by over 75%."
+        },
+        "topic": "N5",
+        "source_ids": [
+          "SRC_d9e5811a0431f356"
+        ],
+        "independent_origin_ids": [
+          "ORIGIN_SRC_d9e5811a0431f356"
+        ],
+        "fact_status": "尚未獨立證實",
+        "value": 75,
+        "unit": "%",
+        "period": null,
+        "scope": "全台",
+        "is_financial": false,
+        "checks": {
+          "V7": "pass",
+          "V8": "pass",
+          "V9": "pass",
+          "V10": null
+        },
+        "conflicting_claims": [],
+        "checked_at": "2026-12-17T03:01:59+08:00",
+        "versions_ref": "NEWS_0005_REV1",
+        "ai_model": "gemini-3.5-flash-lite"
+      }
+    ],
+    "verification": {
+      "status": "verified",
+      "checks": {
+        "V1": "pass",
+        "V2": "pass",
+        "V3": "pass",
+        "V4": "pass",
+        "V5": "pass"
+      },
+      "corroboration": 1,
+      "access": "open"
+    },
+    "fingerprint": "5b9d17d4b1a3e94a",
+    "status": "tagged",
+    "type": "分析推論",
+    "added_run_id": "2026-12-17",
+    "fact_status": "尚未獨立證實",
+    "collection": "backfill"
+  },
+  {
+    "id": "NEWS_0006",
+    "revision_id": "NEWS_0006_REV1",
+    "company": "全家便利商店",
+    "scope": "familymart",
+    "companies": [
+      "全家便利商店"
+    ],
+    "event_identity": {
+      "action": "推出新品",
+      "object": "人生巧克力系列鮮食",
+      "event_time": "2026-12-15",
+      "location": "台灣",
+      "merge_basis": "新事件"
+    },
+    "event_status": "reported",
+    "ai_model": "gemini-3.5-flash-lite",
+    "updated_at": "2026-12-17T03:01:59+08:00",
+    "revision_history": [],
+    "published_at": "2026-12-15T14:10:00+08:00",
+    "event_date": "2026-12-15",
+    "quarter": "2026Q4",
+    "title": "全家「巧克力炸雞堡」新品上市　萊爾富推黑旋風鹽可頌",
+    "summary": {
+      "zh": "全家便利商店推出6款「人生巧克力」系列鮮食與甜點新品，結合酸甜苦辣鹹五種風味搶攻冬季市場。",
+      "en": "FamilyMart has launched six new chocolate-themed fresh food and dessert products under the 'Life Chocolate' series, featuring a mix of sweet, sour, bitter, spicy, and savory flavors for the winter season."
+    },
+    "media": "ETtoday",
+    "url": "https://www.ettoday.net/news/20261215/3289092.htm",
+    "url_resolved": true,
+    "citation": "ETtoday,2026-12-15,全家「巧克力炸雞堡」新品上市　萊爾富推黑旋風鹽可頌",
+    "grade": "C",
+    "topic": "N3",
+    "related_topics": [],
+    "topic_versions": {
+      "search_version": "1.0",
+      "source_grading_version": "1.0",
+      "media_whitelist_version": "1.0",
+      "cross_validation_version": "1.0",
+      "extraction_version": "1.0",
+      "topics_version": "2.0",
+      "event_merge_version": "1.0",
+      "source_verification_version": "1.0",
+      "fact_check_version": "1.0",
+      "exclusion_version": "1.0",
+      "model_config_version": "1.0",
+      "prompt_version": "1.0",
+      "framework_version": "1.0",
+      "trend_version": "1.0",
+      "schema_version": "1.0",
+      "pipeline_version": "1.0",
+      "palette_version": "1.1",
+      "competitor_schedule_version": "1.0",
+      "pending_version": "1.0",
+      "relevance_version": "1.0"
+    },
+    "report_count": 1,
+    "topic_method": "llm",
+    "topic_basis": "超商推出巧克力系列新品與鮮食行銷",
+    "sentiment": "positive",
+    "bmc_element": "Value Propositions",
+    "activity_period": {
+      "from": null,
+      "to": null
+    },
+    "sources": [
+      {
+        "source_id": "SRC_580b02dd37758e6f",
+        "media": "ETtoday",
+        "url": "https://www.ettoday.net/news/20261215/3289092.htm",
+        "title": "全家「巧克力炸雞堡」新品上市　萊爾富推黑旋風鹽可頌",
+        "date": "2026-12-15",
+        "grade": "C",
+        "verification": {
+          "status": "verified",
+          "access": "open",
+          "checks": {
+            "V1": "pass",
+            "V2": "pass",
+            "V3": "pass",
+            "V4": "pass",
+            "V5": "pass"
+          }
+        },
+        "processed_at": "2026-12-17T03:01:59+08:00",
+        "ai_model": "gemini-3.5-flash-lite",
+        "origin": "own_reporting",
+        "original_origin_id": "ORIGIN_SRC_580b02dd37758e6f",
+        "original_origin_note": "記者自行採訪",
+        "versions_ref": "NEWS_0006_REV1",
+        "collection": "backfill"
+      }
+    ],
+    "facts": [
+      {
+        "fact_id": "NEWS_0006_F01",
+        "content": {
+          "zh": "全家推出人生巧克力系列鮮食共6款，售價39元起。",
+          "en": "FamilyMart launched a total of 6 fresh food items in the Life Chocolate series, starting at 39 NTD."
+        },
+        "topic": "N3",
+        "source_ids": [
+          "SRC_580b02dd37758e6f"
+        ],
+        "independent_origin_ids": [
+          "ORIGIN_SRC_580b02dd37758e6f"
+        ],
+        "fact_status": "尚未獨立證實",
+        "value": 6,
+        "unit": "款",
+        "period": null,
+        "scope": "全台",
+        "is_financial": false,
+        "checks": {
+          "V7": "pass",
+          "V8": "pass",
+          "V9": "pass",
+          "V10": null
+        },
+        "conflicting_claims": [],
+        "checked_at": "2026-12-17T03:01:59+08:00",
+        "versions_ref": "NEWS_0006_REV1",
+        "ai_model": "gemini-3.5-flash-lite"
+      },
+      {
+        "fact_id": "NEWS_0006_F02",
+        "content": {
+          "zh": "黑胡椒巧克力炸雞堡售價65元。",
+          "en": "The black pepper chocolate fried chicken burger is priced at 65 NTD."
+        },
+        "topic": "N3",
+        "source_ids": [
+          "SRC_580b02dd37758e6f"
+        ],
+        "independent_origin_ids": [
+          "ORIGIN_SRC_580b02dd37758e6f"
+        ],
+        "fact_status": "尚未獨立證實",
+        "value": 65,
+        "unit": "元",
+        "period": null,
+        "scope": "全台",
+        "is_financial": false,
+        "checks": {
+          "V7": "pass",
+          "V8": "pass",
+          "V9": "pass",
+          "V10": null
+        },
+        "conflicting_claims": [],
+        "checked_at": "2026-12-17T03:01:59+08:00",
+        "versions_ref": "NEWS_0006_REV1",
+        "ai_model": "gemini-3.5-flash-lite"
+      }
+    ],
+    "verification": {
+      "status": "verified",
+      "checks": {
+        "V1": "pass",
+        "V2": "pass",
+        "V3": "pass",
+        "V4": "pass",
+        "V5": "pass"
+      },
+      "corroboration": 1,
+      "access": "open"
+    },
+    "fingerprint": "741ef9603fe04e47",
+    "status": "tagged",
+    "type": "分析推論",
+    "added_run_id": "2026-12-17",
+    "fact_status": "尚未獨立證實",
+    "collection": "backfill"
+  },
+  {
+    "id": "NEWS_0007",
+    "revision_id": "NEWS_0007_REV1",
+    "company": "全家便利商店",
+    "scope": "familymart",
+    "companies": [
+      "全家便利商店"
+    ],
+    "event_identity": {
+      "action": "推出新品",
+      "object": "人生巧克力系列鮮食與minimore薑鉤盃",
+      "event_time": "2026-12-15",
+      "location": "台灣",
+      "merge_basis": "新事件"
+    },
+    "event_status": "reported",
+    "ai_model": "gemini-3.5-flash-lite",
+    "updated_at": "2026-12-17T03:01:59+08:00",
+    "revision_history": [],
+    "published_at": "2026-12-15T18:48:04+08:00",
+    "event_date": "2026-12-15",
+    "quarter": "2026Q4",
+    "title": "全家推「人生巧克力」6款新品！「黑胡椒巧克力炸雞堡」反差美味必嘗",
+    "summary": {
+      "zh": "全家便利商店推出6款冬季限定的人生巧克力系列鮮食新品，並同步開賣minimore薑鉤盃聖誕花圈泡芙。",
+      "en": "FamilyMart launched six winter-limited chocolate-themed fresh food products and introduced the new minimore Christmas wreath cream puff."
+    },
+    "media": "聯合新聞網",
+    "url": "https://travel.udn.com/travel/story/7160/9941950?from=udn-catehotnews_ch1013",
+    "url_resolved": true,
+    "citation": "聯合新聞網,2026-12-15,全家推「人生巧克力」6款新品！「黑胡椒巧克力炸雞堡」反差美味必嘗",
+    "grade": "C",
+    "topic": "N3",
+    "related_topics": [],
+    "topic_versions": {
+      "search_version": "1.0",
+      "source_grading_version": "1.0",
+      "media_whitelist_version": "1.0",
+      "cross_validation_version": "1.0",
+      "extraction_version": "1.0",
+      "topics_version": "2.0",
+      "event_merge_version": "1.0",
+      "source_verification_version": "1.0",
+      "fact_check_version": "1.0",
+      "exclusion_version": "1.0",
+      "model_config_version": "1.0",
+      "prompt_version": "1.0",
+      "framework_version": "1.0",
+      "trend_version": "1.0",
+      "schema_version": "1.0",
+      "pipeline_version": "1.0",
+      "palette_version": "1.1",
+      "competitor_schedule_version": "1.0",
+      "pending_version": "1.0",
+      "relevance_version": "1.0"
+    },
+    "report_count": 1,
+    "topic_method": "llm",
+    "topic_basis": "報導介紹全家推出巧克力系列鮮食新品與甜點，屬於產品與行銷範疇。",
+    "sentiment": "positive",
+    "bmc_element": "Value Propositions",
+    "activity_period": {
+      "from": null,
+      "to": null
+    },
+    "sources": [
+      {
+        "source_id": "SRC_3cc54bf4a2dbf2f6",
+        "media": "聯合新聞網",
+        "url": "https://travel.udn.com/travel/story/7160/9941950?from=udn-catehotnews_ch1013",
+        "title": "全家推「人生巧克力」6款新品！「黑胡椒巧克力炸雞堡」反差美味必嘗",
+        "date": "2026-12-15",
+        "grade": "C",
+        "verification": {
+          "status": "verified",
+          "access": "open",
+          "checks": {
+            "V1": "pass",
+            "V2": "pass",
+            "V3": "pass",
+            "V4": "pass",
+            "V5": "pass"
+          }
+        },
+        "processed_at": "2026-12-17T03:01:59+08:00",
+        "ai_model": "gemini-3.5-flash-lite",
+        "origin": "own_reporting",
+        "original_origin_id": "ORIGIN_SRC_3cc54bf4a2dbf2f6",
+        "original_origin_note": "記者自行採訪",
+        "versions_ref": "NEWS_0007_REV1",
+        "collection": "backfill"
+      }
+    ],
+    "facts": [
+      {
+        "fact_id": "NEWS_0007_F01",
+        "content": {
+          "zh": "全家便利商店推出6款冬季限定人生巧克力鮮食新品。",
+          "en": "FamilyMart launched 6 winter-limited chocolate fresh food new products."
+        },
+        "topic": "N3",
+        "source_ids": [
+          "SRC_3cc54bf4a2dbf2f6"
+        ],
+        "independent_origin_ids": [
+          "ORIGIN_SRC_3cc54bf4a2dbf2f6"
+        ],
+        "fact_status": "尚未獨立證實",
+        "value": 6,
+        "unit": "款",
+        "period": null,
+        "scope": "全台",
+        "is_financial": false,
+        "checks": {
+          "V7": "pass",
+          "V8": "pass",
+          "V9": "pass",
+          "V10": null
+        },
+        "conflicting_claims": [],
+        "checked_at": "2026-12-17T03:01:59+08:00",
+        "versions_ref": "NEWS_0007_REV1",
+        "ai_model": "gemini-3.5-flash-lite"
+      },
+      {
+        "fact_id": "NEWS_0007_F02",
+        "content": {
+          "zh": "黑胡椒巧克力炸雞堡售價65元。",
+          "en": "The black pepper chocolate crispy chicken burger is priced at 65 NTD."
+        },
+        "topic": "N3",
+        "source_ids": [
+          "SRC_3cc54bf4a2dbf2f6"
+        ],
+        "independent_origin_ids": [
+          "ORIGIN_SRC_3cc54bf4a2dbf2f6"
+        ],
+        "fact_status": "尚未獨立證實",
+        "value": 65,
+        "unit": "元",
+        "period": null,
+        "scope": "單品",
+        "is_financial": false,
+        "checks": {
+          "V7": "pass",
+          "V8": "pass",
+          "V9": "pass",
+          "V10": null
+        },
+        "conflicting_claims": [],
+        "checked_at": "2026-12-17T03:01:59+08:00",
+        "versions_ref": "NEWS_0007_REV1",
+        "ai_model": "gemini-3.5-flash-lite"
+      },
+      {
+        "fact_id": "NEWS_0007_F03",
+        "content": {
+          "zh": "海鹽巧克力麻吉麵包售價39元。",
+          "en": "The sea salt chocolate mochi bread is priced at 39 NTD."
+        },
+        "topic": "N3",
+        "source_ids": [
+          "SRC_3cc54bf4a2dbf2f6"
+        ],
+        "independent_origin_ids": [
+          "ORIGIN_SRC_3cc54bf4a2dbf2f6"
+        ],
+        "fact_status": "尚未獨立證實",
+        "value": 39,
+        "unit": "元",
+        "period": null,
+        "scope": "單品",
+        "is_financial": false,
+        "checks": {
+          "V7": "pass",
+          "V8": "pass",
+          "V9": "pass",
+          "V10": null
+        },
+        "conflicting_claims": [],
+        "checked_at": "2026-12-17T03:01:59+08:00",
+        "versions_ref": "NEWS_0007_REV1",
+        "ai_model": "gemini-3.5-flash-lite"
+      },
+      {
+        "fact_id": "NEWS_0007_F04",
+        "content": {
+          "zh": "minimore薑鉤盃售價55元。",
+          "en": "The minimore Christmas wreath cream puff is priced at 55 NTD."
+        },
+        "topic": "N3",
+        "source_ids": [
+          "SRC_3cc54bf4a2dbf2f6"
+        ],
+        "independent_origin_ids": [
+          "ORIGIN_SRC_3cc54bf4a2dbf2f6"
+        ],
+        "fact_status": "尚未獨立證實",
+        "value": 55,
+        "unit": "元",
+        "period": null,
+        "scope": "單品",
+        "is_financial": false,
+        "checks": {
+          "V7": "pass",
+          "V8": "pass",
+          "V9": "pass",
+          "V10": null
+        },
+        "conflicting_claims": [],
+        "checked_at": "2026-12-17T03:01:59+08:00",
+        "versions_ref": "NEWS_0007_REV1",
+        "ai_model": "gemini-3.5-flash-lite"
+      }
+    ],
+    "verification": {
+      "status": "verified",
+      "checks": {
+        "V1": "pass",
+        "V2": "pass",
+        "V3": "pass",
+        "V4": "pass",
+        "V5": "pass"
+      },
+      "corroboration": 1,
+      "access": "open"
+    },
+    "fingerprint": "f58cca32dd7cfa5d",
+    "status": "tagged",
+    "type": "分析推論",
+    "added_run_id": "2026-12-17",
+    "fact_status": "尚未獨立證實",
+    "collection": "backfill"
+  },
+  {
+    "id": "NEWS_0008",
+    "revision_id": "NEWS_0008_REV1",
+    "company": "全家便利商店",
+    "scope": "familymart",
+    "companies": [
+      "全家便利商店"
+    ],
+    "event_identity": {
+      "action": "推出霜淇淋優惠活動",
+      "object": "霜淇淋2支55元",
+      "event_time": "2026-12-11",
+      "location": "全台門市",
+      "merge_basis": "新事件"
+    },
+    "event_status": "reported",
+    "ai_model": "gemini-3.5-flash-lite",
+    "updated_at": "2026-12-17T03:01:59+08:00",
+    "revision_history": [],
+    "published_at": "2026-12-14T10:06:00+08:00",
+    "event_date": "2026-12-14",
+    "quarter": "2026Q4",
+    "title": "全家霜淇淋2026》口味查詢、買一送一日期、門市查詢及價格總整理",
+    "summary": {
+      "zh": "全家便利商店推出霜淇淋特惠活動，於指定日期內享有2支55元的折扣優惠。",
+      "en": "FamilyMart launched a special promotion offering two soft-serve ice cream cones for NT$55 during designated dates."
+    },
+    "media": "TVBS",
+    "url": "https://news.tvbs.com.tw/life/2846432",
+    "url_resolved": true,
+    "citation": "TVBS,2026-12-14,全家霜淇淋2026》口味查詢、買一送一日期、門市查詢及價格總整理",
+    "grade": "C",
+    "topic": "N3",
+    "related_topics": [
+      "N1"
+    ],
+    "topic_versions": {
+      "search_version": "1.0",
+      "source_grading_version": "1.0",
+      "media_whitelist_version": "1.0",
+      "cross_validation_version": "1.0",
+      "extraction_version": "1.0",
+      "topics_version": "2.0",
+      "event_merge_version": "1.0",
+      "source_verification_version": "1.0",
+      "fact_check_version": "1.0",
+      "exclusion_version": "1.0",
+      "model_config_version": "1.0",
+      "prompt_version": "1.0",
+      "framework_version": "1.0",
+      "trend_version": "1.0",
+      "schema_version": "1.0",
+      "pipeline_version": "1.0",
+      "palette_version": "1.1",
+      "competitor_schedule_version": "1.0",
+      "pending_version": "1.0",
+      "relevance_version": "1.0"
+    },
+    "report_count": 1,
+    "topic_method": "llm",
+    "topic_basis": "霜淇淋屬於產品促銷與行銷活動，歸類於產品與行銷。",
+    "sentiment": "positive",
+    "bmc_element": "Value Propositions",
+    "activity_period": {
+      "from": "2026-12-11",
+      "to": "2026-12-15"
+    },
+    "sources": [
+      {
+        "source_id": "SRC_e82a7a1f4aa46c7a",
+        "media": "TVBS",
+        "url": "https://news.tvbs.com.tw/life/2846432",
+        "title": "全家霜淇淋2026》口味查詢、買一送一日期、門市查詢及價格總整理",
+        "date": "2026-12-14",
+        "grade": "C",
+        "verification": {
+          "status": "verified",
+          "access": "open",
+          "checks": {
+            "V1": "pass",
+            "V2": "pass",
+            "V3": "pass",
+            "V4": "pass",
+            "V5": "pass"
+          }
+        },
+        "processed_at": "2026-12-17T03:01:59+08:00",
+        "ai_model": "gemini-3.5-flash-lite",
+        "origin": "own_reporting",
+        "original_origin_id": "ORIGIN_SRC_e82a7a1f4aa46c7a",
+        "original_origin_note": "記者自行採訪",
+        "versions_ref": "NEWS_0008_REV1",
+        "collection": "backfill"
+      }
+    ],
+    "facts": [
+      {
+        "fact_id": "NEWS_0008_F01",
+        "content": {
+          "zh": "全家霜淇淋於12月11日至12月15日推出2支55元優惠。",
+          "en": "FamilyMart offered soft-serve ice cream at two for NT$55 from December 11 to December 15."
+        },
+        "topic": "N3",
+        "source_ids": [
+          "SRC_e82a7a1f4aa46c7a"
+        ],
+        "independent_origin_ids": [
+          "ORIGIN_SRC_e82a7a1f4aa46c7a"
+        ],
+        "fact_status": "尚未獨立證實",
+        "value": 55,
+        "unit": "元",
+        "period": "2026-12-11至2026-12-15",
+        "scope": "全台",
+        "is_financial": false,
+        "checks": {
+          "V7": "pass",
+          "V8": "pass",
+          "V9": "pass",
+          "V10": null
+        },
+        "conflicting_claims": [],
+        "checked_at": "2026-12-17T03:01:59+08:00",
+        "versions_ref": "NEWS_0008_REV1",
+        "ai_model": "gemini-3.5-flash-lite"
+      }
+    ],
+    "verification": {
+      "status": "verified",
+      "checks": {
+        "V1": "pass",
+        "V2": "pass",
+        "V3": "pass",
+        "V4": "pass",
+        "V5": "pass"
+      },
+      "corroboration": 1,
+      "access": "open"
+    },
+    "fingerprint": "43b14c3d15963d69",
+    "status": "tagged",
+    "type": "分析推論",
+    "added_run_id": "2026-12-17",
+    "fact_status": "尚未獨立證實",
+    "collection": "backfill"
+  },
+  {
+    "id": "NEWS_0009",
+    "revision_id": "NEWS_0009_REV2",
+    "company": "全家便利商店",
+    "scope": "familymart",
+    "companies": [
+      "全家便利商店"
+    ],
+    "event_identity": {
+      "action": "預購開賣",
+      "object": "台灣全民安全包",
+      "event_time": "2026-12-18",
+      "location": "全台門市",
+      "merge_basis": "同一企業、相同事件對象與相近核心行動，跨期間依事件對象比對"
+    },
+    "event_status": "reported",
+    "ai_model": "gemini-3.5-flash-lite",
+    "updated_at": "2026-12-17T03:01:59+08:00",
+    "revision_history": [
+      {
+        "revision_id": "NEWS_0009_REV2",
+        "change": "add_source",
+        "source_id": "SRC_22b3bfa9c26eae2e",
+        "merge_basis": "同一企業、相同事件對象與相近核心行動，跨期間依事件對象比對",
+        "updated_at": "2026-12-17T03:01:59+08:00",
+        "versions": {
+          "search_version": "1.0",
+          "source_grading_version": "1.0",
+          "media_whitelist_version": "1.0",
+          "cross_validation_version": "1.0",
+          "extraction_version": "1.0",
+          "topics_version": "2.0",
+          "event_merge_version": "1.0",
+          "source_verification_version": "1.0",
+          "fact_check_version": "1.0",
+          "exclusion_version": "1.0",
+          "model_config_version": "1.0",
+          "prompt_version": "1.0",
+          "framework_version": "1.0",
+          "trend_version": "1.0",
+          "schema_version": "1.0",
+          "pipeline_version": "1.0",
+          "palette_version": "1.1",
+          "competitor_schedule_version": "1.0",
+          "pending_version": "1.0",
+          "relevance_version": "1.0"
+        },
+        "previous": {
+          "published_at": "2026-12-13T12:37:33+08:00",
+          "quarter": "2026Q4"
+        }
+      }
+    ],
+    "published_at": "2026-12-11T14:09:01+08:00",
+    "event_date": "2026-12-11",
+    "quarter": "2026Q4",
+    "title": "「台灣全民安全包」全面開源 12/18全家、全聯、萬家福率先預購",
+    "summary": {
+      "zh": "全家便利商店響應經濟部防災政策，自12月18日起率先開放民眾預購「台灣全民安全包」。",
+      "en": "FamilyMart responds to the Ministry of Economic Affairs' disaster prevention policy by offering pre-orders for the Taiwan Universal Safety Pack starting December 18."
+    },
+    "media": "自由時報",
+    "url": "https://ec.ltn.com.tw/article/breakingnews/5671415",
+    "url_resolved": true,
+    "citation": "自由時報,2026-12-13,「台灣全民安全包」全面開源 12/18全家、全聯、萬家福率先預購",
+    "grade": "C",
+    "topic": "N3",
+    "related_topics": [
+      "N2"
+    ],
+    "topic_versions": {
+      "search_version": "1.0",
+      "source_grading_version": "1.0",
+      "media_whitelist_version": "1.0",
+      "cross_validation_version": "1.0",
+      "extraction_version": "1.0",
+      "topics_version": "2.0",
+      "event_merge_version": "1.0",
+      "source_verification_version": "1.0",
+      "fact_check_version": "1.0",
+      "exclusion_version": "1.0",
+      "model_config_version": "1.0",
+      "prompt_version": "1.0",
+      "framework_version": "1.0",
+      "trend_version": "1.0",
+      "schema_version": "1.0",
+      "pipeline_version": "1.0",
+      "palette_version": "1.1",
+      "competitor_schedule_version": "1.0",
+      "pending_version": "1.0",
+      "relevance_version": "1.0"
+    },
+    "report_count": 2,
+    "topic_method": "llm",
+    "topic_basis": "販售新品台灣全民安全包屬產品與行銷範疇",
+    "sentiment": "positive",
+    "bmc_element": "Value Propositions",
+    "activity_period": {
+      "from": "2026-12-18",
+      "to": null
+    },
+    "sources": [
+      {
+        "source_id": "SRC_69ff36cca9855797",
+        "media": "自由時報",
+        "url": "https://ec.ltn.com.tw/article/breakingnews/5671415",
+        "title": "「台灣全民安全包」全面開源 12/18全家、全聯、萬家福率先預購",
+        "date": "2026-12-13",
+        "grade": "C",
+        "verification": {
+          "status": "verified",
+          "access": "open",
+          "checks": {
+            "V1": "pass",
+            "V2": "pass",
+            "V3": "pass",
+            "V4": "pass",
+            "V5": "pass"
+          }
+        },
+        "processed_at": "2026-12-17T03:01:59+08:00",
+        "ai_model": "gemini-3.5-flash-lite",
+        "origin": "own_reporting",
+        "original_origin_id": "ORIGIN_SRC_69ff36cca9855797",
+        "original_origin_note": "記者自行採訪",
+        "versions_ref": "NEWS_0009_REV1",
+        "collection": "backfill"
+      },
+      {
+        "source_id": "SRC_22b3bfa9c26eae2e",
+        "media": "聯合新聞網",
+        "url": "https://udn.com/news/story/7270/9934385",
+        "title": "防災準備到「全家」！台灣全民安全包12/18起「全家行動購」開放預購",
+        "date": "2026-12-11",
+        "grade": "C",
+        "verification": {
+          "status": "verified",
+          "access": "open",
+          "checks": {
+            "V1": "pass",
+            "V2": "pass",
+            "V3": "pass",
+            "V4": "pass",
+            "V5": "pass"
+          }
+        },
+        "processed_at": "2026-12-17T03:01:59+08:00",
+        "ai_model": "gemini-3.5-flash-lite",
+        "origin": "own_reporting",
+        "original_origin_id": "ORIGIN_SRC_22b3bfa9c26eae2e",
+        "original_origin_note": "記者自行採訪",
+        "versions_ref": "NEWS_0009_REV2",
+        "collection": "backfill"
+      }
+    ],
+    "facts": [
+      {
+        "fact_id": "NEWS_0009_F01",
+        "content": {
+          "zh": "全家便利商店自12月18日起率先開放預購台灣全民安全包。",
+          "en": "FamilyMart began offering pre-orders for the Taiwan Universal Safety Pack on December 18."
+        },
+        "topic": "N3",
+        "source_ids": [
+          "SRC_69ff36cca9855797"
+        ],
+        "independent_origin_ids": [
+          "ORIGIN_SRC_69ff36cca9855797"
+        ],
+        "fact_status": "尚未獨立證實",
+        "value": null,
+        "unit": null,
+        "period": null,
+        "scope": "全台",
+        "is_financial": false,
+        "checks": {
+          "V7": "pass",
+          "V8": null,
+          "V9": "pass",
+          "V10": null
+        },
+        "conflicting_claims": [],
+        "checked_at": "2026-12-17T03:01:59+08:00",
+        "versions_ref": "NEWS_0009_REV1",
+        "ai_model": "gemini-3.5-flash-lite"
+      },
+      {
+        "fact_id": "NEWS_0009_F02",
+        "content": {
+          "zh": "台灣全民安全包每款售價880元。",
+          "en": "The Taiwan National Safety Pack is priced at 880 TWD per unit."
+        },
+        "topic": "N3",
+        "source_ids": [
+          "SRC_22b3bfa9c26eae2e"
+        ],
+        "independent_origin_ids": [
+          "ORIGIN_SRC_22b3bfa9c26eae2e"
+        ],
+        "fact_status": "尚未獨立證實",
+        "value": 880,
+        "unit": "元",
+        "period": null,
+        "scope": "全台",
+        "is_financial": false,
+        "checks": {
+          "V7": "pass",
+          "V8": "pass",
+          "V9": "pass",
+          "V10": null
+        },
+        "conflicting_claims": [],
+        "checked_at": "2026-12-17T03:01:59+08:00",
+        "versions_ref": "NEWS_0009_REV2",
+        "ai_model": "gemini-3.5-flash-lite"
+      },
+      {
+        "fact_id": "NEWS_0009_F03",
+        "content": {
+          "zh": "購買台灣全民安全包加贈5,000 Fa點。",
+          "en": "Purchasing the Taiwan National Safety Pack comes with a bonus of 5,000 Fa points."
+        },
+        "topic": "N3",
+        "source_ids": [
+          "SRC_22b3bfa9c26eae2e"
+        ],
+        "independent_origin_ids": [
+          "ORIGIN_SRC_22b3bfa9c26eae2e"
+        ],
+        "fact_status": "尚未獨立證實",
+        "value": 5000,
+        "unit": "Fa點",
+        "period": null,
+        "scope": "全台",
+        "is_financial": false,
+        "checks": {
+          "V7": "pass",
+          "V8": "pass",
+          "V9": "pass",
+          "V10": null
+        },
+        "conflicting_claims": [],
+        "checked_at": "2026-12-17T03:01:59+08:00",
+        "versions_ref": "NEWS_0009_REV2",
+        "ai_model": "gemini-3.5-flash-lite"
+      }
+    ],
+    "verification": {
+      "status": "verified",
+      "checks": {
+        "V1": "pass",
+        "V2": "pass",
+        "V3": "pass",
+        "V4": "pass",
+        "V5": "pass"
+      },
+      "corroboration": 2,
+      "access": "open"
+    },
+    "fingerprint": "921724afcae0f824",
+    "status": "tagged",
+    "type": "分析推論",
+    "added_run_id": "2026-12-17",
+    "fact_status": "尚未獨立證實",
+    "collection": "backfill"
+  },
+  {
+    "id": "NEWS_0010",
+    "revision_id": "NEWS_0010_REV1",
+    "company": "全家便利商店",
+    "scope": "familymart",
+    "companies": [
+      "全家便利商店"
+    ],
+    "event_identity": {
+      "action": "推出霜淇淋與飲品限時優惠活動",
+      "object": "Fami!ce霜淇淋、大阿里山優遊吧斯綜合美式/拿鐵、大厚濃抹茶拿鐵、雪糕等品項",
+      "event_time": "2026-12-11至2026-12-15",
+      "location": "全台門市",
+      "merge_basis": "新事件"
+    },
+    "event_status": "reported",
+    "ai_model": "gemini-3.5-flash-lite",
+    "updated_at": "2026-12-17T03:01:59+08:00",
+    "revision_history": [],
+    "published_at": "2026-12-12T10:40:00+08:00",
+    "event_date": "2026-12-12",
+    "quarter": "2026Q4",
+    "title": "雙12超商優惠！全家買1送1、小7特大美式買12送12",
+    "summary": {
+      "zh": "全家便利商店自12月11日起連續5天推出限時優惠，包含Fami!ce霜淇淋2支55元以及指定咖啡與雪糕買1送1或第2杯10元等好康。",
+      "en": "FamilyMart launched a limited-time 5-day promotion starting December 11, offering Fami!ce soft serve ice cream at two for 55 NTD, along with buy-one-get-one-free or second-cup-for-10-NTD deals on designated coffee and ice cream bars."
+    },
+    "media": "TVBS",
+    "url": "https://news.tvbs.com.tw/life/4063805",
+    "url_resolved": true,
+    "citation": "TVBS,2026-12-12,雙12超商優惠！全家買1送1、小7特大美式買12送12",
+    "grade": "C",
+    "topic": "N3",
+    "related_topics": [
+      "N1"
+    ],
+    "topic_versions": {
+      "search_version": "1.0",
+      "source_grading_version": "1.0",
+      "media_whitelist_version": "1.0",
+      "cross_validation_version": "1.0",
+      "extraction_version": "1.0",
+      "topics_version": "2.0",
+      "event_merge_version": "1.0",
+      "source_verification_version": "1.0",
+      "fact_check_version": "1.0",
+      "exclusion_version": "1.0",
+      "model_config_version": "1.0",
+      "prompt_version": "1.0",
+      "framework_version": "1.0",
+      "trend_version": "1.0",
+      "schema_version": "1.0",
+      "pipeline_version": "1.0",
+      "palette_version": "1.1",
+      "competitor_schedule_version": "1.0",
+      "pending_version": "1.0",
+      "relevance_version": "1.0"
+    },
+    "report_count": 1,
+    "topic_method": "llm",
+    "topic_basis": "針對霜淇淋、咖啡及雪糕等產品推出限時促銷與行銷活動",
+    "sentiment": "positive",
+    "bmc_element": "Value Propositions",
+    "activity_period": {
+      "from": "2026-12-11",
+      "to": "2026-12-15"
+    },
+    "sources": [
+      {
+        "source_id": "SRC_b5f7f1706ccd93e6",
+        "media": "TVBS",
+        "url": "https://news.tvbs.com.tw/life/4063805",
+        "title": "雙12超商優惠！全家買1送1、小7特大美式買12送12",
+        "date": "2026-12-12",
+        "grade": "C",
+        "verification": {
+          "status": "verified",
+          "access": "open",
+          "checks": {
+            "V1": "pass",
+            "V2": "pass",
+            "V3": "pass",
+            "V4": "pass",
+            "V5": "pass"
+          }
+        },
+        "processed_at": "2026-12-17T03:01:59+08:00",
+        "ai_model": "gemini-3.5-flash-lite",
+        "origin": "own_reporting",
+        "original_origin_id": "ORIGIN_SRC_b5f7f1706ccd93e6",
+        "original_origin_note": "記者自行採訪",
+        "versions_ref": "NEWS_0010_REV1",
+        "collection": "backfill"
+      }
+    ],
+    "facts": [
+      {
+        "fact_id": "NEWS_0010_F01",
+        "content": {
+          "zh": "全家自12月11日起連續5天推出Fami!ce霜淇淋2支55元優惠。",
+          "en": "FamilyMart offered Fami!ce soft serve at 2 for 55 NTD for 5 consecutive days starting December 11."
+        },
+        "topic": "N3",
+        "source_ids": [
+          "SRC_b5f7f1706ccd93e6"
+        ],
+        "independent_origin_ids": [
+          "ORIGIN_SRC_b5f7f1706ccd93e6"
+        ],
+        "fact_status": "尚未獨立證實",
+        "value": 55,
+        "unit": "元",
+        "period": "2026-12-11至2026-12-15",
+        "scope": "全台",
+        "is_financial": false,
+        "checks": {
+          "V7": "pass",
+          "V8": "pass",
+          "V9": "pass",
+          "V10": null
+        },
+        "conflicting_claims": [],
+        "checked_at": "2026-12-17T03:01:59+08:00",
+        "versions_ref": "NEWS_0010_REV1",
+        "ai_model": "gemini-3.5-flash-lite"
+      }
+    ],
+    "verification": {
+      "status": "verified",
+      "checks": {
+        "V1": "pass",
+        "V2": "pass",
+        "V3": "pass",
+        "V4": "pass",
+        "V5": "pass"
+      },
+      "corroboration": 1,
+      "access": "open"
+    },
+    "fingerprint": "d4b4ee0153fe053e",
+    "status": "tagged",
+    "type": "分析推論",
+    "added_run_id": "2026-12-17",
+    "fact_status": "尚未獨立證實",
+    "collection": "backfill"
+  },
+  {
+    "id": "NEWS_0011",
+    "revision_id": "NEWS_0011_REV1",
+    "company": "全家便利商店",
+    "scope": "familymart",
+    "companies": [
+      "全家便利商店"
+    ],
+    "event_identity": {
+      "action": "預購與販售",
+      "object": "台灣全民安全包",
+      "event_time": "2026-12-11",
+      "location": "台灣",
+      "merge_basis": "新事件"
+    },
+    "event_status": "reported",
+    "ai_model": "gemini-3.5-flash-lite",
+    "updated_at": "2026-12-17T03:01:59+08:00",
+    "revision_history": [],
+    "published_at": "2026-12-11T14:40:00+08:00",
+    "event_date": "2026-12-11",
+    "quarter": "2026Q4",
+    "title": "台灣全民安全包亮相全家全聯等3通路18日起開放預購| 產經",
+    "summary": {
+      "zh": "全家便利商店響應經濟部產發署設計之台灣全民安全包，將於12月18日起開放民眾預購。",
+      "en": "FamilyMart responds to the Ministry of Economic Affairs' Taiwan All-People Safety Pack initiative and will open pre-orders starting December 18."
+    },
+    "media": "中央社",
+    "url": "https://www.cna.com.tw/news/afe/202612110139.aspx",
+    "url_resolved": true,
+    "citation": "中央社,2026-12-11,台灣全民安全包亮相全家全聯等3通路18日起開放預購| 產經",
+    "grade": "B",
+    "topic": "N3",
+    "related_topics": [
+      "N6"
+    ],
+    "topic_versions": {
+      "search_version": "1.0",
+      "source_grading_version": "1.0",
+      "media_whitelist_version": "1.0",
+      "cross_validation_version": "1.0",
+      "extraction_version": "1.0",
+      "topics_version": "2.0",
+      "event_merge_version": "1.0",
+      "source_verification_version": "1.0",
+      "fact_check_version": "1.0",
+      "exclusion_version": "1.0",
+      "model_config_version": "1.0",
+      "prompt_version": "1.0",
+      "framework_version": "1.0",
+      "trend_version": "1.0",
+      "schema_version": "1.0",
+      "pipeline_version": "1.0",
+      "palette_version": "1.1",
+      "competitor_schedule_version": "1.0",
+      "pending_version": "1.0",
+      "relevance_version": "1.0"
+    },
+    "report_count": 1,
+    "topic_method": "llm",
+    "topic_basis": "販售防災包等新品與通路行銷活動",
+    "sentiment": "positive",
+    "bmc_element": "Value Propositions",
+    "activity_period": {
+      "from": "2026-12-18",
+      "to": null
+    },
+    "sources": [
+      {
+        "source_id": "SRC_2016a916301b71c2",
+        "media": "中央社",
+        "url": "https://www.cna.com.tw/news/afe/202612110139.aspx",
+        "title": "台灣全民安全包亮相全家全聯等3通路18日起開放預購| 產經",
+        "date": "2026-12-11",
+        "grade": "B",
+        "verification": {
+          "status": "verified",
+          "access": "open",
+          "checks": {
+            "V1": "pass",
+            "V2": "pass",
+            "V3": "pass",
+            "V4": "pass",
+            "V5": "pass"
+          }
+        },
+        "processed_at": "2026-12-17T03:01:59+08:00",
+        "ai_model": "gemini-3.5-flash-lite",
+        "origin": "own_reporting",
+        "original_origin_id": "ORIGIN_SRC_2016a916301b71c2",
+        "original_origin_note": "記者自行採訪",
+        "versions_ref": "NEWS_0011_REV1",
+        "collection": "backfill"
+      }
+    ],
+    "facts": [
+      {
+        "fact_id": "NEWS_0011_F01",
+        "content": {
+          "zh": "台灣全民安全包定價為新台幣1080元。",
+          "en": "The Taiwan All-People Safety Pack is priced at NT$1,080."
+        },
+        "topic": "N3",
+        "source_ids": [
+          "SRC_2016a916301b71c2"
+        ],
+        "independent_origin_ids": [
+          "ORIGIN_SRC_2016a916301b71c2"
+        ],
+        "fact_status": "尚未獨立證實",
+        "value": 1080,
+        "unit": "元",
+        "period": null,
+        "scope": "全台",
+        "is_financial": false,
+        "checks": {
+          "V7": "pass",
+          "V8": "pass",
+          "V9": "pass",
+          "V10": null
+        },
+        "conflicting_claims": [],
+        "checked_at": "2026-12-17T03:01:59+08:00",
+        "versions_ref": "NEWS_0011_REV1",
+        "ai_model": "gemini-3.5-flash-lite"
+      }
+    ],
+    "verification": {
+      "status": "verified",
+      "checks": {
+        "V1": "pass",
+        "V2": "pass",
+        "V3": "pass",
+        "V4": "pass",
+        "V5": "pass"
+      },
+      "corroboration": 1,
+      "access": "open"
+    },
+    "fingerprint": "880c52ead736c8c3",
+    "status": "tagged",
+    "type": "分析推論",
+    "added_run_id": "2026-12-17",
+    "fact_status": "尚未獨立證實",
+    "collection": "backfill"
+  },
+  {
+    "id": "NEWS_0012",
+    "revision_id": "NEWS_0012_REV1",
+    "company": "全家便利商店",
+    "scope": "familymart",
+    "companies": [
+      "全家便利商店"
+    ],
+    "event_identity": {
+      "action": "公佈財務營收表現",
+      "object": "11月及前11月營收",
+      "event_time": "2026-12-10",
+      "location": "台灣",
+      "merge_basis": "新事件"
+    },
+    "event_status": "reported",
+    "ai_model": "gemini-3.5-flash-lite",
+    "updated_at": "2026-12-17T03:01:59+08:00",
+    "revision_history": [],
+    "published_at": "2026-12-10T19:20:00+08:00",
+    "event_date": "2026-12-10",
+    "quarter": "2026Q4",
+    "title": "統一、統一超11月營收創同期新高 全家年減近1%",
+    "summary": {
+      "zh": "全家便利商店公佈11月營收為93.48億元，因去年同期基期較高導致年減0.92%，而前11月累計營收則較去年同期成長5.26%。",
+      "en": "FamilyMart announced its November revenue reached NT$9.348 billion, a year-on-year decrease of 0.92% due to a higher base period last year, while the cumulative revenue for the first eleven months increased by 5.26% year-on-year."
+    },
+    "media": "中央社",
+    "url": "https://www.cna.com.tw/news/afe/202612100309.aspx",
+    "url_resolved": true,
+    "citation": "中央社,2026-12-10,統一、統一超11月營收創同期新高 全家年減近1%",
+    "grade": "B",
+    "topic": "N1",
+    "related_topics": [
+      "N2"
+    ],
+    "topic_versions": {
+      "search_version": "1.0",
+      "source_grading_version": "1.0",
+      "media_whitelist_version": "1.0",
+      "cross_validation_version": "1.0",
+      "extraction_version": "1.0",
+      "topics_version": "2.0",
+      "event_merge_version": "1.0",
+      "source_verification_version": "1.0",
+      "fact_check_version": "1.0",
+      "exclusion_version": "1.0",
+      "model_config_version": "1.0",
+      "prompt_version": "1.0",
+      "framework_version": "1.0",
+      "trend_version": "1.0",
+      "schema_version": "1.0",
+      "pipeline_version": "1.0",
+      "palette_version": "1.1",
+      "competitor_schedule_version": "1.0",
+      "pending_version": "1.0",
+      "relevance_version": "1.0"
+    },
+    "report_count": 1,
+    "topic_method": "llm",
+    "topic_basis": "報導內容涉及企業營收與財報數據公佈",
+    "sentiment": "negative",
+    "bmc_element": "Revenue Streams",
+    "activity_period": {
+      "from": null,
+      "to": null
+    },
+    "sources": [
+      {
+        "source_id": "SRC_f3bd702182a1bac4",
+        "media": "中央社",
+        "url": "https://www.cna.com.tw/news/afe/202612100309.aspx",
+        "title": "統一、統一超11月營收創同期新高 全家年減近1%",
+        "date": "2026-12-10",
+        "grade": "B",
+        "verification": {
+          "status": "verified",
+          "access": "open",
+          "checks": {
+            "V1": "pass",
+            "V2": "pass",
+            "V3": "pass",
+            "V4": "pass",
+            "V5": "pass"
+          }
+        },
+        "processed_at": "2026-12-17T03:01:59+08:00",
+        "ai_model": "gemini-3.5-flash-lite",
+        "origin": "own_reporting",
+        "original_origin_id": "ORIGIN_SRC_f3bd702182a1bac4",
+        "original_origin_note": "記者自行採訪",
+        "versions_ref": "NEWS_0012_REV1",
+        "collection": "backfill"
+      }
+    ],
+    "facts": [
+      {
+        "fact_id": "NEWS_0012_F01",
+        "content": {
+          "zh": "全家11月營收為93.48億元，年減0.92%。",
+          "en": "FamilyMart's November revenue was NT$9.348 billion, down 0.92% year-on-year."
+        },
+        "topic": "N1",
+        "source_ids": [
+          "SRC_f3bd702182a1bac4"
+        ],
+        "independent_origin_ids": [
+          "ORIGIN_SRC_f3bd702182a1bac4"
+        ],
+        "fact_status": "尚未獨立證實",
+        "value": 93.48,
+        "unit": "億元",
+        "period": "11月",
+        "scope": "全台",
+        "is_financial": true,
+        "checks": {
+          "V7": "pass",
+          "V8": "pass",
+          "V9": "pass",
+          "V10": null
+        },
+        "conflicting_claims": [],
+        "checked_at": "2026-12-17T03:01:59+08:00",
+        "versions_ref": "NEWS_0012_REV1",
+        "ai_model": "gemini-3.5-flash-lite"
+      },
+      {
+        "fact_id": "NEWS_0012_F02",
+        "content": {
+          "zh": "全家今年前11月營收1056.47億元，年增5.26%。",
+          "en": "FamilyMart's revenue for the first eleven months of this year was NT$105.647 billion, up 5.26% year-on-year."
+        },
+        "topic": "N1",
+        "source_ids": [
+          "SRC_f3bd702182a1bac4"
+        ],
+        "independent_origin_ids": [
+          "ORIGIN_SRC_f3bd702182a1bac4"
+        ],
+        "fact_status": "尚未獨立證實",
+        "value": 1056.47,
+        "unit": "億元",
+        "period": "前11月",
+        "scope": "全台",
+        "is_financial": true,
+        "checks": {
+          "V7": "pass",
+          "V8": "pass",
+          "V9": "pass",
+          "V10": null
+        },
+        "conflicting_claims": [],
+        "checked_at": "2026-12-17T03:01:59+08:00",
+        "versions_ref": "NEWS_0012_REV1",
+        "ai_model": "gemini-3.5-flash-lite"
+      },
+      {
+        "fact_id": "NEWS_0012_F03",
+        "content": {
+          "zh": "截至今年11月底，全家總店舖數達4549家。",
+          "en": "As of the end of November this year, FamilyMart's total store count reached 4,549."
+        },
+        "topic": "N1",
+        "source_ids": [
+          "SRC_f3bd702182a1bac4"
+        ],
+        "independent_origin_ids": [
+          "ORIGIN_SRC_f3bd702182a1bac4"
+        ],
+        "fact_status": "尚未獨立證實",
+        "value": 4549,
+        "unit": "家",
+        "period": "截至11月底",
+        "scope": "全台",
+        "is_financial": false,
+        "checks": {
+          "V7": "pass",
+          "V8": "pass",
+          "V9": "pass",
+          "V10": null
+        },
+        "conflicting_claims": [],
+        "checked_at": "2026-12-17T03:01:59+08:00",
+        "versions_ref": "NEWS_0012_REV1",
+        "ai_model": "gemini-3.5-flash-lite"
+      }
+    ],
+    "verification": {
+      "status": "verified",
+      "checks": {
+        "V1": "pass",
+        "V2": "pass",
+        "V3": "pass",
+        "V4": "pass",
+        "V5": "pass"
+      },
+      "corroboration": 1,
+      "access": "open"
+    },
+    "fingerprint": "1ad8ab8c0667069f",
+    "status": "tagged",
+    "type": "分析推論",
+    "added_run_id": "2026-12-17",
+    "fact_status": "尚未獨立證實",
+    "collection": "backfill"
+  },
+  {
+    "id": "NEWS_0013",
+    "revision_id": "NEWS_0013_REV1",
+    "company": "全家便利商店",
+    "scope": "familymart",
+    "companies": [
+      "全家便利商店"
+    ],
+    "event_identity": {
+      "action": "引進日本服飾電商平台商品",
+      "object": "ZOZOTOWN商品",
+      "event_time": "2026-12-10",
+      "location": "台灣",
+      "merge_basis": "新事件"
+    },
+    "event_status": "reported",
+    "ai_model": "gemini-3.5-flash-lite",
+    "updated_at": "2026-12-17T03:01:59+08:00",
+    "revision_history": [],
+    "published_at": "2026-12-10T16:09:59+08:00",
+    "event_date": "2026-12-10",
+    "quarter": "2026Q4",
+    "title": "潮流零時差！「全家」APP比比昂專區引進日本服飾電商ZOZOTOWN商品",
+    "summary": {
+      "zh": "全家便利商店會員APP的比比昂日貨專區新增引進日本時尚服飾電商平台ZOZOTOWN的商品，提供消費者全中文介面與店舖取貨服務。",
+      "en": "FamilyMart's member APP Bibian Japan zone has introduced products from Japanese fashion e-commerce platform ZOZOTOWN, providing consumers with a Chinese interface and store pickup services."
+    },
+    "media": "聯合新聞網",
+    "url": "https://style.udn.com/style/story/11350/9932415?form=udn_ch2_common3_cate",
+    "url_resolved": true,
+    "citation": "聯合新聞網,2026-12-10,潮流零時差！「全家」APP比比昂專區引進日本服飾電商ZOZOTOWN商品",
+    "grade": "C",
+    "topic": "N4",
+    "related_topics": [
+      "N6"
+    ],
+    "topic_versions": {
+      "search_version": "1.0",
+      "source_grading_version": "1.0",
+      "media_whitelist_version": "1.0",
+      "cross_validation_version": "1.0",
+      "extraction_version": "1.0",
+      "topics_version": "2.0",
+      "event_merge_version": "1.0",
+      "source_verification_version": "1.0",
+      "fact_check_version": "1.0",
+      "exclusion_version": "1.0",
+      "model_config_version": "1.0",
+      "prompt_version": "1.0",
+      "framework_version": "1.0",
+      "trend_version": "1.0",
+      "schema_version": "1.0",
+      "pipeline_version": "1.0",
+      "palette_version": "1.1",
+      "competitor_schedule_version": "1.0",
+      "pending_version": "1.0",
+      "relevance_version": "1.0"
+    },
+    "report_count": 1,
+    "topic_method": "llm",
+    "topic_basis": "透過會員APP提供跨境電商購物與取貨服務",
+    "sentiment": "positive",
+    "bmc_element": "Customer Relationships",
+    "activity_period": {
+      "from": null,
+      "to": null
+    },
+    "sources": [
+      {
+        "source_id": "SRC_47250a0232107a37",
+        "media": "聯合新聞網",
+        "url": "https://style.udn.com/style/story/11350/9932415?form=udn_ch2_common3_cate",
+        "title": "潮流零時差！「全家」APP比比昂專區引進日本服飾電商ZOZOTOWN商品",
+        "date": "2026-12-10",
+        "grade": "C",
+        "verification": {
+          "status": "verified",
+          "access": "open",
+          "checks": {
+            "V1": "pass",
+            "V2": "pass",
+            "V3": "pass",
+            "V4": "pass",
+            "V5": "pass"
+          }
+        },
+        "processed_at": "2026-12-17T03:01:59+08:00",
+        "ai_model": "gemini-3.5-flash-lite",
+        "origin": "own_reporting",
+        "original_origin_id": "ORIGIN_SRC_47250a0232107a37",
+        "original_origin_note": "記者自行採訪",
+        "versions_ref": "NEWS_0013_REV1",
+        "collection": "backfill"
+      }
+    ],
+    "facts": [
+      {
+        "fact_id": "NEWS_0013_F01",
+        "content": {
+          "zh": "全家會員APP比比昂日貨專區上線至今已累積逾500萬人次購買。",
+          "en": "FamilyMart member APP Bibian Japan zone has accumulated over 5 million purchases since its launch."
+        },
+        "topic": "N4",
+        "source_ids": [
+          "SRC_47250a0232107a37"
+        ],
+        "independent_origin_ids": [
+          "ORIGIN_SRC_47250a0232107a37"
+        ],
+        "fact_status": "尚未獨立證實",
+        "value": 5000000,
+        "unit": "人次",
+        "period": null,
+        "scope": "全台",
+        "is_financial": false,
+        "checks": {
+          "V7": "pass",
+          "V8": "pass",
+          "V9": "pass",
+          "V10": null
+        },
+        "conflicting_claims": [],
+        "checked_at": "2026-12-17T03:01:59+08:00",
+        "versions_ref": "NEWS_0013_REV1",
+        "ai_model": "gemini-3.5-flash-lite"
+      },
+      {
+        "fact_id": "NEWS_0013_F02",
+        "content": {
+          "zh": "全家會員人數超過2,050萬名。",
+          "en": "FamilyMart has over 20.5 million members."
+        },
+        "topic": "N4",
+        "source_ids": [
+          "SRC_47250a0232107a37"
+        ],
+        "independent_origin_ids": [
+          "ORIGIN_SRC_47250a0232107a37"
+        ],
+        "fact_status": "尚未獨立證實",
+        "value": 20500000,
+        "unit": "名",
+        "period": null,
+        "scope": "全台",
+        "is_financial": false,
+        "checks": {
+          "V7": "pass",
+          "V8": "pass",
+          "V9": "pass",
+          "V10": null
+        },
+        "conflicting_claims": [],
+        "checked_at": "2026-12-17T03:01:59+08:00",
+        "versions_ref": "NEWS_0013_REV1",
+        "ai_model": "gemini-3.5-flash-lite"
+      },
+      {
+        "fact_id": "NEWS_0013_F03",
+        "content": {
+          "zh": "全家全台店舖超過4,500間。",
+          "en": "FamilyMart has over 4,500 stores across Taiwan."
+        },
+        "topic": "N4",
+        "source_ids": [
+          "SRC_47250a0232107a37"
+        ],
+        "independent_origin_ids": [
+          "ORIGIN_SRC_47250a0232107a37"
+        ],
+        "fact_status": "尚未獨立證實",
+        "value": 4500,
+        "unit": "間",
+        "period": null,
+        "scope": "全台",
+        "is_financial": false,
+        "checks": {
+          "V7": "pass",
+          "V8": "pass",
+          "V9": "pass",
+          "V10": null
+        },
+        "conflicting_claims": [],
+        "checked_at": "2026-12-17T03:01:59+08:00",
+        "versions_ref": "NEWS_0013_REV1",
+        "ai_model": "gemini-3.5-flash-lite"
+      }
+    ],
+    "verification": {
+      "status": "verified",
+      "checks": {
+        "V1": "pass",
+        "V2": "pass",
+        "V3": "pass",
+        "V4": "pass",
+        "V5": "pass"
+      },
+      "corroboration": 1,
+      "access": "open"
+    },
+    "fingerprint": "025dd28c1cbeb5aa",
+    "status": "tagged",
+    "type": "分析推論",
+    "added_run_id": "2026-12-17",
+    "fact_status": "尚未獨立證實",
+    "collection": "backfill"
   }
 ]

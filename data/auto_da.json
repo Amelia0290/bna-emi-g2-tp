@@ -2,7 +2,23 @@
   "as_of": "2026-12-17",
   "tag_counts": [
     {
+      "topic": "N1",
+      "count": 1
+    },
+    {
+      "topic": "N2",
+      "count": 1
+    },
+    {
       "topic": "N3",
+      "count": 8
+    },
+    {
+      "topic": "N4",
+      "count": 2
+    },
+    {
+      "topic": "N5",
       "count": 1
     }
   ],

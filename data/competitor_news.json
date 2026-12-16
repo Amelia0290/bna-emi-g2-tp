@@ -1,1 +1,2865 @@
-[]
+[
+  {
+    "id": "COMP_0001",
+    "revision_id": "COMP_0001_REV1",
+    "company": "統一超商",
+    "scope": "competitor",
+    "companies": [
+      "統一超商"
+    ],
+    "event_identity": {
+      "action": "開出",
+      "object": "高雄國際航站商場及高航門市",
+      "event_time": "2026-12-15",
+      "location": "高雄國際機場",
+      "merge_basis": "新事件"
+    },
+    "event_status": "reported",
+    "ai_model": "gemini-3.5-flash-lite",
+    "updated_at": "2026-12-17T03:01:59+08:00",
+    "revision_history": [],
+    "published_at": "2026-12-16T03:00:00+08:00",
+    "event_date": "2026-12-16",
+    "quarter": "2026Q4",
+    "title": "統一超商拓高雄航站搶旅運財- 日報",
+    "summary": {
+      "zh": "統一超商於高雄國際航站開出全新商場與高航門市，串聯入境與出境打造雙店布局，搶攻每年約700萬人次旅運商機。",
+      "en": "President Chain Store Corp opened a new shopping mall and the Gao-Hang store at Kaohsiung International Airport, connecting arrival and departure areas to capture travel business opportunities."
+    },
+    "media": "工商時報",
+    "url": "https://www.ctee.com.tw/news/20261216700199-439901",
+    "url_resolved": true,
+    "citation": "工商時報,2026-12-16,統一超商拓高雄航站搶旅運財- 日報",
+    "grade": "B",
+    "topic": "N2",
+    "related_topics": [
+      "N3"
+    ],
+    "topic_versions": {
+      "search_version": "1.0",
+      "source_grading_version": "1.0",
+      "media_whitelist_version": "1.0",
+      "cross_validation_version": "1.0",
+      "extraction_version": "1.0",
+      "topics_version": "2.0",
+      "event_merge_version": "1.0",
+      "source_verification_version": "1.0",
+      "fact_check_version": "1.0",
+      "exclusion_version": "1.0",
+      "model_config_version": "1.0",
+      "prompt_version": "1.0",
+      "framework_version": "1.0",
+      "trend_version": "1.0",
+      "schema_version": "1.0",
+      "pipeline_version": "1.0",
+      "palette_version": "1.1",
+      "competitor_schedule_version": "1.0",
+      "pending_version": "1.0",
+      "relevance_version": "1.0"
+    },
+    "report_count": 1,
+    "topic_method": "llm",
+    "topic_basis": "開設新門市與機場商場屬於店舖與店型擴展",
+    "sentiment": "positive",
+    "bmc_element": "Channels",
+    "activity_period": {
+      "from": null,
+      "to": null
+    },
+    "sources": [
+      {
+        "source_id": "SRC_4f2aeefac069f5ea",
+        "media": "工商時報",
+        "url": "https://www.ctee.com.tw/news/20261216700199-439901",
+        "title": "統一超商拓高雄航站搶旅運財- 日報",
+        "date": "2026-12-16",
+        "grade": "B",
+        "verification": {
+          "status": "verified",
+          "access": "open",
+          "checks": {
+            "V1": "pass",
+            "V2": "pass",
+            "V3": "pass",
+            "V4": "pass",
+            "V5": "pass"
+          }
+        },
+        "processed_at": "2026-12-17T03:01:59+08:00",
+        "ai_model": "gemini-3.5-flash-lite",
+        "origin": "own_reporting",
+        "original_origin_id": "ORIGIN_SRC_4f2aeefac069f5ea",
+        "original_origin_note": "記者自行採訪",
+        "versions_ref": "COMP_0001_REV1",
+        "collection": "backfill"
+      }
+    ],
+    "facts": [
+      {
+        "fact_id": "COMP_0001_F01",
+        "content": {
+          "zh": "統一超商全台機場店已達9家。",
+          "en": "President Chain Store Corp has reached 9 airport stores across Taiwan."
+        },
+        "topic": "N2",
+        "source_ids": [
+          "SRC_4f2aeefac069f5ea"
+        ],
+        "independent_origin_ids": [
+          "ORIGIN_SRC_4f2aeefac069f5ea"
+        ],
+        "fact_status": "尚未獨立證實",
+        "value": 9,
+        "unit": "家",
+        "period": null,
+        "scope": "全台",
+        "is_financial": false,
+        "checks": {
+          "V7": "pass",
+          "V8": "pass",
+          "V9": "pass",
+          "V10": null
+        },
+        "conflicting_claims": [],
+        "checked_at": "2026-12-17T03:01:59+08:00",
+        "versions_ref": "COMP_0001_REV1",
+        "ai_model": "gemini-3.5-flash-lite"
+      },
+      {
+        "fact_id": "COMP_0001_F02",
+        "content": {
+          "zh": "高雄國際機場每年約有700萬人次旅運商機。",
+          "en": "Kaohsiung International Airport has an annual travel business opportunity of about 7 million passenger trips."
+        },
+        "topic": "N2",
+        "source_ids": [
+          "SRC_4f2aeefac069f5ea"
+        ],
+        "independent_origin_ids": [
+          "ORIGIN_SRC_4f2aeefac069f5ea"
+        ],
+        "fact_status": "尚未獨立證實",
+        "value": 7000000,
+        "unit": "人次",
+        "period": "每年",
+        "scope": "高雄國際機場",
+        "is_financial": false,
+        "checks": {
+          "V7": "pass",
+          "V8": "pass",
+          "V9": "pass",
+          "V10": null
+        },
+        "conflicting_claims": [],
+        "checked_at": "2026-12-17T03:01:59+08:00",
+        "versions_ref": "COMP_0001_REV1",
+        "ai_model": "gemini-3.5-flash-lite"
+      }
+    ],
+    "verification": {
+      "status": "verified",
+      "checks": {
+        "V1": "pass",
+        "V2": "pass",
+        "V3": "pass",
+        "V4": "pass",
+        "V5": "pass"
+      },
+      "corroboration": 1,
+      "access": "open"
+    },
+    "fingerprint": "a513c87594428761",
+    "status": "tagged",
+    "type": "分析推論",
+    "added_run_id": "2026-12-17",
+    "fact_status": "尚未獨立證實",
+    "collection": "backfill"
+  },
+  {
+    "id": "COMP_0002",
+    "revision_id": "COMP_0002_REV1",
+    "company": "統一超商",
+    "scope": "competitor",
+    "companies": [
+      "統一超商"
+    ],
+    "event_identity": {
+      "action": "推出",
+      "object": "Simple Fit冷藏專區與蛋白餐點",
+      "event_time": "2026-12-16",
+      "location": "台灣",
+      "merge_basis": "新事件"
+    },
+    "event_status": "reported",
+    "ai_model": "gemini-3.5-flash-lite",
+    "updated_at": "2026-12-17T03:01:59+08:00",
+    "revision_history": [],
+    "published_at": "2026-12-16T17:34:28+08:00",
+    "event_date": "2026-12-16",
+    "quarter": "2026Q4",
+    "title": "2026超商美食年度盤點！7-ELEVEN揭曉7大爆紅食飲趨勢，免剝殼水煮蛋、搞怪布丁都上榜",
+    "summary": {
+      "zh": "統一超商拓展Simple Fit健康冷藏專區至2,000間門市，推出多款高蛋白餐點搶攻健身商機。",
+      "en": "President Chain Store expanded its Simple Fit chilled food zone to 2,000 stores and launched various high-protein meals."
+    },
+    "media": "聯合新聞網",
+    "url": "https://woman.udn.com/woman/amp/story/123162/9944163",
+    "url_resolved": true,
+    "citation": "聯合新聞網,2026-12-16,2026超商美食年度盤點！7-ELEVEN揭曉7大爆紅食飲趨勢，免剝殼水煮蛋、搞怪布丁都上榜",
+    "grade": "C",
+    "topic": "N3",
+    "related_topics": [
+      "N2"
+    ],
+    "topic_versions": {
+      "search_version": "1.0",
+      "source_grading_version": "1.0",
+      "media_whitelist_version": "1.0",
+      "cross_validation_version": "1.0",
+      "extraction_version": "1.0",
+      "topics_version": "2.0",
+      "event_merge_version": "1.0",
+      "source_verification_version": "1.0",
+      "fact_check_version": "1.0",
+      "exclusion_version": "1.0",
+      "model_config_version": "1.0",
+      "prompt_version": "1.0",
+      "framework_version": "1.0",
+      "trend_version": "1.0",
+      "schema_version": "1.0",
+      "pipeline_version": "1.0",
+      "palette_version": "1.1",
+      "competitor_schedule_version": "1.0",
+      "pending_version": "1.0",
+      "relevance_version": "1.0"
+    },
+    "report_count": 1,
+    "topic_method": "llm",
+    "topic_basis": "推出健康營養鮮食與冷藏專區",
+    "sentiment": "positive",
+    "bmc_element": "Value Propositions",
+    "activity_period": {
+      "from": null,
+      "to": null
+    },
+    "sources": [
+      {
+        "source_id": "SRC_40e82f9fdec57620",
+        "media": "聯合新聞網",
+        "url": "https://woman.udn.com/woman/amp/story/123162/9944163",
+        "title": "2026超商美食年度盤點！7-ELEVEN揭曉7大爆紅食飲趨勢，免剝殼水煮蛋、搞怪布丁都上榜",
+        "date": "2026-12-16",
+        "grade": "C",
+        "verification": {
+          "status": "verified",
+          "access": "open",
+          "checks": {
+            "V1": "pass",
+            "V2": "pass",
+            "V3": "pass",
+            "V4": "pass",
+            "V5": "pass"
+          }
+        },
+        "processed_at": "2026-12-17T03:01:59+08:00",
+        "ai_model": "gemini-3.5-flash-lite",
+        "origin": "own_reporting",
+        "original_origin_id": "ORIGIN_SRC_40e82f9fdec57620",
+        "original_origin_note": "記者自行採訪",
+        "versions_ref": "COMP_0002_REV1",
+        "collection": "backfill"
+      }
+    ],
+    "facts": [
+      {
+        "fact_id": "COMP_0002_F01",
+        "content": {
+          "zh": "Simple Fit冷藏專區已拓展至2,000間門市。",
+          "en": "The Simple Fit chilled zone has expanded to 2,000 stores."
+        },
+        "topic": "N3",
+        "source_ids": [
+          "SRC_40e82f9fdec57620"
+        ],
+        "independent_origin_ids": [
+          "ORIGIN_SRC_40e82f9fdec57620"
+        ],
+        "fact_status": "尚未獨立證實",
+        "value": 2000,
+        "unit": "間門市",
+        "period": null,
+        "scope": "全台",
+        "is_financial": false,
+        "checks": {
+          "V7": "pass",
+          "V8": "pass",
+          "V9": "pass",
+          "V10": null
+        },
+        "conflicting_claims": [],
+        "checked_at": "2026-12-17T03:01:59+08:00",
+        "versions_ref": "COMP_0002_REV1",
+        "ai_model": "gemini-3.5-flash-lite"
+      }
+    ],
+    "verification": {
+      "status": "verified",
+      "checks": {
+        "V1": "pass",
+        "V2": "pass",
+        "V3": "pass",
+        "V4": "pass",
+        "V5": "pass"
+      },
+      "corroboration": 1,
+      "access": "open"
+    },
+    "fingerprint": "43afcb58a43e57d1",
+    "status": "tagged",
+    "type": "分析推論",
+    "added_run_id": "2026-12-17",
+    "fact_status": "尚未獨立證實",
+    "collection": "backfill"
+  },
+  {
+    "id": "COMP_0003",
+    "revision_id": "COMP_0003_REV1",
+    "company": "統一超商",
+    "scope": "competitor",
+    "companies": [
+      "統一超商"
+    ],
+    "event_identity": {
+      "action": "跨界聯名與行銷",
+      "object": "星級饗宴與人氣IP聯名鮮食",
+      "event_time": "2026-12-16",
+      "location": "台灣",
+      "merge_basis": "新事件"
+    },
+    "event_status": "reported",
+    "ai_model": "gemini-3.5-flash-lite",
+    "updated_at": "2026-12-17T03:01:59+08:00",
+    "revision_history": [],
+    "published_at": "2026-12-16T17:34:28+08:00",
+    "event_date": "2026-12-16",
+    "quarter": "2026Q4",
+    "title": "2026超商美食年度盤點！7-ELEVEN揭曉7大爆紅食飲趨勢，免剝殼水煮蛋、搞怪布丁都上榜",
+    "summary": {
+      "zh": "統一超商邀請周子瑜擔任星級饗宴代言人，並與多款人氣IP及英國Whittard聯名推出限定餐飲。",
+      "en": "President Chain Store invited Chou Tzu-yu as a brand ambassador and launched co-branded foods and drinks with popular IPs."
+    },
+    "media": "聯合新聞網",
+    "url": "https://woman.udn.com/woman/amp/story/123162/9944163",
+    "url_resolved": true,
+    "citation": "聯合新聞網,2026-12-16,2026超商美食年度盤點！7-ELEVEN揭曉7大爆紅食飲趨勢，免剝殼水煮蛋、搞怪布丁都上榜",
+    "grade": "C",
+    "topic": "N3",
+    "related_topics": [
+      "N4"
+    ],
+    "topic_versions": {
+      "search_version": "1.0",
+      "source_grading_version": "1.0",
+      "media_whitelist_version": "1.0",
+      "cross_validation_version": "1.0",
+      "extraction_version": "1.0",
+      "topics_version": "2.0",
+      "event_merge_version": "1.0",
+      "source_verification_version": "1.0",
+      "fact_check_version": "1.0",
+      "exclusion_version": "1.0",
+      "model_config_version": "1.0",
+      "prompt_version": "1.0",
+      "framework_version": "1.0",
+      "trend_version": "1.0",
+      "schema_version": "1.0",
+      "pipeline_version": "1.0",
+      "palette_version": "1.1",
+      "competitor_schedule_version": "1.0",
+      "pending_version": "1.0",
+      "relevance_version": "1.0"
+    },
+    "report_count": 1,
+    "topic_method": "llm",
+    "topic_basis": "明星代言與IP聯名屬於產品行銷活動",
+    "sentiment": "positive",
+    "bmc_element": "Value Propositions",
+    "activity_period": {
+      "from": "2026-12-23",
+      "to": "2027-01-05"
+    },
+    "sources": [
+      {
+        "source_id": "SRC_40e82f9fdec57620",
+        "media": "聯合新聞網",
+        "url": "https://woman.udn.com/woman/amp/story/123162/9944163",
+        "title": "2026超商美食年度盤點！7-ELEVEN揭曉7大爆紅食飲趨勢，免剝殼水煮蛋、搞怪布丁都上榜",
+        "date": "2026-12-16",
+        "grade": "C",
+        "verification": {
+          "status": "verified",
+          "access": "open",
+          "checks": {
+            "V1": "pass",
+            "V2": "pass",
+            "V3": "pass",
+            "V4": "pass",
+            "V5": "pass"
+          }
+        },
+        "processed_at": "2026-12-17T03:01:59+08:00",
+        "ai_model": "gemini-3.5-flash-lite",
+        "origin": "own_reporting",
+        "original_origin_id": "ORIGIN_SRC_40e82f9fdec57620",
+        "original_origin_note": "記者自行採訪",
+        "versions_ref": "COMP_0003_REV1",
+        "collection": "backfill"
+      }
+    ],
+    "facts": [
+      {
+        "fact_id": "COMP_0003_F01",
+        "content": {
+          "zh": "台式雞排與鹽酥雞兩款商品年度合計熱銷超過200萬份。",
+          "en": "Taiwanese-style fried chicken steak and salted crispy chicken sold a combined total of over 2 million portions annually."
+        },
+        "topic": "N3",
+        "source_ids": [
+          "SRC_40e82f9fdec57620"
+        ],
+        "independent_origin_ids": [
+          "ORIGIN_SRC_40e82f9fdec57620"
+        ],
+        "fact_status": "尚未獨立證實",
+        "value": 2000000,
+        "unit": "份",
+        "period": "2026年度",
+        "scope": "全台",
+        "is_financial": false,
+        "checks": {
+          "V7": "pass",
+          "V8": "pass",
+          "V9": "pass",
+          "V10": null
+        },
+        "conflicting_claims": [],
+        "checked_at": "2026-12-17T03:01:59+08:00",
+        "versions_ref": "COMP_0003_REV1",
+        "ai_model": "gemini-3.5-flash-lite"
+      }
+    ],
+    "verification": {
+      "status": "verified",
+      "checks": {
+        "V1": "pass",
+        "V2": "pass",
+        "V3": "pass",
+        "V4": "pass",
+        "V5": "pass"
+      },
+      "corroboration": 1,
+      "access": "open"
+    },
+    "fingerprint": "43afcb58a43e57d1",
+    "status": "tagged",
+    "type": "分析推論",
+    "added_run_id": "2026-12-17",
+    "fact_status": "尚未獨立證實",
+    "collection": "backfill"
+  },
+  {
+    "id": "COMP_0004",
+    "revision_id": "COMP_0004_REV1",
+    "company": "統一超商",
+    "scope": "competitor",
+    "companies": [
+      "統一超商"
+    ],
+    "event_identity": {
+      "action": "擴展",
+      "object": "深夜手搖飲與茶飲市場",
+      "event_time": "2026-12-16",
+      "location": "台灣",
+      "merge_basis": "新事件"
+    },
+    "event_status": "reported",
+    "ai_model": "gemini-3.5-flash-lite",
+    "updated_at": "2026-12-17T03:01:59+08:00",
+    "revision_history": [],
+    "published_at": "2026-12-16T17:34:28+08:00",
+    "event_date": "2026-12-16",
+    "quarter": "2026Q4",
+    "title": "2026超商美食年度盤點！7-ELEVEN揭曉7大爆紅食飲趨勢，免剝殼水煮蛋、搞怪布丁都上榜",
+    "summary": {
+      "zh": "統一超商搶攻深夜手搖飲商機，帶動CITY TEA現萃茶及茶BAR整體業績成長1成。",
+      "en": "President Chain Store targeted the late-night bubble tea market, driving a 10 percent growth in overall sales for CITY TEA."
+    },
+    "media": "聯合新聞網",
+    "url": "https://woman.udn.com/woman/amp/story/123162/9944163",
+    "url_resolved": true,
+    "citation": "聯合新聞網,2026-12-16,2026超商美食年度盤點！7-ELEVEN揭曉7大爆紅食飲趨勢，免剝殼水煮蛋、搞怪布丁都上榜",
+    "grade": "C",
+    "topic": "N3",
+    "related_topics": [
+      "N1"
+    ],
+    "topic_versions": {
+      "search_version": "1.0",
+      "source_grading_version": "1.0",
+      "media_whitelist_version": "1.0",
+      "cross_validation_version": "1.0",
+      "extraction_version": "1.0",
+      "topics_version": "2.0",
+      "event_merge_version": "1.0",
+      "source_verification_version": "1.0",
+      "fact_check_version": "1.0",
+      "exclusion_version": "1.0",
+      "model_config_version": "1.0",
+      "prompt_version": "1.0",
+      "framework_version": "1.0",
+      "trend_version": "1.0",
+      "schema_version": "1.0",
+      "pipeline_version": "1.0",
+      "palette_version": "1.1",
+      "competitor_schedule_version": "1.0",
+      "pending_version": "1.0",
+      "relevance_version": "1.0"
+    },
+    "report_count": 1,
+    "topic_method": "llm",
+    "topic_basis": "推出茶飲新品與手搖飲行銷",
+    "sentiment": "positive",
+    "bmc_element": "Value Propositions",
+    "activity_period": {
+      "from": null,
+      "to": null
+    },
+    "sources": [
+      {
+        "source_id": "SRC_40e82f9fdec57620",
+        "media": "聯合新聞網",
+        "url": "https://woman.udn.com/woman/amp/story/123162/9944163",
+        "title": "2026超商美食年度盤點！7-ELEVEN揭曉7大爆紅食飲趨勢，免剝殼水煮蛋、搞怪布丁都上榜",
+        "date": "2026-12-16",
+        "grade": "C",
+        "verification": {
+          "status": "verified",
+          "access": "open",
+          "checks": {
+            "V1": "pass",
+            "V2": "pass",
+            "V3": "pass",
+            "V4": "pass",
+            "V5": "pass"
+          }
+        },
+        "processed_at": "2026-12-17T03:01:59+08:00",
+        "ai_model": "gemini-3.5-flash-lite",
+        "origin": "own_reporting",
+        "original_origin_id": "ORIGIN_SRC_40e82f9fdec57620",
+        "original_origin_note": "記者自行採訪",
+        "versions_ref": "COMP_0004_REV1",
+        "collection": "backfill"
+      }
+    ],
+    "facts": [
+      {
+        "fact_id": "COMP_0004_F01",
+        "content": {
+          "zh": "CITY TEA現萃茶及不可思議茶BAR整體業績成長1成。",
+          "en": "Overall sales of CITY TEA and Incredible Tea BAR grew by 10 percent."
+        },
+        "topic": "N3",
+        "source_ids": [
+          "SRC_40e82f9fdec57620"
+        ],
+        "independent_origin_ids": [
+          "ORIGIN_SRC_40e82f9fdec57620"
+        ],
+        "fact_status": "尚未獨立證實",
+        "value": 10,
+        "unit": "%",
+        "period": "2026年度",
+        "scope": "全台",
+        "is_financial": true,
+        "checks": {
+          "V7": "pass",
+          "V8": "pass",
+          "V9": "pass",
+          "V10": null
+        },
+        "conflicting_claims": [],
+        "checked_at": "2026-12-17T03:01:59+08:00",
+        "versions_ref": "COMP_0004_REV1",
+        "ai_model": "gemini-3.5-flash-lite"
+      }
+    ],
+    "verification": {
+      "status": "verified",
+      "checks": {
+        "V1": "pass",
+        "V2": "pass",
+        "V3": "pass",
+        "V4": "pass",
+        "V5": "pass"
+      },
+      "corroboration": 1,
+      "access": "open"
+    },
+    "fingerprint": "43afcb58a43e57d1",
+    "status": "tagged",
+    "type": "分析推論",
+    "added_run_id": "2026-12-17",
+    "fact_status": "尚未獨立證實",
+    "collection": "backfill"
+  },
+  {
+    "id": "COMP_0005",
+    "revision_id": "COMP_0005_REV1",
+    "company": "萊爾富",
+    "scope": "competitor",
+    "companies": [
+      "萊爾富"
+    ],
+    "event_identity": {
+      "action": "提供",
+      "object": "緊急用醫療包",
+      "event_time": "2026-12-13",
+      "location": "台灣全台門市",
+      "merge_basis": "新事件"
+    },
+    "event_status": "reported",
+    "ai_model": "gemini-3.5-flash-lite",
+    "updated_at": "2026-12-17T03:01:59+08:00",
+    "revision_history": [],
+    "published_at": "2026-12-16T19:33:16+08:00",
+    "event_date": "2026-12-16",
+    "quarter": "2026Q4",
+    "title": "揪甘心！騎士摔車衝超商買藥 意外解鎖萊爾富「全台隱藏服務」",
+    "summary": {
+      "zh": "萊爾富全台門市提供緊急醫療包服務，因店員主動協助受傷騎士包紮而曝光，展現企業關懷。",
+      "en": "Hi-Life provides emergency medical kits across all stores in Taiwan, which was revealed after a clerk assisted an injured rider."
+    },
+    "media": "自由時報",
+    "url": "https://news.ltn.com.tw/news/life/breakingnews/5674616",
+    "url_resolved": true,
+    "citation": "自由時報,2026-12-16,揪甘心！騎士摔車衝超商買藥 意外解鎖萊爾富「全台隱藏服務」",
+    "grade": "C",
+    "topic": "N4",
+    "related_topics": [
+      "N7"
+    ],
+    "topic_versions": {
+      "search_version": "1.0",
+      "source_grading_version": "1.0",
+      "media_whitelist_version": "1.0",
+      "cross_validation_version": "1.0",
+      "extraction_version": "1.0",
+      "topics_version": "2.0",
+      "event_merge_version": "1.0",
+      "source_verification_version": "1.0",
+      "fact_check_version": "1.0",
+      "exclusion_version": "1.0",
+      "model_config_version": "1.0",
+      "prompt_version": "1.0",
+      "framework_version": "1.0",
+      "trend_version": "1.0",
+      "schema_version": "1.0",
+      "pipeline_version": "1.0",
+      "palette_version": "1.1",
+      "competitor_schedule_version": "1.0",
+      "pending_version": "1.0",
+      "relevance_version": "1.0"
+    },
+    "report_count": 1,
+    "topic_method": "llm",
+    "topic_basis": "屬於顧客服務與客戶關係的延伸體驗",
+    "sentiment": "positive",
+    "bmc_element": "Customer Relationships",
+    "activity_period": {
+      "from": null,
+      "to": null
+    },
+    "sources": [
+      {
+        "source_id": "SRC_8e577cdd0dd51600",
+        "media": "自由時報",
+        "url": "https://news.ltn.com.tw/news/life/breakingnews/5674616",
+        "title": "揪甘心！騎士摔車衝超商買藥 意外解鎖萊爾富「全台隱藏服務」",
+        "date": "2026-12-16",
+        "grade": "C",
+        "verification": {
+          "status": "verified",
+          "access": "open",
+          "checks": {
+            "V1": "pass",
+            "V2": "pass",
+            "V3": "pass",
+            "V4": "pass",
+            "V5": "pass"
+          }
+        },
+        "processed_at": "2026-12-17T03:01:59+08:00",
+        "ai_model": "gemini-3.5-flash-lite",
+        "origin": "own_reporting",
+        "original_origin_id": "ORIGIN_SRC_8e577cdd0dd51600",
+        "original_origin_note": "記者自行採訪",
+        "versions_ref": "COMP_0005_REV1",
+        "collection": "backfill"
+      }
+    ],
+    "facts": [],
+    "verification": {
+      "status": "verified",
+      "checks": {
+        "V1": "pass",
+        "V2": "pass",
+        "V3": "pass",
+        "V4": "pass",
+        "V5": "pass"
+      },
+      "corroboration": 1,
+      "access": "open"
+    },
+    "fingerprint": "5371ca9c93af2bc8",
+    "status": "tagged",
+    "type": "分析推論",
+    "added_run_id": "2026-12-17",
+    "fact_status": "尚未獨立證實",
+    "collection": "backfill"
+  },
+  {
+    "id": "COMP_0006",
+    "revision_id": "COMP_0006_REV1",
+    "company": "統一超商",
+    "scope": "competitor",
+    "companies": [
+      "統一超商"
+    ],
+    "event_identity": {
+      "action": "開設",
+      "object": "高雄國際航站商場及高航門市、飛航門市",
+      "event_time": "2026-12-15",
+      "location": "高雄國際機場",
+      "merge_basis": "新事件"
+    },
+    "event_status": "reported",
+    "ai_model": "gemini-3.5-flash-lite",
+    "updated_at": "2026-12-17T03:01:59+08:00",
+    "revision_history": [],
+    "published_at": "2026-12-15T14:46:00+08:00",
+    "event_date": "2026-12-15",
+    "quarter": "2026Q4",
+    "title": "統一超商擴大機場版圖！高雄國際航站出入境雙店布局搶攻700萬人旅運商機- 產業",
+    "summary": {
+      "zh": "統一超商於高雄國際航站開設商場，並設置出入境雙店布局，搶攻旅運商機。",
+      "en": "Uni-President Enterprises Corp. opened a shopping mall and dual stores at Kaohsiung International Airport to capture travel business opportunities."
+    },
+    "media": "工商時報",
+    "url": "https://www.ctee.com.tw/news/20261215701406-430503",
+    "url_resolved": true,
+    "citation": "工商時報,2026-12-15,統一超商擴大機場版圖！高雄國際航站出入境雙店布局搶攻700萬人旅運商機- 產業",
+    "grade": "B",
+    "topic": "N2",
+    "related_topics": [
+      "N3"
+    ],
+    "topic_versions": {
+      "search_version": "1.0",
+      "source_grading_version": "1.0",
+      "media_whitelist_version": "1.0",
+      "cross_validation_version": "1.0",
+      "extraction_version": "1.0",
+      "topics_version": "2.0",
+      "event_merge_version": "1.0",
+      "source_verification_version": "1.0",
+      "fact_check_version": "1.0",
+      "exclusion_version": "1.0",
+      "model_config_version": "1.0",
+      "prompt_version": "1.0",
+      "framework_version": "1.0",
+      "trend_version": "1.0",
+      "schema_version": "1.0",
+      "pipeline_version": "1.0",
+      "palette_version": "1.1",
+      "competitor_schedule_version": "1.0",
+      "pending_version": "1.0",
+      "relevance_version": "1.0"
+    },
+    "report_count": 1,
+    "topic_method": "llm",
+    "topic_basis": "擴大交通樞紐通路布局與開設機場門市屬於店舖與店型範疇",
+    "sentiment": "positive",
+    "bmc_element": "Channels",
+    "activity_period": {
+      "from": null,
+      "to": null
+    },
+    "sources": [
+      {
+        "source_id": "SRC_cd8434dd9b1e998d",
+        "media": "工商時報",
+        "url": "https://www.ctee.com.tw/news/20261215701406-430503",
+        "title": "統一超商擴大機場版圖！高雄國際航站出入境雙店布局搶攻700萬人旅運商機- 產業",
+        "date": "2026-12-15",
+        "grade": "B",
+        "verification": {
+          "status": "verified",
+          "access": "open",
+          "checks": {
+            "V1": "pass",
+            "V2": "pass",
+            "V3": "pass",
+            "V4": "pass",
+            "V5": "pass"
+          }
+        },
+        "processed_at": "2026-12-17T03:01:59+08:00",
+        "ai_model": "gemini-3.5-flash-lite",
+        "origin": "own_reporting",
+        "original_origin_id": "ORIGIN_SRC_cd8434dd9b1e998d",
+        "original_origin_note": "記者自行採訪",
+        "versions_ref": "COMP_0006_REV1",
+        "collection": "backfill"
+      }
+    ],
+    "facts": [
+      {
+        "fact_id": "COMP_0006_F01",
+        "content": {
+          "zh": "高雄國際機場每年約有700萬人次旅運商機。",
+          "en": "Kaohsiung International Airport has an annual travel business opportunity of about 7 million passenger trips."
+        },
+        "topic": "N2",
+        "source_ids": [
+          "SRC_cd8434dd9b1e998d"
+        ],
+        "independent_origin_ids": [
+          "ORIGIN_SRC_cd8434dd9b1e998d"
+        ],
+        "fact_status": "尚未獨立證實",
+        "value": 7000000,
+        "unit": "人次",
+        "period": "每年",
+        "scope": "高雄國際機場",
+        "is_financial": false,
+        "checks": {
+          "V7": "pass",
+          "V8": "pass",
+          "V9": "pass",
+          "V10": null
+        },
+        "conflicting_claims": [],
+        "checked_at": "2026-12-17T03:01:59+08:00",
+        "versions_ref": "COMP_0006_REV1",
+        "ai_model": "gemini-3.5-flash-lite"
+      },
+      {
+        "fact_id": "COMP_0006_F02",
+        "content": {
+          "zh": "統一超商全台經營超過70座商場。",
+          "en": "Uni-President operates more than 70 shopping malls across Taiwan."
+        },
+        "topic": "N2",
+        "source_ids": [
+          "SRC_cd8434dd9b1e998d"
+        ],
+        "independent_origin_ids": [
+          "ORIGIN_SRC_cd8434dd9b1e998d"
+        ],
+        "fact_status": "尚未獨立證實",
+        "value": 70,
+        "unit": "座",
+        "period": null,
+        "scope": "全台",
+        "is_financial": false,
+        "checks": {
+          "V7": "pass",
+          "V8": "pass",
+          "V9": "pass",
+          "V10": null
+        },
+        "conflicting_claims": [],
+        "checked_at": "2026-12-17T03:01:59+08:00",
+        "versions_ref": "COMP_0006_REV1",
+        "ai_model": "gemini-3.5-flash-lite"
+      },
+      {
+        "fact_id": "COMP_0006_F03",
+        "content": {
+          "zh": "機場型商場布局9家7-ELEVEN門市。",
+          "en": "The airport-type malls feature 9 7-ELEVEN stores."
+        },
+        "topic": "N2",
+        "source_ids": [
+          "SRC_cd8434dd9b1e998d"
+        ],
+        "independent_origin_ids": [
+          "ORIGIN_SRC_cd8434dd9b1e998d"
+        ],
+        "fact_status": "尚未獨立證實",
+        "value": 9,
+        "unit": "家",
+        "period": null,
+        "scope": "機場型商場",
+        "is_financial": false,
+        "checks": {
+          "V7": "pass",
+          "V8": "pass",
+          "V9": "pass",
+          "V10": null
+        },
+        "conflicting_claims": [],
+        "checked_at": "2026-12-17T03:01:59+08:00",
+        "versions_ref": "COMP_0006_REV1",
+        "ai_model": "gemini-3.5-flash-lite"
+      }
+    ],
+    "verification": {
+      "status": "verified",
+      "checks": {
+        "V1": "pass",
+        "V2": "pass",
+        "V3": "pass",
+        "V4": "pass",
+        "V5": "pass"
+      },
+      "corroboration": 1,
+      "access": "open"
+    },
+    "fingerprint": "5b2185241aef2755",
+    "status": "tagged",
+    "type": "分析推論",
+    "added_run_id": "2026-12-17",
+    "fact_status": "尚未獨立證實",
+    "collection": "backfill"
+  },
+  {
+    "id": "COMP_0007",
+    "revision_id": "COMP_0007_REV1",
+    "company": "統一超商",
+    "scope": "competitor",
+    "companies": [
+      "統一超商"
+    ],
+    "event_identity": {
+      "action": "發布財報與舉行法說會",
+      "object": "前三季合併營收與EPS",
+      "event_time": "2026-12-15",
+      "location": "台灣",
+      "merge_basis": "新事件"
+    },
+    "event_status": "reported",
+    "ai_model": "gemini-3.5-flash-lite",
+    "updated_at": "2026-12-17T03:01:59+08:00",
+    "revision_history": [],
+    "published_at": "2026-12-15T21:12:00+08:00",
+    "event_date": "2026-12-15",
+    "quarter": "2026Q4",
+    "title": "台灣7-ELEVEN單店每日銷售穩健成長 帶動前三季營收年增3.9％",
+    "summary": {
+      "zh": "統一超商舉辦法說會公布前三季財報，受惠於商品結構優化與規模經濟，營收與每股盈餘創下歷史同期新高。",
+      "en": "Uni-President announced its financial results for the first three quarters at an investor conference, reporting record-high revenue and earnings per share driven by optimized product structures and economies of scale."
+    },
+    "media": "工商時報",
+    "url": "https://www.ctee.com.tw/news/20261215702103-430503",
+    "url_resolved": true,
+    "citation": "工商時報,2026-12-15,台灣7-ELEVEN單店每日銷售穩健成長 帶動前三季營收年增3.9％",
+    "grade": "B",
+    "topic": "N1",
+    "related_topics": [
+      "N2"
+    ],
+    "topic_versions": {
+      "search_version": "1.0",
+      "source_grading_version": "1.0",
+      "media_whitelist_version": "1.0",
+      "cross_validation_version": "1.0",
+      "extraction_version": "1.0",
+      "topics_version": "2.0",
+      "event_merge_version": "1.0",
+      "source_verification_version": "1.0",
+      "fact_check_version": "1.0",
+      "exclusion_version": "1.0",
+      "model_config_version": "1.0",
+      "prompt_version": "1.0",
+      "framework_version": "1.0",
+      "trend_version": "1.0",
+      "schema_version": "1.0",
+      "pipeline_version": "1.0",
+      "palette_version": "1.1",
+      "competitor_schedule_version": "1.0",
+      "pending_version": "1.0",
+      "relevance_version": "1.0"
+    },
+    "report_count": 1,
+    "topic_method": "llm",
+    "topic_basis": "內文報導前三季營收、EPS與毛利成長",
+    "sentiment": "positive",
+    "bmc_element": "Revenue Streams",
+    "activity_period": {
+      "from": null,
+      "to": null
+    },
+    "sources": [
+      {
+        "source_id": "SRC_4a7e30dfb0dc339b",
+        "media": "工商時報",
+        "url": "https://www.ctee.com.tw/news/20261215702103-430503",
+        "title": "台灣7-ELEVEN單店每日銷售穩健成長 帶動前三季營收年增3.9％",
+        "date": "2026-12-15",
+        "grade": "B",
+        "verification": {
+          "status": "verified",
+          "access": "open",
+          "checks": {
+            "V1": "pass",
+            "V2": "pass",
+            "V3": "pass",
+            "V4": "pass",
+            "V5": "pass"
+          }
+        },
+        "processed_at": "2026-12-17T03:01:59+08:00",
+        "ai_model": "gemini-3.5-flash-lite",
+        "origin": "own_reporting",
+        "original_origin_id": "ORIGIN_SRC_4a7e30dfb0dc339b",
+        "original_origin_note": "記者自行採訪",
+        "versions_ref": "COMP_0007_REV1",
+        "collection": "backfill"
+      }
+    ],
+    "facts": [
+      {
+        "fact_id": "COMP_0007_F01",
+        "content": {
+          "zh": "統一超前三季EPS達8.94元，創歷史同期新高。",
+          "en": "Uni-President's EPS for the first three quarters reached NT$8.94, hitting a historical high for the same period."
+        },
+        "topic": "N1",
+        "source_ids": [
+          "SRC_4a7e30dfb0dc339b"
+        ],
+        "independent_origin_ids": [
+          "ORIGIN_SRC_4a7e30dfb0dc339b"
+        ],
+        "fact_status": "尚未獨立證實",
+        "value": 8.94,
+        "unit": "元",
+        "period": "前三季",
+        "scope": "合併",
+        "is_financial": true,
+        "checks": {
+          "V7": "pass",
+          "V8": "pass",
+          "V9": "pass",
+          "V10": null
+        },
+        "conflicting_claims": [],
+        "checked_at": "2026-12-17T03:01:59+08:00",
+        "versions_ref": "COMP_0007_REV1",
+        "ai_model": "gemini-3.5-flash-lite"
+      },
+      {
+        "fact_id": "COMP_0007_F02",
+        "content": {
+          "zh": "毛利額較去年同期成長5.8%。",
+          "en": "Gross profit increased by 5.8% compared to the same period last year."
+        },
+        "topic": "N1",
+        "source_ids": [
+          "SRC_4a7e30dfb0dc339b"
+        ],
+        "independent_origin_ids": [
+          "ORIGIN_SRC_4a7e30dfb0dc339b"
+        ],
+        "fact_status": "尚未獨立證實",
+        "value": 5.8,
+        "unit": "%",
+        "period": "前三季",
+        "scope": "合併",
+        "is_financial": true,
+        "checks": {
+          "V7": "pass",
+          "V8": "pass",
+          "V9": "pass",
+          "V10": null
+        },
+        "conflicting_claims": [],
+        "checked_at": "2026-12-17T03:01:59+08:00",
+        "versions_ref": "COMP_0007_REV1",
+        "ai_model": "gemini-3.5-flash-lite"
+      },
+      {
+        "fact_id": "COMP_0007_F03",
+        "content": {
+          "zh": "台灣7-ELEVEN前三季營收年增3.9%。",
+          "en": "Taiwan 7-ELEVEN's revenue for the first three quarters increased by 3.9% year-on-year."
+        },
+        "topic": "N1",
+        "source_ids": [
+          "SRC_4a7e30dfb0dc339b"
+        ],
+        "independent_origin_ids": [
+          "ORIGIN_SRC_4a7e30dfb0dc339b"
+        ],
+        "fact_status": "尚未獨立證實",
+        "value": 3.9,
+        "unit": "%",
+        "period": "前三季",
+        "scope": "台灣7-ELEVEN",
+        "is_financial": true,
+        "checks": {
+          "V7": "pass",
+          "V8": "pass",
+          "V9": "pass",
+          "V10": null
+        },
+        "conflicting_claims": [],
+        "checked_at": "2026-12-17T03:01:59+08:00",
+        "versions_ref": "COMP_0007_REV1",
+        "ai_model": "gemini-3.5-flash-lite"
+      }
+    ],
+    "verification": {
+      "status": "verified",
+      "checks": {
+        "V1": "pass",
+        "V2": "pass",
+        "V3": "pass",
+        "V4": "pass",
+        "V5": "pass"
+      },
+      "corroboration": 1,
+      "access": "open"
+    },
+    "fingerprint": "98f34f268e3fc5be",
+    "status": "tagged",
+    "type": "分析推論",
+    "added_run_id": "2026-12-17",
+    "fact_status": "尚未獨立證實",
+    "collection": "backfill"
+  },
+  {
+    "id": "COMP_0008",
+    "revision_id": "COMP_0008_REV1",
+    "company": "統一超商",
+    "scope": "competitor",
+    "companies": [
+      "統一超商"
+    ],
+    "event_identity": {
+      "action": "拓展門市與展店",
+      "object": "台灣7-ELEVEN門市",
+      "event_time": "2026-12-15",
+      "location": "台灣",
+      "merge_basis": "新事件"
+    },
+    "event_status": "reported",
+    "ai_model": "gemini-3.5-flash-lite",
+    "updated_at": "2026-12-17T03:01:59+08:00",
+    "revision_history": [],
+    "published_at": "2026-12-15T21:12:00+08:00",
+    "event_date": "2026-12-15",
+    "quarter": "2026Q4",
+    "title": "台灣7-ELEVEN單店每日銷售穩健成長 帶動前三季營收年增3.9％",
+    "summary": {
+      "zh": "台灣7-ELEVEN持續拓展實體門市，截至九月底全台店數達7,359店，並預計未來每年維持穩定淨增店數目標。",
+      "en": "Taiwan 7-ELEVEN continued to expand its physical stores, reaching 7,359 locations nationwide by the end of September."
+    },
+    "media": "工商時報",
+    "url": "https://www.ctee.com.tw/news/20261215702103-430503",
+    "url_resolved": true,
+    "citation": "工商時報,2026-12-15,台灣7-ELEVEN單店每日銷售穩健成長 帶動前三季營收年增3.9％",
+    "grade": "B",
+    "topic": "N2",
+    "related_topics": [
+      "N1"
+    ],
+    "topic_versions": {
+      "search_version": "1.0",
+      "source_grading_version": "1.0",
+      "media_whitelist_version": "1.0",
+      "cross_validation_version": "1.0",
+      "extraction_version": "1.0",
+      "topics_version": "2.0",
+      "event_merge_version": "1.0",
+      "source_verification_version": "1.0",
+      "fact_check_version": "1.0",
+      "exclusion_version": "1.0",
+      "model_config_version": "1.0",
+      "prompt_version": "1.0",
+      "framework_version": "1.0",
+      "trend_version": "1.0",
+      "schema_version": "1.0",
+      "pipeline_version": "1.0",
+      "palette_version": "1.1",
+      "competitor_schedule_version": "1.0",
+      "pending_version": "1.0",
+      "relevance_version": "1.0"
+    },
+    "report_count": 1,
+    "topic_method": "llm",
+    "topic_basis": "內文報導門市展店數量與店數規模",
+    "sentiment": "positive",
+    "bmc_element": "Channels",
+    "activity_period": {
+      "from": null,
+      "to": null
+    },
+    "sources": [
+      {
+        "source_id": "SRC_4a7e30dfb0dc339b",
+        "media": "工商時報",
+        "url": "https://www.ctee.com.tw/news/20261215702103-430503",
+        "title": "台灣7-ELEVEN單店每日銷售穩健成長 帶動前三季營收年增3.9％",
+        "date": "2026-12-15",
+        "grade": "B",
+        "verification": {
+          "status": "verified",
+          "access": "open",
+          "checks": {
+            "V1": "pass",
+            "V2": "pass",
+            "V3": "pass",
+            "V4": "pass",
+            "V5": "pass"
+          }
+        },
+        "processed_at": "2026-12-17T03:01:59+08:00",
+        "ai_model": "gemini-3.5-flash-lite",
+        "origin": "own_reporting",
+        "original_origin_id": "ORIGIN_SRC_4a7e30dfb0dc339b",
+        "original_origin_note": "記者自行採訪",
+        "versions_ref": "COMP_0008_REV1",
+        "collection": "backfill"
+      }
+    ],
+    "facts": [
+      {
+        "fact_id": "COMP_0008_F01",
+        "content": {
+          "zh": "截至前三季台灣7-ELEVEN全台店數達7,359店，淨增111家。",
+          "en": "As of the first three quarters, Taiwan 7-ELEVEN reached 7,359 stores nationwide with a net increase of 111 outlets."
+        },
+        "topic": "N2",
+        "source_ids": [
+          "SRC_4a7e30dfb0dc339b"
+        ],
+        "independent_origin_ids": [
+          "ORIGIN_SRC_4a7e30dfb0dc339b"
+        ],
+        "fact_status": "尚未獨立證實",
+        "value": 7359,
+        "unit": "店",
+        "period": "截至前三季",
+        "scope": "台灣7-ELEVEN",
+        "is_financial": false,
+        "checks": {
+          "V7": "pass",
+          "V8": "pass",
+          "V9": "pass",
+          "V10": null
+        },
+        "conflicting_claims": [],
+        "checked_at": "2026-12-17T03:01:59+08:00",
+        "versions_ref": "COMP_0008_REV1",
+        "ai_model": "gemini-3.5-flash-lite"
+      },
+      {
+        "fact_id": "COMP_0008_F02",
+        "content": {
+          "zh": "截至11月，7-ELEVEN店數達7,396家。",
+          "en": "As of November, the number of 7-ELEVEN stores reached 7,396."
+        },
+        "topic": "N2",
+        "source_ids": [
+          "SRC_4a7e30dfb0dc339b"
+        ],
+        "independent_origin_ids": [
+          "ORIGIN_SRC_4a7e30dfb0dc339b"
+        ],
+        "fact_status": "尚未獨立證實",
+        "value": 7396,
+        "unit": "店",
+        "period": "截至11月",
+        "scope": "台灣7-ELEVEN",
+        "is_financial": false,
+        "checks": {
+          "V7": "pass",
+          "V8": "pass",
+          "V9": "pass",
+          "V10": null
+        },
+        "conflicting_claims": [],
+        "checked_at": "2026-12-17T03:01:59+08:00",
+        "versions_ref": "COMP_0008_REV1",
+        "ai_model": "gemini-3.5-flash-lite"
+      }
+    ],
+    "verification": {
+      "status": "verified",
+      "checks": {
+        "V1": "pass",
+        "V2": "pass",
+        "V3": "pass",
+        "V4": "pass",
+        "V5": "pass"
+      },
+      "corroboration": 1,
+      "access": "open"
+    },
+    "fingerprint": "98f34f268e3fc5be",
+    "status": "tagged",
+    "type": "分析推論",
+    "added_run_id": "2026-12-17",
+    "fact_status": "尚未獨立證實",
+    "collection": "backfill"
+  },
+  {
+    "id": "COMP_0009",
+    "revision_id": "COMP_0009_REV1",
+    "company": "統一超商",
+    "scope": "competitor",
+    "companies": [
+      "統一超商"
+    ],
+    "event_identity": {
+      "action": "推出咖啡優惠",
+      "object": "CITY CAFE特大濃萃拿鐵等品項買12送6",
+      "event_time": "2026-12-15",
+      "location": "台灣",
+      "merge_basis": "新事件"
+    },
+    "event_status": "reported",
+    "ai_model": "gemini-3.5-flash-lite",
+    "updated_at": "2026-12-17T03:01:59+08:00",
+    "revision_history": [],
+    "published_at": "2026-12-15T10:58:00+08:00",
+    "event_date": "2026-12-15",
+    "quarter": "2026Q4",
+    "title": "超商咖啡優惠！7-11買1送1、寄杯12送6 萊爾富第2杯5元",
+    "summary": {
+      "zh": "統一超商推出OPENPOINT行動隨時取愛分享日活動，多款特大杯濃萃及厚乳拿鐵享有買12送6優惠。",
+      "en": "President Chain Store Corporation launched coffee promotions through OPENPOINT, offering buy-12-get-6-free deals on selected large lattes and americanos."
+    },
+    "media": "TVBS",
+    "url": "https://news.tvbs.com.tw/life/4065418",
+    "url_resolved": true,
+    "citation": "TVBS,2026-12-15,超商咖啡優惠！7-11買1送1、寄杯12送6 萊爾富第2杯5元",
+    "grade": "C",
+    "topic": "N3",
+    "related_topics": [
+      "N4"
+    ],
+    "topic_versions": {
+      "search_version": "1.0",
+      "source_grading_version": "1.0",
+      "media_whitelist_version": "1.0",
+      "cross_validation_version": "1.0",
+      "extraction_version": "1.0",
+      "topics_version": "2.0",
+      "event_merge_version": "1.0",
+      "source_verification_version": "1.0",
+      "fact_check_version": "1.0",
+      "exclusion_version": "1.0",
+      "model_config_version": "1.0",
+      "prompt_version": "1.0",
+      "framework_version": "1.0",
+      "trend_version": "1.0",
+      "schema_version": "1.0",
+      "pipeline_version": "1.0",
+      "palette_version": "1.1",
+      "competitor_schedule_version": "1.0",
+      "pending_version": "1.0",
+      "relevance_version": "1.0"
+    },
+    "report_count": 1,
+    "topic_method": "llm",
+    "topic_basis": "針對咖啡產品推出促銷與行銷活動",
+    "sentiment": "positive",
+    "bmc_element": "Value Propositions",
+    "activity_period": {
+      "from": null,
+      "to": "2026-12-20"
+    },
+    "sources": [
+      {
+        "source_id": "SRC_99dc15979394a36f",
+        "media": "TVBS",
+        "url": "https://news.tvbs.com.tw/life/4065418",
+        "title": "超商咖啡優惠！7-11買1送1、寄杯12送6 萊爾富第2杯5元",
+        "date": "2026-12-15",
+        "grade": "C",
+        "verification": {
+          "status": "verified",
+          "access": "open",
+          "checks": {
+            "V1": "pass",
+            "V2": "pass",
+            "V3": "pass",
+            "V4": "pass",
+            "V5": "pass"
+          }
+        },
+        "processed_at": "2026-12-17T03:01:59+08:00",
+        "ai_model": "gemini-3.5-flash-lite",
+        "origin": "own_reporting",
+        "original_origin_id": "ORIGIN_SRC_99dc15979394a36f",
+        "original_origin_note": "記者自行採訪",
+        "versions_ref": "COMP_0009_REV1",
+        "collection": "backfill"
+      }
+    ],
+    "facts": [
+      {
+        "fact_id": "COMP_0009_F01",
+        "content": {
+          "zh": "7-ELEVEN推出特大濃萃拿鐵、特大濃萃美式及特大杯厚乳拿鐵買12送6。",
+          "en": "7-ELEVEN offered buy 12 get 6 free for extra-large concentrated latte, concentrated americano, and thick milk latte."
+        },
+        "topic": "N3",
+        "source_ids": [
+          "SRC_99dc15979394a36f"
+        ],
+        "independent_origin_ids": [
+          "ORIGIN_SRC_99dc15979394a36f"
+        ],
+        "fact_status": "尚未獨立證實",
+        "value": null,
+        "unit": null,
+        "period": null,
+        "scope": "全台",
+        "is_financial": false,
+        "checks": {
+          "V7": "pass",
+          "V8": null,
+          "V9": "pass",
+          "V10": null
+        },
+        "conflicting_claims": [],
+        "checked_at": "2026-12-17T03:01:59+08:00",
+        "versions_ref": "COMP_0009_REV1",
+        "ai_model": "gemini-3.5-flash-lite"
+      }
+    ],
+    "verification": {
+      "status": "verified",
+      "checks": {
+        "V1": "pass",
+        "V2": "pass",
+        "V3": "pass",
+        "V4": "pass",
+        "V5": "pass"
+      },
+      "corroboration": 1,
+      "access": "open"
+    },
+    "fingerprint": "41d843b058af3d4e",
+    "status": "tagged",
+    "type": "分析推論",
+    "added_run_id": "2026-12-17",
+    "fact_status": "尚未獨立證實",
+    "collection": "backfill"
+  },
+  {
+    "id": "COMP_0010",
+    "revision_id": "COMP_0010_REV1",
+    "company": "萊爾富",
+    "scope": "competitor",
+    "companies": [
+      "萊爾富"
+    ],
+    "event_identity": {
+      "action": "推出咖啡與寄杯優惠",
+      "object": "Hi café大杯特濃美式、特濃拿鐵第2杯5元與寄杯優惠",
+      "event_time": "2026-12-15",
+      "location": "台灣",
+      "merge_basis": "新事件"
+    },
+    "event_status": "reported",
+    "ai_model": "gemini-3.5-flash-lite",
+    "updated_at": "2026-12-17T03:01:59+08:00",
+    "revision_history": [],
+    "published_at": "2026-12-15T10:58:00+08:00",
+    "event_date": "2026-12-15",
+    "quarter": "2026Q4",
+    "title": "超商咖啡優惠！7-11買1送1、寄杯12送6 萊爾富第2杯5元",
+    "summary": {
+      "zh": "萊爾富推出Hi café指定大杯特濃咖啡同品項第2杯5元，並同步於APP推出大杯美式與拿鐵寄杯優惠。",
+      "en": "Hi-Life launched Hi café promotions offering the second cup of designated extra-large concentrated Americano or latte for 5 NTD, alongside bottle-kegging deals on the app."
+    },
+    "media": "TVBS",
+    "url": "https://news.tvbs.com.tw/life/4065418",
+    "url_resolved": true,
+    "citation": "TVBS,2026-12-15,超商咖啡優惠！7-11買1送1、寄杯12送6 萊爾富第2杯5元",
+    "grade": "C",
+    "topic": "N3",
+    "related_topics": [
+      "N4"
+    ],
+    "topic_versions": {
+      "search_version": "1.0",
+      "source_grading_version": "1.0",
+      "media_whitelist_version": "1.0",
+      "cross_validation_version": "1.0",
+      "extraction_version": "1.0",
+      "topics_version": "2.0",
+      "event_merge_version": "1.0",
+      "source_verification_version": "1.0",
+      "fact_check_version": "1.0",
+      "exclusion_version": "1.0",
+      "model_config_version": "1.0",
+      "prompt_version": "1.0",
+      "framework_version": "1.0",
+      "trend_version": "1.0",
+      "schema_version": "1.0",
+      "pipeline_version": "1.0",
+      "palette_version": "1.1",
+      "competitor_schedule_version": "1.0",
+      "pending_version": "1.0",
+      "relevance_version": "1.0"
+    },
+    "report_count": 1,
+    "topic_method": "llm",
+    "topic_basis": "針對飲品推出限時優惠促銷活動",
+    "sentiment": "positive",
+    "bmc_element": "Value Propositions",
+    "activity_period": {
+      "from": "2026-12-15",
+      "to": "2027-01-05"
+    },
+    "sources": [
+      {
+        "source_id": "SRC_99dc15979394a36f",
+        "media": "TVBS",
+        "url": "https://news.tvbs.com.tw/life/4065418",
+        "title": "超商咖啡優惠！7-11買1送1、寄杯12送6 萊爾富第2杯5元",
+        "date": "2026-12-15",
+        "grade": "C",
+        "verification": {
+          "status": "verified",
+          "access": "open",
+          "checks": {
+            "V1": "pass",
+            "V2": "pass",
+            "V3": "pass",
+            "V4": "pass",
+            "V5": "pass"
+          }
+        },
+        "processed_at": "2026-12-17T03:01:59+08:00",
+        "ai_model": "gemini-3.5-flash-lite",
+        "origin": "own_reporting",
+        "original_origin_id": "ORIGIN_SRC_99dc15979394a36f",
+        "original_origin_note": "記者自行採訪",
+        "versions_ref": "COMP_0010_REV1",
+        "collection": "backfill"
+      }
+    ],
+    "facts": [
+      {
+        "fact_id": "COMP_0010_F01",
+        "content": {
+          "zh": "萊爾富推出大杯特濃美式或大杯特濃拿鐵同品項第2杯5元。",
+          "en": "Hi-Life offered the second cup for 5 NTD for the same item of large extra-large concentrated Americano or latte."
+        },
+        "topic": "N3",
+        "source_ids": [
+          "SRC_99dc15979394a36f"
+        ],
+        "independent_origin_ids": [
+          "ORIGIN_SRC_99dc15979394a36f"
+        ],
+        "fact_status": "尚未獨立證實",
+        "value": 5,
+        "unit": "元",
+        "period": null,
+        "scope": "全台",
+        "is_financial": false,
+        "checks": {
+          "V7": "pass",
+          "V8": "pass",
+          "V9": "pass",
+          "V10": null
+        },
+        "conflicting_claims": [],
+        "checked_at": "2026-12-17T03:01:59+08:00",
+        "versions_ref": "COMP_0010_REV1",
+        "ai_model": "gemini-3.5-flash-lite"
+      }
+    ],
+    "verification": {
+      "status": "verified",
+      "checks": {
+        "V1": "pass",
+        "V2": "pass",
+        "V3": "pass",
+        "V4": "pass",
+        "V5": "pass"
+      },
+      "corroboration": 1,
+      "access": "open"
+    },
+    "fingerprint": "41d843b058af3d4e",
+    "status": "tagged",
+    "type": "分析推論",
+    "added_run_id": "2026-12-17",
+    "fact_status": "尚未獨立證實",
+    "collection": "backfill"
+  },
+  {
+    "id": "COMP_0011",
+    "revision_id": "COMP_0011_REV1",
+    "company": "萊爾富",
+    "scope": "competitor",
+    "companies": [
+      "萊爾富"
+    ],
+    "event_identity": {
+      "action": "提供緊急醫療包服務",
+      "object": "緊急醫療箱",
+      "event_time": "2026-12-15",
+      "location": "台灣全台門市",
+      "merge_basis": "新事件"
+    },
+    "event_status": "reported",
+    "ai_model": "gemini-3.5-flash-lite",
+    "updated_at": "2026-12-17T03:01:59+08:00",
+    "revision_history": [],
+    "published_at": "2026-12-15T15:02:18+08:00",
+    "event_date": "2026-12-15",
+    "quarter": "2026Q4",
+    "title": "他摔車意外揭萊爾富「隱藏服務」 小編揭老闆暖心一句話狂吸12萬讚",
+    "summary": {
+      "zh": "萊爾富全台門市提供緊急醫療箱與包紮服務，展現貼心企業理念。",
+      "en": "Hilife provides emergency medical kits and bandaging services across all its stores in Taiwan, demonstrating a caring corporate philosophy."
+    },
+    "media": "聯合新聞網",
+    "url": "https://travel.udn.com/travel/story/7160/9941322?from=udn-catehotnews_ch2",
+    "url_resolved": true,
+    "citation": "聯合新聞網,2026-12-15,他摔車意外揭萊爾富「隱藏服務」 小編揭老闆暖心一句話狂吸12萬讚",
+    "grade": "C",
+    "topic": "N4",
+    "related_topics": [
+      "N7"
+    ],
+    "topic_versions": {
+      "search_version": "1.0",
+      "source_grading_version": "1.0",
+      "media_whitelist_version": "1.0",
+      "cross_validation_version": "1.0",
+      "extraction_version": "1.0",
+      "topics_version": "2.0",
+      "event_merge_version": "1.0",
+      "source_verification_version": "1.0",
+      "fact_check_version": "1.0",
+      "exclusion_version": "1.0",
+      "model_config_version": "1.0",
+      "prompt_version": "1.0",
+      "framework_version": "1.0",
+      "trend_version": "1.0",
+      "schema_version": "1.0",
+      "pipeline_version": "1.0",
+      "palette_version": "1.1",
+      "competitor_schedule_version": "1.0",
+      "pending_version": "1.0",
+      "relevance_version": "1.0"
+    },
+    "report_count": 1,
+    "topic_method": "llm",
+    "topic_basis": "門市提供醫療箱與急救服務屬於貼心顧客服務與互動範疇。",
+    "sentiment": "positive",
+    "bmc_element": "Customer Relationships",
+    "activity_period": {
+      "from": null,
+      "to": null
+    },
+    "sources": [
+      {
+        "source_id": "SRC_8546ae9e50633bb9",
+        "media": "聯合新聞網",
+        "url": "https://travel.udn.com/travel/story/7160/9941322?from=udn-catehotnews_ch2",
+        "title": "他摔車意外揭萊爾富「隱藏服務」 小編揭老闆暖心一句話狂吸12萬讚",
+        "date": "2026-12-15",
+        "grade": "C",
+        "verification": {
+          "status": "verified",
+          "access": "open",
+          "checks": {
+            "V1": "pass",
+            "V2": "pass",
+            "V3": "pass",
+            "V4": "pass",
+            "V5": "pass"
+          }
+        },
+        "processed_at": "2026-12-17T03:01:59+08:00",
+        "ai_model": "gemini-3.5-flash-lite",
+        "origin": "own_reporting",
+        "original_origin_id": "ORIGIN_SRC_8546ae9e50633bb9",
+        "original_origin_note": "記者自行採訪",
+        "versions_ref": "COMP_0011_REV1",
+        "collection": "backfill"
+      }
+    ],
+    "facts": [
+      {
+        "fact_id": "COMP_0011_F01",
+        "content": {
+          "zh": "全台萊爾富門市皆配置緊急醫療箱供民眾急需時使用。",
+          "en": "All Hilife stores across Taiwan are equipped with emergency medical kits for public use in times of urgent need."
+        },
+        "topic": "N4",
+        "source_ids": [
+          "SRC_8546ae9e50633bb9"
+        ],
+        "independent_origin_ids": [
+          "ORIGIN_SRC_8546ae9e50633bb9"
+        ],
+        "fact_status": "尚未獨立證實",
+        "value": null,
+        "unit": null,
+        "period": null,
+        "scope": "全台",
+        "is_financial": false,
+        "checks": {
+          "V7": "pass",
+          "V8": null,
+          "V9": "pass",
+          "V10": null
+        },
+        "conflicting_claims": [],
+        "checked_at": "2026-12-17T03:01:59+08:00",
+        "versions_ref": "COMP_0011_REV1",
+        "ai_model": "gemini-3.5-flash-lite"
+      }
+    ],
+    "verification": {
+      "status": "verified",
+      "checks": {
+        "V1": "pass",
+        "V2": "pass",
+        "V3": "pass",
+        "V4": "pass",
+        "V5": "pass"
+      },
+      "corroboration": 1,
+      "access": "open"
+    },
+    "fingerprint": "5033fae37dbbfaeb",
+    "status": "tagged",
+    "type": "分析推論",
+    "added_run_id": "2026-12-17",
+    "fact_status": "尚未獨立證實",
+    "collection": "backfill"
+  },
+  {
+    "id": "COMP_0012",
+    "revision_id": "COMP_0012_REV1",
+    "company": "統一超商",
+    "scope": "competitor",
+    "companies": [
+      "統一超商"
+    ],
+    "event_identity": {
+      "action": "開幕",
+      "object": "高雄國際航站商場",
+      "event_time": "2026-12-15",
+      "location": "高雄國際機場",
+      "merge_basis": "新事件"
+    },
+    "event_status": "reported",
+    "ai_model": "gemini-3.5-flash-lite",
+    "updated_at": "2026-12-17T03:01:59+08:00",
+    "revision_history": [],
+    "published_at": "2026-12-15T15:37:38+08:00",
+    "event_date": "2026-12-15",
+    "quarter": "2026Q4",
+    "title": "統一超商擴大機場版圖！高雄國際航站商場開幕 集結在地美食、伴手禮",
+    "summary": {
+      "zh": "統一超商全新經營的高雄國際航站商場於12月15日正式開幕，集結多元品牌打造一站式旅運消費體驗。",
+      "en": "Uni-President Enterprise's newly operated Kaohsiung International Airport Terminal Mall officially opened on December 15, integrating diverse brands to create a one-stop travel consumption experience."
+    },
+    "media": "聯合新聞網",
+    "url": "https://udn.com/news/story/7270/9941538",
+    "url_resolved": true,
+    "citation": "聯合新聞網,2026-12-15,統一超商擴大機場版圖！高雄國際航站商場開幕 集結在地美食、伴手禮",
+    "grade": "C",
+    "topic": "N2",
+    "related_topics": [
+      "N6"
+    ],
+    "topic_versions": {
+      "search_version": "1.0",
+      "source_grading_version": "1.0",
+      "media_whitelist_version": "1.0",
+      "cross_validation_version": "1.0",
+      "extraction_version": "1.0",
+      "topics_version": "2.0",
+      "event_merge_version": "1.0",
+      "source_verification_version": "1.0",
+      "fact_check_version": "1.0",
+      "exclusion_version": "1.0",
+      "model_config_version": "1.0",
+      "prompt_version": "1.0",
+      "framework_version": "1.0",
+      "trend_version": "1.0",
+      "schema_version": "1.0",
+      "pipeline_version": "1.0",
+      "palette_version": "1.1",
+      "competitor_schedule_version": "1.0",
+      "pending_version": "1.0",
+      "relevance_version": "1.0"
+    },
+    "report_count": 1,
+    "topic_method": "llm",
+    "topic_basis": "擴大交通樞紐通路布局與商場經營，屬於店舖與店型擴展。",
+    "sentiment": "positive",
+    "bmc_element": "Channels",
+    "activity_period": {
+      "from": null,
+      "to": null
+    },
+    "sources": [
+      {
+        "source_id": "SRC_764720beb28687cc",
+        "media": "聯合新聞網",
+        "url": "https://udn.com/news/story/7270/9941538",
+        "title": "統一超商擴大機場版圖！高雄國際航站商場開幕 集結在地美食、伴手禮",
+        "date": "2026-12-15",
+        "grade": "C",
+        "verification": {
+          "status": "verified",
+          "access": "open",
+          "checks": {
+            "V1": "pass",
+            "V2": "pass",
+            "V3": "pass",
+            "V4": "pass",
+            "V5": "pass"
+          }
+        },
+        "processed_at": "2026-12-17T03:01:59+08:00",
+        "ai_model": "gemini-3.5-flash-lite",
+        "origin": "own_reporting",
+        "original_origin_id": "ORIGIN_SRC_764720beb28687cc",
+        "original_origin_note": "記者自行採訪",
+        "versions_ref": "COMP_0012_REV1",
+        "collection": "backfill"
+      }
+    ],
+    "facts": [
+      {
+        "fact_id": "COMP_0012_F01",
+        "content": {
+          "zh": "統一超商全台經營超過70座商場。",
+          "en": "Uni-President Enterprise operates over 70 shopping malls across Taiwan."
+        },
+        "topic": "N2",
+        "source_ids": [
+          "SRC_764720beb28687cc"
+        ],
+        "independent_origin_ids": [
+          "ORIGIN_SRC_764720beb28687cc"
+        ],
+        "fact_status": "尚未獨立證實",
+        "value": 70,
+        "unit": "座",
+        "period": null,
+        "scope": "全台",
+        "is_financial": false,
+        "checks": {
+          "V7": "pass",
+          "V8": "pass",
+          "V9": "pass",
+          "V10": null
+        },
+        "conflicting_claims": [],
+        "checked_at": "2026-12-17T03:01:59+08:00",
+        "versions_ref": "COMP_0012_REV1",
+        "ai_model": "gemini-3.5-flash-lite"
+      },
+      {
+        "fact_id": "COMP_0012_F02",
+        "content": {
+          "zh": "高雄國際機場每年約有700萬人次旅運商機。",
+          "en": "Kaohsiung International Airport has an annual passenger traffic business opportunity of about 7 million people."
+        },
+        "topic": "N2",
+        "source_ids": [
+          "SRC_764720beb28687cc"
+        ],
+        "independent_origin_ids": [
+          "ORIGIN_SRC_764720beb28687cc"
+        ],
+        "fact_status": "尚未獨立證實",
+        "value": 7000000,
+        "unit": "人次",
+        "period": "每年",
+        "scope": "高雄國際機場",
+        "is_financial": false,
+        "checks": {
+          "V7": "pass",
+          "V8": "pass",
+          "V9": "pass",
+          "V10": null
+        },
+        "conflicting_claims": [],
+        "checked_at": "2026-12-17T03:01:59+08:00",
+        "versions_ref": "COMP_0012_REV1",
+        "ai_model": "gemini-3.5-flash-lite"
+      }
+    ],
+    "verification": {
+      "status": "verified",
+      "checks": {
+        "V1": "pass",
+        "V2": "pass",
+        "V3": "pass",
+        "V4": "pass",
+        "V5": "pass"
+      },
+      "corroboration": 1,
+      "access": "open"
+    },
+    "fingerprint": "a867ced3804e8ce4",
+    "status": "tagged",
+    "type": "分析推論",
+    "added_run_id": "2026-12-17",
+    "fact_status": "尚未獨立證實",
+    "collection": "backfill"
+  },
+  {
+    "id": "COMP_0013",
+    "revision_id": "COMP_0013_REV1",
+    "company": "萊爾富",
+    "scope": "competitor",
+    "companies": [
+      "萊爾富"
+    ],
+    "event_identity": {
+      "action": "提供醫療箱服務",
+      "object": "全台門市醫療箱",
+      "event_time": "2026-12-14T16:52:00+08:00",
+      "location": "全台門市",
+      "merge_basis": "新事件"
+    },
+    "event_status": "reported",
+    "ai_model": "gemini-3.5-flash-lite",
+    "updated_at": "2026-12-17T03:01:59+08:00",
+    "revision_history": [],
+    "published_at": "2026-12-14T16:52:00+08:00",
+    "event_date": "2026-12-14",
+    "quarter": "2026Q4",
+    "title": "萊爾富「1隱藏服務」能救命！全台門市都有 12萬人讚爆：良心企業",
+    "summary": {
+      "zh": "萊爾富全台門市皆配備醫療箱，提供民眾緊急包紮的服務，受到民眾讚賞並引發網路熱議。",
+      "en": "Hi-Life stores nationwide are equipped with medical kits to provide emergency bandage services for customers, receiving high praise and sparking online discussions."
+    },
+    "media": "TVBS",
+    "url": "https://news.tvbs.com.tw/life/4065141",
+    "url_resolved": true,
+    "citation": "TVBS,2026-12-14,萊爾富「1隱藏服務」能救命！全台門市都有 12萬人讚爆：良心企業",
+    "grade": "C",
+    "topic": "N3",
+    "related_topics": [
+      "N7"
+    ],
+    "topic_versions": {
+      "search_version": "1.0",
+      "source_grading_version": "1.0",
+      "media_whitelist_version": "1.0",
+      "cross_validation_version": "1.0",
+      "extraction_version": "1.0",
+      "topics_version": "2.0",
+      "event_merge_version": "1.0",
+      "source_verification_version": "1.0",
+      "fact_check_version": "1.0",
+      "exclusion_version": "1.0",
+      "model_config_version": "1.0",
+      "prompt_version": "1.0",
+      "framework_version": "1.0",
+      "trend_version": "1.0",
+      "schema_version": "1.0",
+      "pipeline_version": "1.0",
+      "palette_version": "1.1",
+      "competitor_schedule_version": "1.0",
+      "pending_version": "1.0",
+      "relevance_version": "1.0"
+    },
+    "report_count": 1,
+    "topic_method": "llm",
+    "topic_basis": "醫療箱屬於提升顧客體驗的店內附加服務",
+    "sentiment": "positive",
+    "bmc_element": "Value Propositions",
+    "activity_period": {
+      "from": null,
+      "to": null
+    },
+    "sources": [
+      {
+        "source_id": "SRC_0513583263a16438",
+        "media": "TVBS",
+        "url": "https://news.tvbs.com.tw/life/4065141",
+        "title": "萊爾富「1隱藏服務」能救命！全台門市都有 12萬人讚爆：良心企業",
+        "date": "2026-12-14",
+        "grade": "C",
+        "verification": {
+          "status": "verified",
+          "access": "open",
+          "checks": {
+            "V1": "pass",
+            "V2": "pass",
+            "V3": "pass",
+            "V4": "pass",
+            "V5": "pass"
+          }
+        },
+        "processed_at": "2026-12-17T03:01:59+08:00",
+        "ai_model": "gemini-3.5-flash-lite",
+        "origin": "own_reporting",
+        "original_origin_id": "ORIGIN_SRC_0513583263a16438",
+        "original_origin_note": "記者自行採訪",
+        "versions_ref": "COMP_0013_REV1",
+        "collection": "backfill"
+      }
+    ],
+    "facts": [],
+    "verification": {
+      "status": "verified",
+      "checks": {
+        "V1": "pass",
+        "V2": "pass",
+        "V3": "pass",
+        "V4": "pass",
+        "V5": "pass"
+      },
+      "corroboration": 1,
+      "access": "open"
+    },
+    "fingerprint": "c8d62a7e8c76bcb3",
+    "status": "tagged",
+    "type": "分析推論",
+    "added_run_id": "2026-12-17",
+    "fact_status": "尚未獨立證實",
+    "collection": "backfill"
+  },
+  {
+    "id": "COMP_0014",
+    "revision_id": "COMP_0014_REV1",
+    "company": "統一超商",
+    "scope": "competitor",
+    "companies": [
+      "統一超商"
+    ],
+    "event_identity": {
+      "action": "曝光",
+      "object": "X-STORE 10",
+      "event_time": "2026-12-14",
+      "location": "國立雲林科技大學",
+      "merge_basis": "新事件"
+    },
+    "event_status": "reported",
+    "ai_model": "gemini-3.5-flash-lite",
+    "updated_at": "2026-12-17T03:01:59+08:00",
+    "revision_history": [],
+    "published_at": "2026-12-14T17:12:01+08:00",
+    "event_date": "2026-12-14",
+    "quarter": "2026Q4",
+    "title": "統一超商X-STORE 10 首度曝光！引進AI視覺辨識機械手臂",
+    "summary": {
+      "zh": "統一超商曝光第10家X-STORE，首度引進AI視覺辨識與機械手臂整合技術，預計2027年第一季正式開幕。",
+      "en": "Uni-President announced the 10th X-STORE, introducing AI visual recognition and robotic arm integration technology for the first time, scheduled to officially open in the first quarter of 2027."
+    },
+    "media": "自由時報",
+    "url": "https://ec.ltn.com.tw/article/breakingnews/5672522",
+    "url_resolved": true,
+    "citation": "自由時報,2026-12-14,統一超商X-STORE 10 首度曝光！引進AI視覺辨識機械手臂",
+    "grade": "C",
+    "topic": "N2",
+    "related_topics": [
+      "N3",
+      "N6"
+    ],
+    "topic_versions": {
+      "search_version": "1.0",
+      "source_grading_version": "1.0",
+      "media_whitelist_version": "1.0",
+      "cross_validation_version": "1.0",
+      "extraction_version": "1.0",
+      "topics_version": "2.0",
+      "event_merge_version": "1.0",
+      "source_verification_version": "1.0",
+      "fact_check_version": "1.0",
+      "exclusion_version": "1.0",
+      "model_config_version": "1.0",
+      "prompt_version": "1.0",
+      "framework_version": "1.0",
+      "trend_version": "1.0",
+      "schema_version": "1.0",
+      "pipeline_version": "1.0",
+      "palette_version": "1.1",
+      "competitor_schedule_version": "1.0",
+      "pending_version": "1.0",
+      "relevance_version": "1.0"
+    },
+    "report_count": 1,
+    "topic_method": "llm",
+    "topic_basis": "報導介紹新型態智慧門市X-STORE 10的展店與店型升級",
+    "sentiment": "positive",
+    "bmc_element": "Channels",
+    "activity_period": {
+      "from": null,
+      "to": null
+    },
+    "sources": [
+      {
+        "source_id": "SRC_174b3361168be997",
+        "media": "自由時報",
+        "url": "https://ec.ltn.com.tw/article/breakingnews/5672522",
+        "title": "統一超商X-STORE 10 首度曝光！引進AI視覺辨識機械手臂",
+        "date": "2026-12-14",
+        "grade": "C",
+        "verification": {
+          "status": "verified",
+          "access": "open",
+          "checks": {
+            "V1": "pass",
+            "V2": "pass",
+            "V3": "pass",
+            "V4": "pass",
+            "V5": "pass"
+          }
+        },
+        "processed_at": "2026-12-17T03:01:59+08:00",
+        "ai_model": "gemini-3.5-flash-lite",
+        "origin": "own_reporting",
+        "original_origin_id": "ORIGIN_SRC_174b3361168be997",
+        "original_origin_note": "記者自行採訪",
+        "versions_ref": "COMP_0014_REV1",
+        "collection": "backfill"
+      }
+    ],
+    "facts": [
+      {
+        "fact_id": "COMP_0014_F01",
+        "content": {
+          "zh": "X-STORE 10預計於2027年第一季在國立雲林科技大學正式開幕。",
+          "en": "X-STORE 10 is scheduled to officially open at National Yunlin University of Science and Technology in the first quarter of 2027."
+        },
+        "topic": "N2",
+        "source_ids": [
+          "SRC_174b3361168be997"
+        ],
+        "independent_origin_ids": [
+          "ORIGIN_SRC_174b3361168be997"
+        ],
+        "fact_status": "尚未獨立證實",
+        "value": null,
+        "unit": null,
+        "period": "2027 Q1",
+        "scope": "單店",
+        "is_financial": false,
+        "checks": {
+          "V7": "pass",
+          "V8": null,
+          "V9": "pass",
+          "V10": null
+        },
+        "conflicting_claims": [],
+        "checked_at": "2026-12-17T03:01:59+08:00",
+        "versions_ref": "COMP_0014_REV1",
+        "ai_model": "gemini-3.5-flash-lite"
+      },
+      {
+        "fact_id": "COMP_0014_F02",
+        "content": {
+          "zh": "科技服務已落地至近7400家門市。",
+          "en": "Technology services have been implemented in nearly 7,400 stores."
+        },
+        "topic": "N2",
+        "source_ids": [
+          "SRC_174b3361168be997"
+        ],
+        "independent_origin_ids": [
+          "ORIGIN_SRC_174b3361168be997"
+        ],
+        "fact_status": "尚未獨立證實",
+        "value": 7400,
+        "unit": "家門市",
+        "period": null,
+        "scope": "全台門市",
+        "is_financial": false,
+        "checks": {
+          "V7": "pass",
+          "V8": "pass",
+          "V9": "pass",
+          "V10": null
+        },
+        "conflicting_claims": [],
+        "checked_at": "2026-12-17T03:01:59+08:00",
+        "versions_ref": "COMP_0014_REV1",
+        "ai_model": "gemini-3.5-flash-lite"
+      },
+      {
+        "fact_id": "COMP_0014_F03",
+        "content": {
+          "zh": "一年可減少門市夥伴工時近880萬小時。",
+          "en": "It can reduce store partner working hours by nearly 8.8 million hours per year."
+        },
+        "topic": "N2",
+        "source_ids": [
+          "SRC_174b3361168be997"
+        ],
+        "independent_origin_ids": [
+          "ORIGIN_SRC_174b3361168be997"
+        ],
+        "fact_status": "尚未獨立證實",
+        "value": 8800000,
+        "unit": "小時",
+        "period": "一年",
+        "scope": "全台門市",
+        "is_financial": false,
+        "checks": {
+          "V7": "pass",
+          "V8": "pass",
+          "V9": "pass",
+          "V10": null
+        },
+        "conflicting_claims": [],
+        "checked_at": "2026-12-17T03:01:59+08:00",
+        "versions_ref": "COMP_0014_REV1",
+        "ai_model": "gemini-3.5-flash-lite"
+      },
+      {
+        "fact_id": "COMP_0014_F04",
+        "content": {
+          "zh": "今年預計將可創造近2000萬人次體驗。",
+          "en": "It is expected to create nearly 20 million user experiences this year."
+        },
+        "topic": "N2",
+        "source_ids": [
+          "SRC_174b3361168be997"
+        ],
+        "independent_origin_ids": [
+          "ORIGIN_SRC_174b3361168be997"
+        ],
+        "fact_status": "尚未獨立證實",
+        "value": 20000000,
+        "unit": "人次",
+        "period": "今年",
+        "scope": "全台門市",
+        "is_financial": false,
+        "checks": {
+          "V7": "pass",
+          "V8": "pass",
+          "V9": "pass",
+          "V10": null
+        },
+        "conflicting_claims": [],
+        "checked_at": "2026-12-17T03:01:59+08:00",
+        "versions_ref": "COMP_0014_REV1",
+        "ai_model": "gemini-3.5-flash-lite"
+      }
+    ],
+    "verification": {
+      "status": "verified",
+      "checks": {
+        "V1": "pass",
+        "V2": "pass",
+        "V3": "pass",
+        "V4": "pass",
+        "V5": "pass"
+      },
+      "corroboration": 1,
+      "access": "open"
+    },
+    "fingerprint": "1e201c60f818ad91",
+    "status": "tagged",
+    "type": "分析推論",
+    "added_run_id": "2026-12-17",
+    "fact_status": "尚未獨立證實",
+    "collection": "backfill"
+  },
+  {
+    "id": "COMP_0015",
+    "revision_id": "COMP_0015_REV1",
+    "company": "統一超商",
+    "scope": "competitor",
+    "companies": [
+      "統一超商"
+    ],
+    "event_identity": {
+      "action": "公布合併營收",
+      "object": "11月合併營收",
+      "event_time": "2026-11",
+      "location": "台灣",
+      "merge_basis": "新事件"
+    },
+    "event_status": "reported",
+    "ai_model": "gemini-3.5-flash-lite",
+    "updated_at": "2026-12-17T03:01:59+08:00",
+    "revision_history": [],
+    "published_at": "2026-12-10T17:18:00+08:00",
+    "event_date": "2026-12-10",
+    "quarter": "2026Q4",
+    "title": "統一超商11月合併營收年增5.92％ 單月、前11月均創同期新高- 證券",
+    "summary": {
+      "zh": "統一超商公布11月合併營收達311.01億元，年增5.92％，創下單月及前11月累計同期歷史新高。",
+      "en": "President Chain Store Corporation announced its consolidated revenue for November reached NT$31.101 billion, a year-on-year increase of 5.92%, setting a historical high for the same period."
+    },
+    "media": "工商時報",
+    "url": "https://www.ctee.com.tw/news/20261210701877-430201",
+    "url_resolved": true,
+    "citation": "工商時報,2026-12-10,統一超商11月合併營收年增5.92％ 單月、前11月均創同期新高- 證券",
+    "grade": "B",
+    "topic": "N1",
+    "related_topics": [
+      "N2",
+      "N3",
+      "N6"
+    ],
+    "topic_versions": {
+      "search_version": "1.0",
+      "source_grading_version": "1.0",
+      "media_whitelist_version": "1.0",
+      "cross_validation_version": "1.0",
+      "extraction_version": "1.0",
+      "topics_version": "2.0",
+      "event_merge_version": "1.0",
+      "source_verification_version": "1.0",
+      "fact_check_version": "1.0",
+      "exclusion_version": "1.0",
+      "model_config_version": "1.0",
+      "prompt_version": "1.0",
+      "framework_version": "1.0",
+      "trend_version": "1.0",
+      "schema_version": "1.0",
+      "pipeline_version": "1.0",
+      "palette_version": "1.1",
+      "competitor_schedule_version": "1.0",
+      "pending_version": "1.0",
+      "relevance_version": "1.0"
+    },
+    "report_count": 1,
+    "topic_method": "llm",
+    "topic_basis": "報導提及11月合併營收與營運表現，符合財務表現主題。",
+    "sentiment": "positive",
+    "bmc_element": "Revenue Streams",
+    "activity_period": {
+      "from": null,
+      "to": null
+    },
+    "sources": [
+      {
+        "source_id": "SRC_460f9dfeff7604f3",
+        "media": "工商時報",
+        "url": "https://www.ctee.com.tw/news/20261210701877-430201",
+        "title": "統一超商11月合併營收年增5.92％ 單月、前11月均創同期新高- 證券",
+        "date": "2026-12-10",
+        "grade": "B",
+        "verification": {
+          "status": "verified",
+          "access": "open",
+          "checks": {
+            "V1": "pass",
+            "V2": "pass",
+            "V3": "pass",
+            "V4": "pass",
+            "V5": "pass"
+          }
+        },
+        "processed_at": "2026-12-17T03:01:59+08:00",
+        "ai_model": "gemini-3.5-flash-lite",
+        "origin": "own_reporting",
+        "original_origin_id": "ORIGIN_SRC_460f9dfeff7604f3",
+        "original_origin_note": "記者自行採訪",
+        "versions_ref": "COMP_0015_REV1",
+        "collection": "backfill"
+      }
+    ],
+    "facts": [
+      {
+        "fact_id": "COMP_0015_F01",
+        "content": {
+          "zh": "11月合併營收為311.01億元",
+          "en": "Consolidated revenue for November was NT$31.101 billion"
+        },
+        "topic": "N1",
+        "source_ids": [
+          "SRC_460f9dfeff7604f3"
+        ],
+        "independent_origin_ids": [
+          "ORIGIN_SRC_460f9dfeff7604f3"
+        ],
+        "fact_status": "尚未獨立證實",
+        "value": 311.01,
+        "unit": "億元",
+        "period": "2026-11",
+        "scope": "合併",
+        "is_financial": true,
+        "checks": {
+          "V7": "pass",
+          "V8": "pass",
+          "V9": "pass",
+          "V10": null
+        },
+        "conflicting_claims": [],
+        "checked_at": "2026-12-17T03:01:59+08:00",
+        "versions_ref": "COMP_0015_REV1",
+        "ai_model": "gemini-3.5-flash-lite"
+      },
+      {
+        "fact_id": "COMP_0015_F02",
+        "content": {
+          "zh": "11月合併營收年增5.92％",
+          "en": "Consolidated revenue for November increased by 5.92% year-on-year"
+        },
+        "topic": "N1",
+        "source_ids": [
+          "SRC_460f9dfeff7604f3"
+        ],
+        "independent_origin_ids": [
+          "ORIGIN_SRC_460f9dfeff7604f3"
+        ],
+        "fact_status": "尚未獨立證實",
+        "value": 5.92,
+        "unit": "%",
+        "period": "2026-11",
+        "scope": "合併",
+        "is_financial": true,
+        "checks": {
+          "V7": "pass",
+          "V8": "pass",
+          "V9": "pass",
+          "V10": null
+        },
+        "conflicting_claims": [],
+        "checked_at": "2026-12-17T03:01:59+08:00",
+        "versions_ref": "COMP_0015_REV1",
+        "ai_model": "gemini-3.5-flash-lite"
+      }
+    ],
+    "verification": {
+      "status": "verified",
+      "checks": {
+        "V1": "pass",
+        "V2": "pass",
+        "V3": "pass",
+        "V4": "pass",
+        "V5": "pass"
+      },
+      "corroboration": 1,
+      "access": "open"
+    },
+    "fingerprint": "6396b45bad7fe417",
+    "status": "tagged",
+    "type": "分析推論",
+    "added_run_id": "2026-12-17",
+    "fact_status": "尚未獨立證實",
+    "collection": "backfill"
+  },
+  {
+    "id": "COMP_0016",
+    "revision_id": "COMP_0016_REV1",
+    "company": "統一超商",
+    "scope": "competitor",
+    "companies": [
+      "統一超商"
+    ],
+    "event_identity": {
+      "action": "推出跨界聯名與行銷活動",
+      "object": "購物節與點數生態系",
+      "event_time": "2026-11",
+      "location": "台灣",
+      "merge_basis": "新事件"
+    },
+    "event_status": "reported",
+    "ai_model": "gemini-3.5-flash-lite",
+    "updated_at": "2026-12-17T03:01:59+08:00",
+    "revision_history": [],
+    "published_at": "2026-12-10T17:18:00+08:00",
+    "event_date": "2026-12-10",
+    "quarter": "2026Q4",
+    "title": "統一超商11月合併營收年增5.92％ 單月、前11月均創同期新高- 證券",
+    "summary": {
+      "zh": "統一超商透過7-ELEVEN DAY購物節、跨界聯名與會員點數兌換優惠券，持續深化uniopen會員生活圈服務。",
+      "en": "President Chain Store Corporation deepened its uniopen membership ecosystem through shopping festivals, cross-over collaborations, and member point redemption offers."
+    },
+    "media": "工商時報",
+    "url": "https://www.ctee.com.tw/news/20261210701877-430201",
+    "url_resolved": true,
+    "citation": "工商時報,2026-12-10,統一超商11月合併營收年增5.92％ 單月、前11月均創同期新高- 證券",
+    "grade": "B",
+    "topic": "N3",
+    "related_topics": [
+      "N4"
+    ],
+    "topic_versions": {
+      "search_version": "1.0",
+      "source_grading_version": "1.0",
+      "media_whitelist_version": "1.0",
+      "cross_validation_version": "1.0",
+      "extraction_version": "1.0",
+      "topics_version": "2.0",
+      "event_merge_version": "1.0",
+      "source_verification_version": "1.0",
+      "fact_check_version": "1.0",
+      "exclusion_version": "1.0",
+      "model_config_version": "1.0",
+      "prompt_version": "1.0",
+      "framework_version": "1.0",
+      "trend_version": "1.0",
+      "schema_version": "1.0",
+      "pipeline_version": "1.0",
+      "palette_version": "1.1",
+      "competitor_schedule_version": "1.0",
+      "pending_version": "1.0",
+      "relevance_version": "1.0"
+    },
+    "report_count": 1,
+    "topic_method": "llm",
+    "topic_basis": "報導介紹跨界聯名、購物節與新品行銷，符合產品與行銷主題。",
+    "sentiment": "positive",
+    "bmc_element": "Value Propositions",
+    "activity_period": {
+      "from": null,
+      "to": null
+    },
+    "sources": [
+      {
+        "source_id": "SRC_460f9dfeff7604f3",
+        "media": "工商時報",
+        "url": "https://www.ctee.com.tw/news/20261210701877-430201",
+        "title": "統一超商11月合併營收年增5.92％ 單月、前11月均創同期新高- 證券",
+        "date": "2026-12-10",
+        "grade": "B",
+        "verification": {
+          "status": "verified",
+          "access": "open",
+          "checks": {
+            "V1": "pass",
+            "V2": "pass",
+            "V3": "pass",
+            "V4": "pass",
+            "V5": "pass"
+          }
+        },
+        "processed_at": "2026-12-17T03:01:59+08:00",
+        "ai_model": "gemini-3.5-flash-lite",
+        "origin": "own_reporting",
+        "original_origin_id": "ORIGIN_SRC_460f9dfeff7604f3",
+        "original_origin_note": "記者自行採訪",
+        "versions_ref": "COMP_0016_REV1",
+        "collection": "backfill"
+      }
+    ],
+    "facts": [],
+    "verification": {
+      "status": "verified",
+      "checks": {
+        "V1": "pass",
+        "V2": "pass",
+        "V3": "pass",
+        "V4": "pass",
+        "V5": "pass"
+      },
+      "corroboration": 1,
+      "access": "open"
+    },
+    "fingerprint": "6396b45bad7fe417",
+    "status": "tagged",
+    "type": "分析推論",
+    "added_run_id": "2026-12-17",
+    "fact_status": "尚未獨立證實",
+    "collection": "backfill"
+  },
+  {
+    "id": "COMP_0017",
+    "revision_id": "COMP_0017_REV1",
+    "company": "統一超商",
+    "scope": "competitor",
+    "companies": [
+      "統一超商"
+    ],
+    "event_identity": {
+      "action": "推出新品與跨界聯名活動",
+      "object": "鮮食與咖啡新品",
+      "event_time": "2026-11",
+      "location": "台灣",
+      "merge_basis": "新事件"
+    },
+    "event_status": "reported",
+    "ai_model": "gemini-3.5-flash-lite",
+    "updated_at": "2026-12-17T03:01:59+08:00",
+    "revision_history": [],
+    "published_at": "2026-12-10T17:18:00+08:00",
+    "event_date": "2026-12-10",
+    "quarter": "2026Q4",
+    "title": "統一超商11月合併營收年增5.92％ 單月、前11月均創同期新高- 證券",
+    "summary": {
+      "zh": "台灣7-ELEVEN推出《原神》聯動包裝鮮食、專利蒸鍋蛋品，並攜手手韓國品牌與三麗鷗推出咖啡新品及集點活動。",
+      "en": "Taiwan 7-ELEVEN launched co-branded fresh food with Genshin Impact, patented steamed eggs, and new coffee collaborations with Korean brands and Sanrio."
+    },
+    "media": "工商時報",
+    "url": "https://www.ctee.com.tw/news/20261210701877-430201",
+    "url_resolved": true,
+    "citation": "工商時報,2026-12-10,統一超商11月合併營收年增5.92％ 單月、前11月均創同期新高- 證券",
+    "grade": "B",
+    "topic": "N3",
+    "related_topics": [],
+    "topic_versions": {
+      "search_version": "1.0",
+      "source_grading_version": "1.0",
+      "media_whitelist_version": "1.0",
+      "cross_validation_version": "1.0",
+      "extraction_version": "1.0",
+      "topics_version": "2.0",
+      "event_merge_version": "1.0",
+      "source_verification_version": "1.0",
+      "fact_check_version": "1.0",
+      "exclusion_version": "1.0",
+      "model_config_version": "1.0",
+      "prompt_version": "1.0",
+      "framework_version": "1.0",
+      "trend_version": "1.0",
+      "schema_version": "1.0",
+      "pipeline_version": "1.0",
+      "palette_version": "1.1",
+      "competitor_schedule_version": "1.0",
+      "pending_version": "1.0",
+      "relevance_version": "1.0"
+    },
+    "report_count": 1,
+    "topic_method": "llm",
+    "topic_basis": "報導內容聚焦於鮮食、咖啡與IP聯名等產品推出，符合產品與行銷主題。",
+    "sentiment": "positive",
+    "bmc_element": "Value Propositions",
+    "activity_period": {
+      "from": null,
+      "to": null
+    },
+    "sources": [
+      {
+        "source_id": "SRC_460f9dfeff7604f3",
+        "media": "工商時報",
+        "url": "https://www.ctee.com.tw/news/20261210701877-430201",
+        "title": "統一超商11月合併營收年增5.92％ 單月、前11月均創同期新高- 證券",
+        "date": "2026-12-10",
+        "grade": "B",
+        "verification": {
+          "status": "verified",
+          "access": "open",
+          "checks": {
+            "V1": "pass",
+            "V2": "pass",
+            "V3": "pass",
+            "V4": "pass",
+            "V5": "pass"
+          }
+        },
+        "processed_at": "2026-12-17T03:01:59+08:00",
+        "ai_model": "gemini-3.5-flash-lite",
+        "origin": "own_reporting",
+        "original_origin_id": "ORIGIN_SRC_460f9dfeff7604f3",
+        "original_origin_note": "記者自行採訪",
+        "versions_ref": "COMP_0017_REV1",
+        "collection": "backfill"
+      }
+    ],
+    "facts": [],
+    "verification": {
+      "status": "verified",
+      "checks": {
+        "V1": "pass",
+        "V2": "pass",
+        "V3": "pass",
+        "V4": "pass",
+        "V5": "pass"
+      },
+      "corroboration": 1,
+      "access": "open"
+    },
+    "fingerprint": "6396b45bad7fe417",
+    "status": "tagged",
+    "type": "分析推論",
+    "added_run_id": "2026-12-17",
+    "fact_status": "尚未獨立證實",
+    "collection": "backfill"
+  },
+  {
+    "id": "COMP_0018",
+    "revision_id": "COMP_0018_REV1",
+    "company": "OK mart",
+    "scope": "competitor",
+    "companies": [
+      "OK mart"
+    ],
+    "event_identity": {
+      "action": "推出週末限定優惠活動",
+      "object": "元氣早餐、鹼性水與零食等商品",
+      "event_time": "2026-12-10",
+      "location": "台灣",
+      "merge_basis": "新事件"
+    },
+    "event_status": "reported",
+    "ai_model": "gemini-3.5-flash-lite",
+    "updated_at": "2026-12-17T03:01:59+08:00",
+    "revision_history": [],
+    "published_at": "2026-12-10T16:27:31+08:00",
+    "event_date": "2026-12-10",
+    "quarter": "2026Q4",
+    "title": "限時3天！OKmart推「元氣早餐」49元起、指定OKchoice鹼性水買1送1",
+    "summary": {
+      "zh": "OKmart於12月11日至13日推出雙12週末限時優惠，包含早餐組合、鹼性水買1送1及多款零食促銷。",
+      "en": "OKmart launched a limited-time weekend promotion for Double 12 from December 11 to 13, offering breakfast sets, buy-one-get-one-free alkaline water, and various snack discounts."
+    },
+    "media": "聯合新聞網",
+    "url": "https://travel.udn.com/travel/story/7193/9932455?from=udn-catehotnews_ch2",
+    "url_resolved": true,
+    "citation": "聯合新聞網,2026-12-10,限時3天！OKmart推「元氣早餐」49元起、指定OKchoice鹼性水買1送1",
+    "grade": "C",
+    "topic": "N3",
+    "related_topics": [],
+    "topic_versions": {
+      "search_version": "1.0",
+      "source_grading_version": "1.0",
+      "media_whitelist_version": "1.0",
+      "cross_validation_version": "1.0",
+      "extraction_version": "1.0",
+      "topics_version": "2.0",
+      "event_merge_version": "1.0",
+      "source_verification_version": "1.0",
+      "fact_check_version": "1.0",
+      "exclusion_version": "1.0",
+      "model_config_version": "1.0",
+      "prompt_version": "1.0",
+      "framework_version": "1.0",
+      "trend_version": "1.0",
+      "schema_version": "1.0",
+      "pipeline_version": "1.0",
+      "palette_version": "1.1",
+      "competitor_schedule_version": "1.0",
+      "pending_version": "1.0",
+      "relevance_version": "1.0"
+    },
+    "report_count": 1,
+    "topic_method": "llm",
+    "topic_basis": "屬於產品與行銷之促銷與新品活動",
+    "sentiment": "positive",
+    "bmc_element": "Value Propositions",
+    "activity_period": {
+      "from": "2026-12-11",
+      "to": "2026-12-13"
+    },
+    "sources": [
+      {
+        "source_id": "SRC_07e3692ffa605c0f",
+        "media": "聯合新聞網",
+        "url": "https://travel.udn.com/travel/story/7193/9932455?from=udn-catehotnews_ch2",
+        "title": "限時3天！OKmart推「元氣早餐」49元起、指定OKchoice鹼性水買1送1",
+        "date": "2026-12-10",
+        "grade": "C",
+        "verification": {
+          "status": "verified",
+          "access": "open",
+          "checks": {
+            "V1": "pass",
+            "V2": "pass",
+            "V3": "pass",
+            "V4": "pass",
+            "V5": "pass"
+          }
+        },
+        "processed_at": "2026-12-17T03:01:59+08:00",
+        "ai_model": "gemini-3.5-flash-lite",
+        "origin": "own_reporting",
+        "original_origin_id": "ORIGIN_SRC_07e3692ffa605c0f",
+        "original_origin_note": "記者自行採訪",
+        "versions_ref": "COMP_0018_REV1",
+        "collection": "backfill"
+      }
+    ],
+    "facts": [
+      {
+        "fact_id": "COMP_0018_F01",
+        "content": {
+          "zh": "OKmart於12月11日至12月13日推出元氣早餐49元起優惠。",
+          "en": "OKmart offered breakfast promotions starting from NT$49 from December 11 to 13."
+        },
+        "topic": "N3",
+        "source_ids": [
+          "SRC_07e3692ffa605c0f"
+        ],
+        "independent_origin_ids": [
+          "ORIGIN_SRC_07e3692ffa605c0f"
+        ],
+        "fact_status": "尚未獨立證實",
+        "value": 49,
+        "unit": "TWD",
+        "period": "2026-12-11 to 2026-12-13",
+        "scope": "全台",
+        "is_financial": false,
+        "checks": {
+          "V7": "pass",
+          "V8": "pass",
+          "V9": "pass",
+          "V10": null
+        },
+        "conflicting_claims": [],
+        "checked_at": "2026-12-17T03:01:59+08:00",
+        "versions_ref": "COMP_0018_REV1",
+        "ai_model": "gemini-3.5-flash-lite"
+      },
+      {
+        "fact_id": "COMP_0018_F02",
+        "content": {
+          "zh": "OKchoice鹼性水720ml於活動期間享買1送1優惠。",
+          "en": "OKchoice alkaline water 720ml enjoyed a buy-one-get-one-free promotion during the event period."
+        },
+        "topic": "N3",
+        "source_ids": [
+          "SRC_07e3692ffa605c0f"
+        ],
+        "independent_origin_ids": [
+          "ORIGIN_SRC_07e3692ffa605c0f"
+        ],
+        "fact_status": "尚未獨立證實",
+        "value": null,
+        "unit": null,
+        "period": "2026-12-11 to 2026-12-13",
+        "scope": "全台",
+        "is_financial": false,
+        "checks": {
+          "V7": "pass",
+          "V8": null,
+          "V9": "pass",
+          "V10": null
+        },
+        "conflicting_claims": [],
+        "checked_at": "2026-12-17T03:01:59+08:00",
+        "versions_ref": "COMP_0018_REV1",
+        "ai_model": "gemini-3.5-flash-lite"
+      }
+    ],
+    "verification": {
+      "status": "verified",
+      "checks": {
+        "V1": "pass",
+        "V2": "pass",
+        "V3": "pass",
+        "V4": "pass",
+        "V5": "pass"
+      },
+      "corroboration": 1,
+      "access": "open"
+    },
+    "fingerprint": "7a24b39c2c8d9795",
+    "status": "tagged",
+    "type": "分析推論",
+    "added_run_id": "2026-12-17",
+    "fact_status": "尚未獨立證實",
+    "collection": "backfill"
+  }
+]
