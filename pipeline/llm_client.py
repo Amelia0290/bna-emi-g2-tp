@@ -24,6 +24,7 @@ class Gemini:
         self.key = key if key is not None else os.environ.get("LLM_API_KEY", "")
         self.session = session or requests.Session()
         self.calls = 0
+        self.schema_ok = True  # Gemini 不接受 responseJsonSchema 時改回只用提示與本地驗證
 
     @property
     def available(self):
@@ -40,6 +41,10 @@ class Gemini:
         url = f"https://generativelanguage.googleapis.com/v1beta/models/{self.model}:generateContent"
         last = None
         for attempt in range(3):  # 首次 + 指數退避重試 2 次
+            if self.schema_ok:  # 請 Gemini 依 schema 輸出，減少缺欄位；回傳後仍在本地驗證
+                body["generationConfig"]["responseJsonSchema"] = schema
+            else:
+                body["generationConfig"].pop("responseJsonSchema", None)
             try:
                 self.calls += 1
                 r = self.session.post(url, json=body, timeout=60,
@@ -50,6 +55,9 @@ class Gemini:
                 if r.status_code == 200:
                     return self._parse(r.json(), schema)
                 last = LLMUnavailable(f"http {r.status_code}")
+                if r.status_code == 400 and self.schema_ok:
+                    self.schema_ok = False
+                    continue
                 if r.status_code not in (429, 500, 502, 503, 504):
                     break
             time.sleep(4 * 2 ** attempt)

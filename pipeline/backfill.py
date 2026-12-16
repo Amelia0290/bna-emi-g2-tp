@@ -155,6 +155,7 @@ class PacedLLM:
     def __init__(self, llm, gap):
         self.llm, self.gap, self.last, self.stopped = llm, gap, 0.0, None
         self.calls = 0
+        self.retry_wait = 60 if gap else 0
 
     @property
     def available(self):
@@ -171,14 +172,18 @@ class PacedLLM:
     def generate_json(self, instruction, data, schema):
         if self.stopped:
             raise LLMUnavailable(self.stopped)
-        try:
+        for attempt in range(2):  # 服務暫時忙碌（429、5xx、連線）等 60 秒再試一次，仍失敗才停
             try:
-                return self._call(instruction, data, schema)
-            except LLMInvalid:
-                return self._call(instruction, data, schema)
-        except LLMUnavailable as e:
-            self.stopped = str(e)
-            raise
+                try:
+                    return self._call(instruction, data, schema)
+                except LLMInvalid:
+                    return self._call(instruction, data, schema)
+            except LLMUnavailable as e:
+                if attempt == 0 and not str(e).startswith(("LLM_API_KEY", "http 400", "http 401", "http 403")):
+                    time.sleep(self.retry_wait)
+                    continue
+                self.stopped = str(e)
+                raise
 
 
 # ---------------- 主流程 ----------------
