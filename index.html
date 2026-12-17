@@ -494,8 +494,12 @@ html[data-theme="dark"] .stock-card .up{color:#ff8a80}html[data-theme="dark"] .s
 (()=>{
   const SNAP=[{"date": "2026-12-16", "open": 189.5, "high": 189.5, "low": 187.0, "close": 189.5, "change": 1.0, "volume_shares": 19072.0, "turnover_twd": 3592705.0, "source": "櫃買中心開放資料", "source_url": "https://www.tpex.org.tw/openapi/v1/tpex_mainboard_daily_close_quotes", "grade": "A", "verification": {"status": "verified", "checks": {"S1": "pass", "S2": "pass", "S3": "pass", "S4": null, "S5": null, "S6": "pass"}}, "fetched_at": "2026-12-16T23:25:11+08:00"}],box=document.getElementById('home-stock');
   const bi=(tag,zh,en,cls)=>{const n=document.createElement(tag);if(cls)n.className=cls;
-    for(const [code,lang,text] of [['zh-Hant','zh',zh],['en','en',en]]){const s=document.createElement('span');s.lang=code;s.dataset.language=lang;s.textContent=text;n.append(s,' ')}return n};
-  function show(rows){
+    const cur=document.documentElement.lang==='en'?'en':'zh';
+    for(const [code,lang,text] of [['zh-Hant','zh',zh],['en','en',en]]){const s=document.createElement('span');s.lang=code;s.dataset.language=lang;s.hidden=lang!==cur;s.textContent=text;n.append(s,' ')}return n};
+  let rowsShown=null;
+  /* 動態產生的中英文字不在語言切換的清單裡，切換語言時重畫一次 */
+  document.getElementById('language-controls').addEventListener('click',e=>{if(e.target.closest('[data-set-language]')&&rowsShown)setTimeout(()=>show(rowsShown))});
+  function show(rows){rowsShown=rows;
     const r=rows.filter(x=>x.date&&typeof x.close==='number').sort((a,b)=>a.date.localeCompare(b.date)).at(-1);
     if(!r){box.replaceChildren(bi('h3','全家（5903）股價','FamilyMart (5903) share price'),bi('p','查無可靠資料','No reliable data'));return}
     const today=r.date===new Date(Date.now()+8*3600e3).toISOString().slice(0,10);
@@ -1333,7 +1337,7 @@ html[lang="en"] #hub .zh,html:not([lang="en"]) #hub .en{display:none}
       /* 頁首：目前模組名稱接在「全家便利商店」後面，編號跟側邊導覽列一致，切換時淡入 */
       const crumb=document.getElementById('page-crumb'),h=pages[i].querySelector('h2');
       if(!h){crumb.hidden=true}else{
-        const lang=document.documentElement.lang==='en'?'en':'zh',name=(h.querySelector(`[data-language="${lang}"]`)||h).textContent.trim();
+        const lang=document.documentElement.lang==='en'?'en':'zh',src=i===0&&navLinks[0]?navLinks[0]:h,name=(src.querySelector(`[data-language="${lang}"]`)||src).textContent.trim();
         const changed=crumb.hidden||crumb.lastChild.textContent!==name;
         crumb.firstChild.textContent=((navLinks[i]&&navLinks[i].querySelector('.nav-no')||{}).textContent||String(i+1)).trim().padStart(2,'0');crumb.lastChild.textContent=name;crumb.hidden=false;
         if(changed){crumb.classList.remove('is-in');void crumb.offsetWidth;crumb.classList.add('is-in')}

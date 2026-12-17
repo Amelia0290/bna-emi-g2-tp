@@ -24,5 +24,31 @@
   },
   "fetched_at": "2026-12-16T23:25:11+08:00",
   "next_reference_price": 189.5
+ },
+ {
+  "date": "2026-12-17",
+  "open": 189.5,
+  "high": 189.5,
+  "low": 186.0,
+  "close": 186.5,
+  "change": -3.0,
+  "volume_shares": 37808.0,
+  "turnover_twd": 7088179.0,
+  "next_reference_price": 186.5,
+  "source": "櫃買中心開放資料",
+  "source_url": "https://www.tpex.org.tw/openapi/v1/tpex_mainboard_daily_close_quotes",
+  "grade": "A",
+  "verification": {
+   "status": "verified",
+   "checks": {
+    "S1": "pass",
+    "S2": "pass",
+    "S3": "pass",
+    "S4": "pass",
+    "S5": "pass",
+    "S6": "pass"
+   }
+  },
+  "fetched_at": "2026-12-17T20:55:23+08:00"
  }
 ]
