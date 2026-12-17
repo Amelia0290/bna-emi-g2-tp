@@ -1330,16 +1330,16 @@ html[lang="en"] #hub .zh,html:not([lang="en"]) #hub .en{display:none}
       navLinks.forEach((a,n)=>{if(n===i)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
       stepButtons.forEach(b=>b.disabled=b.dataset.step==='-1'?i===0:i===pages.length-1);
       if(pages[i].id==='news-timeline')renderTrend();
-      /* 頁首：目前模組名稱接在「全家便利商店」後面，切換時淡入；首頁不顯示 */
+      /* 頁首：目前模組名稱接在「全家便利商店」後面，編號跟側邊導覽列一致，切換時淡入 */
       const crumb=document.getElementById('page-crumb'),h=pages[i].querySelector('h2');
-      if(i===0||!h){crumb.hidden=true}else{
+      if(!h){crumb.hidden=true}else{
         const lang=document.documentElement.lang==='en'?'en':'zh',name=(h.querySelector(`[data-language="${lang}"]`)||h).textContent.trim();
         const changed=crumb.hidden||crumb.lastChild.textContent!==name;
-        crumb.firstChild.textContent=String(i).padStart(2,'0');crumb.lastChild.textContent=name;crumb.hidden=false;
+        crumb.firstChild.textContent=((navLinks[i]&&navLinks[i].querySelector('.nav-no')||{}).textContent||String(i+1)).trim().padStart(2,'0');crumb.lastChild.textContent=name;crumb.hidden=false;
         if(changed){crumb.classList.remove('is-in');void crumb.offsetWidth;crumb.classList.add('is-in')}
       }
     }
-    pages.forEach((p,n)=>{const h=p.querySelector('h2');if(h&&n>0)h.classList.add('title-moved')});
+    pages.forEach((p,n)=>{const h=p.querySelector('h2');if(h)h.classList.add('title-moved')});
     function toPageStart(){window.scrollTo({top:0,behavior:'instant'})}
     function goPage(i){showPage(i);history.pushState(null,'','#'+pages[i].id);toPageStart()}
     navLinks.forEach((a,n)=>a.addEventListener('click',e=>{e.preventDefault();goPage(n);if(narrow.matches)setSide(true)}));
