@@ -3,12 +3,12 @@
 //            GET  /api/stock    latest 5903 daily close, fetched live from TPEx (backup for the stock card)
 // Secrets (set in Cloudflare, never in this repo): LLM_API_KEY (Gemini API key)
 
-const TASKS = ["profit_quality", "recent_news_bmc", "competitor_compare"];
+const TASKS = ["latest_focus", "profit_quality", "recent_news_bmc"];
 
 const QUESTIONS = {
   profit_quality: { zh: "營收成長有沒有帶來獲利改善？", en: "Did revenue growth improve profit?" },
   recent_news_bmc: { zh: "近 30 天的動作影響 BMC 哪一格？", en: "Which BMC blocks did the last 30 days affect?" },
-  competitor_compare: { zh: "和其他三大超商相比差在哪？", en: "How does FamilyMart differ from the other three chains?" }
+  latest_focus: { zh: "最新焦點：今天有什麼重要訊息？", en: "Latest focus: what matters today?" }
 };
 
 export default {
@@ -68,17 +68,17 @@ export default {
       } else if (task === "recent_news_bmc") {
         result = recentNewsBmc(await loadData(env, "auto_news.json"), lang, taipeiNow());
       } else {
-        const [news, rivals, stores] = await Promise.all(
-          ["auto_news.json", "competitor_news.json", "competitor_stores.json"].map((n) => loadData(env, n))
+        const [news, rivals, stock, state] = await Promise.all(
+          ["auto_news.json", "competitor_news.json", "auto_stock_5903.json", "state.json"].map((n) => loadData(env, n))
         );
-        result = competitorCompare(news, rivals, stores, lang, taipeiNow());
+        result = latestFocus(news, rivals, stock, state, lang, taipeiNow());
       }
       if (!result) return send({ ...base, status: "no_data" });
 
       await env.COUNTER.put(key, String(used + 1), { expirationTtl: 172800 });
 
       // grid (recent_news_bmc only) goes to the page, not to the LLM prompt.
-      const { context, note, grid, ...pub } = result;
+      const { context, note, grid, focus, ...pub } = result;
       let answer = null;
       try {
         answer = await explain(env, base.question, pub, lang, context);
@@ -86,7 +86,7 @@ export default {
       } catch (e) {
         console.log("LLM error:", e.message);
       }
-      return send({ ...base, ...pub, ...(grid ? { bmc_grid: grid } : {}), answer, status: answer ? "ok" : "llm_unavailable" });
+      return send({ ...base, ...pub, ...(grid ? { bmc_grid: grid } : {}), ...(focus ? { focus } : {}), answer, status: answer ? "ok" : "llm_unavailable" });
     } catch (e) {
       console.log("error:", e.message);
       return send({ status: "error" }, 500);
@@ -352,69 +352,65 @@ export function recentNewsBmc(events, lang, now) {
   };
 }
 
-export function competitorCompare(news, rivals, stores, lang, now) {
+// 最新焦點：以最近一次資料抓取日為準，取近 3 天發布的事件（不足 3 則時放寬到 7 天），
+// 重複報導合併，依「來源等級、報導家數、已查證」排序：全家取前 6 則；同業依公司分組，
+// 只列出有事件的公司（網頁收到每家全部事件，最多 20 則；AI 摘要只看每家前 3 則），另附最新收盤價。
+const GRADE = { A: 2, B: 1 };
+export function latestFocus(news, rivals, stock, state, lang, now) {
   const zh = lang === "zh";
-  const w = windows(now);
   const all = [...usable(news).filter((e) => e.company === FM), ...usable(rivals).filter((e) => RIVALS.includes(e.company))];
-  const cur = all.filter((e) => inRange(e, w.from, w.to));
-  const prev = all.filter((e) => inRange(e, w.prevFrom, w.prevTo));
-  const name = (c) => (zh ? c : COMPANY_EN[c]);
-
-  const metrics = [FM, ...RIVALS].map((c) => {
-    const list = cur.filter((e) => e.company === c);
-    const mix = topicMix(list, zh);
-    return {
-      name: zh ? `${c} 近 30 天事件${mix ? "（" + mix + "）" : ""}` : `${name(c)} events, last 30 days${mix ? " (" + mix + ")" : ""}`,
-      current: list.length,
-      previous: prev.filter((e) => e.company === c).length,
-      unit: zh ? "則" : "events"
-    };
-  });
-
-  // Store counts only when all four chains have a dated count in the same month (PRD E.13).
-  const rows = (Array.isArray(stores) ? stores : []).filter(
-    (r) => r && [FM, ...RIVALS].includes(r.company) && Number.isInteger(r.store_count) && /^\d{4}-\d{2}-\d{2}$/.test(r.as_of_date || "")
-  );
-  const byCo = Object.fromEntries(rows.map((r) => [r.company, r]));
-  const months = new Set(Object.values(byCo).map((r) => r.as_of_date.slice(0, 7)));
-  const storesOk = Object.keys(byCo).length === 4 && months.size === 1;
-  if (storesOk) {
-    [FM, ...RIVALS].forEach((c) =>
-      metrics.push({
-        name: zh ? `${c} 門市數（截至 ${byCo[c].as_of_date}）` : `${name(c)} stores (as of ${byCo[c].as_of_date})`,
-        current: byCo[c].store_count,
-        previous: null,
-        unit: zh ? "家" : "stores"
-      })
-    );
+  const runAt = state?.last_success_at || latest(all, (e) => e.updated_at) || now;
+  const to = runAt.slice(0, 10);
+  let from = shiftDay(to, -2), cur = [];
+  for (const span of [3, 7]) {
+    from = shiftDay(to, -(span - 1));
+    cur = all.filter((e) => inRange(e, from, to));
+    if (cur.length >= 3) break;
   }
-  if (!cur.length && !storesOk) return null;
+  const seen = new Set();
+  const score = (e) => (GRADE[e.grade] || 0) + Math.min(e.report_count || 1, 3) - 1 + (e.fact_status === "已查證" ? 1 : 0);
+  const ranked = [...cur]
+    .sort((a, b) => score(b) - score(a) || day(b).localeCompare(day(a)) || String(a.id).localeCompare(String(b.id)))
+    .filter((e) => { const k = sourceUrl(e) || e.title || e.id; if (seen.has(k)) return false; seen.add(k); return true; });
+  const top = ranked.filter((e) => e.company === FM).slice(0, 6);
+  const rivalGroups = RIVALS.map((c) => ({ c, list: ranked.filter((e) => e.company === c) })).filter((g) => g.list.length);
+  const rows = (Array.isArray(stock) ? stock : []).filter((r) => r && r.verification?.status === "verified" && r.close > 0 && r.date <= to);
+  const st = rows.sort((a, b) => a.date.localeCompare(b.date)).at(-1) || null;
+  if (!top.length && !rivalGroups.length && !st) return null;
 
-  const note = storesOk
-    ? null
-    : zh
-      ? "四家超商的門市數統計月份不一致或資料不齊，這次不比較門市數。"
-      : "Store counts are left out because the four chains' counts are missing or not from the same month.";
-  const recent = [...cur].sort((a, b) => day(b).localeCompare(day(a)));
-  const sourceRows = [
-    ...recent.filter(sourceUrl).slice(0, 10).map((e) => ({ id: e.id, url: sourceUrl(e) })),
-    ...(storesOk
-      ? Object.values(byCo).flatMap((r) => (r.sources || []).filter((s) => (r.store_source_ids || []).includes(s.source_id)).slice(0, 1).map((s) => ({ id: `${r.company} ${r.as_of_date}`, url: s.url })))
-      : [])
+  const name = (c) => (zh ? c : COMPANY_EN[c]);
+  const metrics = [
+    { name: zh ? `全家相關事件（${from} 起）` : `FamilyMart events (since ${from})`, current: ranked.filter((e) => e.company === FM).length, previous: null, unit: zh ? "則" : "events" },
+    { name: zh ? `競業事件（${from} 起）` : `Competitor events (since ${from})`, current: ranked.filter((e) => e.company !== FM).length, previous: null, unit: zh ? "則" : "events" }
   ];
+  if (st) metrics.push({ name: zh ? `全家（5903）收盤價（${st.date}，漲跌 ${st.change >= 0 ? "+" : ""}${st.change}）` : `FamilyMart (5903) close (${st.date}, change ${st.change >= 0 ? "+" : ""}${st.change})`, current: st.close, previous: null, unit: zh ? "元" : "TWD" });
+  const item = (e) => ({
+    id: e.id, date: day(e), company: name(e.company), is_fm: e.company === FM,
+    title: e.title || (e.summary || {}).zh || "", summary: (e.summary || {})[zh ? "zh" : "en"] || "",
+    url: sourceUrl(e), media: e.media || e.sources?.[0]?.media || null,
+    topic: TOPICS[e.topic][zh ? 0 : 1], fact_status: e.fact_status || null, reports: e.report_count || 1
+  });
   return {
-    data_as_of: (latest([...all, ...rows], (e) => e.updated_at) || now).slice(0, 10),
-    coverage: { from: w.from, to: w.to },
+    data_as_of: to,
+    coverage: { from, to },
     metrics,
-    bmc_elements: [...new Set(cur.map((e) => e.bmc_element).filter(Boolean))],
-    sources: sourceRows,
+    bmc_elements: [],
+    sources: [...top, ...rivalGroups.flatMap((g) => g.list.slice(0, 3))].filter(sourceUrl).map((e) => ({ id: e.id, url: sourceUrl(e) })),
     type: "分析推論",
-    note,
+    focus: {
+      fetched_at: runAt,
+      window: { from, to },
+      total: ranked.length,
+      items: top.map(item),
+      rivals: rivalGroups.map((g) => ({ company: name(g.c), key: g.c, total: g.list.length, items: g.list.slice(0, 20).map(item) })),
+      stock: st ? { date: st.date, close: st.close, change: st.change, source: st.source || null, source_url: st.source_url || null } : null
+    },
     context: {
-      previous_window: { from: w.prevFrom, to: w.prevTo },
-      counting_rule: zh ? "則數是已採用的獨立事件數，不等於媒體報導量、市占或營運成果" : "Counts are adopted distinct events, not media volume, market share or results",
-      store_counts_compared: storesOk,
-      events: recent.slice(0, 24).map((e) => brief(e, zh))
+      task: zh ? "寫成「今日摘要」：先一句總結今天的重點，再點出全家與競業各自值得注意的事件。" : "Write a 'today's summary': one line on the main point, then notable FamilyMart and competitor events.",
+      familymart_events: top.map((e) => brief(e, zh)),
+      competitor_events: rivalGroups.flatMap((g) => g.list.slice(0, 3)).map((e) => brief(e, zh)),
+      stock: st ? { date: st.date, close: st.close, change: st.change } : null,
+      events_with_unverified_facts: [...top, ...rivalGroups.flatMap((g) => g.list.slice(0, 3))].filter((e) => e.fact_status && e.fact_status !== "已查證").length
     }
   };
 }

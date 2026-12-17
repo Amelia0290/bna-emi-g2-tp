@@ -1,7 +1,7 @@
 // 本機測試：node --test worker/test  （假的 KV、限流與資料檔，不連網）
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import worker, { recentNewsBmc, competitorCompare, latestStock } from "../src/index.js";
+import worker, { recentNewsBmc, latestFocus, latestStock } from "../src/index.js";
 
 const NOW = "2026-12-16T10:00:00+08:00";
 const ev = (id, company, date, topic, bmc, extra = {}) => ({
@@ -20,7 +20,12 @@ const RIVALS = [
   ev("COMP_0001", "統一超商", "2026-12-14", "N3", "Value Propositions"),
   ev("COMP_0002", "萊爾富", "2026-12-02", "N2", "Channels")
 ];
-const store = (company, n, d) => ({ company, store_count: n, as_of_date: d, store_source_ids: ["S"], sources: [{ source_id: "S", url: "https://x.example/" + n }] });
+const STOCK = [
+  { date: "2026-12-15", close: 188, change: -1, verification: { status: "verified" } },
+  { date: "2026-12-16", close: 189.5, change: 1.5, verification: { status: "verified" } },
+  { date: "2026-12-17", close: 999, change: 0, verification: { status: "verified" } } // 晚於抓取日，不採用
+];
+const STATE = { last_success_at: "2026-12-16T21:00:00+08:00" };
 
 test("recent_news_bmc groups last 30 days by BMC", () => {
   const r = recentNewsBmc(NEWS, "zh", NOW);
@@ -60,18 +65,28 @@ test("recent_news_bmc no data", () => {
   assert.equal(recentNewsBmc([ev("N", "全家便利商店", "2026-10-01", "N3", "Value Propositions")], "en", NOW), null);
 });
 
-test("competitor_compare counts four chains, omits stores when months differ", () => {
-  const r = competitorCompare(NEWS, RIVALS, [store("全家便利商店", 4200, "2026-11-30"), store("統一超商", 7000, "2026-10-31"),
-    store("萊爾富", 1500, "2026-11-30"), store("OK mart", 900, "2026-11-30")], "zh", NOW);
-  assert.equal(r.metrics.length, 4);
-  assert.deepEqual(r.metrics.map((m) => m.current), [3, 1, 1, 0]);
-  assert.match(r.note, /門市數/);
-  const ok = competitorCompare(NEWS, RIVALS, [store("全家便利商店", 4200, "2026-11-30"), store("統一超商", 7000, "2026-11-30"),
-    store("萊爾富", 1500, "2026-11-30"), store("OK mart", 900, "2026-11-30")], "en", NOW);
-  assert.equal(ok.metrics.length, 8);
-  assert.equal(ok.note, null);
-  assert.equal(ok.metrics[4].previous, null);
-  assert.equal(competitorCompare([], [], [], "zh", NOW), null);
+test("latest_focus widens to 7 days, splits FamilyMart and rivals, dedupes, adds stock", () => {
+  const dup = ev("COMP_0009", "統一超商", "2026-12-14", "N3", "Value Propositions", { url: "https://www.ettoday.net/news/COMP_0001" });
+  const r = latestFocus(NEWS, [...RIVALS, dup], STOCK, STATE, "zh", NOW);
+  assert.deepEqual(r.coverage, { from: "2026-12-10", to: "2026-12-16" }, "近 3 天不足 3 則，放寬到 7 天");
+  assert.deepEqual(r.focus.items.map((i) => i.id), ["NEWS_0001"], "全家焦點只放全家");
+  assert.deepEqual(r.focus.rivals.map((g) => [g.key, g.total, g.items.map((i) => i.id)]), [["統一超商", 1, ["COMP_0001"]]],
+    "同業只列有事件的公司（萊爾富不在期間內就不出現），重複報導合併");
+  assert.deepEqual(r.focus.stock, { date: "2026-12-16", close: 189.5, change: 1.5, source: null, source_url: null });
+  assert.deepEqual(r.metrics.map((m) => m.current), [1, 1, 189.5]);
+  assert.equal(r.context.familymart_events.length, 1);
+  assert.equal(r.context.competitor_events.length, 1);
+  const onlyRival = latestFocus([], RIVALS, [], STATE, "en", NOW);
+  assert.deepEqual(onlyRival.focus.items, []);
+  assert.equal(onlyRival.focus.rivals[0].company, "7-ELEVEN");
+  const many = [1, 2, 3, 4, 5].map((n) => ev("COMP_02" + n, "統一超商", "2026-12-1" + n, "N3", "Value Propositions"));
+  const m = latestFocus([], many, [], STATE, "zh", NOW);
+  assert.equal(m.focus.rivals[0].items.length, 5, "網頁拿到全部同業事件");
+  assert.equal(m.context.competitor_events.length, 3, "AI 摘要每家只看前 3 則");
+  const three = [1, 2, 3].map((n) => ev("NEWS_01" + n, "全家便利商店", "2026-12-1" + (3 + n), "N3", "Value Propositions"));
+  assert.equal(latestFocus(three, [], [], STATE, "en", NOW).coverage.from, "2026-12-14", "滿 3 則就用近 3 天");
+  assert.equal(latestFocus(three, [], [], STATE, "en", NOW).focus.items[0].company, "FamilyMart");
+  assert.equal(latestFocus([], [], [], null, "zh", NOW), null);
 });
 
 function env(files, llmText = "近 30 天的事件集中在顧客關係與價值主張。") {
@@ -97,17 +112,20 @@ const ask = (e, task, lang = "zh") => worker.fetch(new Request("https://w.exampl
   method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ task, lang }) }), e);
 
 test("endpoint answers both news tasks", async () => {
-  const e = env({ "auto_news.json": NEWS, "competitor_news.json": RIVALS, "competitor_stores.json": [] });
+  const e = env({ "auto_news.json": NEWS, "competitor_news.json": RIVALS, "auto_stock_5903.json": STOCK, "state.json": STATE });
   let r = await (await ask(e, "recent_news_bmc")).json();
   assert.equal(r.status, "ok");
   assert.equal(r.question, "近 30 天的動作影響 BMC 哪一格？");
   assert.equal(r.context, undefined, "內部資料不回傳");
   assert.equal(r.grid, undefined);
   assert.equal(r.bmc_grid.cells.length, 9, "九宮格回傳給網頁");
-  r = await (await ask(e, "competitor_compare")).json();
+  r = await (await ask(e, "latest_focus")).json();
   assert.equal(r.status, "ok");
+  assert.equal(r.question, "最新焦點：今天有什麼重要訊息？");
   assert.equal(r.bmc_grid, undefined);
-  assert.match(r.answer, /不比較門市數/);
+  assert.equal(r.focus.items[0].id, "NEWS_0001", "焦點清單回傳給網頁");
+  assert.equal(r.context, undefined);
+  assert.equal((await (await ask(e, "competitor_compare")).json()).status, "invalid_task", "第三題已移除");
   assert.equal(e.kv.get("count:2026-12-16") ?? [...e.kv.values()][0], "2");
 });
 
