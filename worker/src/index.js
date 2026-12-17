@@ -1,5 +1,6 @@
 // BNA-EMI Group 2 (FamilyMart) Agent back end, Cloudflare Worker.
-// Endpoint: POST /api/analyze  body: { "task": "...", "lang": "zh" | "en" }
+// Endpoints: POST /api/analyze  body: { "task": "...", "lang": "zh" | "en" }
+//            GET  /api/stock    latest 5903 daily close, fetched live from TPEx (backup for the stock card)
 // Secrets (set in Cloudflare, never in this repo): LLM_API_KEY (Gemini API key)
 
 const TASKS = ["profit_quality", "recent_news_bmc", "competitor_compare"];
@@ -14,7 +15,7 @@ export default {
   async fetch(request, env) {
     const cors = {
       "Access-Control-Allow-Origin": env.ALLOWED_ORIGIN,
-      "Access-Control-Allow-Methods": "POST, OPTIONS",
+      "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
       "Access-Control-Allow-Headers": "Content-Type",
       "Vary": "Origin"
     };
@@ -23,8 +24,21 @@ export default {
       headers: { ...cors, "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" }
     });
 
-    if (new URL(request.url).pathname !== "/api/analyze") return new Response("Not found", { status: 404 });
+    const path = new URL(request.url).pathname;
+    if (path !== "/api/analyze" && path !== "/api/stock") return new Response("Not found", { status: 404 });
     if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: cors });
+    if (path === "/api/stock") {
+      if (request.method !== "GET") return send({ status: "invalid_request" }, 405);
+      const ip = request.headers.get("CF-Connecting-IP") || "unknown";
+      if (!(await env.IP_LIMITER.limit({ key: ip })).success) return send({ status: "rate_limited" }, 429);
+      try {
+        const record = await latestStock(taipeiNow().slice(0, 10));
+        return send(record ? { status: "ok", record } : { status: "no_data" });
+      } catch (e) {
+        console.log("stock error:", e.message);
+        return send({ status: "source_unavailable" }, 502);
+      }
+    }
     if (request.method !== "POST") return send({ status: "invalid_task" }, 400);
 
     try {
@@ -79,6 +93,44 @@ export default {
     }
   }
 };
+
+// ---- Stock card backup: TPEx per-stock monthly trading table (small JSON, unlike the 5 MB open-data list) ----
+const STOCK_CODE = "5903";
+const STOCK_URL = "https://www.tpex.org.tw/www/zh-tw/afterTrading/tradingStock";
+
+async function stockMonth(day) {
+  const url = `${STOCK_URL}?code=${STOCK_CODE}&date=${day.replaceAll("-", "/")}&response=json`;
+  const r = await fetch(url, { cf: { cacheTtl: 300, cacheEverything: true }, headers: { "User-Agent": "bna-emi-g2-tp (course project)" } });
+  if (!r.ok) throw new Error("tpex http " + r.status);
+  const d = await r.json();
+  const t = d?.tables?.[0];
+  if (d?.stat !== "ok" || !t || !Array.isArray(t.data)) return [];
+  const col = (name) => t.fields.findIndex((f) => String(f).replace(/\s/g, "") === name);
+  const i = { date: col("日期"), lots: col("成交張數"), amount: col("成交仟元"), open: col("開盤"), high: col("最高"),
+    low: col("最低"), close: col("收盤"), change: col("漲跌") };
+  if (Object.values(i).some((n) => n < 0)) throw new Error("tpex fields changed");
+  const num = (v) => { const n = Number(String(v).replace(/[,+\s]/g, "")); return Number.isFinite(n) ? n : null; };
+  return t.data.map((row) => {
+    const [y, m, dd] = String(row[i.date]).split("/").map(Number);  // 民國年 115/12/17
+    return {
+      date: `${y + 1911}-${String(m).padStart(2, "0")}-${String(dd).padStart(2, "0")}`,
+      open: num(row[i.open]), high: num(row[i.high]), low: num(row[i.low]), close: num(row[i.close]),
+      change: num(row[i.change]), volume_shares: num(row[i.lots]) * 1000, turnover_twd: num(row[i.amount]) * 1000
+    };
+  });
+}
+
+export async function latestStock(today) {
+  let rows = await stockMonth(today);
+  if (!rows.length) {  // 月初還沒有交易日：查上個月
+    const [y, m] = today.split("-").map(Number);
+    rows = await stockMonth(m === 1 ? `${y - 1}-12-01` : `${y}-${String(m - 1).padStart(2, "0")}-01`);
+  }
+  const ok = rows.filter((r) => [r.open, r.high, r.low, r.close].every((v) => v > 0)
+    && r.low <= Math.min(r.open, r.close) && r.high >= Math.max(r.open, r.close) && r.date <= today);
+  const rec = ok.sort((a, b) => a.date.localeCompare(b.date)).at(-1);
+  return rec ? { ...rec, source: "櫃買中心個股日成交資訊", source_url: STOCK_URL, fetched_at: taipeiNow(), live: true } : null;
+}
 
 // Compare the latest verified quarter (YTD) with the same quarter last year.
 export function profitQuality(rows, lang) {

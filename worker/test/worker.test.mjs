@@ -1,7 +1,7 @@
 // 本機測試：node --test worker/test  （假的 KV、限流與資料檔，不連網）
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import worker, { recentNewsBmc, competitorCompare } from "../src/index.js";
+import worker, { recentNewsBmc, competitorCompare, latestStock } from "../src/index.js";
 
 const NOW = "2026-12-16T10:00:00+08:00";
 const ev = (id, company, date, topic, bmc, extra = {}) => ({
@@ -120,4 +120,44 @@ test("endpoint no_data, causal answer, rate limit", async () => {
   e = env({ "auto_news.json": NEWS });
   e.IP_LIMITER = { limit: async () => ({ success: false }) };
   assert.equal((await ask(e, "recent_news_bmc")).status, 429);
+});
+
+
+const TPEX = (rows) => ({ stat: "ok", tables: [{ fields: ["日 期", "成交張數", "成交仟元", "開盤", "最高", "最低", "收盤", "漲跌", "筆數"], data: rows }] });
+const stockFetch = (byMonth) => { const calls = []; globalThis.fetch = async (url) => {
+  calls.push(String(url)); const m = String(url).match(/date=(\d{4})\/(\d{2})/); const k = m && `${m[1]}-${m[2]}`;
+  return new Response(JSON.stringify(byMonth[k] ?? { stat: "ok", tables: [{ fields: TPEX([]).tables[0].fields, data: [] }] }));
+}; return calls; };
+
+test("latestStock picks the newest valid day and converts units", async () => {
+  stockFetch({ "2026-12": TPEX([["115/12/16", "19", "3,592", "189.50", "189.50", "187.00", "189.50", "1.00", "80"],
+    ["115/12/17", "38", "7,088", "189.50", "189.50", "186.00", "186.50", "-3.00", "509"]]) });
+  const r = await latestStock("2026-12-17");
+  assert.equal(r.date, "2026-12-17");
+  assert.equal(r.close, 186.5);
+  assert.equal(r.change, -3);
+  assert.equal(r.volume_shares, 38000);
+  assert.equal(r.turnover_twd, 7088000);
+});
+
+test("latestStock falls back to last month and skips bad rows", async () => {
+  const calls = stockFetch({ "2026-12": TPEX([]), "2026-11": TPEX([["115/11/30", "10", "1,000", "100", "99", "98", "100", "0", "1"],
+    ["115/11/27", "10", "1,000", "100", "101", "99", "100", "0", "1"]]) });
+  const r = await latestStock("2026-12-01");
+  assert.equal(calls.length, 2);
+  assert.equal(r.date, "2026-11-27", "最高價低於開盤的那天不採用");
+});
+
+test("stock endpoint: ok, method check, source error", async () => {
+  const e = env({});
+  stockFetch({ "2026-12": TPEX([["115/12/17", "38", "7,088", "189.50", "189.50", "186.00", "186.50", "-3.00", "509"]]) });
+  const get = () => worker.fetch(new Request("https://w.example/api/stock"), e);
+  const res = await get();
+  assert.equal(res.headers.get("Access-Control-Allow-Origin"), "https://hongcherry405-web.github.io");
+  const body = await res.json();
+  assert.equal(body.status, "ok");
+  assert.equal(body.record.live, true);
+  assert.equal((await worker.fetch(new Request("https://w.example/api/stock", { method: "POST" }), e)).status, 405);
+  globalThis.fetch = async () => new Response("down", { status: 503 });
+  assert.equal((await get()).status, 502);
 });

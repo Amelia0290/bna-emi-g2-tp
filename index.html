@@ -485,7 +485,9 @@ html:not([data-theme="dark"]) .lang-controls button{color:#4a403a;border-color:#
 <p class="section-lead"><span lang="zh-Hant" data-language="zh">全家從傳統便利商店，逐步轉型為結合零售、餐飲、物流、支付與數位服務的生活服務平台。</span> <span lang="en" data-language="en">FamilyMart has grown from a convenience store into a daily-life service platform with retail, food, logistics, payment and digital services.</span></p><div class="home-question"><p class="home-label"><span lang="zh-Hant" data-language="zh">核心問題</span> <span lang="en" data-language="en">Core question</span></p><p class="home-q"><span lang="zh-Hant" data-language="zh">全家下一步的成長機會在哪裡？這些機會對公司價值有什麼影響？</span> <span lang="en" data-language="en">Where is FamilyMart’s next growth opportunity, and what could it mean for company value?</span></p><p class="home-sub"><span lang="zh-Hant" data-language="zh">分析角度：管理者與投資人｜財務資料：2026 年前三季</span> <span lang="en" data-language="en">Perspective: manager and investor | Financial data: first three quarters of 2026</span></p></div><div id="ask"></div><article class="card stock-card" id="home-stock" aria-live="polite"></article>
 <style>
 .stock-card{display:flex;flex-wrap:wrap;align-items:baseline;gap:.4rem 1.2rem;margin:.8rem 0;border-top:3px solid #8a7b72}
-.stock-card h3{margin:0;font-size:.95rem;flex-basis:100%}
+.stock-card h3{margin:0;font-size:.95rem}.stock-head{display:flex;align-items:center;justify-content:space-between;gap:.8rem;flex-basis:100%}
+.stock-refresh{font:inherit;font-size:.82rem;font-weight:600;color:var(--green);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:.25rem .7rem;min-height:32px;cursor:pointer;white-space:nowrap}.stock-refresh::before{content:'↻ '}.stock-refresh:hover{background:var(--tint)}.stock-refresh:disabled{opacity:.6;cursor:progress}
+.stock-stale{display:inline-block;margin-left:.4rem;font-size:.78em;font-weight:600;color:#8a5a00;background:#fbf0d9;border:1px solid #e8d3a6;border-radius:4px;padding:0 .35em}html[data-theme="dark"] .stock-stale{color:#f0c674;background:#3a3020;border-color:#5c4a28}.stock-note{flex-basis:100%}
 .stock-card p{margin:0}
 .stock-card .up{color:#b3261e;font-weight:700}.stock-card .down{color:#1b6e3c;font-weight:700}
 html[data-theme="dark"] .stock-card .up{color:#ff8a80}html[data-theme="dark"] .stock-card .down{color:#7fd39b}
@@ -499,6 +501,22 @@ html[data-theme="dark"] .stock-card .up{color:#ff8a80}html[data-theme="dark"] .s
   let rowsShown=null;
   /* 動態產生的中英文字不在語言切換的清單裡，切換語言時重畫一次 */
   document.getElementById('language-controls').addEventListener('click',e=>{if(e.target.closest('[data-set-language]')&&rowsShown)setTimeout(()=>show(rowsShown))});
+  const STOCK_LIVE='https://bna-g2-agent.bna-g2-tp.workers.dev/api/stock';  // Cloudflare Worker：即時向櫃買中心查詢
+  let note=null,busy=false;  // note：按下重新整理後的結果說明 [zh,en]
+  /* 備用：使用者發現資料不是今天時，自己按按鈕向 Worker 即時查詢；查不到再重讀網站資料檔 */
+  async function refresh(){
+    if(busy)return;busy=true;note=['更新中…','Updating…'];show(rowsShown||SNAP);
+    try{
+      const res=await fetch(STOCK_LIVE,{cache:'no-store'}),d=await res.json();
+      if(!res.ok||d.status!=='ok'||!d.record)throw new Error(d.status||res.status);
+      const rows=(rowsShown||SNAP).filter(x=>x.date!==d.record.date).concat(d.record);
+      note=['已向櫃買中心查詢最新資料','Fetched the latest data from TPEx'];busy=false;show(rows);
+    }catch(e){
+      const d=await fetch('data/auto_stock_5903.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null);
+      note=['暫時查不到即時資料，已改讀網站資料','Live data unavailable; showing the site data'];busy=false;
+      show(Array.isArray(d)&&d.length?d:(rowsShown||SNAP));
+    }
+  }
   function show(rows){rowsShown=rows;
     const r=rows.filter(x=>x.date&&typeof x.close==='number').sort((a,b)=>a.date.localeCompare(b.date)).at(-1);
     if(!r){box.replaceChildren(bi('h3','全家（5903）股價','FamilyMart (5903) share price'),bi('p','查無可靠資料','No reliable data'));return}
@@ -506,11 +524,20 @@ html[data-theme="dark"] .stock-card .up{color:#ff8a80}html[data-theme="dark"] .s
     const c=Number(r.change)||0,move=r.change==null?'漲跌值未提供 / Change n/a':(c>0?'▲ ':c<0?'▼ ':'')+Math.abs(c).toFixed(2),lots=Math.round(r.volume_shares/1000).toLocaleString('en-US');
     const price=bi('p',r.close.toFixed(2)+' 元','NT$'+r.close.toFixed(2),'home-value'),diff=document.createElement('p');
     diff.textContent=move;diff.className=c>0?'up':c<0?'down':'';
+    const head=document.createElement('div');head.className='stock-head';
+    const rb=bi('button','重新整理','Refresh','stock-refresh');rb.type='button';rb.disabled=busy;
+    rb.title=document.documentElement.lang==='en'?'Fetch the latest close from TPEx':'向櫃買中心查詢最新收盤價';rb.onclick=refresh;
+    head.append(bi('h3',today?'全家（5903）今日收盤價':'全家（5903）最近交易日收盤價',today?'FamilyMart (5903) today\'s close':'FamilyMart (5903) latest close'),rb);
+    const src=r.live?['櫃買中心個股日成交資訊','TPEx daily trading data']:['櫃買中心開放資料','TPEx open data'];
+    const dateLine=bi('p',`資料日期 ${r.date}`,`Data date ${r.date}`,'home-sub');
+    if(!today)dateLine.append(bi('span','不是今天的資料','Not today\'s data','stock-stale'),' ');
+    dateLine.append(bi('span',`｜來源：${src[0]}｜不提供買賣建議`,`| Source: ${src[1]} | Not investment advice`));
     box.replaceChildren(
-      bi('h3',today?'全家（5903）今日收盤價':'全家（5903）最近交易日收盤價',today?'FamilyMart (5903) today\'s close':'FamilyMart (5903) latest close'),
+      head,
       price,diff,
       bi('p',`開 ${r.open.toFixed(2)}｜高 ${r.high.toFixed(2)}｜低 ${r.low.toFixed(2)}｜量 ${lots} 張`,`Open ${r.open.toFixed(2)} | High ${r.high.toFixed(2)} | Low ${r.low.toFixed(2)} | Volume ${lots} lots`,'home-sub'),
-      bi('p',`資料日期 ${r.date}｜來源：櫃買中心開放資料｜不提供買賣建議`,`Data date ${r.date} | Source: TPEx open data | Not investment advice`,'home-sub'));
+      dateLine);
+    if(note)box.append(bi('p',note[0],note[1],'home-sub stock-note'));
   }
   show(SNAP);
   const load=()=>fetch('data/auto_stock_5903.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{if(Array.isArray(d)&&d.length)show(d)}).catch(()=>{});
