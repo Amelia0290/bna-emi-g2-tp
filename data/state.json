@@ -12,6 +12,9 @@
   "jobs": {
     "familymart_daily": {
       "last_success_at": "2026-12-17T10:27:12+08:00"
+    },
+    "competitor_daily": {
+      "last_success_at": "2026-12-17T11:57:53+08:00"
     }
   },
   "familymart_daily_fault_streak": 0,
