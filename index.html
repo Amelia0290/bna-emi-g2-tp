@@ -1565,6 +1565,7 @@ new MutationObserver(lang).observe(document.documentElement,{attributes:true,att
 .x-scroll table{border-collapse:collapse;width:100%;font-size:.88rem;font-variant-numeric:tabular-nums}
 .x-scroll th,.x-scroll td{border-bottom:1px solid var(--line);padding:.35rem .5rem;text-align:left;white-space:nowrap}
 .x-dot{display:inline-block;width:.7rem;height:.7rem;border-radius:50%;margin-right:.35rem}
+.x-controls{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem .75rem;margin:.6rem 0}.x-controls>.x-bar{margin:0;flex-wrap:nowrap;min-width:0}.x-controls .x-range select{flex:0 1 auto;max-width:9em}.x-controls .x-label{min-width:0}
 .x-range{margin:.4rem 0}.x-range select{min-height:40px;flex:1 1 7.5em;max-width:11em}.x-range .trend-btn{min-height:36px}.x-range-sum{margin:.2rem 0 .4rem}
 .x-box{margin-top:1rem}
 .x-empty{color:var(--sub)}
@@ -1947,7 +1948,8 @@ const onLang=fn=>{new MutationObserver(fn).observe(document.documentElement,{att
     TOPICS.map(t=>[t[0],T(t[1],t[2]),t[3]]).concat(view==='trend'?[['all',T('總則數','Total'),'var(--ink)']]:[]).forEach(([id,label,c])=>{
       const b=btn(null,!off.has(id),()=>{off.has(id)?off.delete(id):off.add(id);chart()}),s=el('span',null,'x-dot');s.style.background=c;b.append(s,label);legend.append(b)});
     const wrap=el('div',null,'x-scroll');wrap.append(g);
-    host.replaceChildren(el('h3',T('季度新聞則數（全家）','Quarterly news count (FamilyMart)')),bar,range,quick,sum,wrap,legend,
+    const controls=el('div',null,'x-controls');controls.append(bar,range,quick);
+    host.replaceChildren(el('h3',T('季度新聞則數（全家）','Quarterly news count (FamilyMart)')),controls,sum,wrap,legend,
       el('p',T(`單位：則。只計本頁收錄的 ${items.length} 則新聞快照，不代表完整媒體報導量，不宜據此判斷趨勢。`,`Unit: items. Counts only the ${items.length} news items collected on this page, not total media coverage, so it should not be read as a trend.`),'source'));
   }
   onLang(()=>{filter();chart()});
