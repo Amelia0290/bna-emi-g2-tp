@@ -30,9 +30,17 @@
       "codes": [
         "5903"
       ],
-      "title_field": null,
-      "date_field": null,
-      "note": "TODO(verify): 主旨與日期欄位名稱要看實際回傳後填，未填前不收集"
+      "title_field": "主旨",
+      "date_field": "發言日期",
+      "note": "2026-12-17 實測：HTTP 200、JSON 陣列、只回傳最新一天；證交所鍵名帶尾端空白（例：'主旨 '），讀取時去除鍵名空白",
+      "time_field": "發言時間",
+      "text_field": "說明",
+      "fact_date_field": "事實發生日",
+      "date_format": "roc_yyymmdd",
+      "scope": "familymart",
+      "companies": [
+        "全家便利商店"
+      ]
     },
     {
       "media": "證交所",
@@ -42,9 +50,17 @@
       "codes": [
         "2912"
       ],
-      "title_field": null,
-      "date_field": null,
-      "note": "TODO(verify): 主旨與日期欄位名稱要看實際回傳後填，未填前不收集"
+      "title_field": "主旨",
+      "date_field": "發言日期",
+      "note": "2026-12-17 實測：HTTP 200、JSON 陣列、只回傳最新一天；證交所鍵名帶尾端空白（例：'主旨 '），讀取時去除鍵名空白",
+      "time_field": "發言時間",
+      "text_field": "說明",
+      "fact_date_field": "事實發生日",
+      "date_format": "roc_yyymmdd",
+      "scope": "competitor",
+      "companies": [
+        "統一超商"
+      ]
     }
   ]
 }

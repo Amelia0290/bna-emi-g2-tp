@@ -9,11 +9,12 @@
 data/auto_news_pending.json（job_scope 區分任務），最多 45 天。
 """
 import copy
-from datetime import timedelta
+import re
+from datetime import datetime, timedelta
 
 from llm_client import LLMInvalid, LLMUnavailable
 from news_lib import (DATA, FM, GRADE_ORDER, VERSIONS, bigrams, check_source, fingerprint, host_of, iso, load_json,
-                      parse_dt, similarity, title_noise, write_json)
+                      SAME_COPY_MIN, number_in_text, parse_dt, similarity, sketch_similarity, title_noise, write_json)
 
 PENDING = DATA / "auto_news_pending.json"
 QUEUE = DATA / "collect_queue.json"
@@ -28,6 +29,14 @@ JOBS = {
     "competitor_weekly": {"output": "competitor_stores.json", "prefix": "PART_", "seq": "next_partnership_seq",
                           "mode": "stores", "companies": [FM, "統一超商", "萊爾富", "OK mart"]},
 }
+
+
+def official_check(item):
+    """重大訊息：收集時已確認 HTTP 200、JSON 可解析、網域相符（V1、V2）；V3、V4 網頁比對不適用（附錄 F.2）。
+    依公司代號篩選，企業關聯（V5）成立。"""
+    return {"outcome": "pass", "checks": {"V1": "pass", "V2": "pass", "V3": None, "V4": None, "V5": "pass"},
+            "access": "open", "reason": None, "page_title": item["title"], "final_url": item["url"], "grade": "A",
+            "body": item.get("official_text") or item["title"], "wire_origin": None, "sketch": None}
 
 
 def jobs_for(item, settings):
@@ -133,10 +142,18 @@ def validate_events(result, topics):
 
 
 # ---------------- 事件合併與事實查證 ----------------
+EXCHANGE_DOMAINS = ("www.tpex.org.tw", "openapi.twse.com.tw", "mops.twse.com.tw")
+
+
 def official_source(source, company):
-    dom = OFFICIAL_DOMAINS.get(company)
+    """直接支持的 A 級官方來源：公司官網，或交易所/公開資訊觀測站的該公司重大訊息。"""
+    if source["grade"] != "A":
+        return False
     host = host_of(source["url"])
-    return source["grade"] == "A" and dom and (host == dom or host.endswith("." + dom))
+    if source.get("kind") == "official" and host in EXCHANGE_DOMAINS:
+        return company in (source.get("companies") or [company])
+    dom = OFFICIAL_DOMAINS.get(company)
+    return bool(dom) and (host == dom or host.endswith("." + dom))
 
 
 def fact_status(fact, sources_by_id, company):
@@ -147,11 +164,18 @@ def fact_status(fact, sources_by_id, company):
     無法確認獨立性的來源（公告轉載、看不出來源）不算第二個獨立來源（V9）。"""
     if fact.get("conflicting_claims"):
         return "來源資訊矛盾"
+    if fact.get("is_financial") and not financial_complete(fact):
+        return "尚未獨立證實"  # V8：口徑不完整的數字，即使來自官方也不能標已查證
     srcs = [sources_by_id[s] for s in fact["source_ids"] if s in sources_by_id]
     if any(official_source(s, company) for s in srcs):
         return "已查證"
-    independent = {s["media"] for s in srcs if s["grade"] in ("A", "B") and s.get("origin") == "own_reporting"}
+    independent = {s.get("original_origin_id") or s["source_id"] for s in srcs
+                   if s["grade"] in ("A", "B") and s.get("origin") == "own_reporting"}
     return "已查證" if len(independent) >= 2 else "尚未獨立證實"
+
+
+def financial_complete(fact):
+    return all(fact.get(k) not in (None, "") for k in ("value", "unit", "period", "scope"))
 
 
 def refresh_facts(ev):
@@ -160,7 +184,11 @@ def refresh_facts(ev):
         f["independent_origin_ids"] = sorted({by_id[s]["original_origin_id"] for s in f["source_ids"] if s in by_id
                                               and by_id[s].get("origin") == "own_reporting"})
         f["fact_status"] = fact_status(f, by_id, ev["company"])
-        f["checks"] = {"V7": "pass", "V8": "pass" if f.get("value") is not None else None,
+        v8 = ("pass" if financial_complete(f) else "fail") if f.get("is_financial") else (
+            "pass" if f.get("value") is not None and f.get("unit") else None)
+        f["usable_in_calculation"] = bool(f.get("is_financial") and f["fact_status"] == "已查證" and v8 == "pass"
+                                          and not f.get("conflicting_claims"))
+        f["checks"] = {"V7": "pass", "V8": v8,
                        "V9": "pass", "V10": "fail" if f.get("conflicting_claims") else ("pass" if len(f["source_ids"]) > 1 else None)}
     statuses = [f["fact_status"] for f in ev["facts"]]
     ev["fact_status"] = ("來源資訊矛盾" if "來源資訊矛盾" in statuses else
@@ -177,24 +205,38 @@ def overlap(a, b):
     return len(x & y) / min(len(x), len(y))
 
 
+def event_days(value):
+    """event_time 可能是 YYYY-MM-DD、區間文字或 null;只取得到的第一個日期。"""
+    m = re.search(r"\d{4}-\d{2}-\d{2}", str(value or ""))
+    return datetime.fromisoformat(m.group(0)).date() if m else None
+
+
 def same_event(a, b):
-    """E.7.3 事件同一性（v1.1）：a、b 為 {title, object, summary, event_time, published, urls}，同一企業。
+    """E.7.3 事件同一性（v1.2）：a、b 為 {title, object, summary, event_time, published, urls}，同一企業。
+    標題或摘要相似只當候選線索；一定要事件對象也相符才合併（T44：不同事件但標題相近不可合併）。
     - 3 天內才比較；同一篇報導拆出的不同事件不合併
-    - 標題相近（≥60%）且對象或摘要也相近；或對象高度重疊（≥50%）且摘要有共同內容（≥15%）；或摘要高度相近（≥45%）
+    - 兩邊都有事件日期且相差超過 3 天 → 不同事件
+    - 標題相近（≥60%）且事件對象相符（≥30%）
+    - 或事件對象高度重疊（≥50%）且摘要有共同內容（≥15%）
+    - 或摘要高度相近（≥45%）且事件對象有共同內容（≥20%）
+    v1.1 中「只有標題＋摘要相近」與「只有摘要相近」即合併的兩條，因未比對事件對象而移除。
     回傳 (是否同一事件, 依據)。"""
     if not (a["published"] and b["published"]) or abs((a["published"] - b["published"]).days) > 3:
         return False, None
     if a["urls"] & b["urls"]:
         return False, None
+    da, db = event_days(a.get("event_time")), event_days(b.get("event_time"))
+    if da and db and abs((da - db).days) > 3:
+        return False, None
     title = similarity(a["title"], b["title"])
     obj = overlap(a["object"], b["object"])
     summ = similarity(a["summary"], b["summary"])
-    if title >= 0.6 and (obj >= 0.3 or summ >= 0.3):
-        return True, f"同一企業、標題相近（{title:.0%}），事件對象或摘要相符"
+    if title >= 0.6 and obj >= 0.3:
+        return True, f"同一企業、標題相近（{title:.0%}）、事件對象相符 {obj:.0%}"
     if obj >= 0.5 and summ >= 0.15:
         return True, f"同一企業、3 天內、事件對象重疊 {obj:.0%}、摘要相近 {summ:.0%}"
-    if summ >= 0.45:
-        return True, f"同一企業、3 天內、摘要相近 {summ:.0%}"
+    if summ >= 0.45 and obj >= 0.2:
+        return True, f"同一企業、3 天內、摘要相近 {summ:.0%}、事件對象有共同內容 {obj:.0%}"
     return False, None
 
 
@@ -215,6 +257,31 @@ def find_merge(events, company, cand, published):
         if ok:
             return ev, basis
     return None, None
+
+
+def drop_unsupported_numbers(result, body):
+    """事實的數字必須出現在原文；找不到的事實不採用（T61：AI 虛構不是證據）。回傳剔除數量。"""
+    n = 0
+    for ev in result.get("events", []):
+        keep = [f for f in ev.get("facts", []) if f.get("value") is None or number_in_text(f["value"], body)]
+        n += len(ev.get("facts", [])) - len(keep)
+        ev["facts"] = keep
+    return n
+
+
+def evidence_origin(ev, source, e):
+    """依證據判斷這篇是否轉載（V9）：中央社電頭，或內文草圖與事件內既有來源高度相同。
+    回傳 (原始消息編號, 說明) 或 None。AI 的 origin 標記只是輔助，證據優先。"""
+    others = ev["sources"] if ev else []
+    wire = source.get("wire_origin")
+    if wire:
+        orig = next((s for s in others if s.get("media") == wire), None)
+        oid = orig["original_origin_id"] if orig else f"ORIGIN_WIRE_{wire}_{fingerprint(e['object'] or e['action'])}"
+        return oid, f"轉載{wire}稿件（內文電頭）"
+    for s in others:
+        if sketch_similarity(source.get("sketch"), s.get("sketch")) >= SAME_COPY_MIN:
+            return s["original_origin_id"], f"與 {s['media']} 報導內文高度相同（轉載同一稿件）"
+    return None
 
 
 def merge_facts(ev, new_facts, source_id):
@@ -286,7 +353,8 @@ def run_job(job_name, ctx):
         companies = [c for c in item["companies"] if c in job["companies"]] or job["companies"]
         if item["url"] in known_urls:
             continue  # 正常去重，不算查核失敗
-        if all(title_noise(item["title"], s, c) for c in companies):
+        # 重大訊息已依公司代號篩選，企業關聯確定，不做標題初篩（主旨常寫「本公司」而非公司名稱）
+        if item.get("kind") != "official" and all(title_noise(item["title"], s, c) for c in companies):
             q["noise_excluded"] += 1
             continue
         if item["grade"] not in ("A", "B", "C"):
@@ -295,10 +363,13 @@ def run_job(job_name, ctx):
             continue
         q["news_checked"] += 1
         res = None
-        for c in companies:
-            res = check_source(item, ctx["fetcher"], ctx["grades"], s, c)
-            if res["outcome"] != "noise":
-                break
+        if item.get("kind") == "official":
+            res = official_check(item)
+        else:
+            for c in companies:
+                res = check_source(item, ctx["fetcher"], ctx["grades"], s, c)
+                if res["outcome"] != "noise":
+                    break
         if res["outcome"] == "exclude":
             q["news_excluded"] += 1
             q["exclusion_reasons"][res["reason"]] = q["exclusion_reasons"].get(res["reason"], 0) + 1
@@ -317,7 +388,10 @@ def run_job(job_name, ctx):
                "first_pending_at": iso(now), "expires_at": iso(now + max_age), "updated_at": iso(now),
                "versions": {k: VERSIONS[k] for k in ("source_verification_version", "source_grading_version",
                                                       "relevance_version", "pending_version")},
-               "ai_model": None, "new_today": True}
+               "ai_model": None, "new_today": True,
+               "wire_origin": res.get("wire_origin"), "sketch": res.get("sketch")}
+        if item.get("kind") == "official":
+            rec.update(kind="official", official_text=item.get("official_text"), fact_date=item.get("fact_date"))
         pending.append(rec)
         known_urls.add(item["url"])
         bodies[rid] = (res["page_title"], res["body"])
@@ -354,6 +428,8 @@ def run_job(job_name, ctx):
         if llm_stopped:
             break
         rid = p["report_id"]
+        if rid not in bodies and p.get("kind") == "official":
+            bodies[rid] = (p["title"], p.get("official_text") or p["title"])
         if rid not in bodies:  # 舊的待處理報導要重新讀取（內文不存檔）
             item = {"url": p["rss_url"], "title": p["title"], "media": p["media"], "published_at": p["published_at"]}
             res = check_source(item, ctx["fetcher"], ctx["grades"], s, p["company"])
@@ -366,6 +442,7 @@ def run_job(job_name, ctx):
                     q["exclusion_reasons"][res["reason"]] = q["exclusion_reasons"].get(res["reason"], 0) + 1
                 continue
             bodies[rid] = (res["page_title"], res["body"])
+            p.update(wire_origin=res.get("wire_origin"), sketch=res.get("sketch"))
         title, body = bodies[rid]
         data = f"標題：{title}\n媒體：{p['media']}\n發布時間：{p['published_at']}\n內文：\n{body[:6000]}"
         try:
@@ -373,6 +450,9 @@ def run_job(job_name, ctx):
                 result = llm.generate_json(event_instruction(p["companies"], topics), data,
                                            event_schema(p["companies"], topics))
                 validate_events(result, topics)
+                dropped = drop_unsupported_numbers(result, body)
+                if dropped:
+                    warnings.append(f"fact_value_not_in_source {rid}: {dropped} 項事實的數字在原文找不到，不採用")
             else:
                 result = llm.generate_json(stores_instruction(job["companies"]), data, stores_schema(job["companies"]))
         except LLMUnavailable as e:
@@ -392,7 +472,8 @@ def run_job(job_name, ctx):
         source = {"source_id": rid, "media": p["media"], "url": p["url"], "title": p["title"],
                   "date": (p["published_at"] or "")[:10] or None, "grade": p["grade"],
                   "verification": {"status": "verified", "access": "open", "checks": p["verification"]["checks"]},
-                  "processed_at": iso(now), "ai_model": model}
+                  "processed_at": iso(now), "ai_model": model, "kind": p.get("kind", "rss"),
+                  "companies": p.get("companies"), "wire_origin": p.get("wire_origin"), "sketch": p.get("sketch")}
         if job["mode"] == "events":
             if not result["events"]:
                 p["status"], p["processing_stage"], p["updated_at"] = "pending_llm", "classify", iso(now)
@@ -456,6 +537,9 @@ def apply_event(events, e, source, p, job, state, now, model):
     source.update(origin=e["origin"], original_origin_id=origin_id,
                   original_origin_note={"company_announcement": "內容來自公司公告或新聞稿", "own_reporting": "記者自行採訪",
                                         "unknown": "無法確認原始消息"}[e["origin"]])
+    copy_of = evidence_origin(ev, source, e)
+    if copy_of:
+        source.update(origin="copy", original_origin_id=copy_of[0], original_origin_note=copy_of[1])
     if ev is None:
         seq = state.get(job["seq"], 1)
         state[job["seq"]] = seq + 1

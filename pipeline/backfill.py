@@ -285,7 +285,8 @@ def run(start, end, fetcher=None, llm=None, searches=None, resolver=None, now=No
     trends["backfill"] = {"from": start.isoformat(), "to": end.isoformat(), "method": "PRD F.6",
                           "note": "此期間含一次性回補，來源為 Google News 搜尋，與每日收集方式不同，則數不宜直接比較"}
     write_json(run_news.TRENDS, trends)
-    write_json(run_news.DA, run_news.build_da(events, trends, topics, settings, now))
+    write_json(run_news.DA, run_news.build_da(events, trends, topics, settings, now,
+                                              previous=load_json(run_news.DA, None)))
 
     path = new_report_path(now.date().isoformat())
     report["run_id"] = path.stem

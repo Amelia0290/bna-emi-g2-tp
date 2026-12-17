@@ -9,11 +9,12 @@
 沒有 LLM_API_KEY 或額度用完時，通過查核的報導留在待處理檔，流程照常結束（T49、T60）。
 """
 import argparse
+import json
 import sys
 from datetime import timedelta
 
 import collect
-from llm_client import Gemini
+from llm_client import Gemini, LLMInvalid, LLMUnavailable
 from news_lib import (DATA, FM, Fetcher, VERSIONS, config, has_causal_word, iso, load_json, new_report_path,
                       now_tw, parse_dt, write_json)
 from process_news import JOBS, PENDING, QUEUE, quarter_of, run_job
@@ -46,7 +47,7 @@ def build_trends(events, topics, now, started):
     first = quarter_of(parse_dt(started) or now)
     rows = []
     for qt in quarters_between(first, current):
-        evs = [e for e in events if e["quarter"] == qt and e.get("status") == "tagged"]
+        evs = [e for e in events if e["quarter"] == qt and counted(e)]
         by = {c: sum(1 for e in evs if e["topic"] == c) for c in codes}
         rows.append({"quarter": qt, "status": "in_progress" if qt == current else "complete",
                      "total": len(evs), "by_topic": by})
@@ -55,40 +56,125 @@ def build_trends(events, topics, now, started):
             "versions": {"trend_version": VERSIONS["trend_version"], "topics_version": topics["version"]}}
 
 
-def build_da(events, trends, topics, settings, now):
-    """DA3：只用已完成的季度找連續遞增或突增，解讀用固定句型產生，不寫因果。"""
+COUNTED_STATUS = ("reported", "verified")
+DA3_INSTRUCTION = "\n".join([
+    "任務：data 是程式偵測到的新聞主題數量趨勢與相關新聞標題。請寫一句話說明這個趨勢與商業模式圖（BMC）哪個要素有關。",
+    "只能寫「與哪個要素有關」「同期出現」，不可寫因果；不可用：因為、導致、造成、使得、促使、所以、歸因於、推升、帶動；"
+    "英文不可用 because、due to、caused、led to、drove、resulted in。",
+    "不可寫新聞以外的事實或數字；則數只代表已收錄事件量，不代表營運成果。",
+    "bmc_element 只能從 data 的 bmc_options 選一個；清單為空時填 null。zh 為繁體中文 60 字內，en 為對應英文一句。",
+])
+
+
+def da3_schema(options):
+    return {"type": "object", "required": ["zh", "en", "bmc_element"],
+            "properties": {"zh": {"type": "string", "minLength": 5, "maxLength": 80},
+                           "en": {"type": "string", "minLength": 5, "maxLength": 300},
+                           "bmc_element": {"enum": (options or []) + [None]}}}
+
+
+def counted(e):
+    return e.get("status") == "tagged" and e.get("event_status", "reported") in COUNTED_STATUS
+
+
+def detect_trends(trends, topics, settings):
+    """E.7.5 趨勢偵測（程式判斷，只看完整季度）：
+    - 連續型：到最新完整季度為止，連續 streak_quarters 季以上嚴格遞增或嚴格遞減（取最長的一段，不重複列出子區間）
+    - 突發型：最新完整季度 ≥ 前一季的 spike_ratio 倍，且至少 spike_min_count 則
+    七類主題都偵測（N7 也算，BMC 為 null）。"""
     st = settings["trends"]
     done = [q for q in trends["quarters"] if q["status"] == "complete"]
-    names = {t["code"]: (t["name_zh"], t["name_en"], t["bmc"]) for t in topics["topics"]}
-    interps, n = [], 0
-    for code, (zh, en, bmc) in names.items():
-        if not bmc:
+    found = []
+    for t in topics["topics"]:
+        code = t["code"]
+        vals = [q["by_topic"].get(code, 0) for q in done]
+        names = [q["quarter"] for q in done]
+        if len(vals) >= 2:
+            j = len(vals) - 1
+            up = vals[j - 1] < vals[j]
+            i = j
+            while i > 0 and (vals[i - 1] < vals[i] if up else vals[i - 1] > vals[i]):
+                i -= 1
+            if vals[j - 1] != vals[j] and j - i + 1 >= st["streak_quarters"]:
+                d = "up" if up else "down"
+                found.append({"id": f"DA3-{code}-streak_{d}-{names[j]}", "topic": t, "kind": "streak", "direction": d,
+                              "quarters": names[i:j + 1], "counts": vals[i:j + 1]})
+            prev, cur = vals[j - 1], vals[j]
+            if cur >= st["spike_min_count"] and cur >= st["spike_ratio"] * prev:
+                found.append({"id": f"DA3-{code}-spike-{names[j]}", "topic": t, "kind": "spike", "direction": "up",
+                              "quarters": names[j - 1:j + 1], "counts": [prev, cur]})
+    return found
+
+
+def describe(tr):
+    t = tr["topic"]
+    how = {"up": "連續遞增", "down": "連續遞減"}[tr["direction"]] if tr["kind"] == "streak" else "較前一季突增"
+    return (f"{t['code']} {t['name_zh']}在 {'、'.join(tr['quarters'])} 的已收錄事件數為 "
+            f"{'、'.join(map(str, tr['counts']))}，{how}")
+
+
+def template_text(tr):
+    """沒有 AI 可用時的固定句型（不寫因果）；BMC 只有一個選項時才直接對應，否則列出可能要素。"""
+    t, bmc = tr["topic"], tr["topic"]["bmc"]
+    how_zh = {"up": "逐季增加", "down": "逐季減少"}[tr["direction"]] if tr["kind"] == "streak" else "明顯高於前一季"
+    how_en = {"up": "rose each quarter", "down": "fell each quarter"}[tr["direction"]] if tr["kind"] == "streak" \
+        else "were well above the previous quarter"
+    rel_zh = f"與 BMC 的 {'或'.join(bmc)} 有關" if bmc else "屬外部環境（PESTEL），不對應 BMC 要素"
+    rel_en = f"related to the BMC element {' or '.join(bmc)}" if bmc else "an external (PESTEL) factor, not a BMC element"
+    return ({"zh": f"{t['name_zh']}相關事件在 {'、'.join(tr['quarters'])} 的則數{how_zh}，{rel_zh}，值得持續觀察。",
+             "en": f"{t['name_en']} events {how_en} in {', '.join(tr['quarters'])}, {rel_en}."},
+            bmc[0] if len(bmc) == 1 else None)
+
+
+def build_da(events, trends, topics, settings, now, llm=None, previous=None):
+    """DA3／DA4。已存在的解讀保留不重算；只有新偵測到的趨勢才產生解讀（E.7.5）：
+    有 AI 時請 AI 寫，含因果詞重試一次，仍不合格標 needs_review 不上線；AI 不可用時用不含因果的固定句型。"""
+    fm = [e for e in events if counted(e) and e.get("company", FM) == FM]
+    existing = {i["id"]: i for i in (previous or {}).get("interpretations", []) if str(i.get("id", "")).startswith("DA3-N")}
+    interps = list(existing.values())
+    ids = {e["id"] for e in events}
+    for tr in detect_trends(trends, topics, settings):
+        if tr["id"] in existing:
             continue
-        series = [(q["quarter"], q["by_topic"].get(code, 0)) for q in done]
-        hits = []
-        last = series[-st["streak_quarters"]:]
-        if len(last) == st["streak_quarters"] and all(last[i][1] < last[i + 1][1] for i in range(len(last) - 1)):
-            hits.append(("streak", [q for q, _ in last], f"{code} 連續 {len(last)} 季遞增"))
-        if len(series) >= 2:
-            prev = series[:-1]
-            avg = sum(v for _, v in prev) / len(prev)
-            qt, v = series[-1]
-            if v >= st["spike_min_count"] and avg and v >= st["spike_ratio"] * avg:
-                hits.append(("spike", [qt], f"{code} 在 {qt} 突增"))
-        for kind, qs, trend in hits:
-            n += 1
-            basis = [e["id"] for e in events if e["topic"] == code and e["quarter"] in qs][:10]
-            zh_text = f"{zh}相關事件在 {'、'.join(qs)} 的則數{'逐季增加' if kind == 'streak' else '明顯高於前幾季'}，對應 BMC 的 {bmc[0]}，值得持續觀察。"
-            en_text = (f"{en} events {'rose each quarter' if kind == 'streak' else 'were well above earlier quarters'} "
-                       f"in {', '.join(qs)}, relevant to the BMC element {bmc[0]}.")
-            interps.append({"id": f"DA3-A{n}", "trend": trend, "trend_kind": kind, "quarters": qs,
-                            "bmc_element": bmc[0], "basis": basis, "interpretation": {"zh": zh_text, "en": en_text},
-                            "type": "分析推論",
-                            "status": "needs_review" if has_causal_word(zh_text) or not basis else "auto_published"})
+        code, options = tr["topic"]["code"], tr["topic"]["bmc"]
+        basis = [e["id"] for e in fm if e["topic"] == code and e["quarter"] in tr["quarters"]]
+        rec = {"id": tr["id"], "trend": describe(tr), "trend_kind": tr["kind"], "direction": tr["direction"],
+               "topic": code, "quarters": tr["quarters"], "basis": basis, "type": "分析推論",
+               "generated_at": iso(now), "versions": {"trend_version": VERSIONS["trend_version"]}}
+        done = False
+        if llm is not None and getattr(llm, "available", True):
+            data = json.dumps({"trend": rec["trend"], "bmc_options": options,
+                               "news": [{"id": e["id"], "title": e["title"]} for e in fm if e["id"] in basis][:20]},
+                              ensure_ascii=False)
+            for _ in range(2):  # 首次 + 含因果詞時重試一次
+                try:
+                    out = llm.generate_json(DA3_INSTRUCTION, data, da3_schema(options))
+                except LLMUnavailable:
+                    break
+                except LLMInvalid:
+                    continue
+                rec.update(interpretation={"zh": out["zh"], "en": out["en"]}, bmc_element=out["bmc_element"],
+                           method="llm", ai_model=getattr(llm, "model", None))
+                bad_bmc = (out["bmc_element"] is None) != (not options)
+                if not has_causal_word(out["zh"]) and not has_causal_word(out["en"]) and not bad_bmc:
+                    rec["status"] = "auto_published"
+                    done = True
+                    break
+                rec.update(status="needs_review", review_reason="causal_wording" if not bad_bmc else "invalid_bmc")
+            if not done and rec.get("method") == "llm":
+                done = True  # AI 有回覆但不合格：保留 needs_review，不上線
+        if not done:
+            text, bmc = template_text(tr)
+            rec.update(interpretation=text, bmc_element=bmc, method="template", ai_model=None,
+                       status="needs_review" if has_causal_word(text["zh"]) else "auto_published")
+        if not basis or not all(b in ids for b in basis):
+            rec.update(status="needs_review", review_reason="basis_missing")
+        interps.append(rec)
     counts = {}
-    for e in events:
+    for e in fm:
         counts[e["topic"]] = counts.get(e["topic"], 0) + 1
-    return {"as_of": now.date().isoformat(), "tag_counts": [{"topic": k, "count": v} for k, v in sorted(counts.items())],
+    return {"as_of": now.date().isoformat(),
+            "tag_counts": [{"topic": t["code"], "count": counts.get(t["code"], 0)} for t in topics["topics"]],
             "interpretations": interps}
 
 
@@ -140,7 +226,8 @@ def run(job_name, fetcher=None, llm=None, now=None, feeds=None):
     if job_name == "familymart_daily":
         trends = build_trends(res["output"], topics, now, state["news_collect_started"])
         write_json(TRENDS, trends)
-        write_json(DA, build_da(res["output"], trends, topics, settings, now))
+        write_json(DA, build_da(res["output"], trends, topics, settings, now, llm=ctx["llm"],
+                                previous=load_json(DA, None)))
         state["last_success_at"] = iso(now)
         state["last_run_id"] = report_path.stem
         state["no_verified_news_streak"] = state.get("familymart_daily_fault_streak", 0)

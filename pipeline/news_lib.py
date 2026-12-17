@@ -23,9 +23,9 @@ GRADE_ORDER = {"A": 0, "B": 1, "C": 2}
 VERSIONS = {
     "search_version": "1.0", "source_grading_version": "1.0", "media_whitelist_version": "1.0",
     "cross_validation_version": "1.0", "extraction_version": "1.0", "topics_version": "2.0",
-    "event_merge_version": "1.1", "source_verification_version": "1.0", "fact_check_version": "1.0",
+    "event_merge_version": "1.2", "source_verification_version": "1.1", "fact_check_version": "1.1",
     "exclusion_version": "1.0", "model_config_version": "1.0", "prompt_version": "1.0",
-    "framework_version": "1.0", "trend_version": "1.0", "schema_version": "1.0",
+    "framework_version": "1.0", "trend_version": "1.1", "schema_version": "1.0",
     "pipeline_version": "1.0", "palette_version": "1.1", "competitor_schedule_version": "1.0",
     "pending_version": "1.0", "relevance_version": "1.0",
 }
@@ -357,9 +357,52 @@ def check_source(item, fetcher, grades, settings, company):
         out.update(outcome="noise")
         return out
     checks["V5"] = "pass"
-    out.update(outcome="pass", body=page["body"], page_title=page["title"], final_url=final, grade=grade)
+    out.update(outcome="pass", body=page["body"], page_title=page["title"], final_url=final, grade=grade,
+               wire_origin=wire_origin(page["body"], item.get("media")), sketch=body_sketch(page["body"]))
     return out
 
 
+# ---------- 證據核對（不存內文：只留雜湊草圖與轉載標記） ----------
+WIRE = re.compile(r"[（(]\s*(中央社)[^）)]{0,30}[）)]")
+CAUSAL_WORDS_EXTRA = ["推升", "帶動"]
+CAUSAL_EN = re.compile(r"\b(because|due to|caused?|causing|led to|leads to|drove|driven by|resulted in|thanks to)\b", re.I)
+
+
+def number_in_text(value, text):
+    """AI 給的數字必須出現在原文（123456、123,456、小數去尾零）；找不到就不採用（AI 不是證據）。"""
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        return False
+    cands = {str(value), f"{value:,}"}
+    if isinstance(value, float):
+        if value.is_integer():
+            cands |= {str(int(value)), f"{int(value):,}"}
+        cands.add(("%f" % value).rstrip("0").rstrip("."))
+    plain = (text or "").replace("，", ",")
+    return any(c in plain for c in cands)
+
+
+def wire_origin(body, media):
+    """內文開頭寫著「（中央社記者…電）」且媒體不是中央社 → 轉載中央社稿件，不算獨立來源（V9）。"""
+    m = WIRE.search((body or "")[:400])
+    return m.group(1) if m and m.group(1) != media else None
+
+
+def body_sketch(text, k=5, n=48):
+    """內文 5 字元片段的 minhash 草圖，只用來判斷是否為同一篇稿件的轉載；無法還原內文。"""
+    t = re.sub(r"\s+", "", text or "")
+    grams = {t[i:i + k] for i in range(max(len(t) - k + 1, 1))}
+    return [min(int(hashlib.md5(f"{s}:{g}".encode()).hexdigest()[:8], 16) for g in grams) for s in range(n)]
+
+
+# 草圖相似度門檻：2026-12-17 實測同一篇稿件刊在聯合新聞網與經濟日報為 0.54（頁面其他文字不同），
+# 各自採訪的報導很少超過一半；根據同一新聞稿改寫者本來也不算獨立來源。
+SAME_COPY_MIN = 0.5
+
+
+def sketch_similarity(a, b):
+    return sum(x == y for x, y in zip(a, b)) / len(a) if a and b and len(a) == len(b) else 0.0
+
+
 def has_causal_word(text):
-    return any(w in str(text) for w in CAUSAL_WORDS)
+    t = str(text)
+    return any(w in t for w in CAUSAL_WORDS + CAUSAL_WORDS_EXTRA) or bool(CAUSAL_EN.search(t))

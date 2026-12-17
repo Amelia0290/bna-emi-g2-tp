@@ -29,7 +29,8 @@ def main():
     if old.get("backfill"):
         trends["backfill"] = old["backfill"]
     write_json(run_news.TRENDS, trends)
-    write_json(run_news.DA, run_news.build_da(events, trends, topics, settings, now))
+    write_json(run_news.DA, run_news.build_da(events, trends, topics, settings, now,
+                                              previous=load_json(run_news.DA, None)))
     path = new_report_path(now.date().isoformat())
     report["run_id"] = path.stem
     write_json(path, report)

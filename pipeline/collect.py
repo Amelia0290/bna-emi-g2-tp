@@ -9,7 +9,7 @@ from datetime import datetime, timedelta, timezone
 
 import feedparser
 
-from news_lib import DATA, FM, TAIPEI, config, iso, load_json, now_tw, parse_dt, title_noise, write_json
+from news_lib import DATA, FM, TAIPEI, config, fingerprint, iso, load_json, now_tw, parse_dt, title_noise, write_json
 
 QUEUE = DATA / "collect_queue.json"
 
@@ -76,6 +76,69 @@ def collect(feeds_payload, queue, settings, now):
     return queue, stats
 
 
+def roc_datetime(day, hms=None):
+    """民國年 1151216 + 時間 64139 → 台灣時間 datetime；格式不符回傳 None。"""
+    d, t = str(day or "").strip(), str(hms or "").strip()
+    if not (d.isdigit() and len(d) in (6, 7)):
+        return None
+    t = t.zfill(6) if t.isdigit() else "000000"
+    try:
+        return datetime(int(d[:-4]) + 1911, int(d[-4:-2]), int(d[-2:]), int(t[:2]), int(t[2:4]), int(t[4:]),
+                        tzinfo=TAIPEI)
+    except ValueError:
+        return None
+
+
+def collect_official(api_payload, queue, now):
+    """重大訊息（A 級）：接口只回傳最新一天，所以官方說明一併存入佇列（公開申報資料，非新聞全文）。
+    api_payload: [(api_config, 解析後的 JSON 陣列或 None)]。回傳 (queue, 統計)。"""
+    seen = {q["url"] for q in queue}
+    stats = {"apis": 0, "matched": 0, "added": 0, "api_errors": []}
+    for api, rows in api_payload:
+        if not (api.get("title_field") and api.get("date_field")):
+            continue
+        if not isinstance(rows, list):
+            stats["api_errors"].append(api["media"])
+            continue
+        stats["apis"] += 1
+        for row in rows:
+            row = {str(k).strip(): v for k, v in row.items()}  # 證交所鍵名帶尾端空白
+            if str(row.get(api["code_field"], "")).strip() not in api["codes"]:
+                continue
+            stats["matched"] += 1
+            title = " ".join(str(row.get(api["title_field"]) or "").split())
+            published = roc_datetime(row.get(api["date_field"]), row.get(api.get("time_field")))
+            key = "|".join(str(row.get(k, "")).strip() for k in (api["code_field"], api["date_field"],
+                                                                api.get("time_field") or "")) + "|" + title
+            url = f"{api['url']}#{fingerprint(key)}"
+            if not title or url in seen:
+                continue
+            fact_day = roc_datetime(row.get(api.get("fact_date_field")))
+            queue.append({"url": url, "title": title, "media": api["media"], "grade": api["grade"],
+                          "published_at": iso(published) if published else None, "scope": api["scope"],
+                          "companies": api["companies"], "kind": "official",
+                          "official_text": str(row.get(api.get("text_field")) or "").strip(),
+                          "fact_date": fact_day.date().isoformat() if fact_day else None, "collected_at": iso(now)})
+            seen.add(url)
+            stats["added"] += 1
+    return queue, stats
+
+
+def fetch_official(settings, sources):
+    import requests
+    payload = []
+    for api in sources.get("official_api", []):
+        try:
+            r = requests.get(api["url"], headers={"User-Agent": settings["http"]["user_agent"]},
+                             timeout=settings["http"]["timeout_seconds"])
+            rows = r.json() if r.status_code == 200 else None
+        except Exception as e:  # 單一接口失敗不影響其他來源
+            print(f"official api error {api['media']}: {e}", file=sys.stderr)
+            rows = None
+        payload.append((api, rows))
+    return payload
+
+
 def fetch_feeds(settings, sources):
     payload = []
     for feed in sources["rss"]:
@@ -88,16 +151,17 @@ def fetch_feeds(settings, sources):
     return payload
 
 
-def run_once(settings, now, payload=None):
-    """收集一次並寫回佇列，回傳新佇列。payload 給測試用。"""
+def run_once(settings, now, payload=None, official_payload=None):
+    """收集一次並寫回佇列，回傳新佇列。payload、official_payload 給測試用（測試未給時不連網抓重大訊息）。"""
     sources = config("sources.json")
     if payload is None:
         payload = fetch_feeds(settings, sources)
-    # 重大訊息接口：主旨與日期欄位尚未實測（sources.json TODO(verify)），欄位未填前不收集
-    skipped = [a["media"] for a in sources.get("official_api", []) if not (a.get("title_field") and a.get("date_field"))]
+        if official_payload is None:
+            official_payload = fetch_official(settings, sources)
     queue, stats = collect(payload, load_json(QUEUE, []), settings, now)
+    queue, ostats = collect_official(official_payload or [], queue, now)
     write_json(QUEUE, queue)
-    print(f"collect: {stats}; official_api skipped (unverified fields): {skipped}; queue size {len(queue)}")
+    print(f"collect: {stats}; official_api: {ostats}; queue size {len(queue)}")
     if payload and len(stats["feed_errors"]) == len(payload):
         raise RuntimeError("all feeds failed")
     return queue
