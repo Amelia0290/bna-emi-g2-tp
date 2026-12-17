@@ -2492,5 +2492,5187 @@
     "added_run_id": "2026-12-17",
     "fact_status": "尚未獨立證實",
     "collection": "backfill"
+  },
+  {
+    "id": "COMP_0019",
+    "revision_id": "COMP_0019_REV1",
+    "company": "統一超商",
+    "scope": "competitor",
+    "companies": [
+      "統一超商"
+    ],
+    "event_identity": {
+      "action": "獲頒獎項",
+      "object": "經濟部Buying Power最高榮譽卓越領航獎及特別獎",
+      "event_time": "2026-12-09",
+      "location": "台灣",
+      "merge_basis": "新事件"
+    },
+    "event_status": "reported",
+    "ai_model": "gemini-3.5-flash-lite",
+    "updated_at": "2026-12-17T09:19:26+08:00",
+    "revision_history": [],
+    "published_at": "2026-12-09T16:58:00+08:00",
+    "event_date": "2026-12-09",
+    "quarter": "2026Q4",
+    "title": "統一超商獲頒Buying Power最高榮譽卓越領航獎、特別獎等三大肯定- 產業",
+    "summary": {
+      "zh": "統一超商於9日獲頒經濟部Buying Power社會創新產品及服務採購獎之最高榮譽卓越領航獎及兩項特別獎。",
+      "en": "Uni-President CVS was awarded the highest honor of Excellence Navigator Award and special awards at the Ministry of Economic Affairs' Buying Power Social Innovation Products and Services Procurement Awards on the 9th."
+    },
+    "media": "工商時報",
+    "url": "https://www.ctee.com.tw/news/20261209701558-430503",
+    "url_resolved": true,
+    "citation": "工商時報,2026-12-09,統一超商獲頒Buying Power最高榮譽卓越領航獎、特別獎等三大肯定- 產業",
+    "grade": "B",
+    "topic": "N7",
+    "related_topics": [],
+    "topic_versions": {
+      "search_version": "1.0",
+      "source_grading_version": "1.0",
+      "media_whitelist_version": "1.0",
+      "cross_validation_version": "1.0",
+      "extraction_version": "1.0",
+      "topics_version": "2.0",
+      "event_merge_version": "1.1",
+      "source_verification_version": "1.0",
+      "fact_check_version": "1.0",
+      "exclusion_version": "1.0",
+      "model_config_version": "1.0",
+      "prompt_version": "1.0",
+      "framework_version": "1.0",
+      "trend_version": "1.0",
+      "schema_version": "1.0",
+      "pipeline_version": "1.0",
+      "palette_version": "1.1",
+      "competitor_schedule_version": "1.0",
+      "pending_version": "1.0",
+      "relevance_version": "1.0"
+    },
+    "report_count": 1,
+    "topic_method": "llm",
+    "topic_basis": "報導內容為企業獲頒永續與社會創新相關獎項",
+    "sentiment": "positive",
+    "bmc_element": null,
+    "activity_period": {
+      "from": null,
+      "to": null
+    },
+    "sources": [
+      {
+        "source_id": "SRC_f20744b84eef381f",
+        "media": "工商時報",
+        "url": "https://www.ctee.com.tw/news/20261209701558-430503",
+        "title": "統一超商獲頒Buying Power最高榮譽卓越領航獎、特別獎等三大肯定- 產業",
+        "date": "2026-12-09",
+        "grade": "B",
+        "verification": {
+          "status": "verified",
+          "access": "open",
+          "checks": {
+            "V1": "pass",
+            "V2": "pass",
+            "V3": "pass",
+            "V4": "pass",
+            "V5": "pass"
+          }
+        },
+        "processed_at": "2026-12-17T09:19:26+08:00",
+        "ai_model": "gemini-3.5-flash-lite",
+        "origin": "own_reporting",
+        "original_origin_id": "ORIGIN_SRC_f20744b84eef381f",
+        "original_origin_note": "記者自行採訪",
+        "versions_ref": "COMP_0019_REV1",
+        "collection": "backfill"
+      }
+    ],
+    "facts": [
+      {
+        "fact_id": "COMP_0019_F01",
+        "content": {
+          "zh": "統一超商獲得經濟部Buying Power卓越領航獎與兩項特別獎共三項肯定。",
+          "en": "Uni-President CVS received three recognitions from the Ministry of Economic Affairs' Buying Power Awards, including the Excellence Navigator Award and two special awards."
+        },
+        "topic": "N7",
+        "source_ids": [
+          "SRC_f20744b84eef381f"
+        ],
+        "independent_origin_ids": [
+          "ORIGIN_SRC_f20744b84eef381f"
+        ],
+        "fact_status": "尚未獨立證實",
+        "value": 3,
+        "unit": "項",
+        "period": "2026",
+        "scope": "全台",
+        "is_financial": false,
+        "checks": {
+          "V7": "pass",
+          "V8": "pass",
+          "V9": "pass",
+          "V10": null
+        },
+        "conflicting_claims": [],
+        "checked_at": "2026-12-17T09:19:26+08:00",
+        "versions_ref": "COMP_0019_REV1",
+        "ai_model": "gemini-3.5-flash-lite"
+      },
+      {
+        "fact_id": "COMP_0019_F02",
+        "content": {
+          "zh": "7-ELEVEN門市好鄰居同樂會舉辦超過1,400場，吸引近2萬人次參與。",
+          "en": "7-ELEVEN stores have held over 1,400 Good Neighbor club events, attracting nearly 20,000 participants."
+        },
+        "topic": "N7",
+        "source_ids": [
+          "SRC_f20744b84eef381f"
+        ],
+        "independent_origin_ids": [
+          "ORIGIN_SRC_f20744b84eef381f"
+        ],
+        "fact_status": "尚未獨立證實",
+        "value": 1400,
+        "unit": "場",
+        "period": null,
+        "scope": "全台",
+        "is_financial": false,
+        "checks": {
+          "V7": "pass",
+          "V8": "pass",
+          "V9": "pass",
+          "V10": null
+        },
+        "conflicting_claims": [],
+        "checked_at": "2026-12-17T09:19:26+08:00",
+        "versions_ref": "COMP_0019_REV1",
+        "ai_model": "gemini-3.5-flash-lite"
+      },
+      {
+        "fact_id": "COMP_0019_F03",
+        "content": {
+          "zh": "今年1至10月咖啡循環城市減塑減碳計畫累計減塑量共逾1,390公噸。",
+          "en": "From January to October this year, the coffee circular city plastic and carbon reduction plan accumulated a plastic reduction of over 1,390 metric tons."
+        },
+        "topic": "N7",
+        "source_ids": [
+          "SRC_f20744b84eef381f"
+        ],
+        "independent_origin_ids": [
+          "ORIGIN_SRC_f20744b84eef381f"
+        ],
+        "fact_status": "尚未獨立證實",
+        "value": 1390,
+        "unit": "公噸",
+        "period": "2026-01 to 2026-10",
+        "scope": "全台",
+        "is_financial": false,
+        "checks": {
+          "V7": "pass",
+          "V8": "pass",
+          "V9": "pass",
+          "V10": null
+        },
+        "conflicting_claims": [],
+        "checked_at": "2026-12-17T09:19:26+08:00",
+        "versions_ref": "COMP_0019_REV1",
+        "ai_model": "gemini-3.5-flash-lite"
+      }
+    ],
+    "verification": {
+      "status": "verified",
+      "checks": {
+        "V1": "pass",
+        "V2": "pass",
+        "V3": "pass",
+        "V4": "pass",
+        "V5": "pass"
+      },
+      "corroboration": 1,
+      "access": "open"
+    },
+    "fingerprint": "4ae19bedcce73744",
+    "status": "tagged",
+    "type": "分析推論",
+    "added_run_id": "2026-12-17",
+    "fact_status": "尚未獨立證實",
+    "collection": "backfill"
+  },
+  {
+    "id": "COMP_0020",
+    "revision_id": "COMP_0020_REV1",
+    "company": "統一超商",
+    "scope": "competitor",
+    "companies": [
+      "統一超商"
+    ],
+    "event_identity": {
+      "action": "合作設置",
+      "object": "iCIRCLE高效智慧資源回收機",
+      "event_time": "2026-11",
+      "location": "亞洲大學管理學院一樓7-ELEVEN門市外",
+      "merge_basis": "新事件"
+    },
+    "event_status": "reported",
+    "ai_model": "gemini-3.5-flash-lite",
+    "updated_at": "2026-12-17T09:19:26+08:00",
+    "revision_history": [],
+    "published_at": "2026-12-04T16:00:00+08:00",
+    "event_date": "2026-12-04",
+    "quarter": "2026Q4",
+    "title": "AI點廢成金！亞大攜手統一超商打造智慧永續校園",
+    "summary": {
+      "zh": "統一超商與亞洲大學合作於校園設置智慧資源回收機，並結合即時消費回饋機制推動循環經濟。",
+      "en": "Uni-President Convenience Store cooperated with Asia University to set up smart recycling machines on campus, promoting circular economy with instant consumption rewards."
+    },
+    "media": "中央社",
+    "url": "https://www.cna.com.tw/postwrite/chi/452046",
+    "url_resolved": true,
+    "citation": "中央社,2026-12-04,AI點廢成金！亞大攜手統一超商打造智慧永續校園",
+    "grade": "B",
+    "topic": "N7",
+    "related_topics": [
+      "N4",
+      "N6"
+    ],
+    "topic_versions": {
+      "search_version": "1.0",
+      "source_grading_version": "1.0",
+      "media_whitelist_version": "1.0",
+      "cross_validation_version": "1.0",
+      "extraction_version": "1.0",
+      "topics_version": "2.0",
+      "event_merge_version": "1.1",
+      "source_verification_version": "1.0",
+      "fact_check_version": "1.0",
+      "exclusion_version": "1.0",
+      "model_config_version": "1.0",
+      "prompt_version": "1.0",
+      "framework_version": "1.0",
+      "trend_version": "1.0",
+      "schema_version": "1.0",
+      "pipeline_version": "1.0",
+      "palette_version": "1.1",
+      "competitor_schedule_version": "1.0",
+      "pending_version": "1.0",
+      "relevance_version": "1.0"
+    },
+    "report_count": 1,
+    "topic_method": "llm",
+    "topic_basis": "報導內容聚焦於校園設置智慧回收機推動循環經濟與永續發展，屬永續與外部環境範疇。",
+    "sentiment": "positive",
+    "bmc_element": null,
+    "activity_period": {
+      "from": "2026-11-01",
+      "to": null
+    },
+    "sources": [
+      {
+        "source_id": "SRC_81c5b75194ecb3e1",
+        "media": "中央社",
+        "url": "https://www.cna.com.tw/postwrite/chi/452046",
+        "title": "AI點廢成金！亞大攜手統一超商打造智慧永續校園",
+        "date": "2026-12-04",
+        "grade": "B",
+        "verification": {
+          "status": "verified",
+          "access": "open",
+          "checks": {
+            "V1": "pass",
+            "V2": "pass",
+            "V3": "pass",
+            "V4": null,
+            "V5": "pass"
+          }
+        },
+        "processed_at": "2026-12-17T09:19:26+08:00",
+        "ai_model": "gemini-3.5-flash-lite",
+        "origin": "own_reporting",
+        "original_origin_id": "ORIGIN_SRC_81c5b75194ecb3e1",
+        "original_origin_note": "記者自行採訪",
+        "versions_ref": "COMP_0020_REV1",
+        "collection": "backfill"
+      }
+    ],
+    "facts": [
+      {
+        "fact_id": "COMP_0020_F01",
+        "content": {
+          "zh": "回收5個寶特瓶或5顆廢乾電池可兌換超商購物金1元或OPEN POINT 1點。",
+          "en": "Recycling 5 PET bottles or 5 waste dry batteries can redeem NT$1 convenience store shopping money or 1 OPEN POINT point."
+        },
+        "topic": "N7",
+        "source_ids": [
+          "SRC_81c5b75194ecb3e1"
+        ],
+        "independent_origin_ids": [
+          "ORIGIN_SRC_81c5b75194ecb3e1"
+        ],
+        "fact_status": "尚未獨立證實",
+        "value": 5,
+        "unit": "個",
+        "period": null,
+        "scope": "亞洲大學試辦點",
+        "is_financial": false,
+        "checks": {
+          "V7": "pass",
+          "V8": "pass",
+          "V9": "pass",
+          "V10": null
+        },
+        "conflicting_claims": [],
+        "checked_at": "2026-12-17T09:19:26+08:00",
+        "versions_ref": "COMP_0020_REV1",
+        "ai_model": "gemini-3.5-flash-lite"
+      }
+    ],
+    "verification": {
+      "status": "verified",
+      "checks": {
+        "V1": "pass",
+        "V2": "pass",
+        "V3": "pass",
+        "V4": null,
+        "V5": "pass"
+      },
+      "corroboration": 1,
+      "access": "open"
+    },
+    "fingerprint": "337601469767d752",
+    "status": "tagged",
+    "type": "分析推論",
+    "added_run_id": "2026-12-17",
+    "fact_status": "尚未獨立證實",
+    "collection": "backfill"
+  },
+  {
+    "id": "COMP_0021",
+    "revision_id": "COMP_0021_REV2",
+    "company": "統一超商",
+    "scope": "competitor",
+    "companies": [
+      "統一超商"
+    ],
+    "event_identity": {
+      "action": "推動",
+      "object": "超商行動教室與外籍生專訓班",
+      "event_time": "2026-12-03",
+      "location": "台灣",
+      "merge_basis": "同一企業、3 天內、事件對象重疊 100%、摘要相近 29%"
+    },
+    "event_status": "reported",
+    "ai_model": "gemini-3.5-flash-lite",
+    "updated_at": "2026-12-17T09:19:26+08:00",
+    "revision_history": [
+      {
+        "revision_id": "COMP_0021_REV2",
+        "change": "add_source",
+        "source_id": "SRC_85d90b1ee2fe6ec5",
+        "merge_basis": "同一企業、3 天內、事件對象重疊 100%、摘要相近 29%",
+        "updated_at": "2026-12-17T09:19:26+08:00",
+        "versions": {
+          "search_version": "1.0",
+          "source_grading_version": "1.0",
+          "media_whitelist_version": "1.0",
+          "cross_validation_version": "1.0",
+          "extraction_version": "1.0",
+          "topics_version": "2.0",
+          "event_merge_version": "1.1",
+          "source_verification_version": "1.0",
+          "fact_check_version": "1.0",
+          "exclusion_version": "1.0",
+          "model_config_version": "1.0",
+          "prompt_version": "1.0",
+          "framework_version": "1.0",
+          "trend_version": "1.0",
+          "schema_version": "1.0",
+          "pipeline_version": "1.0",
+          "palette_version": "1.1",
+          "competitor_schedule_version": "1.0",
+          "pending_version": "1.0",
+          "relevance_version": "1.0"
+        }
+      }
+    ],
+    "published_at": "2026-12-03T16:00:00+08:00",
+    "event_date": "2026-12-03",
+    "quarter": "2026Q4",
+    "title": "響應國際移民日7-ELEVEN首創超商行動教室超前培育外籍人才- 產業",
+    "summary": {
+      "zh": "統一超商首創超商行動教室與外籍儲備店副理計畫，積極培育外籍人才並與多所大專院校合作。",
+      "en": "President Chain Store Corporation pioneered convenience store mobile classrooms and foreign reserve store deputy manager programs to actively cultivate foreign talent in cooperation with universities."
+    },
+    "media": "工商時報",
+    "url": "https://www.ctee.com.tw/news/20261203702104-430503",
+    "url_resolved": true,
+    "citation": "工商時報,2026-12-03,響應國際移民日7-ELEVEN首創超商行動教室超前培育外籍人才- 產業",
+    "grade": "B",
+    "topic": "N3",
+    "related_topics": [
+      "N4",
+      "N6"
+    ],
+    "topic_versions": {
+      "search_version": "1.0",
+      "source_grading_version": "1.0",
+      "media_whitelist_version": "1.0",
+      "cross_validation_version": "1.0",
+      "extraction_version": "1.0",
+      "topics_version": "2.0",
+      "event_merge_version": "1.1",
+      "source_verification_version": "1.0",
+      "fact_check_version": "1.0",
+      "exclusion_version": "1.0",
+      "model_config_version": "1.0",
+      "prompt_version": "1.0",
+      "framework_version": "1.0",
+      "trend_version": "1.0",
+      "schema_version": "1.0",
+      "pipeline_version": "1.0",
+      "palette_version": "1.1",
+      "competitor_schedule_version": "1.0",
+      "pending_version": "1.0",
+      "relevance_version": "1.0"
+    },
+    "report_count": 2,
+    "topic_method": "llm",
+    "topic_basis": "針對外籍生推出培訓計畫與專屬服務，屬於產品與行銷之延伸服務創新。",
+    "sentiment": "positive",
+    "bmc_element": "Value Propositions",
+    "activity_period": {
+      "from": null,
+      "to": null
+    },
+    "sources": [
+      {
+        "source_id": "SRC_920328156457df72",
+        "media": "工商時報",
+        "url": "https://www.ctee.com.tw/news/20261203702104-430503",
+        "title": "響應國際移民日7-ELEVEN首創超商行動教室超前培育外籍人才- 產業",
+        "date": "2026-12-03",
+        "grade": "B",
+        "verification": {
+          "status": "verified",
+          "access": "open",
+          "checks": {
+            "V1": "pass",
+            "V2": "pass",
+            "V3": "pass",
+            "V4": "pass",
+            "V5": "pass"
+          }
+        },
+        "processed_at": "2026-12-17T09:19:26+08:00",
+        "ai_model": "gemini-3.5-flash-lite",
+        "origin": "own_reporting",
+        "original_origin_id": "ORIGIN_SRC_920328156457df72",
+        "original_origin_note": "記者自行採訪",
+        "versions_ref": "COMP_0021_REV1",
+        "collection": "backfill"
+      },
+      {
+        "source_id": "SRC_85d90b1ee2fe6ec5",
+        "media": "聯合新聞網",
+        "url": "https://udn.com/news/story/7241/9917881",
+        "title": "7-ELEVEN推超商行動教室 目標2027年培育百位外籍正職",
+        "date": "2026-12-03",
+        "grade": "C",
+        "verification": {
+          "status": "verified",
+          "access": "open",
+          "checks": {
+            "V1": "pass",
+            "V2": "pass",
+            "V3": "pass",
+            "V4": "pass",
+            "V5": "pass"
+          }
+        },
+        "processed_at": "2026-12-17T09:19:26+08:00",
+        "ai_model": "gemini-3.5-flash-lite",
+        "origin": "own_reporting",
+        "original_origin_id": "ORIGIN_SRC_85d90b1ee2fe6ec5",
+        "original_origin_note": "記者自行採訪",
+        "versions_ref": "COMP_0021_REV2",
+        "collection": "backfill"
+      }
+    ],
+    "facts": [
+      {
+        "fact_id": "COMP_0021_F01",
+        "content": {
+          "zh": "7-ELEVEN外籍夥伴已突破1300人。",
+          "en": "7-ELEVEN has exceeded 1,300 foreign partners."
+        },
+        "topic": "N3",
+        "source_ids": [
+          "SRC_920328156457df72",
+          "SRC_85d90b1ee2fe6ec5"
+        ],
+        "independent_origin_ids": [
+          "ORIGIN_SRC_85d90b1ee2fe6ec5",
+          "ORIGIN_SRC_920328156457df72"
+        ],
+        "fact_status": "尚未獨立證實",
+        "value": 1300,
+        "unit": "人",
+        "period": "2026",
+        "scope": "全台",
+        "is_financial": false,
+        "checks": {
+          "V7": "pass",
+          "V8": "pass",
+          "V9": "pass",
+          "V10": "pass"
+        },
+        "conflicting_claims": [],
+        "checked_at": "2026-12-17T09:19:26+08:00",
+        "versions_ref": "COMP_0021_REV1",
+        "ai_model": "gemini-3.5-flash-lite"
+      },
+      {
+        "fact_id": "COMP_0021_F02",
+        "content": {
+          "zh": "外籍生示範店已達24家。",
+          "en": "Foreign student model stores have reached 24 locations."
+        },
+        "topic": "N3",
+        "source_ids": [
+          "SRC_920328156457df72"
+        ],
+        "independent_origin_ids": [
+          "ORIGIN_SRC_920328156457df72"
+        ],
+        "fact_status": "尚未獨立證實",
+        "value": 24,
+        "unit": "家",
+        "period": "2026",
+        "scope": "全台",
+        "is_financial": false,
+        "checks": {
+          "V7": "pass",
+          "V8": "pass",
+          "V9": "pass",
+          "V10": null
+        },
+        "conflicting_claims": [],
+        "checked_at": "2026-12-17T09:19:26+08:00",
+        "versions_ref": "COMP_0021_REV1",
+        "ai_model": "gemini-3.5-flash-lite"
+      },
+      {
+        "fact_id": "COMP_0021_F03",
+        "content": {
+          "zh": "聘用外籍生、外籍配偶與新住民夥伴已突破1,300人。",
+          "en": "The employment of international students, foreign spouses, and new residents has exceeded 1,300 people."
+        },
+        "topic": "N3",
+        "source_ids": [
+          "SRC_85d90b1ee2fe6ec5"
+        ],
+        "independent_origin_ids": [
+          "ORIGIN_SRC_85d90b1ee2fe6ec5"
+        ],
+        "fact_status": "尚未獨立證實",
+        "value": 1300,
+        "unit": "人",
+        "period": null,
+        "scope": "全台",
+        "is_financial": false,
+        "checks": {
+          "V7": "pass",
+          "V8": "pass",
+          "V9": "pass",
+          "V10": null
+        },
+        "conflicting_claims": [],
+        "checked_at": "2026-12-17T09:19:26+08:00",
+        "versions_ref": "COMP_0021_REV2",
+        "ai_model": "gemini-3.5-flash-lite"
+      }
+    ],
+    "verification": {
+      "status": "verified",
+      "checks": {
+        "V1": "pass",
+        "V2": "pass",
+        "V3": "pass",
+        "V4": "pass",
+        "V5": "pass"
+      },
+      "corroboration": 2,
+      "access": "open"
+    },
+    "fingerprint": "fcdd5e802d63ad1e",
+    "status": "tagged",
+    "type": "分析推論",
+    "added_run_id": "2026-12-17",
+    "fact_status": "尚未獨立證實",
+    "collection": "backfill"
+  },
+  {
+    "id": "COMP_0022",
+    "revision_id": "COMP_0022_REV1",
+    "company": "統一超商",
+    "scope": "competitor",
+    "companies": [
+      "統一超商"
+    ],
+    "event_identity": {
+      "action": "攜手",
+      "object": "四大公益團體推出APP捐款活動",
+      "event_time": "2026-12-15",
+      "location": "台灣",
+      "merge_basis": "新事件"
+    },
+    "event_status": "reported",
+    "ai_model": "gemini-3.5-flash-lite",
+    "updated_at": "2026-12-17T09:19:26+08:00",
+    "revision_history": [],
+    "published_at": "2026-12-03T16:00:00+08:00",
+    "event_date": "2026-12-03",
+    "quarter": "2026Q4",
+    "title": "響應國際移民日7-ELEVEN首創超商行動教室超前培育外籍人才- 產業",
+    "summary": {
+      "zh": "統一超商自12月15日起透過OPENPOINT APP攜手四大公益團體推出捐款支持新住民活動。",
+      "en": "President Chain Store Corporation partnered with four major charity groups starting December 15 to launch donation support activities for new residents via the OPENPOINT APP."
+    },
+    "media": "工商時報",
+    "url": "https://www.ctee.com.tw/news/20261203702104-430503",
+    "url_resolved": true,
+    "citation": "工商時報,2026-12-03,響應國際移民日7-ELEVEN首創超商行動教室超前培育外籍人才- 產業",
+    "grade": "B",
+    "topic": "N4",
+    "related_topics": [
+      "N7"
+    ],
+    "topic_versions": {
+      "search_version": "1.0",
+      "source_grading_version": "1.0",
+      "media_whitelist_version": "1.0",
+      "cross_validation_version": "1.0",
+      "extraction_version": "1.0",
+      "topics_version": "2.0",
+      "event_merge_version": "1.1",
+      "source_verification_version": "1.0",
+      "fact_check_version": "1.0",
+      "exclusion_version": "1.0",
+      "model_config_version": "1.0",
+      "prompt_version": "1.0",
+      "framework_version": "1.0",
+      "trend_version": "1.0",
+      "schema_version": "1.0",
+      "pipeline_version": "1.0",
+      "palette_version": "1.1",
+      "competitor_schedule_version": "1.0",
+      "pending_version": "1.0",
+      "relevance_version": "1.0"
+    },
+    "report_count": 1,
+    "topic_method": "llm",
+    "topic_basis": "透過APP數位工具進行捐款與會員服務，屬於會員與數位服務範疇。",
+    "sentiment": "positive",
+    "bmc_element": "Customer Relationships",
+    "activity_period": {
+      "from": "2026-12-15",
+      "to": null
+    },
+    "sources": [
+      {
+        "source_id": "SRC_920328156457df72",
+        "media": "工商時報",
+        "url": "https://www.ctee.com.tw/news/20261203702104-430503",
+        "title": "響應國際移民日7-ELEVEN首創超商行動教室超前培育外籍人才- 產業",
+        "date": "2026-12-03",
+        "grade": "B",
+        "verification": {
+          "status": "verified",
+          "access": "open",
+          "checks": {
+            "V1": "pass",
+            "V2": "pass",
+            "V3": "pass",
+            "V4": "pass",
+            "V5": "pass"
+          }
+        },
+        "processed_at": "2026-12-17T09:19:26+08:00",
+        "ai_model": "gemini-3.5-flash-lite",
+        "origin": "own_reporting",
+        "original_origin_id": "ORIGIN_SRC_920328156457df72",
+        "original_origin_note": "記者自行採訪",
+        "versions_ref": "COMP_0022_REV1",
+        "collection": "backfill"
+      }
+    ],
+    "facts": [],
+    "verification": {
+      "status": "verified",
+      "checks": {
+        "V1": "pass",
+        "V2": "pass",
+        "V3": "pass",
+        "V4": "pass",
+        "V5": "pass"
+      },
+      "corroboration": 1,
+      "access": "open"
+    },
+    "fingerprint": "fcdd5e802d63ad1e",
+    "status": "tagged",
+    "type": "分析推論",
+    "added_run_id": "2026-12-17",
+    "fact_status": "尚未獨立證實",
+    "collection": "backfill"
+  },
+  {
+    "id": "COMP_0023",
+    "revision_id": "COMP_0023_REV1",
+    "company": "統一超商",
+    "scope": "competitor",
+    "companies": [
+      "統一超商"
+    ],
+    "event_identity": {
+      "action": "合作參與公益募款與健康照護推動",
+      "object": "肝病防治基金會公益募款活動與社區健康照護",
+      "event_time": "2026-12-03",
+      "location": "台灣",
+      "merge_basis": "新事件"
+    },
+    "event_status": "reported",
+    "ai_model": "gemini-3.5-flash-lite",
+    "updated_at": "2026-12-17T09:19:26+08:00",
+    "revision_history": [],
+    "published_at": "2026-12-03T16:00:00+08:00",
+    "event_date": "2026-12-03",
+    "quarter": "2026Q4",
+    "title": "肝基會攜7-11腹超逾26萬人次116年起增肝纖維化檢查| 生活",
+    "summary": {
+      "zh": "統一超商透過長期公益募款活動支持肝基會推動免費肝病篩檢與腹部超音波檢查，累計服務人次突破26萬。",
+      "en": "President Chain Store Corp. supports the Liver Disease Prevention and Treatment Research Foundation through charity fundraising, accumulating over 260,000 services for free liver screenings and abdominal ultrasounds."
+    },
+    "media": "中央社",
+    "url": "https://www.cna.com.tw/news/ahel/202612030120.aspx",
+    "url_resolved": true,
+    "citation": "中央社,2026-12-03,肝基會攜7-11腹超逾26萬人次116年起增肝纖維化檢查| 生活",
+    "grade": "B",
+    "topic": "N7",
+    "related_topics": [
+      "N6"
+    ],
+    "topic_versions": {
+      "search_version": "1.0",
+      "source_grading_version": "1.0",
+      "media_whitelist_version": "1.0",
+      "cross_validation_version": "1.0",
+      "extraction_version": "1.0",
+      "topics_version": "2.0",
+      "event_merge_version": "1.1",
+      "source_verification_version": "1.0",
+      "fact_check_version": "1.0",
+      "exclusion_version": "1.0",
+      "model_config_version": "1.0",
+      "prompt_version": "1.0",
+      "framework_version": "1.0",
+      "trend_version": "1.0",
+      "schema_version": "1.0",
+      "pipeline_version": "1.0",
+      "palette_version": "1.1",
+      "competitor_schedule_version": "1.0",
+      "pending_version": "1.0",
+      "relevance_version": "1.0"
+    },
+    "report_count": 1,
+    "topic_method": "llm",
+    "topic_basis": "報導描述統一超商長期參與肝基會之公益活動與健康照護推動，屬於永續與外部環境範疇。",
+    "sentiment": "positive",
+    "bmc_element": null,
+    "activity_period": {
+      "from": null,
+      "to": null
+    },
+    "sources": [
+      {
+        "source_id": "SRC_b01abfb415886ce2",
+        "media": "中央社",
+        "url": "https://www.cna.com.tw/news/ahel/202612030120.aspx",
+        "title": "肝基會攜7-11腹超逾26萬人次116年起增肝纖維化檢查| 生活",
+        "date": "2026-12-03",
+        "grade": "B",
+        "verification": {
+          "status": "verified",
+          "access": "open",
+          "checks": {
+            "V1": "pass",
+            "V2": "pass",
+            "V3": "pass",
+            "V4": "pass",
+            "V5": "pass"
+          }
+        },
+        "processed_at": "2026-12-17T09:19:26+08:00",
+        "ai_model": "gemini-3.5-flash-lite",
+        "origin": "own_reporting",
+        "original_origin_id": "ORIGIN_SRC_b01abfb415886ce2",
+        "original_origin_note": "記者自行採訪",
+        "versions_ref": "COMP_0023_REV1",
+        "collection": "backfill"
+      }
+    ],
+    "facts": [
+      {
+        "fact_id": "COMP_0023_F01",
+        "content": {
+          "zh": "7-11過去21年來透過公益募款活動支持肝基會，累計服務人次已突破26萬大關。",
+          "en": "7-11 has supported the foundation through charity fundraising for the past 21 years, with cumulative service times exceeding 260,000."
+        },
+        "topic": "N7",
+        "source_ids": [
+          "SRC_b01abfb415886ce2"
+        ],
+        "independent_origin_ids": [
+          "ORIGIN_SRC_b01abfb415886ce2"
+        ],
+        "fact_status": "尚未獨立證實",
+        "value": 260000,
+        "unit": "人次",
+        "period": "21年",
+        "scope": "全台",
+        "is_financial": false,
+        "checks": {
+          "V7": "pass",
+          "V8": "pass",
+          "V9": "pass",
+          "V10": null
+        },
+        "conflicting_claims": [],
+        "checked_at": "2026-12-17T09:19:26+08:00",
+        "versions_ref": "COMP_0023_REV1",
+        "ai_model": "gemini-3.5-flash-lite"
+      },
+      {
+        "fact_id": "COMP_0023_F02",
+        "content": {
+          "zh": "2026年全台免費抽血及腹部超音波檢查共服務8715人次。",
+          "en": "In 2026, free blood tests and abdominal ultrasound examinations nationwide served a total of 8,715 people."
+        },
+        "topic": "N7",
+        "source_ids": [
+          "SRC_b01abfb415886ce2"
+        ],
+        "independent_origin_ids": [
+          "ORIGIN_SRC_b01abfb415886ce2"
+        ],
+        "fact_status": "尚未獨立證實",
+        "value": 8715,
+        "unit": "人次",
+        "period": "2026年",
+        "scope": "全台",
+        "is_financial": false,
+        "checks": {
+          "V7": "pass",
+          "V8": "pass",
+          "V9": "pass",
+          "V10": null
+        },
+        "conflicting_claims": [],
+        "checked_at": "2026-12-17T09:19:26+08:00",
+        "versions_ref": "COMP_0023_REV1",
+        "ai_model": "gemini-3.5-flash-lite"
+      }
+    ],
+    "verification": {
+      "status": "verified",
+      "checks": {
+        "V1": "pass",
+        "V2": "pass",
+        "V3": "pass",
+        "V4": "pass",
+        "V5": "pass"
+      },
+      "corroboration": 1,
+      "access": "open"
+    },
+    "fingerprint": "c06264788c8542a3",
+    "status": "tagged",
+    "type": "分析推論",
+    "added_run_id": "2026-12-17",
+    "fact_status": "尚未獨立證實",
+    "collection": "backfill"
+  },
+  {
+    "id": "COMP_0024",
+    "revision_id": "COMP_0024_REV1",
+    "company": "OK mart",
+    "scope": "competitor",
+    "companies": [
+      "OK mart"
+    ],
+    "event_identity": {
+      "action": "進行店鋪改裝與業務轉型",
+      "object": "OK超商門市",
+      "event_time": "2027-05",
+      "location": "台灣",
+      "merge_basis": "新事件"
+    },
+    "event_status": "reported",
+    "ai_model": "gemini-3.5-flash-lite",
+    "updated_at": "2026-12-17T09:19:26+08:00",
+    "revision_history": [],
+    "published_at": "2026-12-01T03:00:00+08:00",
+    "event_date": "2026-12-01",
+    "quarter": "2026Q4",
+    "title": "三商家購樂看OK、美廉社整合效益- 日報",
+    "summary": {
+      "zh": "OK超商預計於明年5月完成店鋪改裝與淘汰虧損業務等轉型工程，藉此改善財務體質並提升單店獲利。",
+      "en": "OK mart plans to complete store remodeling and phase out loss-making operations by May next year to improve its financial structure and increase single-store profitability."
+    },
+    "media": "工商時報",
+    "url": "https://www.ctee.com.tw/news/20261201700263-439901",
+    "url_resolved": true,
+    "citation": "工商時報,2026-12-01,三商家購樂看OK、美廉社整合效益- 日報",
+    "grade": "B",
+    "topic": "N2",
+    "related_topics": [
+      "N1"
+    ],
+    "topic_versions": {
+      "search_version": "1.0",
+      "source_grading_version": "1.0",
+      "media_whitelist_version": "1.0",
+      "cross_validation_version": "1.0",
+      "extraction_version": "1.0",
+      "topics_version": "2.0",
+      "event_merge_version": "1.1",
+      "source_verification_version": "1.0",
+      "fact_check_version": "1.0",
+      "exclusion_version": "1.0",
+      "model_config_version": "1.0",
+      "prompt_version": "1.0",
+      "framework_version": "1.0",
+      "trend_version": "1.0",
+      "schema_version": "1.0",
+      "pipeline_version": "1.0",
+      "palette_version": "1.1",
+      "competitor_schedule_version": "1.0",
+      "pending_version": "1.0",
+      "relevance_version": "1.0"
+    },
+    "report_count": 1,
+    "topic_method": "llm",
+    "topic_basis": "店舖改裝與停損工程屬於店舖與店型範疇",
+    "sentiment": "positive",
+    "bmc_element": "Channels",
+    "activity_period": {
+      "from": null,
+      "to": null
+    },
+    "sources": [
+      {
+        "source_id": "SRC_c4ebf42752a14ad6",
+        "media": "工商時報",
+        "url": "https://www.ctee.com.tw/news/20261201700263-439901",
+        "title": "三商家購樂看OK、美廉社整合效益- 日報",
+        "date": "2026-12-01",
+        "grade": "B",
+        "verification": {
+          "status": "verified",
+          "access": "open",
+          "checks": {
+            "V1": "pass",
+            "V2": "pass",
+            "V3": "pass",
+            "V4": "pass",
+            "V5": "pass"
+          }
+        },
+        "processed_at": "2026-12-17T09:19:26+08:00",
+        "ai_model": "gemini-3.5-flash-lite",
+        "origin": "own_reporting",
+        "original_origin_id": "ORIGIN_SRC_c4ebf42752a14ad6",
+        "original_origin_note": "記者自行採訪",
+        "versions_ref": "COMP_0024_REV1",
+        "collection": "backfill"
+      }
+    ],
+    "facts": [
+      {
+        "fact_id": "COMP_0024_F01",
+        "content": {
+          "zh": "OK超商全台有370家。",
+          "en": "OK mart has 370 stores across Taiwan."
+        },
+        "topic": "N2",
+        "source_ids": [
+          "SRC_c4ebf42752a14ad6"
+        ],
+        "independent_origin_ids": [
+          "ORIGIN_SRC_c4ebf42752a14ad6"
+        ],
+        "fact_status": "尚未獨立證實",
+        "value": 370,
+        "unit": "家",
+        "period": null,
+        "scope": "全台",
+        "is_financial": false,
+        "checks": {
+          "V7": "pass",
+          "V8": "pass",
+          "V9": "pass",
+          "V10": null
+        },
+        "conflicting_claims": [],
+        "checked_at": "2026-12-17T09:19:26+08:00",
+        "versions_ref": "COMP_0024_REV1",
+        "ai_model": "gemini-3.5-flash-lite"
+      }
+    ],
+    "verification": {
+      "status": "verified",
+      "checks": {
+        "V1": "pass",
+        "V2": "pass",
+        "V3": "pass",
+        "V4": "pass",
+        "V5": "pass"
+      },
+      "corroboration": 1,
+      "access": "open"
+    },
+    "fingerprint": "47126722f265ca2d",
+    "status": "tagged",
+    "type": "分析推論",
+    "added_run_id": "2026-12-17",
+    "fact_status": "尚未獨立證實",
+    "collection": "backfill"
+  },
+  {
+    "id": "COMP_0025",
+    "revision_id": "COMP_0025_REV1",
+    "company": "OK mart",
+    "scope": "competitor",
+    "companies": [
+      "OK mart"
+    ],
+    "event_identity": {
+      "action": "與美廉社進行資源整合與商品互通",
+      "object": "美廉社自有商品與代收代付服務",
+      "event_time": null,
+      "location": "台灣",
+      "merge_basis": "新事件"
+    },
+    "event_status": "reported",
+    "ai_model": "gemini-3.5-flash-lite",
+    "updated_at": "2026-12-17T09:19:26+08:00",
+    "revision_history": [],
+    "published_at": "2026-12-01T03:00:00+08:00",
+    "event_date": "2026-12-01",
+    "quarter": "2026Q4",
+    "title": "三商家購樂看OK、美廉社整合效益- 日報",
+    "summary": {
+      "zh": "OK超商將導入美廉社自有品牌與代理商品銷售，同時其代收代付服務也將導入美廉社，發揮雙品牌資源互補效益。",
+      "en": "OK mart will introduce Mi لیاanshe's own brands and agency products, while its collection and payment services will also be introduced to Mi لیاanshe to create synergy."
+    },
+    "media": "工商時報",
+    "url": "https://www.ctee.com.tw/news/20261201700263-439901",
+    "url_resolved": true,
+    "citation": "工商時報,2026-12-01,三商家購樂看OK、美廉社整合效益- 日報",
+    "grade": "B",
+    "topic": "N3",
+    "related_topics": [
+      "N4",
+      "N6"
+    ],
+    "topic_versions": {
+      "search_version": "1.0",
+      "source_grading_version": "1.0",
+      "media_whitelist_version": "1.0",
+      "cross_validation_version": "1.0",
+      "extraction_version": "1.0",
+      "topics_version": "2.0",
+      "event_merge_version": "1.1",
+      "source_verification_version": "1.0",
+      "fact_check_version": "1.0",
+      "exclusion_version": "1.0",
+      "model_config_version": "1.0",
+      "prompt_version": "1.0",
+      "framework_version": "1.0",
+      "trend_version": "1.0",
+      "schema_version": "1.0",
+      "pipeline_version": "1.0",
+      "palette_version": "1.1",
+      "competitor_schedule_version": "1.0",
+      "pending_version": "1.0",
+      "relevance_version": "1.0"
+    },
+    "report_count": 1,
+    "topic_method": "llm",
+    "topic_basis": "導入美廉社自有與代理商品銷售屬於產品範疇",
+    "sentiment": "positive",
+    "bmc_element": "Value Propositions",
+    "activity_period": {
+      "from": null,
+      "to": null
+    },
+    "sources": [
+      {
+        "source_id": "SRC_c4ebf42752a14ad6",
+        "media": "工商時報",
+        "url": "https://www.ctee.com.tw/news/20261201700263-439901",
+        "title": "三商家購樂看OK、美廉社整合效益- 日報",
+        "date": "2026-12-01",
+        "grade": "B",
+        "verification": {
+          "status": "verified",
+          "access": "open",
+          "checks": {
+            "V1": "pass",
+            "V2": "pass",
+            "V3": "pass",
+            "V4": "pass",
+            "V5": "pass"
+          }
+        },
+        "processed_at": "2026-12-17T09:19:26+08:00",
+        "ai_model": "gemini-3.5-flash-lite",
+        "origin": "own_reporting",
+        "original_origin_id": "ORIGIN_SRC_c4ebf42752a14ad6",
+        "original_origin_note": "記者自行採訪",
+        "versions_ref": "COMP_0025_REV1",
+        "collection": "backfill"
+      }
+    ],
+    "facts": [],
+    "verification": {
+      "status": "verified",
+      "checks": {
+        "V1": "pass",
+        "V2": "pass",
+        "V3": "pass",
+        "V4": "pass",
+        "V5": "pass"
+      },
+      "corroboration": 1,
+      "access": "open"
+    },
+    "fingerprint": "47126722f265ca2d",
+    "status": "tagged",
+    "type": "分析推論",
+    "added_run_id": "2026-12-17",
+    "fact_status": "尚未獨立證實",
+    "collection": "backfill"
+  },
+  {
+    "id": "COMP_0026",
+    "revision_id": "COMP_0026_REV1",
+    "company": "萊爾富",
+    "scope": "competitor",
+    "companies": [
+      "萊爾富"
+    ],
+    "event_identity": {
+      "action": "開出",
+      "object": "統一發票頭獎",
+      "event_time": "2026-11-25",
+      "location": "台中市沙鹿保成店",
+      "merge_basis": "新事件"
+    },
+    "event_status": "reported",
+    "ai_model": "gemini-3.5-flash-lite",
+    "updated_at": "2026-12-17T09:19:26+08:00",
+    "revision_history": [],
+    "published_at": "2026-11-25T16:00:00+08:00",
+    "event_date": "2026-11-25",
+    "quarter": "2026Q4",
+    "title": "統一發票9-10月期開獎 萊爾富泡麵飲料開出頭獎20萬",
+    "summary": {
+      "zh": "萊爾富位於台中市的門市開出統一發票頭獎，消費者購買泡麵與飲料獲得二十萬元獎金。",
+      "en": "Hi-Life's store in Taichung issued a winning uniform invoice for the grand prize, where a customer won two hundred thousand NTD by purchasing instant noodles and beverages."
+    },
+    "media": "中央社",
+    "url": "https://www.cna.com.tw/news/ahel/202611250219.aspx",
+    "url_resolved": true,
+    "citation": "中央社,2026-11-25,統一發票9-10月期開獎 萊爾富泡麵飲料開出頭獎20萬",
+    "grade": "B",
+    "topic": "N3",
+    "related_topics": [],
+    "topic_versions": {
+      "search_version": "1.0",
+      "source_grading_version": "1.0",
+      "media_whitelist_version": "1.0",
+      "cross_validation_version": "1.0",
+      "extraction_version": "1.0",
+      "topics_version": "2.0",
+      "event_merge_version": "1.1",
+      "source_verification_version": "1.0",
+      "fact_check_version": "1.0",
+      "exclusion_version": "1.0",
+      "model_config_version": "1.0",
+      "prompt_version": "1.0",
+      "framework_version": "1.0",
+      "trend_version": "1.0",
+      "schema_version": "1.0",
+      "pipeline_version": "1.0",
+      "palette_version": "1.1",
+      "competitor_schedule_version": "1.0",
+      "pending_version": "1.0",
+      "relevance_version": "1.0"
+    },
+    "report_count": 1,
+    "topic_method": "llm",
+    "topic_basis": "報導提及消費者在門市購買商品並開出統一發票中獎。",
+    "sentiment": "positive",
+    "bmc_element": "Value Propositions",
+    "activity_period": {
+      "from": null,
+      "to": null
+    },
+    "sources": [
+      {
+        "source_id": "SRC_7ba88cd9ada3c0d7",
+        "media": "中央社",
+        "url": "https://www.cna.com.tw/news/ahel/202611250219.aspx",
+        "title": "統一發票9-10月期開獎 萊爾富泡麵飲料開出頭獎20萬",
+        "date": "2026-11-25",
+        "grade": "B",
+        "verification": {
+          "status": "verified",
+          "access": "open",
+          "checks": {
+            "V1": "pass",
+            "V2": "pass",
+            "V3": "pass",
+            "V4": "pass",
+            "V5": "pass"
+          }
+        },
+        "processed_at": "2026-12-17T09:19:26+08:00",
+        "ai_model": "gemini-3.5-flash-lite",
+        "origin": "own_reporting",
+        "original_origin_id": "ORIGIN_SRC_7ba88cd9ada3c0d7",
+        "original_origin_note": "記者自行採訪",
+        "versions_ref": "COMP_0026_REV1",
+        "collection": "backfill"
+      }
+    ],
+    "facts": [
+      {
+        "fact_id": "COMP_0026_F01",
+        "content": {
+          "zh": "萊爾富本期開出1張統一發票頭獎20萬元。",
+          "en": "Hi-Life issued one grand prize uniform invoice worth 200,000 NTD in this period."
+        },
+        "topic": "N3",
+        "source_ids": [
+          "SRC_7ba88cd9ada3c0d7"
+        ],
+        "independent_origin_ids": [
+          "ORIGIN_SRC_7ba88cd9ada3c0d7"
+        ],
+        "fact_status": "尚未獨立證實",
+        "value": 200000,
+        "unit": "NTD",
+        "period": "115年9-10月",
+        "scope": "個體門市",
+        "is_financial": false,
+        "checks": {
+          "V7": "pass",
+          "V8": "pass",
+          "V9": "pass",
+          "V10": null
+        },
+        "conflicting_claims": [],
+        "checked_at": "2026-12-17T09:19:26+08:00",
+        "versions_ref": "COMP_0026_REV1",
+        "ai_model": "gemini-3.5-flash-lite"
+      },
+      {
+        "fact_id": "COMP_0026_F02",
+        "content": {
+          "zh": "消費者花費148元購買泡麵與飲料中獎。",
+          "en": "A consumer spent 148 NTD on instant noodles and beverages to win the prize."
+        },
+        "topic": "N3",
+        "source_ids": [
+          "SRC_7ba88cd9ada3c0d7"
+        ],
+        "independent_origin_ids": [
+          "ORIGIN_SRC_7ba88cd9ada3c0d7"
+        ],
+        "fact_status": "尚未獨立證實",
+        "value": 148,
+        "unit": "NTD",
+        "period": null,
+        "scope": "個體",
+        "is_financial": false,
+        "checks": {
+          "V7": "pass",
+          "V8": "pass",
+          "V9": "pass",
+          "V10": null
+        },
+        "conflicting_claims": [],
+        "checked_at": "2026-12-17T09:19:26+08:00",
+        "versions_ref": "COMP_0026_REV1",
+        "ai_model": "gemini-3.5-flash-lite"
+      }
+    ],
+    "verification": {
+      "status": "verified",
+      "checks": {
+        "V1": "pass",
+        "V2": "pass",
+        "V3": "pass",
+        "V4": "pass",
+        "V5": "pass"
+      },
+      "corroboration": 1,
+      "access": "open"
+    },
+    "fingerprint": "e56fef76e9f2b73e",
+    "status": "tagged",
+    "type": "分析推論",
+    "added_run_id": "2026-12-17",
+    "fact_status": "尚未獨立證實",
+    "collection": "backfill"
+  },
+  {
+    "id": "COMP_0027",
+    "revision_id": "COMP_0027_REV3",
+    "company": "統一超商",
+    "scope": "competitor",
+    "companies": [
+      "統一超商"
+    ],
+    "event_identity": {
+      "action": "推出聖誕福袋",
+      "object": "56款聖誕福袋",
+      "event_time": "2026-12-01",
+      "location": "全台門市及線上",
+      "merge_basis": "同一企業、3 天內、事件對象重疊 67%、摘要相近 32%"
+    },
+    "event_status": "reported",
+    "ai_model": "gemini-3.5-flash-lite",
+    "updated_at": "2026-12-17T09:19:26+08:00",
+    "revision_history": [
+      {
+        "revision_id": "COMP_0027_REV2",
+        "change": "add_source",
+        "source_id": "SRC_a5f5f7b8d67ae5b9",
+        "merge_basis": "同一企業、3 天內、事件對象重疊 100%、摘要相近 26%",
+        "updated_at": "2026-12-17T09:19:26+08:00",
+        "versions": {
+          "search_version": "1.0",
+          "source_grading_version": "1.0",
+          "media_whitelist_version": "1.0",
+          "cross_validation_version": "1.0",
+          "extraction_version": "1.0",
+          "topics_version": "2.0",
+          "event_merge_version": "1.1",
+          "source_verification_version": "1.0",
+          "fact_check_version": "1.0",
+          "exclusion_version": "1.0",
+          "model_config_version": "1.0",
+          "prompt_version": "1.0",
+          "framework_version": "1.0",
+          "trend_version": "1.0",
+          "schema_version": "1.0",
+          "pipeline_version": "1.0",
+          "palette_version": "1.1",
+          "competitor_schedule_version": "1.0",
+          "pending_version": "1.0",
+          "relevance_version": "1.0"
+        }
+      },
+      {
+        "revision_id": "COMP_0027_REV3",
+        "change": "add_source",
+        "source_id": "SRC_f48f13d7d270812f",
+        "merge_basis": "同一企業、3 天內、事件對象重疊 67%、摘要相近 32%",
+        "updated_at": "2026-12-17T09:19:26+08:00",
+        "versions": {
+          "search_version": "1.0",
+          "source_grading_version": "1.0",
+          "media_whitelist_version": "1.0",
+          "cross_validation_version": "1.0",
+          "extraction_version": "1.0",
+          "topics_version": "2.0",
+          "event_merge_version": "1.1",
+          "source_verification_version": "1.0",
+          "fact_check_version": "1.0",
+          "exclusion_version": "1.0",
+          "model_config_version": "1.0",
+          "prompt_version": "1.0",
+          "framework_version": "1.0",
+          "trend_version": "1.0",
+          "schema_version": "1.0",
+          "pipeline_version": "1.0",
+          "palette_version": "1.1",
+          "competitor_schedule_version": "1.0",
+          "pending_version": "1.0",
+          "relevance_version": "1.0"
+        }
+      }
+    ],
+    "published_at": "2026-11-24T16:00:00+08:00",
+    "event_date": "2026-11-24",
+    "quarter": "2026Q4",
+    "title": "7-ELEVEN聖誕福袋開賣！抽金磚、機票總獎價值破千萬- 生活",
+    "summary": {
+      "zh": "統一超商台灣7-ELEVEN推出56款聖誕福袋，結合多款人氣IP並提供豐富抽獎活動。",
+      "en": "Uni-President Enterprises' 7-ELEVEN in Taiwan launched 56 types of Christmas lucky bags featuring popular IP designs and various prize draws."
+    },
+    "media": "工商時報",
+    "url": "https://www.ctee.com.tw/news/20261124700834-431401",
+    "url_resolved": true,
+    "citation": "工商時報,2026-11-24,7-ELEVEN聖誕福袋開賣！抽金磚、機票總獎價值破千萬- 生活",
+    "grade": "B",
+    "topic": "N3",
+    "related_topics": [
+      "N2"
+    ],
+    "topic_versions": {
+      "search_version": "1.0",
+      "source_grading_version": "1.0",
+      "media_whitelist_version": "1.0",
+      "cross_validation_version": "1.0",
+      "extraction_version": "1.0",
+      "topics_version": "2.0",
+      "event_merge_version": "1.1",
+      "source_verification_version": "1.0",
+      "fact_check_version": "1.0",
+      "exclusion_version": "1.0",
+      "model_config_version": "1.0",
+      "prompt_version": "1.0",
+      "framework_version": "1.0",
+      "trend_version": "1.0",
+      "schema_version": "1.0",
+      "pipeline_version": "1.0",
+      "palette_version": "1.1",
+      "competitor_schedule_version": "1.0",
+      "pending_version": "1.0",
+      "relevance_version": "1.0"
+    },
+    "report_count": 3,
+    "topic_method": "llm",
+    "topic_basis": "推出新品與行銷活動，包含多款IP福袋與抽獎。",
+    "sentiment": "positive",
+    "bmc_element": "Value Propositions",
+    "activity_period": {
+      "from": "2026-12-01",
+      "to": null
+    },
+    "sources": [
+      {
+        "source_id": "SRC_f9e131241d5d4731",
+        "media": "工商時報",
+        "url": "https://www.ctee.com.tw/news/20261124700834-431401",
+        "title": "7-ELEVEN聖誕福袋開賣！抽金磚、機票總獎價值破千萬- 生活",
+        "date": "2026-11-24",
+        "grade": "B",
+        "verification": {
+          "status": "verified",
+          "access": "open",
+          "checks": {
+            "V1": "pass",
+            "V2": "pass",
+            "V3": "pass",
+            "V4": "pass",
+            "V5": "pass"
+          }
+        },
+        "processed_at": "2026-12-17T09:19:26+08:00",
+        "ai_model": "gemini-3.5-flash-lite",
+        "origin": "own_reporting",
+        "original_origin_id": "ORIGIN_SRC_f9e131241d5d4731",
+        "original_origin_note": "記者自行採訪",
+        "versions_ref": "COMP_0027_REV1",
+        "collection": "backfill"
+      },
+      {
+        "source_id": "SRC_a5f5f7b8d67ae5b9",
+        "media": "自由時報",
+        "url": "https://ec.ltn.com.tw/article/breakingnews/5652763",
+        "title": "7-ELEVEN聖誕福袋開賣 最大獎價值200萬元金磚",
+        "date": "2026-11-25",
+        "grade": "C",
+        "verification": {
+          "status": "verified",
+          "access": "open",
+          "checks": {
+            "V1": "pass",
+            "V2": "pass",
+            "V3": "pass",
+            "V4": "pass",
+            "V5": "pass"
+          }
+        },
+        "processed_at": "2026-12-17T09:19:26+08:00",
+        "ai_model": "gemini-3.5-flash-lite",
+        "origin": "own_reporting",
+        "original_origin_id": "ORIGIN_SRC_a5f5f7b8d67ae5b9",
+        "original_origin_note": "記者自行採訪",
+        "versions_ref": "COMP_0027_REV2",
+        "collection": "backfill"
+      },
+      {
+        "source_id": "SRC_f48f13d7d270812f",
+        "media": "TVBS",
+        "url": "https://news.tvbs.com.tw/life/4055341",
+        "title": "7-11耶誕福袋12/1開搶！9款超萌IP任選 頭獎10兩金磚",
+        "date": "2026-11-24",
+        "grade": "C",
+        "verification": {
+          "status": "verified",
+          "access": "open",
+          "checks": {
+            "V1": "pass",
+            "V2": "pass",
+            "V3": "pass",
+            "V4": "pass",
+            "V5": "pass"
+          }
+        },
+        "processed_at": "2026-12-17T09:19:26+08:00",
+        "ai_model": "gemini-3.5-flash-lite",
+        "origin": "own_reporting",
+        "original_origin_id": "ORIGIN_SRC_f48f13d7d270812f",
+        "original_origin_note": "記者自行採訪",
+        "versions_ref": "COMP_0027_REV3",
+        "collection": "backfill"
+      }
+    ],
+    "facts": [
+      {
+        "fact_id": "COMP_0027_F01",
+        "content": {
+          "zh": "全台限量11萬個聖誕福袋。",
+          "en": "A limited quantity of 110,000 Christmas lucky bags available across Taiwan."
+        },
+        "topic": "N3",
+        "source_ids": [
+          "SRC_f9e131241d5d4731"
+        ],
+        "independent_origin_ids": [
+          "ORIGIN_SRC_f9e131241d5d4731"
+        ],
+        "fact_status": "尚未獨立證實",
+        "value": 110000,
+        "unit": "個",
+        "period": null,
+        "scope": "全台",
+        "is_financial": false,
+        "checks": {
+          "V7": "pass",
+          "V8": "pass",
+          "V9": "pass",
+          "V10": null
+        },
+        "conflicting_claims": [],
+        "checked_at": "2026-12-17T09:19:26+08:00",
+        "versions_ref": "COMP_0027_REV1",
+        "ai_model": "gemini-3.5-flash-lite"
+      },
+      {
+        "fact_id": "COMP_0027_F02",
+        "content": {
+          "zh": "統一超商推出共56款聖誕福袋，限量11萬個。",
+          "en": "Uni-President launched a total of 56 Christmas lucky bags, limited to 110,000 units."
+        },
+        "topic": "N3",
+        "source_ids": [
+          "SRC_a5f5f7b8d67ae5b9"
+        ],
+        "independent_origin_ids": [
+          "ORIGIN_SRC_a5f5f7b8d67ae5b9"
+        ],
+        "fact_status": "尚未獨立證實",
+        "value": 56,
+        "unit": "款",
+        "period": "2026",
+        "scope": "全台",
+        "is_financial": false,
+        "checks": {
+          "V7": "pass",
+          "V8": "pass",
+          "V9": "pass",
+          "V10": null
+        },
+        "conflicting_claims": [],
+        "checked_at": "2026-12-17T09:19:26+08:00",
+        "versions_ref": "COMP_0027_REV2",
+        "ai_model": "gemini-3.5-flash-lite"
+      },
+      {
+        "fact_id": "COMP_0027_F03",
+        "content": {
+          "zh": "聖誕福袋最大獎有機會抽中價值200萬元的10兩金磚。",
+          "en": "The grand prize for the Christmas lucky bag is a 10-liang gold bar worth 2 million NTD."
+        },
+        "topic": "N3",
+        "source_ids": [
+          "SRC_a5f5f7b8d67ae5b9"
+        ],
+        "independent_origin_ids": [
+          "ORIGIN_SRC_a5f5f7b8d67ae5b9"
+        ],
+        "fact_status": "尚未獨立證實",
+        "value": 2000000,
+        "unit": "元",
+        "period": "2026",
+        "scope": "全台",
+        "is_financial": false,
+        "checks": {
+          "V7": "pass",
+          "V8": "pass",
+          "V9": "pass",
+          "V10": null
+        },
+        "conflicting_claims": [],
+        "checked_at": "2026-12-17T09:19:26+08:00",
+        "versions_ref": "COMP_0027_REV2",
+        "ai_model": "gemini-3.5-flash-lite"
+      },
+      {
+        "fact_id": "COMP_0027_F04",
+        "content": {
+          "zh": "統一超商自12月1日起推出56款耶誕福袋，價格分為499、799、999元三種。",
+          "en": "President Chain Store Corporation launched 56 types of Christmas lucky bags starting December 1, priced at 499, 799, and 999 TWD."
+        },
+        "topic": "N3",
+        "source_ids": [
+          "SRC_f48f13d7d270812f"
+        ],
+        "independent_origin_ids": [
+          "ORIGIN_SRC_f48f13d7d270812f"
+        ],
+        "fact_status": "尚未獨立證實",
+        "value": 56,
+        "unit": "款",
+        "period": "2025-12-01起",
+        "scope": "全台門市",
+        "is_financial": false,
+        "checks": {
+          "V7": "pass",
+          "V8": "pass",
+          "V9": "pass",
+          "V10": null
+        },
+        "conflicting_claims": [],
+        "checked_at": "2026-12-17T09:19:26+08:00",
+        "versions_ref": "COMP_0027_REV3",
+        "ai_model": "gemini-3.5-flash-lite"
+      },
+      {
+        "fact_id": "COMP_0027_F05",
+        "content": {
+          "zh": "耶誕福袋最大獎祭出10兩金磚1名與雙人來回機票共10名。",
+          "en": "The grand prizes for the Christmas lucky bags include 1 ten-tael gold brick and 10 pairs of round-trip air tickets."
+        },
+        "topic": "N3",
+        "source_ids": [
+          "SRC_f48f13d7d270812f"
+        ],
+        "independent_origin_ids": [
+          "ORIGIN_SRC_f48f13d7d270812f"
+        ],
+        "fact_status": "尚未獨立證實",
+        "value": 1,
+        "unit": "名",
+        "period": null,
+        "scope": "全台",
+        "is_financial": false,
+        "checks": {
+          "V7": "pass",
+          "V8": "pass",
+          "V9": "pass",
+          "V10": null
+        },
+        "conflicting_claims": [],
+        "checked_at": "2026-12-17T09:19:26+08:00",
+        "versions_ref": "COMP_0027_REV3",
+        "ai_model": "gemini-3.5-flash-lite"
+      }
+    ],
+    "verification": {
+      "status": "verified",
+      "checks": {
+        "V1": "pass",
+        "V2": "pass",
+        "V3": "pass",
+        "V4": "pass",
+        "V5": "pass"
+      },
+      "corroboration": 3,
+      "access": "open"
+    },
+    "fingerprint": "52357d6f2196f974",
+    "status": "tagged",
+    "type": "分析推論",
+    "added_run_id": "2026-12-17",
+    "fact_status": "尚未獨立證實",
+    "collection": "backfill"
+  },
+  {
+    "id": "COMP_0028",
+    "revision_id": "COMP_0028_REV1",
+    "company": "OK mart",
+    "scope": "competitor",
+    "companies": [
+      "OK mart"
+    ],
+    "event_identity": {
+      "action": "分割移轉零售業務至富達零售",
+      "object": "美廉社與OK超商等零售業務",
+      "event_time": "2027-01-01",
+      "location": "台灣",
+      "merge_basis": "新事件"
+    },
+    "event_status": "reported",
+    "ai_model": "gemini-3.5-flash-lite",
+    "updated_at": "2026-12-17T09:19:26+08:00",
+    "revision_history": [],
+    "published_at": "2026-11-21T16:00:00+08:00",
+    "event_date": "2026-11-21",
+    "quarter": "2026Q4",
+    "title": "三商家購要 OK 超商「破圈」！美廉社、OK 改由同一家公司經營，兩品牌怎麼分工？",
+    "summary": {
+      "zh": "三商家購變更為投資控股公司並更名爲睾聯投控，將美廉社與OK超商等面唇攸權移至同一子公司富達雲售線喜營運。",
+      "en": "San Shang Home Care is restructuring into a holding company and transferring retail operations including OK mart and Simple Mart to a single subsidiary, Fidel Retail."
+    },
+    "media": "數位時代",
+    "url": "https://fc.bnext.com.tw/articles/view/5066",
+    "url_resolved": true,
+    "citation": "數位時代,2026-11-21,三商家購要 OK 超商「破圈」！美廉社、OK 改由同一家公司經營，兩品牌怎麼分工？",
+    "grade": "B",
+    "topic": "N2",
+    "related_topics": [
+      "N6"
+    ],
+    "topic_versions": {
+      "search_version": "1.0",
+      "source_grading_version": "1.0",
+      "media_whitelist_version": "1.0",
+      "cross_validation_version": "1.0",
+      "extraction_version": "1.0",
+      "topics_version": "2.0",
+      "event_merge_version": "1.1",
+      "source_verification_version": "1.0",
+      "fact_check_version": "1.0",
+      "exclusion_version": "1.0",
+      "model_config_version": "1.0",
+      "prompt_version": "1.0",
+      "framework_version": "1.0",
+      "trend_version": "1.0",
+      "schema_version": "1.0",
+      "pipeline_version": "1.0",
+      "palette_version": "1.1",
+      "competitor_schedule_version": "1.0",
+      "pending_version": "1.0",
+      "relevance_version": "1.0"
+    },
+    "report_count": 1,
+    "topic_method": "llm",
+    "topic_basis": "關於門市與通路組織重組、鏈結畫分",
+    "sentiment": "positive",
+    "bmc_element": "Channels",
+    "activity_period": {
+      "from": null,
+      "to": null
+    },
+    "sources": [
+      {
+        "source_id": "SRC_4ada9bc3c5dd1f55",
+        "media": "數位時代",
+        "url": "https://fc.bnext.com.tw/articles/view/5066",
+        "title": "三商家購要 OK 超商「破圈」！美廉社、OK 改由同一家公司經營，兩品牌怎麼分工？",
+        "date": "2026-11-21",
+        "grade": "B",
+        "verification": {
+          "status": "verified",
+          "access": "open",
+          "checks": {
+            "V1": "pass",
+            "V2": "pass",
+            "V3": "pass",
+            "V4": null,
+            "V5": "pass"
+          }
+        },
+        "processed_at": "2026-12-17T09:19:26+08:00",
+        "ai_model": "gemini-3.5-flash-lite",
+        "origin": "own_reporting",
+        "original_origin_id": "ORIGIN_SRC_4ada9bc3c5dd1f55",
+        "original_origin_note": "記者自行採訪",
+        "versions_ref": "COMP_0028_REV1"
+      }
+    ],
+    "facts": [
+      {
+        "fact_id": "COMP_0028_F01",
+        "content": {
+          "zh": "三商家購預計於2027年1月1日起更名為眾聯投控股份有限公司。",
+          "en": "San Shang Home Care plans to rename itself to Zhong Lian Investment Holding Co., Ltd. starting January 1, 2027."
+        },
+        "topic": "N2",
+        "source_ids": [
+          "SRC_4ada9bc3c5dd1f55"
+        ],
+        "independent_origin_ids": [
+          "ORIGIN_SRC_4ada9bc3c5dd1f55"
+        ],
+        "fact_status": "尚未獨立證實",
+        "value": null,
+        "unit": null,
+        "period": "2027-01-01",
+        "scope": null,
+        "is_financial": false,
+        "checks": {
+          "V7": "pass",
+          "V8": null,
+          "V9": "pass",
+          "V10": null
+        },
+        "conflicting_claims": [],
+        "checked_at": "2026-12-17T09:19:26+08:00",
+        "versions_ref": "COMP_0028_REV1",
+        "ai_model": "gemini-3.5-flash-lite"
+      },
+      {
+        "fact_id": "COMP_0028_F02",
+        "content": {
+          "zh": "三商家購今年前三季營收為142.06億元。",
+          "en": "San Shang Home Care reported a revenue of 14.206 billion NTD for the first three quarters of the year."
+        },
+        "topic": "N2",
+        "source_ids": [
+          "SRC_4ada9bc3c5dd1f55"
+        ],
+        "independent_origin_ids": [
+          "ORIGIN_SRC_4ada9bc3c5dd1f55"
+        ],
+        "fact_status": "尚未獨立證實",
+        "value": 142.06,
+        "unit": "億元",
+        "period": "前三季",
+        "scope": "集團",
+        "is_financial": true,
+        "checks": {
+          "V7": "pass",
+          "V8": "pass",
+          "V9": "pass",
+          "V10": null
+        },
+        "conflicting_claims": [],
+        "checked_at": "2026-12-17T09:19:26+08:00",
+        "versions_ref": "COMP_0028_REV1",
+        "ai_model": "gemini-3.5-flash-lite"
+      },
+      {
+        "fact_id": "COMP_0028_F03",
+        "content": {
+          "zh": "三商家購今年前三季歸屬母公司淨利降至0.52億元。",
+          "en": "Net profit attributable to the parent company dropped to 52 million NTD for the first three quarters."
+        },
+        "topic": "N2",
+        "source_ids": [
+          "SRC_4ada9bc3c5dd1f55"
+        ],
+        "independent_origin_ids": [
+          "ORIGIN_SRC_4ada9bc3c5dd1f55"
+        ],
+        "fact_status": "尚未獨立證實",
+        "value": 0.52,
+        "unit": "億元",
+        "period": "前三季",
+        "scope": "集團",
+        "is_financial": true,
+        "checks": {
+          "V7": "pass",
+          "V8": "pass",
+          "V9": "pass",
+          "V10": null
+        },
+        "conflicting_claims": [],
+        "checked_at": "2026-12-17T09:19:26+08:00",
+        "versions_ref": "COMP_0028_REV1",
+        "ai_model": "gemini-3.5-flash-lite"
+      },
+      {
+        "fact_id": "COMP_0028_F04",
+        "content": {
+          "zh": "三商家購預計投入約4.5億元改造200多家開放型OK門市。",
+          "en": "San Shang Home Care plans to invest about 450 million NTD to renovate over 200 open-style OK stores."
+        },
+        "topic": "N2",
+        "source_ids": [
+          "SRC_4ada9bc3c5dd1f55"
+        ],
+        "independent_origin_ids": [
+          "ORIGIN_SRC_4ada9bc3c5dd1f55"
+        ],
+        "fact_status": "尚未獨立證實",
+        "value": 4.5,
+        "unit": "億元",
+        "period": null,
+        "scope": "200多家OK門市",
+        "is_financial": true,
+        "checks": {
+          "V7": "pass",
+          "V8": "pass",
+          "V9": "pass",
+          "V10": null
+        },
+        "conflicting_claims": [],
+        "checked_at": "2026-12-17T09:19:26+08:00",
+        "versions_ref": "COMP_0028_REV1",
+        "ai_model": "gemini-3.5-flash-lite"
+      }
+    ],
+    "verification": {
+      "status": "verified",
+      "checks": {
+        "V1": "pass",
+        "V2": "pass",
+        "V3": "pass",
+        "V4": null,
+        "V5": "pass"
+      },
+      "corroboration": 1,
+      "access": "open"
+    },
+    "fingerprint": "14b7ed62c7bdf3e1",
+    "status": "tagged",
+    "type": "分析推論",
+    "added_run_id": "2026-12-17",
+    "fact_status": "尚未獨立證實",
+    "collection": "backfill"
+  },
+  {
+    "id": "COMP_0029",
+    "revision_id": "COMP_0029_REV2",
+    "company": "萊爾富",
+    "scope": "competitor",
+    "companies": [
+      "萊爾富"
+    ],
+    "event_identity": {
+      "action": "舉辦網路徵名活動",
+      "object": "小巨蛋新門市",
+      "event_time": "2026-12-07",
+      "location": "台北小巨蛋",
+      "merge_basis": "同一企業、3 天內、事件對象重疊 100%、摘要相近 36%"
+    },
+    "event_status": "reported",
+    "ai_model": "gemini-3.5-flash-lite",
+    "updated_at": "2026-12-17T09:19:26+08:00",
+    "revision_history": [
+      {
+        "revision_id": "COMP_0029_REV2",
+        "change": "add_source",
+        "source_id": "SRC_4825d8524a50b7a6",
+        "merge_basis": "同一企業、3 天內、事件對象重疊 100%、摘要相近 36%",
+        "updated_at": "2026-12-17T09:19:26+08:00",
+        "versions": {
+          "search_version": "1.0",
+          "source_grading_version": "1.0",
+          "media_whitelist_version": "1.0",
+          "cross_validation_version": "1.0",
+          "extraction_version": "1.0",
+          "topics_version": "2.0",
+          "event_merge_version": "1.1",
+          "source_verification_version": "1.0",
+          "fact_check_version": "1.0",
+          "exclusion_version": "1.0",
+          "model_config_version": "1.0",
+          "prompt_version": "1.0",
+          "framework_version": "1.0",
+          "trend_version": "1.0",
+          "schema_version": "1.0",
+          "pipeline_version": "1.0",
+          "palette_version": "1.1",
+          "competitor_schedule_version": "1.0",
+          "pending_version": "1.0",
+          "relevance_version": "1.0"
+        }
+      }
+    ],
+    "published_at": "2026-12-08T14:51:00+08:00",
+    "event_date": "2026-12-08",
+    "quarter": "2026Q4",
+    "title": "又是諧音哏！萊爾富小巨蛋新門市「徵店名」　排名出爐笑翻",
+    "summary": {
+      "zh": "萊爾富針對台北小巨蛋新門市舉辦網路徵名活動，最終由網友投稿的「萊者不巨店」勝出。",
+      "en": "Hi-Life held an online naming event for its new store near the Taipei Arena, with the netizen submission \"Lai Zhe Bu Ju Store\" winning the competition."
+    },
+    "media": "ETtoday",
+    "url": "https://www.ettoday.net/news/20261208/3285343.htm",
+    "url_resolved": true,
+    "citation": "ETtoday,2026-12-08,又是諧音哏！萊爾富小巨蛋新門市「徵店名」　排名出爐笑翻",
+    "grade": "C",
+    "topic": "N3",
+    "related_topics": [
+      "N2"
+    ],
+    "topic_versions": {
+      "search_version": "1.0",
+      "source_grading_version": "1.0",
+      "media_whitelist_version": "1.0",
+      "cross_validation_version": "1.0",
+      "extraction_version": "1.0",
+      "topics_version": "2.0",
+      "event_merge_version": "1.1",
+      "source_verification_version": "1.0",
+      "fact_check_version": "1.0",
+      "exclusion_version": "1.0",
+      "model_config_version": "1.0",
+      "prompt_version": "1.0",
+      "framework_version": "1.0",
+      "trend_version": "1.0",
+      "schema_version": "1.0",
+      "pipeline_version": "1.0",
+      "palette_version": "1.1",
+      "competitor_schedule_version": "1.0",
+      "pending_version": "1.0",
+      "relevance_version": "1.0"
+    },
+    "report_count": 2,
+    "topic_method": "llm",
+    "topic_basis": "屬於行銷活動與社群互動範疇",
+    "sentiment": "positive",
+    "bmc_element": "Value Propositions",
+    "activity_period": {
+      "from": null,
+      "to": null
+    },
+    "sources": [
+      {
+        "source_id": "SRC_a11cbf79c66f864d",
+        "media": "ETtoday",
+        "url": "https://www.ettoday.net/news/20261208/3285343.htm",
+        "title": "又是諧音哏！萊爾富小巨蛋新門市「徵店名」　排名出爐笑翻",
+        "date": "2026-12-08",
+        "grade": "C",
+        "verification": {
+          "status": "verified",
+          "access": "open",
+          "checks": {
+            "V1": "pass",
+            "V2": "pass",
+            "V3": "pass",
+            "V4": "pass",
+            "V5": "pass"
+          }
+        },
+        "processed_at": "2026-12-17T09:19:26+08:00",
+        "ai_model": "gemini-3.5-flash-lite",
+        "origin": "own_reporting",
+        "original_origin_id": "ORIGIN_SRC_a11cbf79c66f864d",
+        "original_origin_note": "記者自行採訪",
+        "versions_ref": "COMP_0029_REV1",
+        "collection": "backfill"
+      },
+      {
+        "source_id": "SRC_4825d8524a50b7a6",
+        "media": "自由時報",
+        "url": "https://news.ltn.com.tw/news/life/breakingnews/5666587",
+        "title": "萊爾富小巨蛋門市徵店名 奪冠者發想竟來自大巨蛋",
+        "date": "2026-12-08",
+        "grade": "C",
+        "verification": {
+          "status": "verified",
+          "access": "open",
+          "checks": {
+            "V1": "pass",
+            "V2": "pass",
+            "V3": "pass",
+            "V4": "pass",
+            "V5": "pass"
+          }
+        },
+        "processed_at": "2026-12-17T09:19:26+08:00",
+        "ai_model": "gemini-3.5-flash-lite",
+        "origin": "own_reporting",
+        "original_origin_id": "ORIGIN_SRC_4825d8524a50b7a6",
+        "original_origin_note": "記者自行採訪",
+        "versions_ref": "COMP_0029_REV2",
+        "collection": "backfill"
+      }
+    ],
+    "facts": [
+      {
+        "fact_id": "COMP_0029_F01",
+        "content": {
+          "zh": "第一名「萊者不巨店」獲得981個讚。",
+          "en": "The first-place winner \"Lai Zhe Bu Ju Store\" received 981 likes."
+        },
+        "topic": "N3",
+        "source_ids": [
+          "SRC_a11cbf79c66f864d"
+        ],
+        "independent_origin_ids": [
+          "ORIGIN_SRC_a11cbf79c66f864d"
+        ],
+        "fact_status": "尚未獨立證實",
+        "value": 981,
+        "unit": "讚",
+        "period": null,
+        "scope": "個體",
+        "is_financial": false,
+        "checks": {
+          "V7": "pass",
+          "V8": "pass",
+          "V9": "pass",
+          "V10": null
+        },
+        "conflicting_claims": [],
+        "checked_at": "2026-12-17T09:19:26+08:00",
+        "versions_ref": "COMP_0029_REV1",
+        "ai_model": "gemini-3.5-flash-lite"
+      },
+      {
+        "fact_id": "COMP_0029_F02",
+        "content": {
+          "zh": "萊爾富為小巨蛋新門市徵求店名吸引超過3600則留言。",
+          "en": "Hi-Life's store naming campaign for the new Taipei Arena branch attracted over 3600 comments."
+        },
+        "topic": "N3",
+        "source_ids": [
+          "SRC_4825d8524a50b7a6"
+        ],
+        "independent_origin_ids": [
+          "ORIGIN_SRC_4825d8524a50b7a6"
+        ],
+        "fact_status": "尚未獨立證實",
+        "value": 3600,
+        "unit": "則",
+        "period": null,
+        "scope": "台北小巨蛋新門市",
+        "is_financial": false,
+        "checks": {
+          "V7": "pass",
+          "V8": "pass",
+          "V9": "pass",
+          "V10": null
+        },
+        "conflicting_claims": [],
+        "checked_at": "2026-12-17T09:19:26+08:00",
+        "versions_ref": "COMP_0029_REV2",
+        "ai_model": "gemini-3.5-flash-lite"
+      },
+      {
+        "fact_id": "COMP_0029_F03",
+        "content": {
+          "zh": "最終由萊者不巨店拿下981個讚獲勝。",
+          "en": "The winning name \"萊者不巨店\" won with 981 likes."
+        },
+        "topic": "N3",
+        "source_ids": [
+          "SRC_4825d8524a50b7a6"
+        ],
+        "independent_origin_ids": [
+          "ORIGIN_SRC_4825d8524a50b7a6"
+        ],
+        "fact_status": "尚未獨立證實",
+        "value": 981,
+        "unit": "個讚",
+        "period": null,
+        "scope": "台北小巨蛋新門市",
+        "is_financial": false,
+        "checks": {
+          "V7": "pass",
+          "V8": "pass",
+          "V9": "pass",
+          "V10": null
+        },
+        "conflicting_claims": [],
+        "checked_at": "2026-12-17T09:19:26+08:00",
+        "versions_ref": "COMP_0029_REV2",
+        "ai_model": "gemini-3.5-flash-lite"
+      }
+    ],
+    "verification": {
+      "status": "verified",
+      "checks": {
+        "V1": "pass",
+        "V2": "pass",
+        "V3": "pass",
+        "V4": "pass",
+        "V5": "pass"
+      },
+      "corroboration": 2,
+      "access": "open"
+    },
+    "fingerprint": "3df5f4ac90dc9544",
+    "status": "tagged",
+    "type": "分析推論",
+    "added_run_id": "2026-12-17",
+    "fact_status": "尚未獨立證實",
+    "collection": "backfill"
+  },
+  {
+    "id": "COMP_0030",
+    "revision_id": "COMP_0030_REV1",
+    "company": "萊爾富",
+    "scope": "competitor",
+    "companies": [
+      "萊爾富"
+    ],
+    "event_identity": {
+      "action": "推出",
+      "object": "5款聖蛋料理與節慶商品",
+      "event_time": "2026-12-08",
+      "location": "台灣",
+      "merge_basis": "新事件"
+    },
+    "event_status": "reported",
+    "ai_model": "gemini-3.5-flash-lite",
+    "updated_at": "2026-12-17T09:19:26+08:00",
+    "revision_history": [],
+    "published_at": "2026-12-08T15:56:00+08:00",
+    "event_date": "2026-12-08",
+    "quarter": "2026Q4",
+    "title": "萊爾富推出5款「聖蛋料理」　還有灰燼色Hello Kitty周邊",
+    "summary": {
+      "zh": "萊爾富推出以蛋為主題的5款聖蛋料理，並開賣IP聯名與交換禮物周邊。",
+      "en": "Hi-Life launched five egg-themed Christmas dishes and IP-collaboration merchandise for the holiday season."
+    },
+    "media": "ETtoday",
+    "url": "https://www.ettoday.net/news/20261208/3285414.htm",
+    "url_resolved": true,
+    "citation": "ETtoday,2026-12-08,萊爾富推出5款「聖蛋料理」　還有灰燼色Hello Kitty周邊",
+    "grade": "C",
+    "topic": "N3",
+    "related_topics": [
+      "N4"
+    ],
+    "topic_versions": {
+      "search_version": "1.0",
+      "source_grading_version": "1.0",
+      "media_whitelist_version": "1.0",
+      "cross_validation_version": "1.0",
+      "extraction_version": "1.0",
+      "topics_version": "2.0",
+      "event_merge_version": "1.1",
+      "source_verification_version": "1.0",
+      "fact_check_version": "1.0",
+      "exclusion_version": "1.0",
+      "model_config_version": "1.0",
+      "prompt_version": "1.0",
+      "framework_version": "1.0",
+      "trend_version": "1.0",
+      "schema_version": "1.0",
+      "pipeline_version": "1.0",
+      "palette_version": "1.1",
+      "competitor_schedule_version": "1.0",
+      "pending_version": "1.0",
+      "relevance_version": "1.0"
+    },
+    "report_count": 1,
+    "topic_method": "llm",
+    "topic_basis": "推出節慶新品與聯名周邊，屬於產品與行銷範疇",
+    "sentiment": "positive",
+    "bmc_element": "Value Propositions",
+    "activity_period": {
+      "from": "2026-12-09",
+      "to": "2027-01-05"
+    },
+    "sources": [
+      {
+        "source_id": "SRC_f8ffcc9c6f71eed9",
+        "media": "ETtoday",
+        "url": "https://www.ettoday.net/news/20261208/3285414.htm",
+        "title": "萊爾富推出5款「聖蛋料理」　還有灰燼色Hello Kitty周邊",
+        "date": "2026-12-08",
+        "grade": "C",
+        "verification": {
+          "status": "verified",
+          "access": "open",
+          "checks": {
+            "V1": "pass",
+            "V2": "pass",
+            "V3": "pass",
+            "V4": "pass",
+            "V5": "pass"
+          }
+        },
+        "processed_at": "2026-12-17T09:19:26+08:00",
+        "ai_model": "gemini-3.5-flash-lite",
+        "origin": "own_reporting",
+        "original_origin_id": "ORIGIN_SRC_f8ffcc9c6f71eed9",
+        "original_origin_note": "記者自行採訪",
+        "versions_ref": "COMP_0030_REV1",
+        "collection": "backfill"
+      }
+    ],
+    "facts": [
+      {
+        "fact_id": "COMP_0030_F01",
+        "content": {
+          "zh": "萊爾富推出5款聖蛋料理，販售至2027年1月5日。",
+          "en": "Hi-Life launched 5 Christmas egg dishes available until January 5, 2027."
+        },
+        "topic": "N3",
+        "source_ids": [
+          "SRC_f8ffcc9c6f71eed9"
+        ],
+        "independent_origin_ids": [
+          "ORIGIN_SRC_f8ffcc9c6f71eed9"
+        ],
+        "fact_status": "尚未獨立證實",
+        "value": 5,
+        "unit": "款",
+        "period": "2026-12-09至2027-01-05",
+        "scope": "全台",
+        "is_financial": false,
+        "checks": {
+          "V7": "pass",
+          "V8": "pass",
+          "V9": "pass",
+          "V10": null
+        },
+        "conflicting_claims": [],
+        "checked_at": "2026-12-17T09:19:26+08:00",
+        "versions_ref": "COMP_0030_REV1",
+        "ai_model": "gemini-3.5-flash-lite"
+      },
+      {
+        "fact_id": "COMP_0030_F02",
+        "content": {
+          "zh": "四層蛋三明治售價55元。",
+          "en": "The four-layer egg sandwich is priced at 55 TWD."
+        },
+        "topic": "N3",
+        "source_ids": [
+          "SRC_f8ffcc9c6f71eed9"
+        ],
+        "independent_origin_ids": [
+          "ORIGIN_SRC_f8ffcc9c6f71eed9"
+        ],
+        "fact_status": "尚未獨立證實",
+        "value": 55,
+        "unit": "元",
+        "period": null,
+        "scope": "全台",
+        "is_financial": false,
+        "checks": {
+          "V7": "pass",
+          "V8": "pass",
+          "V9": "pass",
+          "V10": null
+        },
+        "conflicting_claims": [],
+        "checked_at": "2026-12-17T09:19:26+08:00",
+        "versions_ref": "COMP_0030_REV1",
+        "ai_model": "gemini-3.5-flash-lite"
+      },
+      {
+        "fact_id": "COMP_0030_F03",
+        "content": {
+          "zh": "番茄歐姆蛋包飯售價79元。",
+          "en": "The tomato omelet rice is priced at 79 TWD."
+        },
+        "topic": "N3",
+        "source_ids": [
+          "SRC_f8ffcc9c6f71eed9"
+        ],
+        "independent_origin_ids": [
+          "ORIGIN_SRC_f8ffcc9c6f71eed9"
+        ],
+        "fact_status": "尚未獨立證實",
+        "value": 79,
+        "unit": "元",
+        "period": null,
+        "scope": "全台",
+        "is_financial": false,
+        "checks": {
+          "V7": "pass",
+          "V8": "pass",
+          "V9": "pass",
+          "V10": null
+        },
+        "conflicting_claims": [],
+        "checked_at": "2026-12-17T09:19:26+08:00",
+        "versions_ref": "COMP_0030_REV1",
+        "ai_model": "gemini-3.5-flash-lite"
+      },
+      {
+        "fact_id": "COMP_0030_F04",
+        "content": {
+          "zh": "唐揚咖哩歐姆蛋包飯售價89元。",
+          "en": "The Japanese fried chicken curry omelet rice is priced at 89 TWD."
+        },
+        "topic": "N3",
+        "source_ids": [
+          "SRC_f8ffcc9c6f71eed9"
+        ],
+        "independent_origin_ids": [
+          "ORIGIN_SRC_f8ffcc9c6f71eed9"
+        ],
+        "fact_status": "尚未獨立證實",
+        "value": 89,
+        "unit": "元",
+        "period": null,
+        "scope": "全台",
+        "is_financial": false,
+        "checks": {
+          "V7": "pass",
+          "V8": "pass",
+          "V9": "pass",
+          "V10": null
+        },
+        "conflicting_claims": [],
+        "checked_at": "2026-12-17T09:19:26+08:00",
+        "versions_ref": "COMP_0030_REV1",
+        "ai_model": "gemini-3.5-flash-lite"
+      },
+      {
+        "fact_id": "COMP_0030_F05",
+        "content": {
+          "zh": "培根白醬蛋包飯售價99元。",
+          "en": "The bacon white sauce omelet rice is priced at 99 TWD."
+        },
+        "topic": "N3",
+        "source_ids": [
+          "SRC_f8ffcc9c6f71eed9"
+        ],
+        "independent_origin_ids": [
+          "ORIGIN_SRC_f8ffcc9c6f71eed9"
+        ],
+        "fact_status": "尚未獨立證實",
+        "value": 99,
+        "unit": "元",
+        "period": null,
+        "scope": "全台",
+        "is_financial": false,
+        "checks": {
+          "V7": "pass",
+          "V8": "pass",
+          "V9": "pass",
+          "V10": null
+        },
+        "conflicting_claims": [],
+        "checked_at": "2026-12-17T09:19:26+08:00",
+        "versions_ref": "COMP_0030_REV1",
+        "ai_model": "gemini-3.5-flash-lite"
+      }
+    ],
+    "verification": {
+      "status": "verified",
+      "checks": {
+        "V1": "pass",
+        "V2": "pass",
+        "V3": "pass",
+        "V4": "pass",
+        "V5": "pass"
+      },
+      "corroboration": 1,
+      "access": "open"
+    },
+    "fingerprint": "eaddf314aa5ccefa",
+    "status": "tagged",
+    "type": "分析推論",
+    "added_run_id": "2026-12-17",
+    "fact_status": "尚未獨立證實",
+    "collection": "backfill"
+  },
+  {
+    "id": "COMP_0031",
+    "revision_id": "COMP_0031_REV1",
+    "company": "統一超商",
+    "scope": "competitor",
+    "companies": [
+      "統一超商"
+    ],
+    "event_identity": {
+      "action": "推出聯名商品",
+      "object": "Teddy LuLu限定聯名商品",
+      "event_time": "2026-12-09",
+      "location": null,
+      "merge_basis": "新事件"
+    },
+    "event_status": "reported",
+    "ai_model": "gemini-3.5-flash-lite",
+    "updated_at": "2026-12-17T09:19:26+08:00",
+    "revision_history": [],
+    "published_at": "2026-12-08T16:30:00+08:00",
+    "event_date": "2026-12-08",
+    "quarter": "2026Q4",
+    "title": "7-ELEVEN咖啡變得超可愛！5款萌趣泰迪熊公仔到格紋提袋都讓人想收藏",
+    "summary": {
+      "zh": "統一超商旗下7-ELEVEN的CITY CAFE首度攜手潮玩角色Teddy LuLu，自12月9日起推出12款限定聯名商品與周邊。",
+      "en": "7-ELEVEN's CITY CAFE collaborates with trendy toy character Teddy LuLu for the first time, launching 12 limited-edition crossover merchandise items starting December 9."
+    },
+    "media": "自由時報",
+    "url": "https://istyle.ltn.com.tw/article/41823",
+    "url_resolved": true,
+    "citation": "自由時報,2026-12-08,7-ELEVEN咖啡變得超可愛！5款萌趣泰迪熊公仔到格紋提袋都讓人想收藏",
+    "grade": "C",
+    "topic": "N3",
+    "related_topics": [
+      "N4"
+    ],
+    "topic_versions": {
+      "search_version": "1.0",
+      "source_grading_version": "1.0",
+      "media_whitelist_version": "1.0",
+      "cross_validation_version": "1.0",
+      "extraction_version": "1.0",
+      "topics_version": "2.0",
+      "event_merge_version": "1.1",
+      "source_verification_version": "1.0",
+      "fact_check_version": "1.0",
+      "exclusion_version": "1.0",
+      "model_config_version": "1.0",
+      "prompt_version": "1.0",
+      "framework_version": "1.0",
+      "trend_version": "1.0",
+      "schema_version": "1.0",
+      "pipeline_version": "1.0",
+      "palette_version": "1.1",
+      "competitor_schedule_version": "1.0",
+      "pending_version": "1.0",
+      "relevance_version": "1.0"
+    },
+    "report_count": 1,
+    "topic_method": "llm",
+    "topic_basis": "推出限定聯名商品與行銷活動屬產品與行銷範疇",
+    "sentiment": "positive",
+    "bmc_element": "Value Propositions",
+    "activity_period": {
+      "from": "2026-12-09",
+      "to": "2026-12-29"
+    },
+    "sources": [
+      {
+        "source_id": "SRC_9dd8f66c8564e8fb",
+        "media": "自由時報",
+        "url": "https://istyle.ltn.com.tw/article/41823",
+        "title": "7-ELEVEN咖啡變得超可愛！5款萌趣泰迪熊公仔到格紋提袋都讓人想收藏",
+        "date": "2026-12-08",
+        "grade": "C",
+        "verification": {
+          "status": "verified",
+          "access": "open",
+          "checks": {
+            "V1": "pass",
+            "V2": "pass",
+            "V3": "pass",
+            "V4": "pass",
+            "V5": "pass"
+          }
+        },
+        "processed_at": "2026-12-17T09:19:26+08:00",
+        "ai_model": "gemini-3.5-flash-lite",
+        "origin": "own_reporting",
+        "original_origin_id": "ORIGIN_SRC_9dd8f66c8564e8fb",
+        "original_origin_note": "記者自行採訪",
+        "versions_ref": "COMP_0031_REV1",
+        "collection": "backfill"
+      }
+    ],
+    "facts": [
+      {
+        "fact_id": "COMP_0031_F01",
+        "content": {
+          "zh": "7-ELEVEN於12月9日至12月29日推出12款Teddy LuLu限定聯名商品。",
+          "en": "7-ELEVEN launched 12 limited Teddy LuLu crossover items from December 9 to December 29."
+        },
+        "topic": "N3",
+        "source_ids": [
+          "SRC_9dd8f66c8564e8fb"
+        ],
+        "independent_origin_ids": [
+          "ORIGIN_SRC_9dd8f66c8564e8fb"
+        ],
+        "fact_status": "尚未獨立證實",
+        "value": 12,
+        "unit": "款",
+        "period": "2026-12-09至2026-12-29",
+        "scope": "全台",
+        "is_financial": false,
+        "checks": {
+          "V7": "pass",
+          "V8": "pass",
+          "V9": "pass",
+          "V10": null
+        },
+        "conflicting_claims": [],
+        "checked_at": "2026-12-17T09:19:26+08:00",
+        "versions_ref": "COMP_0031_REV1",
+        "ai_model": "gemini-3.5-flash-lite"
+      },
+      {
+        "fact_id": "COMP_0031_F02",
+        "content": {
+          "zh": "指定飲品單筆消費滿100元加89元可隨機獲得一款造型杯塞吊飾。",
+          "en": "Customers can get a random cup stopper charm with a single purchase of designated drinks over 100 NTD plus 89 NTD."
+        },
+        "topic": "N3",
+        "source_ids": [
+          "SRC_9dd8f66c8564e8fb"
+        ],
+        "independent_origin_ids": [
+          "ORIGIN_SRC_9dd8f66c8564e8fb"
+        ],
+        "fact_status": "尚未獨立證實",
+        "value": 100,
+        "unit": "元",
+        "period": null,
+        "scope": "全台",
+        "is_financial": false,
+        "checks": {
+          "V7": "pass",
+          "V8": "pass",
+          "V9": "pass",
+          "V10": null
+        },
+        "conflicting_claims": [],
+        "checked_at": "2026-12-17T09:19:26+08:00",
+        "versions_ref": "COMP_0031_REV1",
+        "ai_model": "gemini-3.5-flash-lite"
+      }
+    ],
+    "verification": {
+      "status": "verified",
+      "checks": {
+        "V1": "pass",
+        "V2": "pass",
+        "V3": "pass",
+        "V4": "pass",
+        "V5": "pass"
+      },
+      "corroboration": 1,
+      "access": "open"
+    },
+    "fingerprint": "a80153a20777544a",
+    "status": "tagged",
+    "type": "分析推論",
+    "added_run_id": "2026-12-17",
+    "fact_status": "尚未獨立證實",
+    "collection": "backfill"
+  },
+  {
+    "id": "COMP_0032",
+    "revision_id": "COMP_0032_REV1",
+    "company": "統一超商",
+    "scope": "competitor",
+    "companies": [
+      "統一超商"
+    ],
+    "event_identity": {
+      "action": "推出東南亞商品專區優惠與外旅獎金儲值系統",
+      "object": "東南亞商品與外旅獎金儲值系統",
+      "event_time": "2026-12-03",
+      "location": "台灣",
+      "merge_basis": "新事件"
+    },
+    "event_status": "reported",
+    "ai_model": "gemini-3.5-flash-lite",
+    "updated_at": "2026-12-17T09:19:26+08:00",
+    "revision_history": [],
+    "published_at": "2026-12-03T16:00:00+08:00",
+    "event_date": "2026-12-03",
+    "quarter": "2026Q4",
+    "title": "7-ELEVEN推超商行動教室 目標2027年培育百位外籍正職",
+    "summary": {
+      "zh": "7-ELEVEN擴大設置東南亞商品專區並推出限時優惠，同時率全通路之先推出外旅獎金儲值系統。",
+      "en": "7-ELEVEN expanded Southeast Asian product zones with limited-time discounts and took the lead in launching the foreign travel bonus top-up system."
+    },
+    "media": "聯合新聞網",
+    "url": "https://udn.com/news/story/7241/9917881",
+    "url_resolved": true,
+    "citation": "聯合新聞網,2026-12-03,7-ELEVEN推超商行動教室 目標2027年培育百位外籍正職",
+    "grade": "C",
+    "topic": "N3",
+    "related_topics": [
+      "N4"
+    ],
+    "topic_versions": {
+      "search_version": "1.0",
+      "source_grading_version": "1.0",
+      "media_whitelist_version": "1.0",
+      "cross_validation_version": "1.0",
+      "extraction_version": "1.0",
+      "topics_version": "2.0",
+      "event_merge_version": "1.1",
+      "source_verification_version": "1.0",
+      "fact_check_version": "1.0",
+      "exclusion_version": "1.0",
+      "model_config_version": "1.0",
+      "prompt_version": "1.0",
+      "framework_version": "1.0",
+      "trend_version": "1.0",
+      "schema_version": "1.0",
+      "pipeline_version": "1.0",
+      "palette_version": "1.1",
+      "competitor_schedule_version": "1.0",
+      "pending_version": "1.0",
+      "relevance_version": "1.0"
+    },
+    "report_count": 1,
+    "topic_method": "llm",
+    "topic_basis": "開發多元商品結構與推出行銷促銷活動",
+    "sentiment": "positive",
+    "bmc_element": "Value Propositions",
+    "activity_period": {
+      "from": "2026-12-03",
+      "to": "2026-12-22"
+    },
+    "sources": [
+      {
+        "source_id": "SRC_85d90b1ee2fe6ec5",
+        "media": "聯合新聞網",
+        "url": "https://udn.com/news/story/7241/9917881",
+        "title": "7-ELEVEN推超商行動教室 目標2027年培育百位外籍正職",
+        "date": "2026-12-03",
+        "grade": "C",
+        "verification": {
+          "status": "verified",
+          "access": "open",
+          "checks": {
+            "V1": "pass",
+            "V2": "pass",
+            "V3": "pass",
+            "V4": "pass",
+            "V5": "pass"
+          }
+        },
+        "processed_at": "2026-12-17T09:19:26+08:00",
+        "ai_model": "gemini-3.5-flash-lite",
+        "origin": "own_reporting",
+        "original_origin_id": "ORIGIN_SRC_85d90b1ee2fe6ec5",
+        "original_origin_note": "記者自行採訪",
+        "versions_ref": "COMP_0032_REV1",
+        "collection": "backfill"
+      }
+    ],
+    "facts": [
+      {
+        "fact_id": "COMP_0032_F01",
+        "content": {
+          "zh": "東南亞商品專區自即日起至12月22日止推出指定商品第二件7折優惠。",
+          "en": "The Southeast Asian product zone offers a 30% discount on the second item for designated products from today until December 22."
+        },
+        "topic": "N3",
+        "source_ids": [
+          "SRC_85d90b1ee2fe6ec5"
+        ],
+        "independent_origin_ids": [
+          "ORIGIN_SRC_85d90b1ee2fe6ec5"
+        ],
+        "fact_status": "尚未獨立證實",
+        "value": 7,
+        "unit": "折",
+        "period": "2026-12-03至2026-12-22",
+        "scope": "全台",
+        "is_financial": false,
+        "checks": {
+          "V7": "pass",
+          "V8": "pass",
+          "V9": "pass",
+          "V10": null
+        },
+        "conflicting_claims": [],
+        "checked_at": "2026-12-17T09:19:26+08:00",
+        "versions_ref": "COMP_0032_REV1",
+        "ai_model": "gemini-3.5-flash-lite"
+      }
+    ],
+    "verification": {
+      "status": "verified",
+      "checks": {
+        "V1": "pass",
+        "V2": "pass",
+        "V3": "pass",
+        "V4": "pass",
+        "V5": "pass"
+      },
+      "corroboration": 1,
+      "access": "open"
+    },
+    "fingerprint": "587c6da3d992c16a",
+    "status": "tagged",
+    "type": "分析推論",
+    "added_run_id": "2026-12-17",
+    "fact_status": "尚未獨立證實",
+    "collection": "backfill"
+  },
+  {
+    "id": "COMP_0033",
+    "revision_id": "COMP_0033_REV2",
+    "company": "萊爾富",
+    "scope": "competitor",
+    "companies": [
+      "萊爾富"
+    ],
+    "event_identity": {
+      "action": "開賣羊年發財卡",
+      "object": "羊年發財卡",
+      "event_time": "2026-12-09",
+      "location": "全台門市",
+      "merge_basis": "同一企業、3 天內、事件對象重疊 75%、摘要相近 20%"
+    },
+    "event_status": "reported",
+    "ai_model": "gemini-3.5-flash-lite",
+    "updated_at": "2026-12-17T09:19:26+08:00",
+    "revision_history": [
+      {
+        "revision_id": "COMP_0033_REV2",
+        "change": "add_source",
+        "source_id": "SRC_e47d89be1f04a841",
+        "merge_basis": "同一企業、3 天內、事件對象重疊 75%、摘要相近 20%",
+        "updated_at": "2026-12-17T09:19:26+08:00",
+        "versions": {
+          "search_version": "1.0",
+          "source_grading_version": "1.0",
+          "media_whitelist_version": "1.0",
+          "cross_validation_version": "1.0",
+          "extraction_version": "1.0",
+          "topics_version": "2.0",
+          "event_merge_version": "1.1",
+          "source_verification_version": "1.0",
+          "fact_check_version": "1.0",
+          "exclusion_version": "1.0",
+          "model_config_version": "1.0",
+          "prompt_version": "1.0",
+          "framework_version": "1.0",
+          "trend_version": "1.0",
+          "schema_version": "1.0",
+          "pipeline_version": "1.0",
+          "palette_version": "1.1",
+          "competitor_schedule_version": "1.0",
+          "pending_version": "1.0",
+          "relevance_version": "1.0"
+        },
+        "previous": {
+          "published_at": "2026-12-03T16:00:00+08:00",
+          "quarter": "2026Q4"
+        }
+      }
+    ],
+    "published_at": "2026-12-02T16:00:00+08:00",
+    "event_date": "2026-12-02",
+    "quarter": "2026Q4",
+    "title": "萊爾富「羊年發財卡」將開賣！花100元抽台積電股票",
+    "summary": {
+      "zh": "萊爾富推出每張100元的羊年發財卡，結合台積電股票與3C旅遊等豐富獎項供消費者抽獎與兌換商品。",
+      "en": "Hi-Life launched the Year of the Goat lucky cards priced at NT$100 each, offering consumers chances to win TSMC stocks, consumer electronics, and travel prizes along with product redemptions."
+    },
+    "media": "自由時報",
+    "url": "https://ec.ltn.com.tw/article/breakingnews/5662116",
+    "url_resolved": true,
+    "citation": "自由時報,2026-12-03,萊爾富「羊年發財卡」將開賣！花100元抽台積電股票",
+    "grade": "C",
+    "topic": "N3",
+    "related_topics": [
+      "N4"
+    ],
+    "topic_versions": {
+      "search_version": "1.0",
+      "source_grading_version": "1.0",
+      "media_whitelist_version": "1.0",
+      "cross_validation_version": "1.0",
+      "extraction_version": "1.0",
+      "topics_version": "2.0",
+      "event_merge_version": "1.1",
+      "source_verification_version": "1.0",
+      "fact_check_version": "1.0",
+      "exclusion_version": "1.0",
+      "model_config_version": "1.0",
+      "prompt_version": "1.0",
+      "framework_version": "1.0",
+      "trend_version": "1.0",
+      "schema_version": "1.0",
+      "pipeline_version": "1.0",
+      "palette_version": "1.1",
+      "competitor_schedule_version": "1.0",
+      "pending_version": "1.0",
+      "relevance_version": "1.0"
+    },
+    "report_count": 2,
+    "topic_method": "llm",
+    "topic_basis": "推出發財卡新品與行銷抽獎活動",
+    "sentiment": "positive",
+    "bmc_element": "Value Propositions",
+    "activity_period": {
+      "from": "2026-12-09",
+      "to": "2027-02-14"
+    },
+    "sources": [
+      {
+        "source_id": "SRC_f8d1de019172aeb9",
+        "media": "自由時報",
+        "url": "https://ec.ltn.com.tw/article/breakingnews/5662116",
+        "title": "萊爾富「羊年發財卡」將開賣！花100元抽台積電股票",
+        "date": "2026-12-03",
+        "grade": "C",
+        "verification": {
+          "status": "verified",
+          "access": "open",
+          "checks": {
+            "V1": "pass",
+            "V2": "pass",
+            "V3": "pass",
+            "V4": "pass",
+            "V5": "pass"
+          }
+        },
+        "processed_at": "2026-12-17T09:19:26+08:00",
+        "ai_model": "gemini-3.5-flash-lite",
+        "origin": "own_reporting",
+        "original_origin_id": "ORIGIN_SRC_f8d1de019172aeb9",
+        "original_origin_note": "記者自行採訪",
+        "versions_ref": "COMP_0033_REV1",
+        "collection": "backfill"
+      },
+      {
+        "source_id": "SRC_e47d89be1f04a841",
+        "media": "ETtoday",
+        "url": "https://www.ettoday.net/news/20261202/3282231.htm",
+        "title": "萊爾富羊年福袋「抽2張台積電股票」　加碼300人立即抽10股",
+        "date": "2026-12-02",
+        "grade": "C",
+        "verification": {
+          "status": "verified",
+          "access": "open",
+          "checks": {
+            "V1": "pass",
+            "V2": "pass",
+            "V3": "pass",
+            "V4": "pass",
+            "V5": "pass"
+          }
+        },
+        "processed_at": "2026-12-17T09:19:26+08:00",
+        "ai_model": "gemini-3.5-flash-lite",
+        "origin": "own_reporting",
+        "original_origin_id": "ORIGIN_SRC_e47d89be1f04a841",
+        "original_origin_note": "記者自行採訪",
+        "versions_ref": "COMP_0033_REV2",
+        "collection": "backfill"
+      }
+    ],
+    "facts": [
+      {
+        "fact_id": "COMP_0033_F01",
+        "content": {
+          "zh": "萊爾富羊年發財卡每張售價100元，限量100萬張。",
+          "en": "Hi-Life's Year of the Goat lucky card is priced at NT$100 with a limited quantity of 1 million cards."
+        },
+        "topic": "N3",
+        "source_ids": [
+          "SRC_f8d1de019172aeb9"
+        ],
+        "independent_origin_ids": [
+          "ORIGIN_SRC_f8d1de019172aeb9"
+        ],
+        "fact_status": "尚未獨立證實",
+        "value": 100,
+        "unit": "元",
+        "period": null,
+        "scope": "全台門市",
+        "is_financial": false,
+        "checks": {
+          "V7": "pass",
+          "V8": "pass",
+          "V9": "pass",
+          "V10": null
+        },
+        "conflicting_claims": [],
+        "checked_at": "2026-12-17T09:19:26+08:00",
+        "versions_ref": "COMP_0033_REV1",
+        "ai_model": "gemini-3.5-flash-lite"
+      },
+      {
+        "fact_id": "COMP_0033_F02",
+        "content": {
+          "zh": "台積電股票1張頭獎共2名。",
+          "en": "There are a total of 2 grand prizes of 1 TSMC stock share."
+        },
+        "topic": "N3",
+        "source_ids": [
+          "SRC_f8d1de019172aeb9"
+        ],
+        "independent_origin_ids": [
+          "ORIGIN_SRC_f8d1de019172aeb9"
+        ],
+        "fact_status": "尚未獨立證實",
+        "value": 2,
+        "unit": "名",
+        "period": null,
+        "scope": "全台",
+        "is_financial": false,
+        "checks": {
+          "V7": "pass",
+          "V8": "pass",
+          "V9": "pass",
+          "V10": null
+        },
+        "conflicting_claims": [],
+        "checked_at": "2026-12-17T09:19:26+08:00",
+        "versions_ref": "COMP_0033_REV1",
+        "ai_model": "gemini-3.5-flash-lite"
+      },
+      {
+        "fact_id": "COMP_0033_F03",
+        "content": {
+          "zh": "台積電股票10股加碼送300名。",
+          "en": "An additional 300 winners will receive 10 shares of TSMC stock."
+        },
+        "topic": "N3",
+        "source_ids": [
+          "SRC_f8d1de019172aeb9"
+        ],
+        "independent_origin_ids": [
+          "ORIGIN_SRC_f8d1de019172aeb9"
+        ],
+        "fact_status": "尚未獨立證實",
+        "value": 300,
+        "unit": "名",
+        "period": null,
+        "scope": "全台",
+        "is_financial": false,
+        "checks": {
+          "V7": "pass",
+          "V8": "pass",
+          "V9": "pass",
+          "V10": null
+        },
+        "conflicting_claims": [],
+        "checked_at": "2026-12-17T09:19:26+08:00",
+        "versions_ref": "COMP_0033_REV1",
+        "ai_model": "gemini-3.5-flash-lite"
+      },
+      {
+        "fact_id": "COMP_0033_F04",
+        "content": {
+          "zh": "台積電收盤價2315元。",
+          "en": "TSMC's closing price is NT$2,315."
+        },
+        "topic": "N3",
+        "source_ids": [
+          "SRC_f8d1de019172aeb9"
+        ],
+        "independent_origin_ids": [
+          "ORIGIN_SRC_f8d1de019172aeb9"
+        ],
+        "fact_status": "尚未獨立證實",
+        "value": 2315,
+        "unit": "元",
+        "period": "當日",
+        "scope": "個體",
+        "is_financial": true,
+        "checks": {
+          "V7": "pass",
+          "V8": "pass",
+          "V9": "pass",
+          "V10": null
+        },
+        "conflicting_claims": [],
+        "checked_at": "2026-12-17T09:19:26+08:00",
+        "versions_ref": "COMP_0033_REV1",
+        "ai_model": "gemini-3.5-flash-lite"
+      },
+      {
+        "fact_id": "COMP_0033_F05",
+        "content": {
+          "zh": "羊年福袋249元限量10萬袋。",
+          "en": "The 249 NTD Year of the Goat lucky bag is limited to 100,000 bags."
+        },
+        "topic": "N3",
+        "source_ids": [
+          "SRC_e47d89be1f04a841"
+        ],
+        "independent_origin_ids": [
+          "ORIGIN_SRC_e47d89be1f04a841"
+        ],
+        "fact_status": "尚未獨立證實",
+        "value": 100000,
+        "unit": "袋",
+        "period": null,
+        "scope": "全台",
+        "is_financial": false,
+        "checks": {
+          "V7": "pass",
+          "V8": "pass",
+          "V9": "pass",
+          "V10": null
+        },
+        "conflicting_claims": [],
+        "checked_at": "2026-12-17T09:19:26+08:00",
+        "versions_ref": "COMP_0033_REV2",
+        "ai_model": "gemini-3.5-flash-lite"
+      },
+      {
+        "fact_id": "COMP_0033_F06",
+        "content": {
+          "zh": "3C福袋799元限量3500袋。",
+          "en": "The 799 NTD 3C lucky bag is limited to 3,500 bags."
+        },
+        "topic": "N3",
+        "source_ids": [
+          "SRC_e47d89be1f04a841"
+        ],
+        "independent_origin_ids": [
+          "ORIGIN_SRC_e47d89be1f04a841"
+        ],
+        "fact_status": "尚未獨立證實",
+        "value": 3500,
+        "unit": "袋",
+        "period": null,
+        "scope": "全台",
+        "is_financial": false,
+        "checks": {
+          "V7": "pass",
+          "V8": "pass",
+          "V9": "pass",
+          "V10": null
+        },
+        "conflicting_claims": [],
+        "checked_at": "2026-12-17T09:19:26+08:00",
+        "versions_ref": "COMP_0033_REV2",
+        "ai_model": "gemini-3.5-flash-lite"
+      },
+      {
+        "fact_id": "COMP_0033_F07",
+        "content": {
+          "zh": "發財卡100元限量100萬張。",
+          "en": "The 100 NTD fortune card is limited to 1 million cards."
+        },
+        "topic": "N3",
+        "source_ids": [
+          "SRC_e47d89be1f04a841"
+        ],
+        "independent_origin_ids": [
+          "ORIGIN_SRC_e47d89be1f04a841"
+        ],
+        "fact_status": "尚未獨立證實",
+        "value": 1000000,
+        "unit": "張",
+        "period": null,
+        "scope": "全台",
+        "is_financial": false,
+        "checks": {
+          "V7": "pass",
+          "V8": "pass",
+          "V9": "pass",
+          "V10": null
+        },
+        "conflicting_claims": [],
+        "checked_at": "2026-12-17T09:19:26+08:00",
+        "versions_ref": "COMP_0033_REV2",
+        "ai_model": "gemini-3.5-flash-lite"
+      }
+    ],
+    "verification": {
+      "status": "verified",
+      "checks": {
+        "V1": "pass",
+        "V2": "pass",
+        "V3": "pass",
+        "V4": "pass",
+        "V5": "pass"
+      },
+      "corroboration": 2,
+      "access": "open"
+    },
+    "fingerprint": "50abdce686fa83d3",
+    "status": "tagged",
+    "type": "分析推論",
+    "added_run_id": "2026-12-17",
+    "fact_status": "尚未獨立證實",
+    "collection": "backfill"
+  },
+  {
+    "id": "COMP_0034",
+    "revision_id": "COMP_0034_REV1",
+    "company": "統一超商",
+    "scope": "competitor",
+    "companies": [
+      "統一超商"
+    ],
+    "event_identity": {
+      "action": "推出",
+      "object": "聖誕福袋",
+      "event_time": "2026-12-01",
+      "location": "全台門市與OPENPOINT APP",
+      "merge_basis": "新事件"
+    },
+    "event_status": "reported",
+    "ai_model": "gemini-3.5-flash-lite",
+    "updated_at": "2026-12-17T09:19:26+08:00",
+    "revision_history": [],
+    "published_at": "2026-12-01T16:00:00+08:00",
+    "event_date": "2026-12-01",
+    "quarter": "2026Q4",
+    "title": "7-11聖誕福袋12/1開賣！「長腿Kitty、線條小狗」限量搶購",
+    "summary": {
+      "zh": "統一超商於12月1日推出多款人氣IP聖誕福袋，結合多元價位與豐富周邊及抽獎活動吸引消費者搶購。",
+      "en": "Uni-President Convenience Store launched Christmas lucky bags featuring popular IPs on December 1, offering various price tiers, merchandise, and lucky draws."
+    },
+    "media": "TVBS",
+    "url": "https://news.tvbs.com.tw/life/4059021",
+    "url_resolved": true,
+    "citation": "TVBS,2026-12-01,7-11聖誕福袋12/1開賣！「長腿Kitty、線條小狗」限量搶購",
+    "grade": "C",
+    "topic": "N3",
+    "related_topics": [
+      "N4"
+    ],
+    "topic_versions": {
+      "search_version": "1.0",
+      "source_grading_version": "1.0",
+      "media_whitelist_version": "1.0",
+      "cross_validation_version": "1.0",
+      "extraction_version": "1.0",
+      "topics_version": "2.0",
+      "event_merge_version": "1.1",
+      "source_verification_version": "1.0",
+      "fact_check_version": "1.0",
+      "exclusion_version": "1.0",
+      "model_config_version": "1.0",
+      "prompt_version": "1.0",
+      "framework_version": "1.0",
+      "trend_version": "1.0",
+      "schema_version": "1.0",
+      "pipeline_version": "1.0",
+      "palette_version": "1.1",
+      "competitor_schedule_version": "1.0",
+      "pending_version": "1.0",
+      "relevance_version": "1.0"
+    },
+    "report_count": 1,
+    "topic_method": "llm",
+    "topic_basis": "推出節慶限定福袋與IP周邊商品屬於產品與行銷範疇。",
+    "sentiment": "positive",
+    "bmc_element": "Value Propositions",
+    "activity_period": {
+      "from": "2026-12-01",
+      "to": "2026-12-07"
+    },
+    "sources": [
+      {
+        "source_id": "SRC_aa8bfa0d47fe259f",
+        "media": "TVBS",
+        "url": "https://news.tvbs.com.tw/life/4059021",
+        "title": "7-11聖誕福袋12/1開賣！「長腿Kitty、線條小狗」限量搶購",
+        "date": "2026-12-01",
+        "grade": "C",
+        "verification": {
+          "status": "verified",
+          "access": "open",
+          "checks": {
+            "V1": "pass",
+            "V2": "pass",
+            "V3": "pass",
+            "V4": "pass",
+            "V5": "pass"
+          }
+        },
+        "processed_at": "2026-12-17T09:19:26+08:00",
+        "ai_model": "gemini-3.5-flash-lite",
+        "origin": "own_reporting",
+        "original_origin_id": "ORIGIN_SRC_aa8bfa0d47fe259f",
+        "original_origin_note": "記者自行採訪",
+        "versions_ref": "COMP_0034_REV1",
+        "collection": "backfill"
+      }
+    ],
+    "facts": [
+      {
+        "fact_id": "COMP_0034_F01",
+        "content": {
+          "zh": "7-ELEVEN於12月1日起推出56款聖誕福袋。",
+          "en": "7-ELEVEN launched 56 types of Christmas lucky bags starting December 1."
+        },
+        "topic": "N3",
+        "source_ids": [
+          "SRC_aa8bfa0d47fe259f"
+        ],
+        "independent_origin_ids": [
+          "ORIGIN_SRC_aa8bfa0d47fe259f"
+        ],
+        "fact_status": "尚未獨立證實",
+        "value": 56,
+        "unit": "款",
+        "period": "2026-12-01",
+        "scope": "全台",
+        "is_financial": false,
+        "checks": {
+          "V7": "pass",
+          "V8": "pass",
+          "V9": "pass",
+          "V10": null
+        },
+        "conflicting_claims": [],
+        "checked_at": "2026-12-17T09:19:26+08:00",
+        "versions_ref": "COMP_0034_REV1",
+        "ai_model": "gemini-3.5-flash-lite"
+      },
+      {
+        "fact_id": "COMP_0034_F02",
+        "content": {
+          "zh": "聖誕福袋價格分為499、799、999元三個價位。",
+          "en": "The Christmas lucky bags are priced at three tiers: 499, 799, and 999 TWD."
+        },
+        "topic": "N3",
+        "source_ids": [
+          "SRC_aa8bfa0d47fe259f"
+        ],
+        "independent_origin_ids": [
+          "ORIGIN_SRC_aa8bfa0d47fe259f"
+        ],
+        "fact_status": "尚未獨立證實",
+        "value": 499,
+        "unit": "元",
+        "period": null,
+        "scope": "全台",
+        "is_financial": false,
+        "checks": {
+          "V7": "pass",
+          "V8": "pass",
+          "V9": "pass",
+          "V10": null
+        },
+        "conflicting_claims": [],
+        "checked_at": "2026-12-17T09:19:26+08:00",
+        "versions_ref": "COMP_0034_REV1",
+        "ai_model": "gemini-3.5-flash-lite"
+      }
+    ],
+    "verification": {
+      "status": "verified",
+      "checks": {
+        "V1": "pass",
+        "V2": "pass",
+        "V3": "pass",
+        "V4": "pass",
+        "V5": "pass"
+      },
+      "corroboration": 1,
+      "access": "open"
+    },
+    "fingerprint": "6d60c9c2f458ce79",
+    "status": "tagged",
+    "type": "分析推論",
+    "added_run_id": "2026-12-17",
+    "fact_status": "尚未獨立證實",
+    "collection": "backfill"
+  },
+  {
+    "id": "COMP_0035",
+    "revision_id": "COMP_0035_REV3",
+    "company": "統一超商",
+    "scope": "competitor",
+    "companies": [
+      "統一超商"
+    ],
+    "event_identity": {
+      "action": "開出統一發票大獎",
+      "object": "115年9～10月期統一發票",
+      "event_time": "2026-11-25",
+      "location": "全台門市",
+      "merge_basis": "同一企業、3 天內、事件對象重疊 100%、摘要相近 19%"
+    },
+    "event_status": "reported",
+    "ai_model": "gemini-3.5-flash-lite",
+    "updated_at": "2026-12-17T09:19:26+08:00",
+    "revision_history": [
+      {
+        "revision_id": "COMP_0035_REV2",
+        "change": "add_source",
+        "source_id": "SRC_2ba09ea5b4e4ee0e",
+        "merge_basis": "同一企業、3 天內、事件對象重疊 100%、摘要相近 36%",
+        "updated_at": "2026-12-17T09:19:26+08:00",
+        "versions": {
+          "search_version": "1.0",
+          "source_grading_version": "1.0",
+          "media_whitelist_version": "1.0",
+          "cross_validation_version": "1.0",
+          "extraction_version": "1.0",
+          "topics_version": "2.0",
+          "event_merge_version": "1.1",
+          "source_verification_version": "1.0",
+          "fact_check_version": "1.0",
+          "exclusion_version": "1.0",
+          "model_config_version": "1.0",
+          "prompt_version": "1.0",
+          "framework_version": "1.0",
+          "trend_version": "1.0",
+          "schema_version": "1.0",
+          "pipeline_version": "1.0",
+          "palette_version": "1.1",
+          "competitor_schedule_version": "1.0",
+          "pending_version": "1.0",
+          "relevance_version": "1.0"
+        }
+      },
+      {
+        "revision_id": "COMP_0035_REV3",
+        "change": "add_source",
+        "source_id": "SRC_de15e2155a86adec",
+        "merge_basis": "同一企業、3 天內、事件對象重疊 100%、摘要相近 19%",
+        "updated_at": "2026-12-17T09:19:26+08:00",
+        "versions": {
+          "search_version": "1.0",
+          "source_grading_version": "1.0",
+          "media_whitelist_version": "1.0",
+          "cross_validation_version": "1.0",
+          "extraction_version": "1.0",
+          "topics_version": "2.0",
+          "event_merge_version": "1.1",
+          "source_verification_version": "1.0",
+          "fact_check_version": "1.0",
+          "exclusion_version": "1.0",
+          "model_config_version": "1.0",
+          "prompt_version": "1.0",
+          "framework_version": "1.0",
+          "trend_version": "1.0",
+          "schema_version": "1.0",
+          "pipeline_version": "1.0",
+          "palette_version": "1.1",
+          "competitor_schedule_version": "1.0",
+          "pending_version": "1.0",
+          "relevance_version": "1.0"
+        }
+      }
+    ],
+    "published_at": "2026-11-25T16:00:00+08:00",
+    "event_date": "2026-11-25",
+    "quarter": "2026Q4",
+    "title": "只花10元就中千萬！7-ELEVEN開出4張統一發票千萬大獎 幸運門市一次看",
+    "summary": {
+      "zh": "7-ELEVEN開出115年9～10月期統一發票，總計有12名消費者獲得千萬特別獎、200萬元特獎及雲端發票專屬獎。",
+      "en": "7-ELEVEN announced the winning receipts for the September-October period of 2026, with a total of 12 customers winning special prizes, grand prizes, and cloud receipt exclusive prizes."
+    },
+    "media": "聯合新聞網",
+    "url": "https://udn.com/news/story/7266/9901443",
+    "url_resolved": true,
+    "citation": "聯合新聞網,2026-11-25,只花10元就中千萬！7-ELEVEN開出4張統一發票千萬大獎 幸運門市一次看",
+    "grade": "C",
+    "topic": "N4",
+    "related_topics": [],
+    "topic_versions": {
+      "search_version": "1.0",
+      "source_grading_version": "1.0",
+      "media_whitelist_version": "1.0",
+      "cross_validation_version": "1.0",
+      "extraction_version": "1.0",
+      "topics_version": "2.0",
+      "event_merge_version": "1.1",
+      "source_verification_version": "1.0",
+      "fact_check_version": "1.0",
+      "exclusion_version": "1.0",
+      "model_config_version": "1.0",
+      "prompt_version": "1.0",
+      "framework_version": "1.0",
+      "trend_version": "1.0",
+      "schema_version": "1.0",
+      "pipeline_version": "1.0",
+      "palette_version": "1.1",
+      "competitor_schedule_version": "1.0",
+      "pending_version": "1.0",
+      "relevance_version": "1.0"
+    },
+    "report_count": 3,
+    "topic_method": "llm",
+    "topic_basis": "統一發票開獎與兌獎服務屬於會員與數位服務範疇",
+    "sentiment": "positive",
+    "bmc_element": "Customer Relationships",
+    "activity_period": {
+      "from": null,
+      "to": null
+    },
+    "sources": [
+      {
+        "source_id": "SRC_37228d1abaecdd4c",
+        "media": "聯合新聞網",
+        "url": "https://udn.com/news/story/7266/9901443",
+        "title": "只花10元就中千萬！7-ELEVEN開出4張統一發票千萬大獎 幸運門市一次看",
+        "date": "2026-11-25",
+        "grade": "C",
+        "verification": {
+          "status": "verified",
+          "access": "open",
+          "checks": {
+            "V1": "pass",
+            "V2": "pass",
+            "V3": "pass",
+            "V4": "pass",
+            "V5": "pass"
+          }
+        },
+        "processed_at": "2026-12-17T09:19:26+08:00",
+        "ai_model": "gemini-3.5-flash-lite",
+        "origin": "own_reporting",
+        "original_origin_id": "ORIGIN_SRC_37228d1abaecdd4c",
+        "original_origin_note": "記者自行採訪",
+        "versions_ref": "COMP_0035_REV1",
+        "collection": "backfill"
+      },
+      {
+        "source_id": "SRC_2ba09ea5b4e4ee0e",
+        "media": "ETtoday",
+        "url": "https://www.ettoday.net/news/20261125/3278226.htm",
+        "title": "快訊／7-11開出4張千萬發票　花10元買飲品就中獎",
+        "date": "2026-11-25",
+        "grade": "C",
+        "verification": {
+          "status": "verified",
+          "access": "open",
+          "checks": {
+            "V1": "pass",
+            "V2": "pass",
+            "V3": "pass",
+            "V4": "pass",
+            "V5": "pass"
+          }
+        },
+        "processed_at": "2026-12-17T09:19:26+08:00",
+        "ai_model": "gemini-3.5-flash-lite",
+        "origin": "company_announcement",
+        "original_origin_id": "ORIGIN_統一超商_ANNOUNCE_250113e0f54d3b69",
+        "original_origin_note": "內容來自公司公告或新聞稿",
+        "versions_ref": "COMP_0035_REV2",
+        "collection": "backfill"
+      },
+      {
+        "source_id": "SRC_de15e2155a86adec",
+        "media": "TVBS",
+        "url": "https://news.tvbs.com.tw/life/4055887",
+        "title": "7-11開出4張千萬統一發票 他「只花10元買飲料」爽中",
+        "date": "2026-11-25",
+        "grade": "C",
+        "verification": {
+          "status": "verified",
+          "access": "open",
+          "checks": {
+            "V1": "pass",
+            "V2": "pass",
+            "V3": "pass",
+            "V4": "pass",
+            "V5": "pass"
+          }
+        },
+        "processed_at": "2026-12-17T09:19:26+08:00",
+        "ai_model": "gemini-3.5-flash-lite",
+        "origin": "own_reporting",
+        "original_origin_id": "ORIGIN_SRC_de15e2155a86adec",
+        "original_origin_note": "記者自行採訪",
+        "versions_ref": "COMP_0035_REV3",
+        "collection": "backfill"
+      }
+    ],
+    "facts": [
+      {
+        "fact_id": "COMP_0035_F01",
+        "content": {
+          "zh": "7-ELEVEN本期開出4張1,000萬元特別獎。",
+          "en": "7-ELEVEN issued 4 special prizes of 10 million NTD this period."
+        },
+        "topic": "N4",
+        "source_ids": [
+          "SRC_37228d1abaecdd4c",
+          "SRC_2ba09ea5b4e4ee0e"
+        ],
+        "independent_origin_ids": [
+          "ORIGIN_SRC_37228d1abaecdd4c"
+        ],
+        "fact_status": "尚未獨立證實",
+        "value": 4,
+        "unit": "張",
+        "period": "115年9～10月期",
+        "scope": "全台",
+        "is_financial": true,
+        "checks": {
+          "V7": "pass",
+          "V8": "pass",
+          "V9": "pass",
+          "V10": "pass"
+        },
+        "conflicting_claims": [],
+        "checked_at": "2026-12-17T09:19:26+08:00",
+        "versions_ref": "COMP_0035_REV1",
+        "ai_model": "gemini-3.5-flash-lite"
+      },
+      {
+        "fact_id": "COMP_0035_F02",
+        "content": {
+          "zh": "7-ELEVEN本期開出3張200萬元特獎。",
+          "en": "7-ELEVEN issued 3 grand prizes of 2 million NTD this period."
+        },
+        "topic": "N4",
+        "source_ids": [
+          "SRC_37228d1abaecdd4c",
+          "SRC_2ba09ea5b4e4ee0e"
+        ],
+        "independent_origin_ids": [
+          "ORIGIN_SRC_37228d1abaecdd4c"
+        ],
+        "fact_status": "尚未獨立證實",
+        "value": 3,
+        "unit": "張",
+        "period": "115年9～10月期",
+        "scope": "全台",
+        "is_financial": true,
+        "checks": {
+          "V7": "pass",
+          "V8": "pass",
+          "V9": "pass",
+          "V10": "pass"
+        },
+        "conflicting_claims": [],
+        "checked_at": "2026-12-17T09:19:26+08:00",
+        "versions_ref": "COMP_0035_REV1",
+        "ai_model": "gemini-3.5-flash-lite"
+      },
+      {
+        "fact_id": "COMP_0035_F03",
+        "content": {
+          "zh": "7-ELEVEN本期開出5張雲端發票專屬獎100萬元。",
+          "en": "7-ELEVEN issued 5 cloud receipt exclusive prizes of 1 million NTD this period."
+        },
+        "topic": "N4",
+        "source_ids": [
+          "SRC_37228d1abaecdd4c",
+          "SRC_2ba09ea5b4e4ee0e"
+        ],
+        "independent_origin_ids": [
+          "ORIGIN_SRC_37228d1abaecdd4c"
+        ],
+        "fact_status": "尚未獨立證實",
+        "value": 5,
+        "unit": "張",
+        "period": "115年9～10月期",
+        "scope": "全台",
+        "is_financial": true,
+        "checks": {
+          "V7": "pass",
+          "V8": "pass",
+          "V9": "pass",
+          "V10": "pass"
+        },
+        "conflicting_claims": [],
+        "checked_at": "2026-12-17T09:19:26+08:00",
+        "versions_ref": "COMP_0035_REV1",
+        "ai_model": "gemini-3.5-flash-lite"
+      },
+      {
+        "fact_id": "COMP_0035_F04",
+        "content": {
+          "zh": "7-ELEVEN在115年9-10月期統一發票開出4張千萬特別獎。",
+          "en": "7-ELEVEN issued 4 special grand prize winning receipts of 10 million NTD for the September-October period of 2026."
+        },
+        "topic": "N4",
+        "source_ids": [
+          "SRC_de15e2155a86adec"
+        ],
+        "independent_origin_ids": [
+          "ORIGIN_SRC_de15e2155a86adec"
+        ],
+        "fact_status": "來源資訊矛盾",
+        "value": 4,
+        "unit": "張",
+        "period": "115年9-10月",
+        "scope": "全台",
+        "is_financial": false,
+        "checks": {
+          "V7": "pass",
+          "V8": "pass",
+          "V9": "pass",
+          "V10": "fail"
+        },
+        "conflicting_claims": [
+          {
+            "value": 3,
+            "source_ids": [
+              "SRC_de15e2155a86adec"
+            ]
+          }
+        ],
+        "checked_at": "2026-12-17T09:19:26+08:00",
+        "versions_ref": "COMP_0035_REV3",
+        "ai_model": "gemini-3.5-flash-lite"
+      },
+      {
+        "fact_id": "COMP_0035_F05",
+        "content": {
+          "zh": "7-ELEVEN在115年9-10月期統一發票開出5張雲端發票專屬獎1百萬。",
+          "en": "7-ELEVEN issued 5 cloud invoice exclusive 1 million NTD prizes for the September-October period of 2026."
+        },
+        "topic": "N4",
+        "source_ids": [
+          "SRC_de15e2155a86adec"
+        ],
+        "independent_origin_ids": [
+          "ORIGIN_SRC_de15e2155a86adec"
+        ],
+        "fact_status": "尚未獨立證實",
+        "value": 5,
+        "unit": "張",
+        "period": "115年9-10月",
+        "scope": "全台",
+        "is_financial": false,
+        "checks": {
+          "V7": "pass",
+          "V8": "pass",
+          "V9": "pass",
+          "V10": null
+        },
+        "conflicting_claims": [],
+        "checked_at": "2026-12-17T09:19:26+08:00",
+        "versions_ref": "COMP_0035_REV3",
+        "ai_model": "gemini-3.5-flash-lite"
+      }
+    ],
+    "verification": {
+      "status": "verified",
+      "checks": {
+        "V1": "pass",
+        "V2": "pass",
+        "V3": "pass",
+        "V4": "pass",
+        "V5": "pass"
+      },
+      "corroboration": 2,
+      "access": "open"
+    },
+    "fingerprint": "d7159de53f370269",
+    "status": "tagged",
+    "type": "分析推論",
+    "added_run_id": "2026-12-17",
+    "fact_status": "來源資訊矛盾",
+    "collection": "backfill"
+  },
+  {
+    "id": "COMP_0036",
+    "revision_id": "COMP_0036_REV1",
+    "company": "萊爾富",
+    "scope": "competitor",
+    "companies": [
+      "萊爾富"
+    ],
+    "event_identity": {
+      "action": "推出",
+      "object": "限時特價與買2送2優惠活動",
+      "event_time": "2026-11-25",
+      "location": "全台門市",
+      "merge_basis": "新事件"
+    },
+    "event_status": "reported",
+    "ai_model": "gemini-3.5-flash-lite",
+    "updated_at": "2026-12-17T09:19:26+08:00",
+    "revision_history": [],
+    "published_at": "2026-11-25T16:00:00+08:00",
+    "event_date": "2026-11-25",
+    "quarter": "2026Q4",
+    "title": "快訊／萊爾富開出頭獎發票！買泡麵就中獎　幸運門市曝光",
+    "summary": {
+      "zh": "萊爾富推出黑色星期五限時優惠，包含哈根達斯雪糕買2送2及Hi café咖啡特價。",
+      "en": "Hi-Life launched limited-time Black Friday promotions, including buy-two-get-two-free Häagen-Dazs ice cream bars and discounted Hi café coffee."
+    },
+    "media": "ETtoday",
+    "url": "https://www.ettoday.net/news/20261125/3278228.htm",
+    "url_resolved": true,
+    "citation": "ETtoday,2026-11-25,快訊／萊爾富開出頭獎發票！買泡麵就中獎　幸運門市曝光",
+    "grade": "C",
+    "topic": "N3",
+    "related_topics": [],
+    "topic_versions": {
+      "search_version": "1.0",
+      "source_grading_version": "1.0",
+      "media_whitelist_version": "1.0",
+      "cross_validation_version": "1.0",
+      "extraction_version": "1.0",
+      "topics_version": "2.0",
+      "event_merge_version": "1.1",
+      "source_verification_version": "1.0",
+      "fact_check_version": "1.0",
+      "exclusion_version": "1.0",
+      "model_config_version": "1.0",
+      "prompt_version": "1.0",
+      "framework_version": "1.0",
+      "trend_version": "1.0",
+      "schema_version": "1.0",
+      "pipeline_version": "1.0",
+      "palette_version": "1.1",
+      "competitor_schedule_version": "1.0",
+      "pending_version": "1.0",
+      "relevance_version": "1.0"
+    },
+    "report_count": 1,
+    "topic_method": "llm",
+    "topic_basis": "促銷與行銷活動屬於產品與行銷主題",
+    "sentiment": "positive",
+    "bmc_element": "Value Propositions",
+    "activity_period": {
+      "from": "2026-11-27",
+      "to": "2026-11-29"
+    },
+    "sources": [
+      {
+        "source_id": "SRC_76f4b5019f0773f8",
+        "media": "ETtoday",
+        "url": "https://www.ettoday.net/news/20261125/3278228.htm",
+        "title": "快訊／萊爾富開出頭獎發票！買泡麵就中獎　幸運門市曝光",
+        "date": "2026-11-25",
+        "grade": "C",
+        "verification": {
+          "status": "verified",
+          "access": "open",
+          "checks": {
+            "V1": "pass",
+            "V2": "pass",
+            "V3": "pass",
+            "V4": "pass",
+            "V5": "pass"
+          }
+        },
+        "processed_at": "2026-12-17T09:19:26+08:00",
+        "ai_model": "gemini-3.5-flash-lite",
+        "origin": "own_reporting",
+        "original_origin_id": "ORIGIN_SRC_76f4b5019f0773f8",
+        "original_origin_note": "記者自行採訪",
+        "versions_ref": "COMP_0036_REV1",
+        "collection": "backfill"
+      }
+    ],
+    "facts": [
+      {
+        "fact_id": "COMP_0036_F01",
+        "content": {
+          "zh": "哈根達斯指定口味推出買2送2優惠。",
+          "en": "Specified flavors of Häagen-Dazs are on a buy-two-get-two-free promotion."
+        },
+        "topic": "N3",
+        "source_ids": [
+          "SRC_76f4b5019f0773f8"
+        ],
+        "independent_origin_ids": [
+          "ORIGIN_SRC_76f4b5019f0773f8"
+        ],
+        "fact_status": "尚未獨立證實",
+        "value": null,
+        "unit": null,
+        "period": "2026-11-27至2026-11-29",
+        "scope": "全台",
+        "is_financial": false,
+        "checks": {
+          "V7": "pass",
+          "V8": null,
+          "V9": "pass",
+          "V10": null
+        },
+        "conflicting_claims": [],
+        "checked_at": "2026-12-17T09:19:26+08:00",
+        "versions_ref": "COMP_0036_REV1",
+        "ai_model": "gemini-3.5-flash-lite"
+      },
+      {
+        "fact_id": "COMP_0036_F02",
+        "content": {
+          "zh": "大杯美式與大杯拿鐵特價29元。",
+          "en": "Large Americano and large Latte are on sale for 29 NTD."
+        },
+        "topic": "N3",
+        "source_ids": [
+          "SRC_76f4b5019f0773f8"
+        ],
+        "independent_origin_ids": [
+          "ORIGIN_SRC_76f4b5019f0773f8"
+        ],
+        "fact_status": "尚未獨立證實",
+        "value": 29,
+        "unit": "元",
+        "period": "2026-11-28",
+        "scope": "全台",
+        "is_financial": false,
+        "checks": {
+          "V7": "pass",
+          "V8": "pass",
+          "V9": "pass",
+          "V10": null
+        },
+        "conflicting_claims": [],
+        "checked_at": "2026-12-17T09:19:26+08:00",
+        "versions_ref": "COMP_0036_REV1",
+        "ai_model": "gemini-3.5-flash-lite"
+      }
+    ],
+    "verification": {
+      "status": "verified",
+      "checks": {
+        "V1": "pass",
+        "V2": "pass",
+        "V3": "pass",
+        "V4": "pass",
+        "V5": "pass"
+      },
+      "corroboration": 1,
+      "access": "open"
+    },
+    "fingerprint": "1216b4c5d3b38cca",
+    "status": "tagged",
+    "type": "分析推論",
+    "added_run_id": "2026-12-17",
+    "fact_status": "尚未獨立證實",
+    "collection": "backfill"
+  },
+  {
+    "id": "COMP_0037",
+    "revision_id": "COMP_0037_REV1",
+    "company": "萊爾富",
+    "scope": "competitor",
+    "companies": [
+      "萊爾富"
+    ],
+    "event_identity": {
+      "action": "推出優惠活動",
+      "object": "黑色星期五促銷商品",
+      "event_time": "2026-11-27",
+      "location": "全台門市",
+      "merge_basis": "新事件"
+    },
+    "event_status": "reported",
+    "ai_model": "gemini-3.5-flash-lite",
+    "updated_at": "2026-12-17T09:19:26+08:00",
+    "revision_history": [],
+    "published_at": "2026-11-25T16:00:00+08:00",
+    "event_date": "2026-11-25",
+    "quarter": "2026Q4",
+    "title": "萊爾富買泡麵跟水就中20萬元！幸運發票開在這家門市",
+    "summary": {
+      "zh": "萊爾富推出黑色星期五限時優惠，包含冰品買二送二與指定咖啡特價。",
+      "en": "Hi-Life launched Black Friday limited-time promotions, including buy-two-get-two-free ice cream and discounted coffee."
+    },
+    "media": "聯合新聞網",
+    "url": "https://udn.com/news/story/7266/9901552",
+    "url_resolved": true,
+    "citation": "聯合新聞網,2026-11-25,萊爾富買泡麵跟水就中20萬元！幸運發票開在這家門市",
+    "grade": "C",
+    "topic": "N3",
+    "related_topics": [],
+    "topic_versions": {
+      "search_version": "1.0",
+      "source_grading_version": "1.0",
+      "media_whitelist_version": "1.0",
+      "cross_validation_version": "1.0",
+      "extraction_version": "1.0",
+      "topics_version": "2.0",
+      "event_merge_version": "1.1",
+      "source_verification_version": "1.0",
+      "fact_check_version": "1.0",
+      "exclusion_version": "1.0",
+      "model_config_version": "1.0",
+      "prompt_version": "1.0",
+      "framework_version": "1.0",
+      "trend_version": "1.0",
+      "schema_version": "1.0",
+      "pipeline_version": "1.0",
+      "palette_version": "1.1",
+      "competitor_schedule_version": "1.0",
+      "pending_version": "1.0",
+      "relevance_version": "1.0"
+    },
+    "report_count": 1,
+    "topic_method": "llm",
+    "topic_basis": "針對黑色星期五檔期推出商品促銷與優惠活動。",
+    "sentiment": "positive",
+    "bmc_element": "Value Propositions",
+    "activity_period": {
+      "from": "2026-11-27",
+      "to": "2026-11-29"
+    },
+    "sources": [
+      {
+        "source_id": "SRC_43ce5b6e42b0072b",
+        "media": "聯合新聞網",
+        "url": "https://udn.com/news/story/7266/9901552",
+        "title": "萊爾富買泡麵跟水就中20萬元！幸運發票開在這家門市",
+        "date": "2026-11-25",
+        "grade": "C",
+        "verification": {
+          "status": "verified",
+          "access": "open",
+          "checks": {
+            "V1": "pass",
+            "V2": "pass",
+            "V3": "pass",
+            "V4": "pass",
+            "V5": "pass"
+          }
+        },
+        "processed_at": "2026-12-17T09:19:26+08:00",
+        "ai_model": "gemini-3.5-flash-lite",
+        "origin": "own_reporting",
+        "original_origin_id": "ORIGIN_SRC_43ce5b6e42b0072b",
+        "original_origin_note": "記者自行採訪",
+        "versions_ref": "COMP_0037_REV1",
+        "collection": "backfill"
+      }
+    ],
+    "facts": [
+      {
+        "fact_id": "COMP_0037_F01",
+        "content": {
+          "zh": "大杯美式、大杯拿鐵特價29元。",
+          "en": "Large Americano and large latte are priced at 29 NTD."
+        },
+        "topic": "N3",
+        "source_ids": [
+          "SRC_43ce5b6e42b0072b"
+        ],
+        "independent_origin_ids": [
+          "ORIGIN_SRC_43ce5b6e42b0072b"
+        ],
+        "fact_status": "尚未獨立證實",
+        "value": 29,
+        "unit": "元",
+        "period": "2026-11-28",
+        "scope": "全台",
+        "is_financial": false,
+        "checks": {
+          "V7": "pass",
+          "V8": "pass",
+          "V9": "pass",
+          "V10": null
+        },
+        "conflicting_claims": [],
+        "checked_at": "2026-12-17T09:19:26+08:00",
+        "versions_ref": "COMP_0037_REV1",
+        "ai_model": "gemini-3.5-flash-lite"
+      }
+    ],
+    "verification": {
+      "status": "verified",
+      "checks": {
+        "V1": "pass",
+        "V2": "pass",
+        "V3": "pass",
+        "V4": "pass",
+        "V5": "pass"
+      },
+      "corroboration": 1,
+      "access": "open"
+    },
+    "fingerprint": "6c6356ab4f05a2ea",
+    "status": "tagged",
+    "type": "分析推論",
+    "added_run_id": "2026-12-17",
+    "fact_status": "尚未獨立證實",
+    "collection": "backfill"
+  },
+  {
+    "id": "COMP_0038",
+    "revision_id": "COMP_0038_REV1",
+    "company": "萊爾富",
+    "scope": "competitor",
+    "companies": [
+      "萊爾富"
+    ],
+    "event_identity": {
+      "action": "開出統一發票",
+      "object": "頭獎20萬元",
+      "event_time": "2026-11-25",
+      "location": "台中市沙鹿保成店",
+      "merge_basis": "新事件"
+    },
+    "event_status": "reported",
+    "ai_model": "gemini-3.5-flash-lite",
+    "updated_at": "2026-12-17T09:19:26+08:00",
+    "revision_history": [],
+    "published_at": "2026-11-25T16:00:00+08:00",
+    "event_date": "2026-11-25",
+    "quarter": "2026Q4",
+    "title": "萊爾富1門市開出統一發票大獎！ 花百元買泡麵、飲料中20萬元",
+    "summary": {
+      "zh": "萊爾富位於台中市的沙鹿保成店開出115年9-10月期統一發票頭獎20萬元，消費者花費148元幸運中獎。",
+      "en": "Hi-Life's Shalu Baocheng branch in Taichung issued a NT$200,000 grand prize for the September-October 2026 uniform invoice lottery after a customer spent NT$148."
+    },
+    "media": "TVBS",
+    "url": "https://news.tvbs.com.tw/life/4055888",
+    "url_resolved": true,
+    "citation": "TVBS,2026-11-25,萊爾富1門市開出統一發票大獎！ 花百元買泡麵、飲料中20萬元",
+    "grade": "C",
+    "topic": "N1",
+    "related_topics": [],
+    "topic_versions": {
+      "search_version": "1.0",
+      "source_grading_version": "1.0",
+      "media_whitelist_version": "1.0",
+      "cross_validation_version": "1.0",
+      "extraction_version": "1.0",
+      "topics_version": "2.0",
+      "event_merge_version": "1.1",
+      "source_verification_version": "1.0",
+      "fact_check_version": "1.0",
+      "exclusion_version": "1.0",
+      "model_config_version": "1.0",
+      "prompt_version": "1.0",
+      "framework_version": "1.0",
+      "trend_version": "1.0",
+      "schema_version": "1.0",
+      "pipeline_version": "1.0",
+      "palette_version": "1.1",
+      "competitor_schedule_version": "1.0",
+      "pending_version": "1.0",
+      "relevance_version": "1.0"
+    },
+    "report_count": 1,
+    "topic_method": "llm",
+    "topic_basis": "發票中獎屬於營業或財務相關活動之顧客喜訊，歸入財務表現。",
+    "sentiment": "positive",
+    "bmc_element": "Revenue Streams",
+    "activity_period": {
+      "from": null,
+      "to": null
+    },
+    "sources": [
+      {
+        "source_id": "SRC_faa58a3975d1eceb",
+        "media": "TVBS",
+        "url": "https://news.tvbs.com.tw/life/4055888",
+        "title": "萊爾富1門市開出統一發票大獎！ 花百元買泡麵、飲料中20萬元",
+        "date": "2026-11-25",
+        "grade": "C",
+        "verification": {
+          "status": "verified",
+          "access": "open",
+          "checks": {
+            "V1": "pass",
+            "V2": "pass",
+            "V3": "pass",
+            "V4": "pass",
+            "V5": "pass"
+          }
+        },
+        "processed_at": "2026-12-17T09:19:26+08:00",
+        "ai_model": "gemini-3.5-flash-lite",
+        "origin": "own_reporting",
+        "original_origin_id": "ORIGIN_SRC_faa58a3975d1eceb",
+        "original_origin_note": "記者自行採訪",
+        "versions_ref": "COMP_0038_REV1",
+        "collection": "backfill"
+      }
+    ],
+    "facts": [
+      {
+        "fact_id": "COMP_0038_F01",
+        "content": {
+          "zh": "消費者在萊爾富沙鹿保成店花費148元中頭獎20萬元。",
+          "en": "A customer won the NT$200,000 grand prize after spending NT$148 at Hi-Life's Shalu Baocheng branch."
+        },
+        "topic": "N1",
+        "source_ids": [
+          "SRC_faa58a3975d1eceb"
+        ],
+        "independent_origin_ids": [
+          "ORIGIN_SRC_faa58a3975d1eceb"
+        ],
+        "fact_status": "尚未獨立證實",
+        "value": 200000,
+        "unit": "元",
+        "period": "115年9-10月",
+        "scope": "個體",
+        "is_financial": true,
+        "checks": {
+          "V7": "pass",
+          "V8": "pass",
+          "V9": "pass",
+          "V10": null
+        },
+        "conflicting_claims": [],
+        "checked_at": "2026-12-17T09:19:26+08:00",
+        "versions_ref": "COMP_0038_REV1",
+        "ai_model": "gemini-3.5-flash-lite"
+      }
+    ],
+    "verification": {
+      "status": "verified",
+      "checks": {
+        "V1": "pass",
+        "V2": "pass",
+        "V3": "pass",
+        "V4": "pass",
+        "V5": "pass"
+      },
+      "corroboration": 1,
+      "access": "open"
+    },
+    "fingerprint": "789872683294ce55",
+    "status": "tagged",
+    "type": "分析推論",
+    "added_run_id": "2026-12-17",
+    "fact_status": "尚未獨立證實",
+    "collection": "backfill"
+  },
+  {
+    "id": "COMP_0039",
+    "revision_id": "COMP_0039_REV1",
+    "company": "統一超商",
+    "scope": "competitor",
+    "companies": [
+      "統一超商"
+    ],
+    "event_identity": {
+      "action": "擴大布局鮮果品類",
+      "object": "日本青森蘋果、高山甜柿、切片水果",
+      "event_time": "2026-11-23",
+      "location": "台灣",
+      "merge_basis": "新事件"
+    },
+    "event_status": "reported",
+    "ai_model": "gemini-3.5-flash-lite",
+    "updated_at": "2026-12-17T09:19:26+08:00",
+    "revision_history": [],
+    "published_at": "2026-11-23T16:00:00+08:00",
+    "event_date": "2026-11-23",
+    "quarter": "2026Q4",
+    "title": "7-ELEVEN 賣水果賣出億元商機！香蕉年銷千萬根 還有新布局",
+    "summary": {
+      "zh": "統一超商旗下的7-ELEVEN擴大鮮果品類布局，推出多款新品並透過線上平台推動家庭採購，預估今年鮮果業績年增逾兩成。",
+      "en": "7-ELEVEN is expanding its fresh fruit product lineup by introducing new items and leveraging online platforms for household procurement, expecting a year-on-year revenue growth of over twenty percent."
+    },
+    "media": "聯合新聞網",
+    "url": "https://udn.com/news/story/7270/9895828",
+    "url_resolved": true,
+    "citation": "聯合新聞網,2026-11-23,7-ELEVEN 賣水果賣出億元商機！香蕉年銷千萬根 還有新布局",
+    "grade": "C",
+    "topic": "N3",
+    "related_topics": [
+      "N1"
+    ],
+    "topic_versions": {
+      "search_version": "1.0",
+      "source_grading_version": "1.0",
+      "media_whitelist_version": "1.0",
+      "cross_validation_version": "1.0",
+      "extraction_version": "1.0",
+      "topics_version": "2.0",
+      "event_merge_version": "1.1",
+      "source_verification_version": "1.0",
+      "fact_check_version": "1.0",
+      "exclusion_version": "1.0",
+      "model_config_version": "1.0",
+      "prompt_version": "1.0",
+      "framework_version": "1.0",
+      "trend_version": "1.0",
+      "schema_version": "1.0",
+      "pipeline_version": "1.0",
+      "palette_version": "1.1",
+      "competitor_schedule_version": "1.0",
+      "pending_version": "1.0",
+      "relevance_version": "1.0"
+    },
+    "report_count": 1,
+    "topic_method": "llm",
+    "topic_basis": "擴大鮮果商品選擇與新品推出屬於產品與行銷範疇",
+    "sentiment": "positive",
+    "bmc_element": "Value Propositions",
+    "activity_period": {
+      "from": null,
+      "to": null
+    },
+    "sources": [
+      {
+        "source_id": "SRC_c853c63eaa7b8d71",
+        "media": "聯合新聞網",
+        "url": "https://udn.com/news/story/7270/9895828",
+        "title": "7-ELEVEN 賣水果賣出億元商機！香蕉年銷千萬根 還有新布局",
+        "date": "2026-11-23",
+        "grade": "C",
+        "verification": {
+          "status": "verified",
+          "access": "open",
+          "checks": {
+            "V1": "pass",
+            "V2": "pass",
+            "V3": "pass",
+            "V4": "pass",
+            "V5": "pass"
+          }
+        },
+        "processed_at": "2026-12-17T09:19:26+08:00",
+        "ai_model": "gemini-3.5-flash-lite",
+        "origin": "own_reporting",
+        "original_origin_id": "ORIGIN_SRC_c853c63eaa7b8d71",
+        "original_origin_note": "記者自行採訪",
+        "versions_ref": "COMP_0039_REV1",
+        "collection": "backfill"
+      }
+    ],
+    "facts": [
+      {
+        "fact_id": "COMP_0039_F01",
+        "content": {
+          "zh": "香蕉年銷量突破千萬根、切片蘋果年銷逾200萬包。",
+          "en": "Annual sales of bananas exceeded ten million roots, and sliced apples exceeded two million packs."
+        },
+        "topic": "N3",
+        "source_ids": [
+          "SRC_c853c63eaa7b8d71"
+        ],
+        "independent_origin_ids": [
+          "ORIGIN_SRC_c853c63eaa7b8d71"
+        ],
+        "fact_status": "尚未獨立證實",
+        "value": 10000000,
+        "unit": "根",
+        "period": "年",
+        "scope": "全台",
+        "is_financial": false,
+        "checks": {
+          "V7": "pass",
+          "V8": "pass",
+          "V9": "pass",
+          "V10": null
+        },
+        "conflicting_claims": [],
+        "checked_at": "2026-12-17T09:19:26+08:00",
+        "versions_ref": "COMP_0039_REV1",
+        "ai_model": "gemini-3.5-flash-lite"
+      },
+      {
+        "fact_id": "COMP_0039_F02",
+        "content": {
+          "zh": "預估今年鮮果類別業績可望年增逾兩成。",
+          "en": "It is estimated that the fresh fruit category performance will grow by more than twenty percent year-on-year this year."
+        },
+        "topic": "N3",
+        "source_ids": [
+          "SRC_c853c63eaa7b8d71"
+        ],
+        "independent_origin_ids": [
+          "ORIGIN_SRC_c853c63eaa7b8d71"
+        ],
+        "fact_status": "尚未獨立證實",
+        "value": 20,
+        "unit": "%",
+        "period": "今年",
+        "scope": "全台",
+        "is_financial": true,
+        "checks": {
+          "V7": "pass",
+          "V8": "pass",
+          "V9": "pass",
+          "V10": null
+        },
+        "conflicting_claims": [],
+        "checked_at": "2026-12-17T09:19:26+08:00",
+        "versions_ref": "COMP_0039_REV1",
+        "ai_model": "gemini-3.5-flash-lite"
+      }
+    ],
+    "verification": {
+      "status": "verified",
+      "checks": {
+        "V1": "pass",
+        "V2": "pass",
+        "V3": "pass",
+        "V4": "pass",
+        "V5": "pass"
+      },
+      "corroboration": 1,
+      "access": "open"
+    },
+    "fingerprint": "f4bf741f1a116388",
+    "status": "tagged",
+    "type": "分析推論",
+    "added_run_id": "2026-12-17",
+    "fact_status": "尚未獨立證實",
+    "collection": "backfill"
+  },
+  {
+    "id": "COMP_0040",
+    "revision_id": "COMP_0040_REV1",
+    "company": "統一超商",
+    "scope": "competitor",
+    "companies": [
+      "統一超商"
+    ],
+    "event_identity": {
+      "action": "擴大蔬食市場布局並推出新品",
+      "object": "天素地蔬自有品牌微波即食料理與年菜預購",
+      "event_time": "2026-11-25",
+      "location": "台灣",
+      "merge_basis": "新事件"
+    },
+    "event_status": "reported",
+    "ai_model": "gemini-3.5-flash-lite",
+    "updated_at": "2026-12-17T09:19:26+08:00",
+    "revision_history": [],
+    "published_at": "2026-11-23T16:00:00+08:00",
+    "event_date": "2026-11-23",
+    "quarter": "2026Q4",
+    "title": "7-ELEVEN 賣水果賣出億元商機！香蕉年銷千萬根 還有新布局",
+    "summary": {
+      "zh": "7-ELEVEN配合世界無肉日擴大「天素地蔬」品牌布局，推出多款微波即食新品並啟動蔬食年菜預購。",
+      "en": "7-ELEVEN is expanding its plant-based food market presence for World Meatless Day by launching ready-to-eat microwave meals and opening pre-orders for vegetarian Chinese New Year dishes."
+    },
+    "media": "聯合新聞網",
+    "url": "https://udn.com/news/story/7270/9895828",
+    "url_resolved": true,
+    "citation": "聯合新聞網,2026-11-23,7-ELEVEN 賣水果賣出億元商機！香蕉年銷千萬根 還有新布局",
+    "grade": "C",
+    "topic": "N3",
+    "related_topics": [
+      "N2"
+    ],
+    "topic_versions": {
+      "search_version": "1.0",
+      "source_grading_version": "1.0",
+      "media_whitelist_version": "1.0",
+      "cross_validation_version": "1.0",
+      "extraction_version": "1.0",
+      "topics_version": "2.0",
+      "event_merge_version": "1.1",
+      "source_verification_version": "1.0",
+      "fact_check_version": "1.0",
+      "exclusion_version": "1.0",
+      "model_config_version": "1.0",
+      "prompt_version": "1.0",
+      "framework_version": "1.0",
+      "trend_version": "1.0",
+      "schema_version": "1.0",
+      "pipeline_version": "1.0",
+      "palette_version": "1.1",
+      "competitor_schedule_version": "1.0",
+      "pending_version": "1.0",
+      "relevance_version": "1.0"
+    },
+    "report_count": 1,
+    "topic_method": "llm",
+    "topic_basis": "推出蔬食新品與聯名年菜屬於產品與行銷主題",
+    "sentiment": "positive",
+    "bmc_element": "Value Propositions",
+    "activity_period": {
+      "from": "2026-11-25",
+      "to": "2027-02-14"
+    },
+    "sources": [
+      {
+        "source_id": "SRC_c853c63eaa7b8d71",
+        "media": "聯合新聞網",
+        "url": "https://udn.com/news/story/7270/9895828",
+        "title": "7-ELEVEN 賣水果賣出億元商機！香蕉年銷千萬根 還有新布局",
+        "date": "2026-11-23",
+        "grade": "C",
+        "verification": {
+          "status": "verified",
+          "access": "open",
+          "checks": {
+            "V1": "pass",
+            "V2": "pass",
+            "V3": "pass",
+            "V4": "pass",
+            "V5": "pass"
+          }
+        },
+        "processed_at": "2026-12-17T09:19:26+08:00",
+        "ai_model": "gemini-3.5-flash-lite",
+        "origin": "own_reporting",
+        "original_origin_id": "ORIGIN_SRC_c853c63eaa7b8d71",
+        "original_origin_note": "記者自行採訪",
+        "versions_ref": "COMP_0040_REV1",
+        "collection": "backfill"
+      }
+    ],
+    "facts": [
+      {
+        "fact_id": "COMP_0040_F01",
+        "content": {
+          "zh": "天素地蔬已進駐全台超過3,000家門市。",
+          "en": "Plant-based brand has entered more than 3,000 stores across Taiwan."
+        },
+        "topic": "N3",
+        "source_ids": [
+          "SRC_c853c63eaa7b8d71"
+        ],
+        "independent_origin_ids": [
+          "ORIGIN_SRC_c853c63eaa7b8d71"
+        ],
+        "fact_status": "尚未獨立證實",
+        "value": 3000,
+        "unit": "家門市",
+        "period": null,
+        "scope": "全台",
+        "is_financial": false,
+        "checks": {
+          "V7": "pass",
+          "V8": "pass",
+          "V9": "pass",
+          "V10": null
+        },
+        "conflicting_claims": [],
+        "checked_at": "2026-12-17T09:19:26+08:00",
+        "versions_ref": "COMP_0040_REV1",
+        "ai_model": "gemini-3.5-flash-lite"
+      },
+      {
+        "fact_id": "COMP_0040_F02",
+        "content": {
+          "zh": "近600家門市設置複合店增加常溫蔬食商品選擇。",
+          "en": "Nearly 600 stores have set up composite shops to increase room-temperature vegetarian product options."
+        },
+        "topic": "N3",
+        "source_ids": [
+          "SRC_c853c63eaa7b8d71"
+        ],
+        "independent_origin_ids": [
+          "ORIGIN_SRC_c853c63eaa7b8d71"
+        ],
+        "fact_status": "尚未獨立證實",
+        "value": 600,
+        "unit": "家門市",
+        "period": null,
+        "scope": "全台",
+        "is_financial": false,
+        "checks": {
+          "V7": "pass",
+          "V8": "pass",
+          "V9": "pass",
+          "V10": null
+        },
+        "conflicting_claims": [],
+        "checked_at": "2026-12-17T09:19:26+08:00",
+        "versions_ref": "COMP_0040_REV1",
+        "ai_model": "gemini-3.5-flash-lite"
+      }
+    ],
+    "verification": {
+      "status": "verified",
+      "checks": {
+        "V1": "pass",
+        "V2": "pass",
+        "V3": "pass",
+        "V4": "pass",
+        "V5": "pass"
+      },
+      "corroboration": 1,
+      "access": "open"
+    },
+    "fingerprint": "f4bf741f1a116388",
+    "status": "tagged",
+    "type": "分析推論",
+    "added_run_id": "2026-12-17",
+    "fact_status": "尚未獨立證實",
+    "collection": "backfill"
+  },
+  {
+    "id": "COMP_0041",
+    "revision_id": "COMP_0041_REV1",
+    "company": "統一超商",
+    "scope": "competitor",
+    "companies": [
+      "統一超商"
+    ],
+    "event_identity": {
+      "action": "推出比奇堡居民路人魚系列精品快閃購",
+      "object": "超過50款路人魚及海綿寶寶周邊商品",
+      "event_time": "2026-11-25至2026-12-31",
+      "location": "全台7-ELEVEN門市",
+      "merge_basis": "新事件"
+    },
+    "event_status": "reported",
+    "ai_model": "gemini-3.5-flash-lite",
+    "updated_at": "2026-12-17T09:19:26+08:00",
+    "revision_history": [],
+    "published_at": "2026-11-19T16:00:00+08:00",
+    "event_date": "2026-11-19",
+    "quarter": "2026Q4",
+    "title": "7-11推「比奇堡最夯路人魚」周邊50款　掛飾、髮帶、背包都有",
+    "summary": {
+      "zh": "統一超商推出比奇堡路人魚系列精品快閃購，提供超過50款周邊商品供消費者購買。",
+      "en": "President Chain Store Corporation launched a flash purchase event featuring over 50 peripheral merchandise items of Bikini Bottom characters."
+    },
+    "media": "ETtoday",
+    "url": "https://www.ettoday.net/news/20261119/3275062.htm",
+    "url_resolved": true,
+    "citation": "ETtoday,2026-11-19,7-11推「比奇堡最夯路人魚」周邊50款　掛飾、髮帶、背包都有",
+    "grade": "C",
+    "topic": "N3",
+    "related_topics": [
+      "N4"
+    ],
+    "topic_versions": {
+      "search_version": "1.0",
+      "source_grading_version": "1.0",
+      "media_whitelist_version": "1.0",
+      "cross_validation_version": "1.0",
+      "extraction_version": "1.0",
+      "topics_version": "2.0",
+      "event_merge_version": "1.1",
+      "source_verification_version": "1.0",
+      "fact_check_version": "1.0",
+      "exclusion_version": "1.0",
+      "model_config_version": "1.0",
+      "prompt_version": "1.0",
+      "framework_version": "1.0",
+      "trend_version": "1.0",
+      "schema_version": "1.0",
+      "pipeline_version": "1.0",
+      "palette_version": "1.1",
+      "competitor_schedule_version": "1.0",
+      "pending_version": "1.0",
+      "relevance_version": "1.0"
+    },
+    "report_count": 1,
+    "topic_method": "llm",
+    "topic_basis": "推出特定IP周邊商品屬於產品與行銷範疇",
+    "sentiment": "positive",
+    "bmc_element": "Value Propositions",
+    "activity_period": {
+      "from": "2026-11-25",
+      "to": "2026-12-31"
+    },
+    "sources": [
+      {
+        "source_id": "SRC_629dc65e3f16cdd3",
+        "media": "ETtoday",
+        "url": "https://www.ettoday.net/news/20261119/3275062.htm",
+        "title": "7-11推「比奇堡最夯路人魚」周邊50款　掛飾、髮帶、背包都有",
+        "date": "2026-11-19",
+        "grade": "C",
+        "verification": {
+          "status": "verified",
+          "access": "open",
+          "checks": {
+            "V1": "pass",
+            "V2": "pass",
+            "V3": "pass",
+            "V4": "pass",
+            "V5": "pass"
+          }
+        },
+        "processed_at": "2026-12-17T09:19:26+08:00",
+        "ai_model": "gemini-3.5-flash-lite",
+        "origin": "own_reporting",
+        "original_origin_id": "ORIGIN_SRC_629dc65e3f16cdd3",
+        "original_origin_note": "記者自行採訪",
+        "versions_ref": "COMP_0041_REV1",
+        "collection": "backfill"
+      }
+    ],
+    "facts": [
+      {
+        "fact_id": "COMP_0041_F01",
+        "content": {
+          "zh": "7-ELEVEN全店精品快閃購推出比奇堡居民路人魚系列超過50款周邊。",
+          "en": "7-ELEVEN launched over 50 peripheral items of Bikini Bottom characters in its flash purchase event."
+        },
+        "topic": "N3",
+        "source_ids": [
+          "SRC_629dc65e3f16cdd3"
+        ],
+        "independent_origin_ids": [
+          "ORIGIN_SRC_629dc65e3f16cdd3"
+        ],
+        "fact_status": "尚未獨立證實",
+        "value": 50,
+        "unit": "款",
+        "period": "2026-11-25至2026-12-31",
+        "scope": "全台",
+        "is_financial": false,
+        "checks": {
+          "V7": "pass",
+          "V8": "pass",
+          "V9": "pass",
+          "V10": null
+        },
+        "conflicting_claims": [],
+        "checked_at": "2026-12-17T09:19:26+08:00",
+        "versions_ref": "COMP_0041_REV1",
+        "ai_model": "gemini-3.5-flash-lite"
+      }
+    ],
+    "verification": {
+      "status": "verified",
+      "checks": {
+        "V1": "pass",
+        "V2": "pass",
+        "V3": "pass",
+        "V4": "pass",
+        "V5": "pass"
+      },
+      "corroboration": 1,
+      "access": "open"
+    },
+    "fingerprint": "f54c33a2a0995323",
+    "status": "tagged",
+    "type": "分析推論",
+    "added_run_id": "2026-12-17",
+    "fact_status": "尚未獨立證實",
+    "collection": "backfill"
+  },
+  {
+    "id": "COMP_0042",
+    "revision_id": "COMP_0042_REV1",
+    "company": "統一超商",
+    "scope": "competitor",
+    "companies": [
+      "統一超商"
+    ],
+    "event_identity": {
+      "action": "推出",
+      "object": "聖誕主題商品與聯名系列",
+      "event_time": "2026-11-18",
+      "location": "全台門市",
+      "merge_basis": "新事件"
+    },
+    "event_status": "reported",
+    "ai_model": "gemini-3.5-flash-lite",
+    "updated_at": "2026-12-17T09:19:26+08:00",
+    "revision_history": [],
+    "published_at": "2026-11-18T16:00:00+08:00",
+    "event_date": "2026-11-18",
+    "quarter": "2026Q4",
+    "title": "7-ELEVEN首度販售聖誕樹套裝！ 推「8大卡通發光聖誕水晶球」限量預購",
+    "summary": {
+      "zh": "統一超商推出桌上型迷你聖誕樹、卡通發光聖誕水晶球與BEAMS DESIGN限定聯名系列，搶攻年末過節商機。",
+      "en": "President Chain Store Corporation launched desktop mini Christmas trees, character-themed glowing Christmas snow globes, and exclusive BEAMS DESIGN collections to capture year-end holiday shopping demand."
+    },
+    "media": "聯合新聞網",
+    "url": "https://udn.com/news/story/7270/9887068",
+    "url_resolved": true,
+    "citation": "聯合新聞網,2026-11-18,7-ELEVEN首度販售聖誕樹套裝！ 推「8大卡通發光聖誕水晶球」限量預購",
+    "grade": "C",
+    "topic": "N3",
+    "related_topics": [
+      "N2",
+      "N6"
+    ],
+    "topic_versions": {
+      "search_version": "1.0",
+      "source_grading_version": "1.0",
+      "media_whitelist_version": "1.0",
+      "cross_validation_version": "1.0",
+      "extraction_version": "1.0",
+      "topics_version": "2.0",
+      "event_merge_version": "1.1",
+      "source_verification_version": "1.0",
+      "fact_check_version": "1.0",
+      "exclusion_version": "1.0",
+      "model_config_version": "1.0",
+      "prompt_version": "1.0",
+      "framework_version": "1.0",
+      "trend_version": "1.0",
+      "schema_version": "1.0",
+      "pipeline_version": "1.0",
+      "palette_version": "1.1",
+      "competitor_schedule_version": "1.0",
+      "pending_version": "1.0",
+      "relevance_version": "1.0"
+    },
+    "report_count": 1,
+    "topic_method": "llm",
+    "topic_basis": "推出聖誕樹、水晶球與聯名周邊商品",
+    "sentiment": "positive",
+    "bmc_element": "Value Propositions",
+    "activity_period": {
+      "from": "2025-11-20",
+      "to": "2025-12-29"
+    },
+    "sources": [
+      {
+        "source_id": "SRC_5a2839265b8ef1b8",
+        "media": "聯合新聞網",
+        "url": "https://udn.com/news/story/7270/9887068",
+        "title": "7-ELEVEN首度販售聖誕樹套裝！ 推「8大卡通發光聖誕水晶球」限量預購",
+        "date": "2026-11-18",
+        "grade": "C",
+        "verification": {
+          "status": "verified",
+          "access": "open",
+          "checks": {
+            "V1": "pass",
+            "V2": "pass",
+            "V3": "pass",
+            "V4": "pass",
+            "V5": "pass"
+          }
+        },
+        "processed_at": "2026-12-17T09:19:26+08:00",
+        "ai_model": "gemini-3.5-flash-lite",
+        "origin": "own_reporting",
+        "original_origin_id": "ORIGIN_SRC_5a2839265b8ef1b8",
+        "original_origin_note": "記者自行採訪",
+        "versions_ref": "COMP_0042_REV1",
+        "collection": "backfill"
+      }
+    ],
+    "facts": [
+      {
+        "fact_id": "COMP_0042_F01",
+        "content": {
+          "zh": "7-ELEVEN推出8大卡通絨毛帽發光聖誕水晶球預購價399元。",
+          "en": "7-ELEVEN launched 8 character plush hat glowing Christmas snow globes with a pre-order price of 399 NTD."
+        },
+        "topic": "N3",
+        "source_ids": [
+          "SRC_5a2839265b8ef1b8"
+        ],
+        "independent_origin_ids": [
+          "ORIGIN_SRC_5a2839265b8ef1b8"
+        ],
+        "fact_status": "尚未獨立證實",
+        "value": 399,
+        "unit": "元",
+        "period": null,
+        "scope": "全台",
+        "is_financial": false,
+        "checks": {
+          "V7": "pass",
+          "V8": "pass",
+          "V9": "pass",
+          "V10": null
+        },
+        "conflicting_claims": [],
+        "checked_at": "2026-12-17T09:19:26+08:00",
+        "versions_ref": "COMP_0042_REV1",
+        "ai_model": "gemini-3.5-flash-lite"
+      },
+      {
+        "fact_id": "COMP_0042_F02",
+        "content": {
+          "zh": "7-ELEVEN於全台限定2,500家門市推出34款BEAMS DESIGN限定系列周邊。",
+          "en": "7-ELEVEN launched 34 BEAMS DESIGN limited-edition peripheral items in 2,500 designated stores across Taiwan."
+        },
+        "topic": "N3",
+        "source_ids": [
+          "SRC_5a2839265b8ef1b8"
+        ],
+        "independent_origin_ids": [
+          "ORIGIN_SRC_5a2839265b8ef1b8"
+        ],
+        "fact_status": "尚未獨立證實",
+        "value": 2500,
+        "unit": "家門市",
+        "period": null,
+        "scope": "全台限定門市",
+        "is_financial": false,
+        "checks": {
+          "V7": "pass",
+          "V8": "pass",
+          "V9": "pass",
+          "V10": null
+        },
+        "conflicting_claims": [],
+        "checked_at": "2026-12-17T09:19:26+08:00",
+        "versions_ref": "COMP_0042_REV1",
+        "ai_model": "gemini-3.5-flash-lite"
+      }
+    ],
+    "verification": {
+      "status": "verified",
+      "checks": {
+        "V1": "pass",
+        "V2": "pass",
+        "V3": "pass",
+        "V4": "pass",
+        "V5": "pass"
+      },
+      "corroboration": 1,
+      "access": "open"
+    },
+    "fingerprint": "45bceb22d3b5ede6",
+    "status": "tagged",
+    "type": "分析推論",
+    "added_run_id": "2026-12-17",
+    "fact_status": "尚未獨立證實",
+    "collection": "backfill"
+  },
+  {
+    "id": "COMP_0043",
+    "revision_id": "COMP_0043_REV1",
+    "company": "統一超商",
+    "scope": "competitor",
+    "companies": [
+      "統一超商"
+    ],
+    "event_identity": {
+      "action": "舉辦",
+      "object": "CITY PRIMA精品咖啡集點活動",
+      "event_time": "2026-11-18",
+      "location": "全台門市",
+      "merge_basis": "新事件"
+    },
+    "event_status": "reported",
+    "ai_model": "gemini-3.5-flash-lite",
+    "updated_at": "2026-12-17T09:19:26+08:00",
+    "revision_history": [],
+    "published_at": "2026-11-18T16:00:00+08:00",
+    "event_date": "2026-11-18",
+    "quarter": "2026Q4",
+    "title": "7-ELEVEN首度販售聖誕樹套裝！ 推「8大卡通發光聖誕水晶球」限量預購",
+    "summary": {
+      "zh": "7-ELEVEN旗下CITY PRIMA精品咖啡攜手三麗鷗Hello Kitty舉辦丹寧萌趣集點活動。",
+      "en": "7-ELEVEN's CITY PRIMA specialty coffee partnered with Sanrio's Hello Kitty to host a denim cute redemption campaign."
+    },
+    "media": "聯合新聞網",
+    "url": "https://udn.com/news/story/7270/9887068",
+    "url_resolved": true,
+    "citation": "聯合新聞網,2026-11-18,7-ELEVEN首度販售聖誕樹套裝！ 推「8大卡通發光聖誕水晶球」限量預購",
+    "grade": "C",
+    "topic": "N4",
+    "related_topics": [
+      "N3",
+      "N6"
+    ],
+    "topic_versions": {
+      "search_version": "1.0",
+      "source_grading_version": "1.0",
+      "media_whitelist_version": "1.0",
+      "cross_validation_version": "1.0",
+      "extraction_version": "1.0",
+      "topics_version": "2.0",
+      "event_merge_version": "1.1",
+      "source_verification_version": "1.0",
+      "fact_check_version": "1.0",
+      "exclusion_version": "1.0",
+      "model_config_version": "1.0",
+      "prompt_version": "1.0",
+      "framework_version": "1.0",
+      "trend_version": "1.0",
+      "schema_version": "1.0",
+      "pipeline_version": "1.0",
+      "palette_version": "1.1",
+      "competitor_schedule_version": "1.0",
+      "pending_version": "1.0",
+      "relevance_version": "1.0"
+    },
+    "report_count": 1,
+    "topic_method": "llm",
+    "topic_basis": "舉辦精品咖啡集點活動與加價購",
+    "sentiment": "positive",
+    "bmc_element": "Customer Relationships",
+    "activity_period": {
+      "from": "2025-11-25",
+      "to": "2025-12-22"
+    },
+    "sources": [
+      {
+        "source_id": "SRC_5a2839265b8ef1b8",
+        "media": "聯合新聞網",
+        "url": "https://udn.com/news/story/7270/9887068",
+        "title": "7-ELEVEN首度販售聖誕樹套裝！ 推「8大卡通發光聖誕水晶球」限量預購",
+        "date": "2026-11-18",
+        "grade": "C",
+        "verification": {
+          "status": "verified",
+          "access": "open",
+          "checks": {
+            "V1": "pass",
+            "V2": "pass",
+            "V3": "pass",
+            "V4": "pass",
+            "V5": "pass"
+          }
+        },
+        "processed_at": "2026-12-17T09:19:26+08:00",
+        "ai_model": "gemini-3.5-flash-lite",
+        "origin": "own_reporting",
+        "original_origin_id": "ORIGIN_SRC_5a2839265b8ef1b8",
+        "original_origin_note": "記者自行採訪",
+        "versions_ref": "COMP_0043_REV1",
+        "collection": "backfill"
+      }
+    ],
+    "facts": [
+      {
+        "fact_id": "COMP_0043_F01",
+        "content": {
+          "zh": "購買CITY PRIMA精品咖啡滿200元可用69元加購Hello Kitty萌貼公仔。",
+          "en": "Purchasing CITY PRIMA specialty coffee over 200 NTD allows a 69 NTD add-on purchase for a Hello Kitty cute sticker figurine."
+        },
+        "topic": "N4",
+        "source_ids": [
+          "SRC_5a2839265b8ef1b8"
+        ],
+        "independent_origin_ids": [
+          "ORIGIN_SRC_5a2839265b8ef1b8"
+        ],
+        "fact_status": "尚未獨立證實",
+        "value": 200,
+        "unit": "元",
+        "period": null,
+        "scope": "全台",
+        "is_financial": false,
+        "checks": {
+          "V7": "pass",
+          "V8": "pass",
+          "V9": "pass",
+          "V10": null
+        },
+        "conflicting_claims": [],
+        "checked_at": "2026-12-17T09:19:26+08:00",
+        "versions_ref": "COMP_0043_REV1",
+        "ai_model": "gemini-3.5-flash-lite"
+      }
+    ],
+    "verification": {
+      "status": "verified",
+      "checks": {
+        "V1": "pass",
+        "V2": "pass",
+        "V3": "pass",
+        "V4": "pass",
+        "V5": "pass"
+      },
+      "corroboration": 1,
+      "access": "open"
+    },
+    "fingerprint": "45bceb22d3b5ede6",
+    "status": "tagged",
+    "type": "分析推論",
+    "added_run_id": "2026-12-17",
+    "fact_status": "尚未獨立證實",
+    "collection": "backfill"
+  },
+  {
+    "id": "COMP_0044",
+    "revision_id": "COMP_0044_REV1",
+    "company": "統一超商",
+    "scope": "competitor",
+    "companies": [
+      "統一超商"
+    ],
+    "event_identity": {
+      "action": "擴大導入",
+      "object": "大創複合專區與門市複合店",
+      "event_time": "2026-11-18",
+      "location": "全台",
+      "merge_basis": "新事件"
+    },
+    "event_status": "reported",
+    "ai_model": "gemini-3.5-flash-lite",
+    "updated_at": "2026-12-17T09:19:26+08:00",
+    "revision_history": [],
+    "published_at": "2026-11-18T16:00:00+08:00",
+    "event_date": "2026-11-18",
+    "quarter": "2026Q4",
+    "title": "7-ELEVEN首度販售聖誕樹套裝！ 推「8大卡通發光聖誕水晶球」限量預購",
+    "summary": {
+      "zh": "統一超商擴大導入大創複合專區至50間門市，持續深化日用品差異化結構。",
+      "en": "President Chain Store Corporation expanded the Daiso composite zone into 50 stores, continuing to deepen the differentiation structure of daily necessities."
+    },
+    "media": "聯合新聞網",
+    "url": "https://udn.com/news/story/7270/9887068",
+    "url_resolved": true,
+    "citation": "聯合新聞網,2026-11-18,7-ELEVEN首度販售聖誕樹套裝！ 推「8大卡通發光聖誕水晶球」限量預購",
+    "grade": "C",
+    "topic": "N2",
+    "related_topics": [
+      "N6"
+    ],
+    "topic_versions": {
+      "search_version": "1.0",
+      "source_grading_version": "1.0",
+      "media_whitelist_version": "1.0",
+      "cross_validation_version": "1.0",
+      "extraction_version": "1.0",
+      "topics_version": "2.0",
+      "event_merge_version": "1.1",
+      "source_verification_version": "1.0",
+      "fact_check_version": "1.0",
+      "exclusion_version": "1.0",
+      "model_config_version": "1.0",
+      "prompt_version": "1.0",
+      "framework_version": "1.0",
+      "trend_version": "1.0",
+      "schema_version": "1.0",
+      "pipeline_version": "1.0",
+      "palette_version": "1.1",
+      "competitor_schedule_version": "1.0",
+      "pending_version": "1.0",
+      "relevance_version": "1.0"
+    },
+    "report_count": 1,
+    "topic_method": "llm",
+    "topic_basis": "擴大導入大創複合專區於門市",
+    "sentiment": "positive",
+    "bmc_element": "Channels",
+    "activity_period": {
+      "from": "2025-11-25",
+      "to": null
+    },
+    "sources": [
+      {
+        "source_id": "SRC_5a2839265b8ef1b8",
+        "media": "聯合新聞網",
+        "url": "https://udn.com/news/story/7270/9887068",
+        "title": "7-ELEVEN首度販售聖誕樹套裝！ 推「8大卡通發光聖誕水晶球」限量預購",
+        "date": "2026-11-18",
+        "grade": "C",
+        "verification": {
+          "status": "verified",
+          "access": "open",
+          "checks": {
+            "V1": "pass",
+            "V2": "pass",
+            "V3": "pass",
+            "V4": "pass",
+            "V5": "pass"
+          }
+        },
+        "processed_at": "2026-12-17T09:19:26+08:00",
+        "ai_model": "gemini-3.5-flash-lite",
+        "origin": "own_reporting",
+        "original_origin_id": "ORIGIN_SRC_5a2839265b8ef1b8",
+        "original_origin_note": "記者自行採訪",
+        "versions_ref": "COMP_0044_REV1",
+        "collection": "backfill"
+      }
+    ],
+    "facts": [
+      {
+        "fact_id": "COMP_0044_F01",
+        "content": {
+          "zh": "大創複合專區於11月25日起擴大導入50間7-ELEVEN門市。",
+          "en": "The Daiso composite zone expanded into 50 7-ELEVEN stores starting November 25."
+        },
+        "topic": "N2",
+        "source_ids": [
+          "SRC_5a2839265b8ef1b8"
+        ],
+        "independent_origin_ids": [
+          "ORIGIN_SRC_5a2839265b8ef1b8"
+        ],
+        "fact_status": "尚未獨立證實",
+        "value": 50,
+        "unit": "間門市",
+        "period": null,
+        "scope": "全台",
+        "is_financial": false,
+        "checks": {
+          "V7": "pass",
+          "V8": "pass",
+          "V9": "pass",
+          "V10": null
+        },
+        "conflicting_claims": [],
+        "checked_at": "2026-12-17T09:19:26+08:00",
+        "versions_ref": "COMP_0044_REV1",
+        "ai_model": "gemini-3.5-flash-lite"
+      }
+    ],
+    "verification": {
+      "status": "verified",
+      "checks": {
+        "V1": "pass",
+        "V2": "pass",
+        "V3": "pass",
+        "V4": "pass",
+        "V5": "pass"
+      },
+      "corroboration": 1,
+      "access": "open"
+    },
+    "fingerprint": "45bceb22d3b5ede6",
+    "status": "tagged",
+    "type": "分析推論",
+    "added_run_id": "2026-12-17",
+    "fact_status": "尚未獨立證實",
+    "collection": "backfill"
   }
 ]

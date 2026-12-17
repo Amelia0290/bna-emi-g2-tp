@@ -3,22 +3,30 @@
   "tag_counts": [
     {
       "topic": "N1",
-      "count": 1
-    },
-    {
-      "topic": "N2",
-      "count": 1
-    },
-    {
-      "topic": "N3",
-      "count": 5
-    },
-    {
-      "topic": "N4",
       "count": 2
     },
     {
+      "topic": "N2",
+      "count": 3
+    },
+    {
+      "topic": "N3",
+      "count": 26
+    },
+    {
+      "topic": "N4",
+      "count": 6
+    },
+    {
       "topic": "N5",
+      "count": 1
+    },
+    {
+      "topic": "N6",
+      "count": 1
+    },
+    {
+      "topic": "N7",
       "count": 1
     }
   ],

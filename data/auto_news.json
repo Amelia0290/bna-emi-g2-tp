@@ -1595,7 +1595,7 @@
   },
   {
     "id": "NEWS_0010",
-    "revision_id": "NEWS_0010_REV1",
+    "revision_id": "NEWS_0010_REV2",
     "company": "全家便利商店",
     "scope": "familymart",
     "companies": [
@@ -1606,14 +1606,48 @@
       "object": "Fami!ce霜淇淋、大阿里山優遊吧斯綜合美式/拿鐵、大厚濃抹茶拿鐵、雪糕等品項",
       "event_time": "2026-12-11至2026-12-15",
       "location": "全台門市",
-      "merge_basis": "新事件"
+      "merge_basis": "同一企業、3 天內、事件對象重疊 100%、摘要相近 40%"
     },
     "event_status": "reported",
     "ai_model": "gemini-3.5-flash-lite",
-    "updated_at": "2026-12-17T03:01:59+08:00",
-    "revision_history": [],
-    "published_at": "2026-12-12T10:40:00+08:00",
-    "event_date": "2026-12-12",
+    "updated_at": "2026-12-17T09:19:26+08:00",
+    "revision_history": [
+      {
+        "revision_id": "NEWS_0010_REV2",
+        "change": "add_source",
+        "source_id": "SRC_a5fc8eeece725412",
+        "merge_basis": "同一企業、3 天內、事件對象重疊 100%、摘要相近 40%",
+        "updated_at": "2026-12-17T09:19:26+08:00",
+        "versions": {
+          "search_version": "1.0",
+          "source_grading_version": "1.0",
+          "media_whitelist_version": "1.0",
+          "cross_validation_version": "1.0",
+          "extraction_version": "1.0",
+          "topics_version": "2.0",
+          "event_merge_version": "1.1",
+          "source_verification_version": "1.0",
+          "fact_check_version": "1.0",
+          "exclusion_version": "1.0",
+          "model_config_version": "1.0",
+          "prompt_version": "1.0",
+          "framework_version": "1.0",
+          "trend_version": "1.0",
+          "schema_version": "1.0",
+          "pipeline_version": "1.0",
+          "palette_version": "1.1",
+          "competitor_schedule_version": "1.0",
+          "pending_version": "1.0",
+          "relevance_version": "1.0"
+        },
+        "previous": {
+          "published_at": "2026-12-12T10:40:00+08:00",
+          "quarter": "2026Q4"
+        }
+      }
+    ],
+    "published_at": "2026-12-09T10:17:00+08:00",
+    "event_date": "2026-12-09",
     "quarter": "2026Q4",
     "title": "雙12超商優惠！全家買1送1、小7特大美式買12送12",
     "summary": {
@@ -1651,7 +1685,7 @@
       "pending_version": "1.0",
       "relevance_version": "1.0"
     },
-    "report_count": 1,
+    "report_count": 2,
     "topic_method": "llm",
     "topic_basis": "針對霜淇淋、咖啡及雪糕等產品推出限時促銷與行銷活動",
     "sentiment": "positive",
@@ -1686,6 +1720,32 @@
         "original_origin_note": "記者自行採訪",
         "versions_ref": "NEWS_0010_REV1",
         "collection": "backfill"
+      },
+      {
+        "source_id": "SRC_a5fc8eeece725412",
+        "media": "TVBS",
+        "url": "https://news.tvbs.com.tw/travel/4062743",
+        "title": "霜淇淋買1送1來了！萊爾富雪糕買2送2 全家2支只要55元",
+        "date": "2026-12-09",
+        "grade": "C",
+        "verification": {
+          "status": "verified",
+          "access": "open",
+          "checks": {
+            "V1": "pass",
+            "V2": "pass",
+            "V3": "pass",
+            "V4": "pass",
+            "V5": "pass"
+          }
+        },
+        "processed_at": "2026-12-17T09:19:26+08:00",
+        "ai_model": "gemini-3.5-flash-lite",
+        "origin": "own_reporting",
+        "original_origin_id": "ORIGIN_SRC_a5fc8eeece725412",
+        "original_origin_note": "記者自行採訪",
+        "versions_ref": "NEWS_0010_REV2",
+        "collection": "backfill"
       }
     ],
     "facts": [
@@ -1715,8 +1775,38 @@
           "V10": null
         },
         "conflicting_claims": [],
-        "checked_at": "2026-12-17T03:01:59+08:00",
+        "checked_at": "2026-12-17T09:19:26+08:00",
         "versions_ref": "NEWS_0010_REV1",
+        "ai_model": "gemini-3.5-flash-lite"
+      },
+      {
+        "fact_id": "NEWS_0010_F02",
+        "content": {
+          "zh": "全家推出Fami!ce霜淇淋不限口味2支55元優惠。",
+          "en": "FamilyMart offered any two Fami!ce soft-serve flavors for 55 NTD."
+        },
+        "topic": "N3",
+        "source_ids": [
+          "SRC_a5fc8eeece725412"
+        ],
+        "independent_origin_ids": [
+          "ORIGIN_SRC_a5fc8eeece725412"
+        ],
+        "fact_status": "尚未獨立證實",
+        "value": 55,
+        "unit": "元",
+        "period": "2026-12-11至2026-12-15",
+        "scope": "全台",
+        "is_financial": false,
+        "checks": {
+          "V7": "pass",
+          "V8": "pass",
+          "V9": "pass",
+          "V10": null
+        },
+        "conflicting_claims": [],
+        "checked_at": "2026-12-17T09:19:26+08:00",
+        "versions_ref": "NEWS_0010_REV2",
         "ai_model": "gemini-3.5-flash-lite"
       }
     ],
@@ -1729,7 +1819,7 @@
         "V4": "pass",
         "V5": "pass"
       },
-      "corroboration": 1,
+      "corroboration": 2,
       "access": "open"
     },
     "fingerprint": "d4b4ee0153fe053e",
@@ -2145,6 +2235,5377 @@
       "access": "open"
     },
     "fingerprint": "025dd28c1cbeb5aa",
+    "status": "tagged",
+    "type": "分析推論",
+    "added_run_id": "2026-12-17",
+    "fact_status": "尚未獨立證實",
+    "collection": "backfill"
+  },
+  {
+    "id": "NEWS_0014",
+    "revision_id": "NEWS_0014_REV2",
+    "company": "全家便利商店",
+    "scope": "familymart",
+    "companies": [
+      "全家便利商店"
+    ],
+    "event_identity": {
+      "action": "推出首間人機協作概念店",
+      "object": "台北車站商圈人機協作概念店",
+      "event_time": "2026-12-03",
+      "location": "台北車站商圈",
+      "merge_basis": "同一企業、3 天內、事件對象重疊 62%、摘要相近 34%"
+    },
+    "event_status": "reported",
+    "ai_model": "gemini-3.5-flash-lite",
+    "updated_at": "2026-12-17T09:19:26+08:00",
+    "revision_history": [
+      {
+        "revision_id": "NEWS_0014_REV2",
+        "change": "add_source",
+        "source_id": "SRC_c8c3e83a336df622",
+        "merge_basis": "同一企業、3 天內、事件對象重疊 62%、摘要相近 34%",
+        "updated_at": "2026-12-17T09:19:26+08:00",
+        "versions": {
+          "search_version": "1.0",
+          "source_grading_version": "1.0",
+          "media_whitelist_version": "1.0",
+          "cross_validation_version": "1.0",
+          "extraction_version": "1.0",
+          "topics_version": "2.0",
+          "event_merge_version": "1.1",
+          "source_verification_version": "1.0",
+          "fact_check_version": "1.0",
+          "exclusion_version": "1.0",
+          "model_config_version": "1.0",
+          "prompt_version": "1.0",
+          "framework_version": "1.0",
+          "trend_version": "1.0",
+          "schema_version": "1.0",
+          "pipeline_version": "1.0",
+          "palette_version": "1.1",
+          "competitor_schedule_version": "1.0",
+          "pending_version": "1.0",
+          "relevance_version": "1.0"
+        },
+        "previous": {
+          "published_at": "2026-12-04T16:00:00+08:00",
+          "quarter": "2026Q4"
+        }
+      }
+    ],
+    "published_at": "2026-12-03T16:00:00+08:00",
+    "event_date": "2026-12-03",
+    "quarter": "2026Q4",
+    "title": "超商缺工逼出新店型！全家如何讓近3成顧客自己結帳？－中央社",
+    "summary": {
+      "zh": "全家便利商店於台北車站商圈開設首間人機協作概念店，結合自助結帳與多項自助服務，試營運首月自助結帳率近3成。",
+      "en": "FamilyMart launched its first human-machine collaboration concept store in the Taipei Main Station business district, integrating self-checkout and various self-service options, achieving a self-checkout rate of nearly 30% in its first month of trial operation."
+    },
+    "media": "商業周刊",
+    "url": "https://www.businessweekly.com.tw/business/blog/3023707",
+    "url_resolved": true,
+    "citation": "商業周刊,2026-12-04,超商缺工逼出新店型！全家如何讓近3成顧客自己結帳？－中央社",
+    "grade": "B",
+    "topic": "N2",
+    "related_topics": [
+      "N3"
+    ],
+    "topic_versions": {
+      "search_version": "1.0",
+      "source_grading_version": "1.0",
+      "media_whitelist_version": "1.0",
+      "cross_validation_version": "1.0",
+      "extraction_version": "1.0",
+      "topics_version": "2.0",
+      "event_merge_version": "1.1",
+      "source_verification_version": "1.0",
+      "fact_check_version": "1.0",
+      "exclusion_version": "1.0",
+      "model_config_version": "1.0",
+      "prompt_version": "1.0",
+      "framework_version": "1.0",
+      "trend_version": "1.0",
+      "schema_version": "1.0",
+      "pipeline_version": "1.0",
+      "palette_version": "1.1",
+      "competitor_schedule_version": "1.0",
+      "pending_version": "1.0",
+      "relevance_version": "1.0"
+    },
+    "report_count": 2,
+    "topic_method": "llm",
+    "topic_basis": "開設新店型與導入店舖科技應用",
+    "sentiment": "positive",
+    "bmc_element": "Channels",
+    "activity_period": {
+      "from": null,
+      "to": null
+    },
+    "sources": [
+      {
+        "source_id": "SRC_ffad874be1841e00",
+        "media": "商業周刊",
+        "url": "https://www.businessweekly.com.tw/business/blog/3023707",
+        "title": "超商缺工逼出新店型！全家如何讓近3成顧客自己結帳？－中央社",
+        "date": "2026-12-04",
+        "grade": "B",
+        "verification": {
+          "status": "verified",
+          "access": "open",
+          "checks": {
+            "V1": "pass",
+            "V2": "pass",
+            "V3": "pass",
+            "V4": "pass",
+            "V5": "pass"
+          }
+        },
+        "processed_at": "2026-12-17T09:19:26+08:00",
+        "ai_model": "gemini-3.5-flash-lite",
+        "origin": "company_announcement",
+        "original_origin_id": "ORIGIN_全家便利商店_ANNOUNCE_c3f4f5dc99a0e270",
+        "original_origin_note": "內容來自公司公告或新聞稿",
+        "versions_ref": "NEWS_0014_REV1",
+        "collection": "backfill"
+      },
+      {
+        "source_id": "SRC_c8c3e83a336df622",
+        "media": "聯合新聞網",
+        "url": "https://udn.com/news/story/7241/9917286",
+        "title": "全家超商店型大改造！自助櫃檯比人工多三倍 一年省百萬工時",
+        "date": "2026-12-03",
+        "grade": "C",
+        "verification": {
+          "status": "verified",
+          "access": "open",
+          "checks": {
+            "V1": "pass",
+            "V2": "pass",
+            "V3": "pass",
+            "V4": "pass",
+            "V5": "pass"
+          }
+        },
+        "processed_at": "2026-12-17T09:19:26+08:00",
+        "ai_model": "gemini-3.5-flash-lite",
+        "origin": "own_reporting",
+        "original_origin_id": "ORIGIN_SRC_c8c3e83a336df622",
+        "original_origin_note": "記者自行採訪",
+        "versions_ref": "NEWS_0014_REV2",
+        "collection": "backfill"
+      }
+    ],
+    "facts": [
+      {
+        "fact_id": "NEWS_0014_F01",
+        "content": {
+          "zh": "全家於台北車站商圈推出首間人機協作概念店，試營運首月自助結帳率近3成。",
+          "en": "FamilyMart launched its first human-machine collaboration concept store in the Taipei Main Station business district, with a self-checkout rate reaching nearly 30% in the first month of trial operation."
+        },
+        "topic": "N2",
+        "source_ids": [
+          "SRC_ffad874be1841e00"
+        ],
+        "independent_origin_ids": [],
+        "fact_status": "尚未獨立證實",
+        "value": 30,
+        "unit": "%",
+        "period": "首月",
+        "scope": "台北車站商圈概念店",
+        "is_financial": false,
+        "checks": {
+          "V7": "pass",
+          "V8": "pass",
+          "V9": "pass",
+          "V10": null
+        },
+        "conflicting_claims": [],
+        "checked_at": "2026-12-17T09:19:26+08:00",
+        "versions_ref": "NEWS_0014_REV1",
+        "ai_model": "gemini-3.5-flash-lite"
+      },
+      {
+        "fact_id": "NEWS_0014_F02",
+        "content": {
+          "zh": "店內自助結帳櫃檯數是人工櫃檯的3倍。",
+          "en": "The number of self-checkout counters in the store is three times that of manual counters."
+        },
+        "topic": "N2",
+        "source_ids": [
+          "SRC_ffad874be1841e00"
+        ],
+        "independent_origin_ids": [],
+        "fact_status": "尚未獨立證實",
+        "value": 3,
+        "unit": "倍",
+        "period": null,
+        "scope": "台北車站商圈概念店",
+        "is_financial": false,
+        "checks": {
+          "V7": "pass",
+          "V8": "pass",
+          "V9": "pass",
+          "V10": null
+        },
+        "conflicting_claims": [],
+        "checked_at": "2026-12-17T09:19:26+08:00",
+        "versions_ref": "NEWS_0014_REV1",
+        "ai_model": "gemini-3.5-flash-lite"
+      },
+      {
+        "fact_id": "NEWS_0014_F03",
+        "content": {
+          "zh": "全家在台北車站商圈推出首間人機協作概念店全翔店。",
+          "en": "FamilyMart launched its first human-machine collaboration concept store, Quanxiang Store, in the Taipei Main Station business district."
+        },
+        "topic": "N2",
+        "source_ids": [
+          "SRC_c8c3e83a336df622"
+        ],
+        "independent_origin_ids": [
+          "ORIGIN_SRC_c8c3e83a336df622"
+        ],
+        "fact_status": "尚未獨立證實",
+        "value": null,
+        "unit": null,
+        "period": null,
+        "scope": "單店",
+        "is_financial": false,
+        "checks": {
+          "V7": "pass",
+          "V8": null,
+          "V9": "pass",
+          "V10": null
+        },
+        "conflicting_claims": [],
+        "checked_at": "2026-12-17T09:19:26+08:00",
+        "versions_ref": "NEWS_0014_REV2",
+        "ai_model": "gemini-3.5-flash-lite"
+      },
+      {
+        "fact_id": "NEWS_0014_F04",
+        "content": {
+          "zh": "全台已有逾2,400家門市提供自助結帳服務。",
+          "en": "Over 2,400 stores across Taiwan provide self-checkout services."
+        },
+        "topic": "N2",
+        "source_ids": [
+          "SRC_c8c3e83a336df622"
+        ],
+        "independent_origin_ids": [
+          "ORIGIN_SRC_c8c3e83a336df622"
+        ],
+        "fact_status": "尚未獨立證實",
+        "value": 2400,
+        "unit": "家",
+        "period": null,
+        "scope": "全台",
+        "is_financial": false,
+        "checks": {
+          "V7": "pass",
+          "V8": "pass",
+          "V9": "pass",
+          "V10": null
+        },
+        "conflicting_claims": [],
+        "checked_at": "2026-12-17T09:19:26+08:00",
+        "versions_ref": "NEWS_0014_REV2",
+        "ai_model": "gemini-3.5-flash-lite"
+      },
+      {
+        "fact_id": "NEWS_0014_F05",
+        "content": {
+          "zh": "透過三大自助設備導入，估計每年可減少逾100萬小時第一線工時。",
+          "en": "Through the introduction of three major self-service equipment, it is estimated to reduce frontline working hours by over 1 million hours annually."
+        },
+        "topic": "N2",
+        "source_ids": [
+          "SRC_c8c3e83a336df622"
+        ],
+        "independent_origin_ids": [
+          "ORIGIN_SRC_c8c3e83a336df622"
+        ],
+        "fact_status": "尚未獨立證實",
+        "value": 1000000,
+        "unit": "小時",
+        "period": "每年",
+        "scope": "全台",
+        "is_financial": false,
+        "checks": {
+          "V7": "pass",
+          "V8": "pass",
+          "V9": "pass",
+          "V10": null
+        },
+        "conflicting_claims": [],
+        "checked_at": "2026-12-17T09:19:26+08:00",
+        "versions_ref": "NEWS_0014_REV2",
+        "ai_model": "gemini-3.5-flash-lite"
+      }
+    ],
+    "verification": {
+      "status": "verified",
+      "checks": {
+        "V1": "pass",
+        "V2": "pass",
+        "V3": "pass",
+        "V4": "pass",
+        "V5": "pass"
+      },
+      "corroboration": 1,
+      "access": "open"
+    },
+    "fingerprint": "6cddc0b9afdb4089",
+    "status": "tagged",
+    "type": "分析推論",
+    "added_run_id": "2026-12-17",
+    "fact_status": "尚未獨立證實",
+    "collection": "backfill"
+  },
+  {
+    "id": "NEWS_0015",
+    "revision_id": "NEWS_0015_REV1",
+    "company": "全家便利商店",
+    "scope": "familymart",
+    "companies": [
+      "全家便利商店"
+    ],
+    "event_identity": {
+      "action": "推出發票獎金放大術加碼優惠",
+      "object": "10%購物金加碼優惠",
+      "event_time": "2026-11-25",
+      "location": "全台",
+      "merge_basis": "新事件"
+    },
+    "event_status": "reported",
+    "ai_model": "gemini-3.5-flash-lite",
+    "updated_at": "2026-12-17T09:19:26+08:00",
+    "revision_history": [],
+    "published_at": "2026-11-25T16:00:00+08:00",
+    "event_date": "2026-11-25",
+    "quarter": "2026Q4",
+    "title": "只花46元晉升富翁！全家開出2張千萬發票門市曝光- 生活",
+    "summary": {
+      "zh": "全家便利商店推出發票獎金放大術，消費者持千元以下中獎發票至店舖兌換並存入指定載具或兌換商品，可享10％購物金回饋。",
+      "en": "FamilyMart launched an invoice bonus enlargement promotion, offering a 10% shopping credit rebate for customers redeeming winning invoices under one thousand NTD at stores and storing the prize into designated accounts or cards."
+    },
+    "media": "工商時報",
+    "url": "https://www.ctee.com.tw/news/20261125701938-431401",
+    "url_resolved": true,
+    "citation": "工商時報,2026-11-25,只花46元晉升富翁！全家開出2張千萬發票門市曝光- 生活",
+    "grade": "B",
+    "topic": "N4",
+    "related_topics": [
+      "N3"
+    ],
+    "topic_versions": {
+      "search_version": "1.0",
+      "source_grading_version": "1.0",
+      "media_whitelist_version": "1.0",
+      "cross_validation_version": "1.0",
+      "extraction_version": "1.0",
+      "topics_version": "2.0",
+      "event_merge_version": "1.1",
+      "source_verification_version": "1.0",
+      "fact_check_version": "1.0",
+      "exclusion_version": "1.0",
+      "model_config_version": "1.0",
+      "prompt_version": "1.0",
+      "framework_version": "1.0",
+      "trend_version": "1.0",
+      "schema_version": "1.0",
+      "pipeline_version": "1.0",
+      "palette_version": "1.1",
+      "competitor_schedule_version": "1.0",
+      "pending_version": "1.0",
+      "relevance_version": "1.0"
+    },
+    "report_count": 1,
+    "topic_method": "llm",
+    "topic_basis": "涉及會員與支付工具的發票兌獎優惠服務",
+    "sentiment": "positive",
+    "bmc_element": "Customer Relationships",
+    "activity_period": {
+      "from": null,
+      "to": null
+    },
+    "sources": [
+      {
+        "source_id": "SRC_913a6fe53c4c7442",
+        "media": "工商時報",
+        "url": "https://www.ctee.com.tw/news/20261125701938-431401",
+        "title": "只花46元晉升富翁！全家開出2張千萬發票門市曝光- 生活",
+        "date": "2026-11-25",
+        "grade": "B",
+        "verification": {
+          "status": "verified",
+          "access": "open",
+          "checks": {
+            "V1": "pass",
+            "V2": "pass",
+            "V3": "pass",
+            "V4": "pass",
+            "V5": "pass"
+          }
+        },
+        "processed_at": "2026-12-17T09:19:26+08:00",
+        "ai_model": "gemini-3.5-flash-lite",
+        "origin": "own_reporting",
+        "original_origin_id": "ORIGIN_SRC_913a6fe53c4c7442",
+        "original_origin_note": "記者自行採訪",
+        "versions_ref": "NEWS_0015_REV1",
+        "collection": "backfill"
+      }
+    ],
+    "facts": [
+      {
+        "fact_id": "NEWS_0015_F01",
+        "content": {
+          "zh": "全家本期開出2張1000萬元特別獎。",
+          "en": "FamilyMart issued 2 special prizes of 10 million NTD this period."
+        },
+        "topic": "N4",
+        "source_ids": [
+          "SRC_913a6fe53c4c7442"
+        ],
+        "independent_origin_ids": [
+          "ORIGIN_SRC_913a6fe53c4c7442"
+        ],
+        "fact_status": "尚未獨立證實",
+        "value": 2,
+        "unit": "張",
+        "period": "115年9-10月",
+        "scope": "全台",
+        "is_financial": true,
+        "checks": {
+          "V7": "pass",
+          "V8": "pass",
+          "V9": "pass",
+          "V10": null
+        },
+        "conflicting_claims": [],
+        "checked_at": "2026-12-17T09:19:26+08:00",
+        "versions_ref": "NEWS_0015_REV1",
+        "ai_model": "gemini-3.5-flash-lite"
+      },
+      {
+        "fact_id": "NEWS_0015_F02",
+        "content": {
+          "zh": "全家本期開出2組200萬元特獎。",
+          "en": "FamilyMart issued 2 grand prizes of 2 million NTD this period."
+        },
+        "topic": "N4",
+        "source_ids": [
+          "SRC_913a6fe53c4c7442"
+        ],
+        "independent_origin_ids": [
+          "ORIGIN_SRC_913a6fe53c4c7442"
+        ],
+        "fact_status": "尚未獨立證實",
+        "value": 2,
+        "unit": "組",
+        "period": "115年9-10月",
+        "scope": "全台",
+        "is_financial": true,
+        "checks": {
+          "V7": "pass",
+          "V8": "pass",
+          "V9": "pass",
+          "V10": null
+        },
+        "conflicting_claims": [],
+        "checked_at": "2026-12-17T09:19:26+08:00",
+        "versions_ref": "NEWS_0015_REV1",
+        "ai_model": "gemini-3.5-flash-lite"
+      },
+      {
+        "fact_id": "NEWS_0015_F03",
+        "content": {
+          "zh": "全家本期開出3組雲端發票專屬百萬元獎。",
+          "en": "FamilyMart issued 3 cloud invoice exclusive 1 million NTD prizes this period."
+        },
+        "topic": "N4",
+        "source_ids": [
+          "SRC_913a6fe53c4c7442"
+        ],
+        "independent_origin_ids": [
+          "ORIGIN_SRC_913a6fe53c4c7442"
+        ],
+        "fact_status": "尚未獨立證實",
+        "value": 3,
+        "unit": "組",
+        "period": "115年9-10月",
+        "scope": "全台",
+        "is_financial": true,
+        "checks": {
+          "V7": "pass",
+          "V8": "pass",
+          "V9": "pass",
+          "V10": null
+        },
+        "conflicting_claims": [],
+        "checked_at": "2026-12-17T09:19:26+08:00",
+        "versions_ref": "NEWS_0015_REV1",
+        "ai_model": "gemini-3.5-flash-lite"
+      },
+      {
+        "fact_id": "NEWS_0015_F04",
+        "content": {
+          "zh": "發票獎金放大術提供10％購物金加碼優惠。",
+          "en": "The invoice bonus program provides a 10% shopping credit rebate."
+        },
+        "topic": "N4",
+        "source_ids": [
+          "SRC_913a6fe53c4c7442"
+        ],
+        "independent_origin_ids": [
+          "ORIGIN_SRC_913a6fe53c4c7442"
+        ],
+        "fact_status": "尚未獨立證實",
+        "value": 10,
+        "unit": "%",
+        "period": null,
+        "scope": "全台",
+        "is_financial": false,
+        "checks": {
+          "V7": "pass",
+          "V8": "pass",
+          "V9": "pass",
+          "V10": null
+        },
+        "conflicting_claims": [],
+        "checked_at": "2026-12-17T09:19:26+08:00",
+        "versions_ref": "NEWS_0015_REV1",
+        "ai_model": "gemini-3.5-flash-lite"
+      }
+    ],
+    "verification": {
+      "status": "verified",
+      "checks": {
+        "V1": "pass",
+        "V2": "pass",
+        "V3": "pass",
+        "V4": "pass",
+        "V5": "pass"
+      },
+      "corroboration": 1,
+      "access": "open"
+    },
+    "fingerprint": "527cca5756bbedb1",
+    "status": "tagged",
+    "type": "分析推論",
+    "added_run_id": "2026-12-17",
+    "fact_status": "尚未獨立證實",
+    "collection": "backfill"
+  },
+  {
+    "id": "NEWS_0016",
+    "revision_id": "NEWS_0016_REV1",
+    "company": "全家便利商店",
+    "scope": "familymart",
+    "companies": [
+      "全家便利商店"
+    ],
+    "event_identity": {
+      "action": "推出",
+      "object": "迪士尼IP聖誕福袋與三麗鷗加價購商品",
+      "event_time": "2026-11-24",
+      "location": "台灣",
+      "merge_basis": "新事件"
+    },
+    "event_status": "reported",
+    "ai_model": "gemini-3.5-flash-lite",
+    "updated_at": "2026-12-17T09:19:26+08:00",
+    "revision_history": [],
+    "published_at": "2026-11-24T16:00:00+08:00",
+    "event_date": "2026-11-24",
+    "quarter": "2026Q4",
+    "title": "全家推迪士尼IP聖誕福袋搶攻交換禮物商機- 生活",
+    "summary": {
+      "zh": "全家便利商店為搶攻聖誕交換禮物商機，推出迪士尼IP聖誕福袋及三麗鷗限定造型加價購商品。",
+      "en": "FamilyMart launched Disney IP Christmas lucky bags and Sanrio limited-edition add-on purchase items to capture the Christmas gift exchange market."
+    },
+    "media": "工商時報",
+    "url": "https://www.ctee.com.tw/news/20261124700907-431401",
+    "url_resolved": true,
+    "citation": "工商時報,2026-11-24,全家推迪士尼IP聖誕福袋搶攻交換禮物商機- 生活",
+    "grade": "B",
+    "topic": "N3",
+    "related_topics": [
+      "N1"
+    ],
+    "topic_versions": {
+      "search_version": "1.0",
+      "source_grading_version": "1.0",
+      "media_whitelist_version": "1.0",
+      "cross_validation_version": "1.0",
+      "extraction_version": "1.0",
+      "topics_version": "2.0",
+      "event_merge_version": "1.1",
+      "source_verification_version": "1.0",
+      "fact_check_version": "1.0",
+      "exclusion_version": "1.0",
+      "model_config_version": "1.0",
+      "prompt_version": "1.0",
+      "framework_version": "1.0",
+      "trend_version": "1.0",
+      "schema_version": "1.0",
+      "pipeline_version": "1.0",
+      "palette_version": "1.1",
+      "competitor_schedule_version": "1.0",
+      "pending_version": "1.0",
+      "relevance_version": "1.0"
+    },
+    "report_count": 1,
+    "topic_method": "llm",
+    "topic_basis": "推出節慶新品、IP聯名福袋與加價購活動，屬於產品與行銷範疇。",
+    "sentiment": "positive",
+    "bmc_element": "Value Propositions",
+    "activity_period": {
+      "from": null,
+      "to": null
+    },
+    "sources": [
+      {
+        "source_id": "SRC_cee6a5264e58ce2c",
+        "media": "工商時報",
+        "url": "https://www.ctee.com.tw/news/20261124700907-431401",
+        "title": "全家推迪士尼IP聖誕福袋搶攻交換禮物商機- 生活",
+        "date": "2026-11-24",
+        "grade": "B",
+        "verification": {
+          "status": "verified",
+          "access": "open",
+          "checks": {
+            "V1": "pass",
+            "V2": "pass",
+            "V3": "pass",
+            "V4": "pass",
+            "V5": "pass"
+          }
+        },
+        "processed_at": "2026-12-17T09:19:26+08:00",
+        "ai_model": "gemini-3.5-flash-lite",
+        "origin": "own_reporting",
+        "original_origin_id": "ORIGIN_SRC_cee6a5264e58ce2c",
+        "original_origin_note": "記者自行採訪",
+        "versions_ref": "NEWS_0016_REV1",
+        "collection": "backfill"
+      }
+    ],
+    "facts": [
+      {
+        "fact_id": "NEWS_0016_F01",
+        "content": {
+          "zh": "全家推出售價599元的迪士尼IP聖誕福袋。",
+          "en": "FamilyMart launched Disney IP Christmas lucky bags priced at NT$599."
+        },
+        "topic": "N3",
+        "source_ids": [
+          "SRC_cee6a5264e58ce2c"
+        ],
+        "independent_origin_ids": [
+          "ORIGIN_SRC_cee6a5264e58ce2c"
+        ],
+        "fact_status": "尚未獨立證實",
+        "value": 599,
+        "unit": "元",
+        "period": null,
+        "scope": "全台",
+        "is_financial": false,
+        "checks": {
+          "V7": "pass",
+          "V8": "pass",
+          "V9": "pass",
+          "V10": null
+        },
+        "conflicting_claims": [],
+        "checked_at": "2026-12-17T09:19:26+08:00",
+        "versions_ref": "NEWS_0016_REV1",
+        "ai_model": "gemini-3.5-flash-lite"
+      },
+      {
+        "fact_id": "NEWS_0016_F02",
+        "content": {
+          "zh": "迪士尼IP聖誕福袋總價值超過1200元。",
+          "en": "The total value of the Disney IP Christmas lucky bag exceeds NT$1,200."
+        },
+        "topic": "N3",
+        "source_ids": [
+          "SRC_cee6a5264e58ce2c"
+        ],
+        "independent_origin_ids": [
+          "ORIGIN_SRC_cee6a5264e58ce2c"
+        ],
+        "fact_status": "尚未獨立證實",
+        "value": 1200,
+        "unit": "元",
+        "period": null,
+        "scope": "全台",
+        "is_financial": false,
+        "checks": {
+          "V7": "pass",
+          "V8": "pass",
+          "V9": "pass",
+          "V10": null
+        },
+        "conflicting_claims": [],
+        "checked_at": "2026-12-17T09:19:26+08:00",
+        "versions_ref": "NEWS_0016_REV1",
+        "ai_model": "gemini-3.5-flash-lite"
+      }
+    ],
+    "verification": {
+      "status": "verified",
+      "checks": {
+        "V1": "pass",
+        "V2": "pass",
+        "V3": "pass",
+        "V4": "pass",
+        "V5": "pass"
+      },
+      "corroboration": 1,
+      "access": "open"
+    },
+    "fingerprint": "ec7e89fe60e9c2ae",
+    "status": "tagged",
+    "type": "分析推論",
+    "added_run_id": "2026-12-17",
+    "fact_status": "尚未獨立證實",
+    "collection": "backfill"
+  },
+  {
+    "id": "NEWS_0017",
+    "revision_id": "NEWS_0017_REV1",
+    "company": "全家便利商店",
+    "scope": "familymart",
+    "companies": [
+      "全家便利商店"
+    ],
+    "event_identity": {
+      "action": "推出印尼家鄉味鮮食",
+      "object": "巴東牛肉飯餐盒、巴東牛肉飯糰與沙嗲雞肉鮮蔬三明治",
+      "event_time": "2026-12-09",
+      "location": "全台",
+      "merge_basis": "新事件"
+    },
+    "event_status": "reported",
+    "ai_model": "gemini-3.5-flash-lite",
+    "updated_at": "2026-12-17T09:19:26+08:00",
+    "revision_history": [],
+    "published_at": "2026-12-09T09:46:06+08:00",
+    "event_date": "2026-12-09",
+    "quarter": "2026Q4",
+    "title": "這次不找星廚！「全家」耗時一年半，把道地印尼家鄉味端上便利商店餐桌| 綜合 | 要聞",
+    "summary": {
+      "zh": "全家便利商店歷時一年半開發，於2026年12月9日起在全台門市推出3款印尼家鄉味鮮食。",
+      "en": "FamilyMart spent a year and a half developing Indonesian-style ready-to-eat meals, launching three items in stores nationwide starting December 9, 2026."
+    },
+    "media": "聯合新聞網",
+    "url": "https://udn.com/news/story/7314/9927695",
+    "url_resolved": true,
+    "citation": "聯合新聞網,2026-12-09,這次不找星廚！「全家」耗時一年半，把道地印尼家鄉味端上便利商店餐桌| 綜合 | 要聞",
+    "grade": "C",
+    "topic": "N3",
+    "related_topics": [
+      "N6"
+    ],
+    "topic_versions": {
+      "search_version": "1.0",
+      "source_grading_version": "1.0",
+      "media_whitelist_version": "1.0",
+      "cross_validation_version": "1.0",
+      "extraction_version": "1.0",
+      "topics_version": "2.0",
+      "event_merge_version": "1.1",
+      "source_verification_version": "1.0",
+      "fact_check_version": "1.0",
+      "exclusion_version": "1.0",
+      "model_config_version": "1.0",
+      "prompt_version": "1.0",
+      "framework_version": "1.0",
+      "trend_version": "1.0",
+      "schema_version": "1.0",
+      "pipeline_version": "1.0",
+      "palette_version": "1.1",
+      "competitor_schedule_version": "1.0",
+      "pending_version": "1.0",
+      "relevance_version": "1.0"
+    },
+    "report_count": 1,
+    "topic_method": "llm",
+    "topic_basis": "推出新品與鮮食開發",
+    "sentiment": "positive",
+    "bmc_element": "Value Propositions",
+    "activity_period": {
+      "from": "2026-12-09",
+      "to": null
+    },
+    "sources": [
+      {
+        "source_id": "SRC_5ea9c6942c81d26e",
+        "media": "聯合新聞網",
+        "url": "https://udn.com/news/story/7314/9927695",
+        "title": "這次不找星廚！「全家」耗時一年半，把道地印尼家鄉味端上便利商店餐桌| 綜合 | 要聞",
+        "date": "2026-12-09",
+        "grade": "C",
+        "verification": {
+          "status": "verified",
+          "access": "open",
+          "checks": {
+            "V1": "pass",
+            "V2": "pass",
+            "V3": "pass",
+            "V4": "pass",
+            "V5": "pass"
+          }
+        },
+        "processed_at": "2026-12-17T09:19:26+08:00",
+        "ai_model": "gemini-3.5-flash-lite",
+        "origin": "own_reporting",
+        "original_origin_id": "ORIGIN_SRC_5ea9c6942c81d26e",
+        "original_origin_note": "記者自行採訪",
+        "versions_ref": "NEWS_0017_REV1",
+        "collection": "backfill"
+      }
+    ],
+    "facts": [
+      {
+        "fact_id": "NEWS_0017_F01",
+        "content": {
+          "zh": "全家推出巴東牛肉飯餐盒、巴東牛肉飯糰與沙嗲雞肉鮮蔬三明治共3款印尼家鄉味鮮食。",
+          "en": "FamilyMart launched three Indonesian-style ready-to-eat products including Padang beef bento, Padang beef rice ball, and satay chicken vegetable sandwich."
+        },
+        "topic": "N3",
+        "source_ids": [
+          "SRC_5ea9c6942c81d26e"
+        ],
+        "independent_origin_ids": [
+          "ORIGIN_SRC_5ea9c6942c81d26e"
+        ],
+        "fact_status": "尚未獨立證實",
+        "value": 3,
+        "unit": "款",
+        "period": null,
+        "scope": "全台",
+        "is_financial": false,
+        "checks": {
+          "V7": "pass",
+          "V8": "pass",
+          "V9": "pass",
+          "V10": null
+        },
+        "conflicting_claims": [],
+        "checked_at": "2026-12-17T09:19:26+08:00",
+        "versions_ref": "NEWS_0017_REV1",
+        "ai_model": "gemini-3.5-flash-lite"
+      },
+      {
+        "fact_id": "NEWS_0017_F02",
+        "content": {
+          "zh": "印尼家鄉味鮮食自2026年12月9日起於全台逾4,500家全家店舖上市。",
+          "en": "The Indonesian-style fresh food went on sale at over 4,500 FamilyMart stores nationwide starting December 9, 2026."
+        },
+        "topic": "N3",
+        "source_ids": [
+          "SRC_5ea9c6942c81d26e"
+        ],
+        "independent_origin_ids": [
+          "ORIGIN_SRC_5ea9c6942c81d26e"
+        ],
+        "fact_status": "尚未獨立證實",
+        "value": 4500,
+        "unit": "店",
+        "period": null,
+        "scope": "全台",
+        "is_financial": false,
+        "checks": {
+          "V7": "pass",
+          "V8": "pass",
+          "V9": "pass",
+          "V10": null
+        },
+        "conflicting_claims": [],
+        "checked_at": "2026-12-17T09:19:26+08:00",
+        "versions_ref": "NEWS_0017_REV1",
+        "ai_model": "gemini-3.5-flash-lite"
+      }
+    ],
+    "verification": {
+      "status": "verified",
+      "checks": {
+        "V1": "pass",
+        "V2": "pass",
+        "V3": "pass",
+        "V4": "pass",
+        "V5": "pass"
+      },
+      "corroboration": 1,
+      "access": "open"
+    },
+    "fingerprint": "4caacd09db0b7312",
+    "status": "tagged",
+    "type": "分析推論",
+    "added_run_id": "2026-12-17",
+    "fact_status": "尚未獨立證實",
+    "collection": "backfill"
+  },
+  {
+    "id": "NEWS_0018",
+    "revision_id": "NEWS_0018_REV1",
+    "company": "全家便利商店",
+    "scope": "familymart",
+    "companies": [
+      "全家便利商店"
+    ],
+    "event_identity": {
+      "action": "推出優惠活動",
+      "object": "咖啡與雪糕等商品",
+      "event_time": "2026-12-11",
+      "location": null,
+      "merge_basis": "新事件"
+    },
+    "event_status": "reported",
+    "ai_model": "gemini-3.5-flash-lite",
+    "updated_at": "2026-12-17T09:19:26+08:00",
+    "revision_history": [],
+    "published_at": "2026-12-08T11:19:00+08:00",
+    "event_date": "2026-12-08",
+    "quarter": "2026Q4",
+    "title": "超商優惠！全家「5夯品」買1送1 拿鐵、美式加10元喝2杯",
+    "summary": {
+      "zh": "全家便利商店自12月11日起連續5天推出康康五優惠，包含多款商品買1送1與咖啡、霜淇淋折扣。",
+      "en": "FamilyMart launched a five-day promotional event starting December 11, offering buy-one-get-one-free deals on selected items along with discounts on coffee and soft serve."
+    },
+    "media": "TVBS",
+    "url": "https://news.tvbs.com.tw/life/4062283",
+    "url_resolved": true,
+    "citation": "TVBS,2026-12-08,超商優惠！全家「5夯品」買1送1 拿鐵、美式加10元喝2杯",
+    "grade": "C",
+    "topic": "N3",
+    "related_topics": [],
+    "topic_versions": {
+      "search_version": "1.0",
+      "source_grading_version": "1.0",
+      "media_whitelist_version": "1.0",
+      "cross_validation_version": "1.0",
+      "extraction_version": "1.0",
+      "topics_version": "2.0",
+      "event_merge_version": "1.1",
+      "source_verification_version": "1.0",
+      "fact_check_version": "1.0",
+      "exclusion_version": "1.0",
+      "model_config_version": "1.0",
+      "prompt_version": "1.0",
+      "framework_version": "1.0",
+      "trend_version": "1.0",
+      "schema_version": "1.0",
+      "pipeline_version": "1.0",
+      "palette_version": "1.1",
+      "competitor_schedule_version": "1.0",
+      "pending_version": "1.0",
+      "relevance_version": "1.0"
+    },
+    "report_count": 1,
+    "topic_method": "llm",
+    "topic_basis": "促銷與商品優惠屬於產品與行銷範疇",
+    "sentiment": "positive",
+    "bmc_element": "Value Propositions",
+    "activity_period": {
+      "from": "2026-12-11",
+      "to": null
+    },
+    "sources": [
+      {
+        "source_id": "SRC_e9123fb0f1aa56a5",
+        "media": "TVBS",
+        "url": "https://news.tvbs.com.tw/life/4062283",
+        "title": "超商優惠！全家「5夯品」買1送1 拿鐵、美式加10元喝2杯",
+        "date": "2026-12-08",
+        "grade": "C",
+        "verification": {
+          "status": "verified",
+          "access": "open",
+          "checks": {
+            "V1": "pass",
+            "V2": "pass",
+            "V3": "pass",
+            "V4": "pass",
+            "V5": "pass"
+          }
+        },
+        "processed_at": "2026-12-17T09:19:26+08:00",
+        "ai_model": "gemini-3.5-flash-lite",
+        "origin": "own_reporting",
+        "original_origin_id": "ORIGIN_SRC_e9123fb0f1aa56a5",
+        "original_origin_note": "記者自行採訪",
+        "versions_ref": "NEWS_0018_REV1",
+        "collection": "backfill"
+      }
+    ],
+    "facts": [],
+    "verification": {
+      "status": "verified",
+      "checks": {
+        "V1": "pass",
+        "V2": "pass",
+        "V3": "pass",
+        "V4": "pass",
+        "V5": "pass"
+      },
+      "corroboration": 1,
+      "access": "open"
+    },
+    "fingerprint": "965edea2d0d273f4",
+    "status": "tagged",
+    "type": "分析推論",
+    "added_run_id": "2026-12-17",
+    "fact_status": "尚未獨立證實",
+    "collection": "backfill"
+  },
+  {
+    "id": "NEWS_0019",
+    "revision_id": "NEWS_0019_REV1",
+    "company": "全家便利商店",
+    "scope": "familymart",
+    "companies": [
+      "全家便利商店"
+    ],
+    "event_identity": {
+      "action": "推出新品與促銷",
+      "object": "金咖哩系列、印尼聯名鮮食、馬尚煮新品",
+      "event_time": "2026-12-08",
+      "location": "全台門市",
+      "merge_basis": "新事件"
+    },
+    "event_status": "reported",
+    "ai_model": "gemini-3.5-flash-lite",
+    "updated_at": "2026-12-17T09:19:26+08:00",
+    "revision_history": [],
+    "published_at": "2026-12-08T21:36:51+08:00",
+    "event_date": "2026-12-08",
+    "quarter": "2026Q4",
+    "title": "「全家」金咖哩新品雙重升級！「直火焙煎×焦糖洋蔥」堆疊濃郁旨香",
+    "summary": {
+      "zh": "全家便利商店推出冬季異國食堂，包含金咖哩升級、印尼聯名鮮食以及馬尚煮新品，並祭出會員88折與組合價優惠。",
+      "en": "FamilyMart launched winter international food items, including upgraded curry, Indonesian co-branded fresh food, and new Hot Pot items, along with member discounts."
+    },
+    "media": "聯合新聞網",
+    "url": "https://udn.com/news/story/7270/9928151",
+    "url_resolved": true,
+    "citation": "聯合新聞網,2026-12-08,「全家」金咖哩新品雙重升級！「直火焙煎×焦糖洋蔥」堆疊濃郁旨香",
+    "grade": "C",
+    "topic": "N3",
+    "related_topics": [],
+    "topic_versions": {
+      "search_version": "1.0",
+      "source_grading_version": "1.0",
+      "media_whitelist_version": "1.0",
+      "cross_validation_version": "1.0",
+      "extraction_version": "1.0",
+      "topics_version": "2.0",
+      "event_merge_version": "1.1",
+      "source_verification_version": "1.0",
+      "fact_check_version": "1.0",
+      "exclusion_version": "1.0",
+      "model_config_version": "1.0",
+      "prompt_version": "1.0",
+      "framework_version": "1.0",
+      "trend_version": "1.0",
+      "schema_version": "1.0",
+      "pipeline_version": "1.0",
+      "palette_version": "1.1",
+      "competitor_schedule_version": "1.0",
+      "pending_version": "1.0",
+      "relevance_version": "1.0"
+    },
+    "report_count": 1,
+    "topic_method": "llm",
+    "topic_basis": "報導介紹全家推出多款冬季異國鮮食新品與促銷活動，屬於產品與行銷範疇。",
+    "sentiment": "positive",
+    "bmc_element": "Value Propositions",
+    "activity_period": {
+      "from": "2026-12-09",
+      "to": "2026-12-22"
+    },
+    "sources": [
+      {
+        "source_id": "SRC_02544693c6c86782",
+        "media": "聯合新聞網",
+        "url": "https://udn.com/news/story/7270/9928151",
+        "title": "「全家」金咖哩新品雙重升級！「直火焙煎×焦糖洋蔥」堆疊濃郁旨香",
+        "date": "2026-12-08",
+        "grade": "C",
+        "verification": {
+          "status": "verified",
+          "access": "open",
+          "checks": {
+            "V1": "pass",
+            "V2": "pass",
+            "V3": "pass",
+            "V4": "pass",
+            "V5": "pass"
+          }
+        },
+        "processed_at": "2026-12-17T09:19:26+08:00",
+        "ai_model": "gemini-3.5-flash-lite",
+        "origin": "unknown",
+        "original_origin_id": "ORIGIN_SRC_02544693c6c86782",
+        "original_origin_note": "無法確認原始消息",
+        "versions_ref": "NEWS_0019_REV1",
+        "collection": "backfill"
+      }
+    ],
+    "facts": [
+      {
+        "fact_id": "NEWS_0019_F01",
+        "content": {
+          "zh": "果香甘口咖哩雞肉飯售價89元。",
+          "en": "Fruity Mild Curry Chicken Rice is priced at 89 NTD."
+        },
+        "topic": "N3",
+        "source_ids": [
+          "SRC_02544693c6c86782"
+        ],
+        "independent_origin_ids": [],
+        "fact_status": "尚未獨立證實",
+        "value": 89,
+        "unit": "元",
+        "period": null,
+        "scope": "全台",
+        "is_financial": false,
+        "checks": {
+          "V7": "pass",
+          "V8": "pass",
+          "V9": "pass",
+          "V10": null
+        },
+        "conflicting_claims": [],
+        "checked_at": "2026-12-17T09:19:26+08:00",
+        "versions_ref": "NEWS_0019_REV1",
+        "ai_model": "gemini-3.5-flash-lite"
+      },
+      {
+        "fact_id": "NEWS_0019_F02",
+        "content": {
+          "zh": "濃厚辛口咖哩豬肉飯售價89元。",
+          "en": "Rich Spicy Curry Pork Rice is priced at 89 NTD."
+        },
+        "topic": "N3",
+        "source_ids": [
+          "SRC_02544693c6c86782"
+        ],
+        "independent_origin_ids": [],
+        "fact_status": "尚未獨立證實",
+        "value": 89,
+        "unit": "元",
+        "period": null,
+        "scope": "全台",
+        "is_financial": false,
+        "checks": {
+          "V7": "pass",
+          "V8": "pass",
+          "V9": "pass",
+          "V10": null
+        },
+        "conflicting_claims": [],
+        "checked_at": "2026-12-17T09:19:26+08:00",
+        "versions_ref": "NEWS_0019_REV1",
+        "ai_model": "gemini-3.5-flash-lite"
+      },
+      {
+        "fact_id": "NEWS_0019_F03",
+        "content": {
+          "zh": "巴東牛肉飯售價109元。",
+          "en": "Beef Rendang Rice is priced at 109 NTD."
+        },
+        "topic": "N3",
+        "source_ids": [
+          "SRC_02544693c6c86782"
+        ],
+        "independent_origin_ids": [],
+        "fact_status": "尚未獨立證實",
+        "value": 109,
+        "unit": "元",
+        "period": null,
+        "scope": "全台",
+        "is_financial": false,
+        "checks": {
+          "V7": "pass",
+          "V8": "pass",
+          "V9": "pass",
+          "V10": null
+        },
+        "conflicting_claims": [],
+        "checked_at": "2026-12-17T09:19:26+08:00",
+        "versions_ref": "NEWS_0019_REV1",
+        "ai_model": "gemini-3.5-flash-lite"
+      }
+    ],
+    "verification": {
+      "status": "verified",
+      "checks": {
+        "V1": "pass",
+        "V2": "pass",
+        "V3": "pass",
+        "V4": "pass",
+        "V5": "pass"
+      },
+      "corroboration": 1,
+      "access": "open"
+    },
+    "fingerprint": "c10bdf831651a642",
+    "status": "tagged",
+    "type": "分析推論",
+    "added_run_id": "2026-12-17",
+    "fact_status": "尚未獨立證實",
+    "collection": "backfill"
+  },
+  {
+    "id": "NEWS_0020",
+    "revision_id": "NEWS_0020_REV1",
+    "company": "全家便利商店",
+    "scope": "familymart",
+    "companies": [
+      "全家便利商店"
+    ],
+    "event_identity": {
+      "action": "推出新品",
+      "object": "仙女穀粒醇奶茶與蕎麥穀粒醇奶茶",
+      "event_time": "2026-12-07",
+      "location": "台灣全台門市",
+      "merge_basis": "新事件"
+    },
+    "event_status": "reported",
+    "ai_model": "gemini-3.5-flash-lite",
+    "updated_at": "2026-12-17T09:19:26+08:00",
+    "revision_history": [],
+    "published_at": "2026-12-07T16:00:00+08:00",
+    "event_date": "2026-12-07",
+    "quarter": "2026Q4",
+    "title": "7-11推「泰迪熊版Lulu豬」咖啡杯塞　全家奶茶加脆穀粒嚼著喝",
+    "summary": {
+      "zh": "全家便利商店推出結合三種非油炸穀粒的仙女穀粒醇奶茶與蕎麥穀粒醇奶茶兩款熱飲，主打不用吸管就能品嘗口感。",
+      "en": "FamilyMart launched two hot milk tea beverages featuring three types of non-fried grains, allowing consumers to chew the grains without using a straw."
+    },
+    "media": "ETtoday",
+    "url": "https://www.ettoday.net/news/20261207/3284628.htm",
+    "url_resolved": true,
+    "citation": "ETtoday,2026-12-07,7-11推「泰迪熊版Lulu豬」咖啡杯塞　全家奶茶加脆穀粒嚼著喝",
+    "grade": "C",
+    "topic": "N3",
+    "related_topics": [
+      "N1"
+    ],
+    "topic_versions": {
+      "search_version": "1.0",
+      "source_grading_version": "1.0",
+      "media_whitelist_version": "1.0",
+      "cross_validation_version": "1.0",
+      "extraction_version": "1.0",
+      "topics_version": "2.0",
+      "event_merge_version": "1.1",
+      "source_verification_version": "1.0",
+      "fact_check_version": "1.0",
+      "exclusion_version": "1.0",
+      "model_config_version": "1.0",
+      "prompt_version": "1.0",
+      "framework_version": "1.0",
+      "trend_version": "1.0",
+      "schema_version": "1.0",
+      "pipeline_version": "1.0",
+      "palette_version": "1.1",
+      "competitor_schedule_version": "1.0",
+      "pending_version": "1.0",
+      "relevance_version": "1.0"
+    },
+    "report_count": 1,
+    "topic_method": "llm",
+    "topic_basis": "推出主打咀嚼口感的新款熱飲，屬於產品與行銷範疇。",
+    "sentiment": "positive",
+    "bmc_element": "Value Propositions",
+    "activity_period": {
+      "from": "2026-12-09",
+      "to": "2027-01-05"
+    },
+    "sources": [
+      {
+        "source_id": "SRC_4c25f240c0a1af33",
+        "media": "ETtoday",
+        "url": "https://www.ettoday.net/news/20261207/3284628.htm",
+        "title": "7-11推「泰迪熊版Lulu豬」咖啡杯塞　全家奶茶加脆穀粒嚼著喝",
+        "date": "2026-12-07",
+        "grade": "C",
+        "verification": {
+          "status": "verified",
+          "access": "open",
+          "checks": {
+            "V1": "pass",
+            "V2": "pass",
+            "V3": "pass",
+            "V4": "pass",
+            "V5": "pass"
+          }
+        },
+        "processed_at": "2026-12-17T09:19:26+08:00",
+        "ai_model": "gemini-3.5-flash-lite",
+        "origin": "own_reporting",
+        "original_origin_id": "ORIGIN_SRC_4c25f240c0a1af33",
+        "original_origin_note": "記者自行採訪",
+        "versions_ref": "NEWS_0020_REV1",
+        "collection": "backfill"
+      }
+    ],
+    "facts": [
+      {
+        "fact_id": "NEWS_0020_F01",
+        "content": {
+          "zh": "仙女穀粒醇奶茶與蕎麥穀粒醇奶茶原價每杯70元，嚐鮮價59元。",
+          "en": "The original price of the grain milk teas is NT$70 per cup, with a promotional trial price of NT$59."
+        },
+        "topic": "N3",
+        "source_ids": [
+          "SRC_4c25f240c0a1af33"
+        ],
+        "independent_origin_ids": [
+          "ORIGIN_SRC_4c25f240c0a1af33"
+        ],
+        "fact_status": "尚未獨立證實",
+        "value": 59,
+        "unit": "元",
+        "period": "2026-12-09至2027-01-05",
+        "scope": "全台全家門市",
+        "is_financial": true,
+        "checks": {
+          "V7": "pass",
+          "V8": "pass",
+          "V9": "pass",
+          "V10": null
+        },
+        "conflicting_claims": [],
+        "checked_at": "2026-12-17T09:19:26+08:00",
+        "versions_ref": "NEWS_0020_REV1",
+        "ai_model": "gemini-3.5-flash-lite"
+      },
+      {
+        "fact_id": "NEWS_0020_F02",
+        "content": {
+          "zh": "蕎麥穀粒醇奶茶於全台3000間現煮茶店販售。",
+          "en": "The buckwheat grain milk tea is sold at 3,000 brewed tea stores nationwide."
+        },
+        "topic": "N3",
+        "source_ids": [
+          "SRC_4c25f240c0a1af33"
+        ],
+        "independent_origin_ids": [
+          "ORIGIN_SRC_4c25f240c0a1af33"
+        ],
+        "fact_status": "尚未獨立證實",
+        "value": 3000,
+        "unit": "間",
+        "period": null,
+        "scope": "全台",
+        "is_financial": false,
+        "checks": {
+          "V7": "pass",
+          "V8": "pass",
+          "V9": "pass",
+          "V10": null
+        },
+        "conflicting_claims": [],
+        "checked_at": "2026-12-17T09:19:26+08:00",
+        "versions_ref": "NEWS_0020_REV1",
+        "ai_model": "gemini-3.5-flash-lite"
+      }
+    ],
+    "verification": {
+      "status": "verified",
+      "checks": {
+        "V1": "pass",
+        "V2": "pass",
+        "V3": "pass",
+        "V4": "pass",
+        "V5": "pass"
+      },
+      "corroboration": 1,
+      "access": "open"
+    },
+    "fingerprint": "25fb9cc422ce3582",
+    "status": "tagged",
+    "type": "分析推論",
+    "added_run_id": "2026-12-17",
+    "fact_status": "尚未獨立證實",
+    "collection": "backfill"
+  },
+  {
+    "id": "NEWS_0021",
+    "revision_id": "NEWS_0021_REV1",
+    "company": "全家便利商店",
+    "scope": "familymart",
+    "companies": [
+      "全家便利商店"
+    ],
+    "event_identity": {
+      "action": "推出好咖日促銷活動",
+      "object": "單品美式、拿鐵買16送16",
+      "event_time": "2026-12-06",
+      "location": "全台門市",
+      "merge_basis": "新事件"
+    },
+    "event_status": "reported",
+    "ai_model": "gemini-3.5-flash-lite",
+    "updated_at": "2026-12-17T09:19:26+08:00",
+    "revision_history": [],
+    "published_at": "2026-12-06T16:00:00+08:00",
+    "event_date": "2026-12-06",
+    "quarter": "2026Q4",
+    "title": "全家單品美式、拿鐵買16送16今日限定 自帶飲料杯每杯省8元",
+    "summary": {
+      "zh": "全家便利商店推出好咖日活動，於隨買跨店取提供單品美式與拿鐵買16送16優惠。",
+      "en": "FamilyMart launched a coffee day promotion offering buy-16-get-16-free deals on single-origin Americano and latte via its app platform."
+    },
+    "media": "TVBS",
+    "url": "https://news.tvbs.com.tw/life/4061492",
+    "url_resolved": true,
+    "citation": "TVBS,2026-12-06,全家單品美式、拿鐵買16送16今日限定 自帶飲料杯每杯省8元",
+    "grade": "C",
+    "topic": "N3",
+    "related_topics": [
+      "N4"
+    ],
+    "topic_versions": {
+      "search_version": "1.0",
+      "source_grading_version": "1.0",
+      "media_whitelist_version": "1.0",
+      "cross_validation_version": "1.0",
+      "extraction_version": "1.0",
+      "topics_version": "2.0",
+      "event_merge_version": "1.1",
+      "source_verification_version": "1.0",
+      "fact_check_version": "1.0",
+      "exclusion_version": "1.0",
+      "model_config_version": "1.0",
+      "prompt_version": "1.0",
+      "framework_version": "1.0",
+      "trend_version": "1.0",
+      "schema_version": "1.0",
+      "pipeline_version": "1.0",
+      "palette_version": "1.1",
+      "competitor_schedule_version": "1.0",
+      "pending_version": "1.0",
+      "relevance_version": "1.0"
+    },
+    "report_count": 1,
+    "topic_method": "llm",
+    "topic_basis": "針對咖啡品項推出買送優惠屬於產品與行銷範疇。",
+    "sentiment": "positive",
+    "bmc_element": "Value Propositions",
+    "activity_period": {
+      "from": "2026-12-06",
+      "to": "2026-12-06"
+    },
+    "sources": [
+      {
+        "source_id": "SRC_ca4af1616220dbf5",
+        "media": "TVBS",
+        "url": "https://news.tvbs.com.tw/life/4061492",
+        "title": "全家單品美式、拿鐵買16送16今日限定 自帶飲料杯每杯省8元",
+        "date": "2026-12-06",
+        "grade": "C",
+        "verification": {
+          "status": "verified",
+          "access": "open",
+          "checks": {
+            "V1": "pass",
+            "V2": "pass",
+            "V3": "pass",
+            "V4": "pass",
+            "V5": "pass"
+          }
+        },
+        "processed_at": "2026-12-17T09:19:26+08:00",
+        "ai_model": "gemini-3.5-flash-lite",
+        "origin": "own_reporting",
+        "original_origin_id": "ORIGIN_SRC_ca4af1616220dbf5",
+        "original_origin_note": "記者自行採訪",
+        "versions_ref": "NEWS_0021_REV1",
+        "collection": "backfill"
+      }
+    ],
+    "facts": [
+      {
+        "fact_id": "NEWS_0021_F01",
+        "content": {
+          "zh": "全家便利商店於12月6日推出好咖日單品美式、拿鐵買16送16活動。",
+          "en": "FamilyMart held a coffee promotion on December 6 offering buy-16-get-16-free for single-origin Americano and latte."
+        },
+        "topic": "N3",
+        "source_ids": [
+          "SRC_ca4af1616220dbf5"
+        ],
+        "independent_origin_ids": [
+          "ORIGIN_SRC_ca4af1616220dbf5"
+        ],
+        "fact_status": "尚未獨立證實",
+        "value": null,
+        "unit": null,
+        "period": "2026-12-06",
+        "scope": "全台",
+        "is_financial": false,
+        "checks": {
+          "V7": "pass",
+          "V8": null,
+          "V9": "pass",
+          "V10": null
+        },
+        "conflicting_claims": [],
+        "checked_at": "2026-12-17T09:19:26+08:00",
+        "versions_ref": "NEWS_0021_REV1",
+        "ai_model": "gemini-3.5-flash-lite"
+      }
+    ],
+    "verification": {
+      "status": "verified",
+      "checks": {
+        "V1": "pass",
+        "V2": "pass",
+        "V3": "pass",
+        "V4": "pass",
+        "V5": "pass"
+      },
+      "corroboration": 1,
+      "access": "open"
+    },
+    "fingerprint": "f6b12ea5296aba1d",
+    "status": "tagged",
+    "type": "分析推論",
+    "added_run_id": "2026-12-17",
+    "fact_status": "尚未獨立證實",
+    "collection": "backfill"
+  },
+  {
+    "id": "NEWS_0022",
+    "revision_id": "NEWS_0022_REV1",
+    "company": "全家便利商店",
+    "scope": "familymart",
+    "companies": [
+      "全家便利商店"
+    ],
+    "event_identity": {
+      "action": "響應環保提供自備飲料杯折扣",
+      "object": "自備飲料杯每杯省8元",
+      "event_time": "2026-12-06",
+      "location": "全台門市",
+      "merge_basis": "新事件"
+    },
+    "event_status": "reported",
+    "ai_model": "gemini-3.5-flash-lite",
+    "updated_at": "2026-12-17T09:19:26+08:00",
+    "revision_history": [],
+    "published_at": "2026-12-06T16:00:00+08:00",
+    "event_date": "2026-12-06",
+    "quarter": "2026Q4",
+    "title": "全家單品美式、拿鐵買16送16今日限定 自帶飲料杯每杯省8元",
+    "summary": {
+      "zh": "全家舉辦地球日響應活動，民眾於指定日期自備飲料杯可享每杯省8元的優惠。",
+      "en": "FamilyMart offered an 8 NTD discount per cup for customers bringing their own beverage cups on a specific day."
+    },
+    "media": "TVBS",
+    "url": "https://news.tvbs.com.tw/life/4061492",
+    "url_resolved": true,
+    "citation": "TVBS,2026-12-06,全家單品美式、拿鐵買16送16今日限定 自帶飲料杯每杯省8元",
+    "grade": "C",
+    "topic": "N7",
+    "related_topics": [
+      "N3"
+    ],
+    "topic_versions": {
+      "search_version": "1.0",
+      "source_grading_version": "1.0",
+      "media_whitelist_version": "1.0",
+      "cross_validation_version": "1.0",
+      "extraction_version": "1.0",
+      "topics_version": "2.0",
+      "event_merge_version": "1.1",
+      "source_verification_version": "1.0",
+      "fact_check_version": "1.0",
+      "exclusion_version": "1.0",
+      "model_config_version": "1.0",
+      "prompt_version": "1.0",
+      "framework_version": "1.0",
+      "trend_version": "1.0",
+      "schema_version": "1.0",
+      "pipeline_version": "1.0",
+      "palette_version": "1.1",
+      "competitor_schedule_version": "1.0",
+      "pending_version": "1.0",
+      "relevance_version": "1.0"
+    },
+    "report_count": 1,
+    "topic_method": "llm",
+    "topic_basis": "自備環保杯省錢的減碳環保措施屬於永續與外部環境範疇。",
+    "sentiment": "positive",
+    "bmc_element": null,
+    "activity_period": {
+      "from": "2026-12-06",
+      "to": "2026-12-06"
+    },
+    "sources": [
+      {
+        "source_id": "SRC_ca4af1616220dbf5",
+        "media": "TVBS",
+        "url": "https://news.tvbs.com.tw/life/4061492",
+        "title": "全家單品美式、拿鐵買16送16今日限定 自帶飲料杯每杯省8元",
+        "date": "2026-12-06",
+        "grade": "C",
+        "verification": {
+          "status": "verified",
+          "access": "open",
+          "checks": {
+            "V1": "pass",
+            "V2": "pass",
+            "V3": "pass",
+            "V4": "pass",
+            "V5": "pass"
+          }
+        },
+        "processed_at": "2026-12-17T09:19:26+08:00",
+        "ai_model": "gemini-3.5-flash-lite",
+        "origin": "own_reporting",
+        "original_origin_id": "ORIGIN_SRC_ca4af1616220dbf5",
+        "original_origin_note": "記者自行採訪",
+        "versions_ref": "NEWS_0022_REV1",
+        "collection": "backfill"
+      }
+    ],
+    "facts": [
+      {
+        "fact_id": "NEWS_0022_F01",
+        "content": {
+          "zh": "民眾於12月6日自備飲料杯至全家消費，每杯可省8元。",
+          "en": "Customers who brought their own cups to FamilyMart on December 6 saved 8 NTD per cup."
+        },
+        "topic": "N7",
+        "source_ids": [
+          "SRC_ca4af1616220dbf5"
+        ],
+        "independent_origin_ids": [
+          "ORIGIN_SRC_ca4af1616220dbf5"
+        ],
+        "fact_status": "尚未獨立證實",
+        "value": 8,
+        "unit": "元",
+        "period": "2026-12-06",
+        "scope": "全台",
+        "is_financial": false,
+        "checks": {
+          "V7": "pass",
+          "V8": "pass",
+          "V9": "pass",
+          "V10": null
+        },
+        "conflicting_claims": [],
+        "checked_at": "2026-12-17T09:19:26+08:00",
+        "versions_ref": "NEWS_0022_REV1",
+        "ai_model": "gemini-3.5-flash-lite"
+      }
+    ],
+    "verification": {
+      "status": "verified",
+      "checks": {
+        "V1": "pass",
+        "V2": "pass",
+        "V3": "pass",
+        "V4": "pass",
+        "V5": "pass"
+      },
+      "corroboration": 1,
+      "access": "open"
+    },
+    "fingerprint": "f6b12ea5296aba1d",
+    "status": "tagged",
+    "type": "分析推論",
+    "added_run_id": "2026-12-17",
+    "fact_status": "尚未獨立證實",
+    "collection": "backfill"
+  },
+  {
+    "id": "NEWS_0023",
+    "revision_id": "NEWS_0023_REV1",
+    "company": "全家便利商店",
+    "scope": "familymart",
+    "companies": [
+      "全家便利商店"
+    ],
+    "event_identity": {
+      "action": "推出促銷",
+      "object": "Let’s Café好咖日咖啡與指定甜點",
+      "event_time": "2026-12-06",
+      "location": null,
+      "merge_basis": "新事件"
+    },
+    "event_status": "reported",
+    "ai_model": "gemini-3.5-flash-lite",
+    "updated_at": "2026-12-17T09:19:26+08:00",
+    "revision_history": [],
+    "published_at": "2026-12-06T16:00:00+08:00",
+    "event_date": "2026-12-06",
+    "quarter": "2026Q4",
+    "title": "限今天！全家單品咖啡「買16送16」　自備杯再省8元",
+    "summary": {
+      "zh": "全家於今日推出好咖日，提供單品咖啡買16送16以及經典美式、厚奶拿鐵買6送3等多項限時優惠。",
+      "en": "FamilyMart launched a special coffee day promotion today, offering buy-16-get-16 on single-origin coffees and buy-6-get-3 on classic Americanos and thick milk lattes."
+    },
+    "media": "ETtoday",
+    "url": "https://www.ettoday.net/news/20261206/3284217.htm",
+    "url_resolved": true,
+    "citation": "ETtoday,2026-12-06,限今天！全家單品咖啡「買16送16」　自備杯再省8元",
+    "grade": "C",
+    "topic": "N3",
+    "related_topics": [],
+    "topic_versions": {
+      "search_version": "1.0",
+      "source_grading_version": "1.0",
+      "media_whitelist_version": "1.0",
+      "cross_validation_version": "1.0",
+      "extraction_version": "1.0",
+      "topics_version": "2.0",
+      "event_merge_version": "1.1",
+      "source_verification_version": "1.0",
+      "fact_check_version": "1.0",
+      "exclusion_version": "1.0",
+      "model_config_version": "1.0",
+      "prompt_version": "1.0",
+      "framework_version": "1.0",
+      "trend_version": "1.0",
+      "schema_version": "1.0",
+      "pipeline_version": "1.0",
+      "palette_version": "1.1",
+      "competitor_schedule_version": "1.0",
+      "pending_version": "1.0",
+      "relevance_version": "1.0"
+    },
+    "report_count": 1,
+    "topic_method": "llm",
+    "topic_basis": "咖啡與甜點限時促銷活動",
+    "sentiment": "positive",
+    "bmc_element": "Value Propositions",
+    "activity_period": {
+      "from": "2026-12-06",
+      "to": "2026-12-06"
+    },
+    "sources": [
+      {
+        "source_id": "SRC_194dcf5897312c5e",
+        "media": "ETtoday",
+        "url": "https://www.ettoday.net/news/20261206/3284217.htm",
+        "title": "限今天！全家單品咖啡「買16送16」　自備杯再省8元",
+        "date": "2026-12-06",
+        "grade": "C",
+        "verification": {
+          "status": "verified",
+          "access": "open",
+          "checks": {
+            "V1": "pass",
+            "V2": "pass",
+            "V3": "pass",
+            "V4": "pass",
+            "V5": "pass"
+          }
+        },
+        "processed_at": "2026-12-17T09:19:26+08:00",
+        "ai_model": "gemini-3.5-flash-lite",
+        "origin": "own_reporting",
+        "original_origin_id": "ORIGIN_SRC_194dcf5897312c5e",
+        "original_origin_note": "記者自行採訪",
+        "versions_ref": "NEWS_0023_REV1",
+        "collection": "backfill"
+      }
+    ],
+    "facts": [
+      {
+        "fact_id": "NEWS_0023_F01",
+        "content": {
+          "zh": "大杯單品美式原價100元",
+          "en": "Large single-origin Americano original price is 100 NTD"
+        },
+        "topic": "N3",
+        "source_ids": [
+          "SRC_194dcf5897312c5e"
+        ],
+        "independent_origin_ids": [
+          "ORIGIN_SRC_194dcf5897312c5e"
+        ],
+        "fact_status": "尚未獨立證實",
+        "value": 100,
+        "unit": "元",
+        "period": null,
+        "scope": null,
+        "is_financial": false,
+        "checks": {
+          "V7": "pass",
+          "V8": "pass",
+          "V9": "pass",
+          "V10": null
+        },
+        "conflicting_claims": [],
+        "checked_at": "2026-12-17T09:19:26+08:00",
+        "versions_ref": "NEWS_0023_REV1",
+        "ai_model": "gemini-3.5-flash-lite"
+      },
+      {
+        "fact_id": "NEWS_0023_F02",
+        "content": {
+          "zh": "大杯單品拿鐵原價110元",
+          "en": "Large single-origin latte original price is 110 NTD"
+        },
+        "topic": "N3",
+        "source_ids": [
+          "SRC_194dcf5897312c5e"
+        ],
+        "independent_origin_ids": [
+          "ORIGIN_SRC_194dcf5897312c5e"
+        ],
+        "fact_status": "尚未獨立證實",
+        "value": 110,
+        "unit": "元",
+        "period": null,
+        "scope": null,
+        "is_financial": false,
+        "checks": {
+          "V7": "pass",
+          "V8": "pass",
+          "V9": "pass",
+          "V10": null
+        },
+        "conflicting_claims": [],
+        "checked_at": "2026-12-17T09:19:26+08:00",
+        "versions_ref": "NEWS_0023_REV1",
+        "ai_model": "gemini-3.5-flash-lite"
+      }
+    ],
+    "verification": {
+      "status": "verified",
+      "checks": {
+        "V1": "pass",
+        "V2": "pass",
+        "V3": "pass",
+        "V4": "pass",
+        "V5": "pass"
+      },
+      "corroboration": 1,
+      "access": "open"
+    },
+    "fingerprint": "4a4bc34b178e1a75",
+    "status": "tagged",
+    "type": "分析推論",
+    "added_run_id": "2026-12-17",
+    "fact_status": "尚未獨立證實",
+    "collection": "backfill"
+  },
+  {
+    "id": "NEWS_0024",
+    "revision_id": "NEWS_0024_REV1",
+    "company": "全家便利商店",
+    "scope": "familymart",
+    "companies": [
+      "全家便利商店"
+    ],
+    "event_identity": {
+      "action": "促銷",
+      "object": "bb.q CHICKEN江南醬燒炒泡麵",
+      "event_time": "2026-12-03",
+      "location": "台灣",
+      "merge_basis": "新事件"
+    },
+    "event_status": "reported",
+    "ai_model": "gemini-3.5-flash-lite",
+    "updated_at": "2026-12-17T09:19:26+08:00",
+    "revision_history": [],
+    "published_at": "2026-12-03T16:00:00+08:00",
+    "event_date": "2026-12-03",
+    "quarter": "2026Q4",
+    "title": "促銷價僅19元！全家1款聯名泡麵遭瘋搶 內行公開「升級版神吃法」",
+    "summary": {
+      "zh": "全家便利商店推出聯名泡麵特價活動，將原先價格較高的「bb.q CHICKEN江南醬燒炒泡麵」下殺至19元銅板價引發搶購。",
+      "en": "FamilyMart launched a promotional campaign, lowering the price of its co-branded instant noodles to NT$19."
+    },
+    "media": "聯合新聞網",
+    "url": "https://udn.com/news/story/120911/9918159",
+    "url_resolved": true,
+    "citation": "聯合新聞網,2026-12-03,促銷價僅19元！全家1款聯名泡麵遭瘋搶 內行公開「升級版神吃法」",
+    "grade": "C",
+    "topic": "N3",
+    "related_topics": [
+      "N1"
+    ],
+    "topic_versions": {
+      "search_version": "1.0",
+      "source_grading_version": "1.0",
+      "media_whitelist_version": "1.0",
+      "cross_validation_version": "1.0",
+      "extraction_version": "1.0",
+      "topics_version": "2.0",
+      "event_merge_version": "1.1",
+      "source_verification_version": "1.0",
+      "fact_check_version": "1.0",
+      "exclusion_version": "1.0",
+      "model_config_version": "1.0",
+      "prompt_version": "1.0",
+      "framework_version": "1.0",
+      "trend_version": "1.0",
+      "schema_version": "1.0",
+      "pipeline_version": "1.0",
+      "palette_version": "1.1",
+      "competitor_schedule_version": "1.0",
+      "pending_version": "1.0",
+      "relevance_version": "1.0"
+    },
+    "report_count": 1,
+    "topic_method": "llm",
+    "topic_basis": "聯名商品促銷屬於產品與行銷範疇",
+    "sentiment": "positive",
+    "bmc_element": "Value Propositions",
+    "activity_period": {
+      "from": null,
+      "to": null
+    },
+    "sources": [
+      {
+        "source_id": "SRC_c33038df3b4479b1",
+        "media": "聯合新聞網",
+        "url": "https://udn.com/news/story/120911/9918159",
+        "title": "促銷價僅19元！全家1款聯名泡麵遭瘋搶 內行公開「升級版神吃法」",
+        "date": "2026-12-03",
+        "grade": "C",
+        "verification": {
+          "status": "verified",
+          "access": "open",
+          "checks": {
+            "V1": "pass",
+            "V2": "pass",
+            "V3": "pass",
+            "V4": "pass",
+            "V5": "pass"
+          }
+        },
+        "processed_at": "2026-12-17T09:19:26+08:00",
+        "ai_model": "gemini-3.5-flash-lite",
+        "origin": "own_reporting",
+        "original_origin_id": "ORIGIN_SRC_c33038df3b4479b1",
+        "original_origin_note": "記者自行採訪",
+        "versions_ref": "NEWS_0024_REV1",
+        "collection": "backfill"
+      }
+    ],
+    "facts": [
+      {
+        "fact_id": "NEWS_0024_F01",
+        "content": {
+          "zh": "全家聯名泡麵特價降至19元。",
+          "en": "FamilyMart's co-branded instant noodles were discounted to NT$19."
+        },
+        "topic": "N3",
+        "source_ids": [
+          "SRC_c33038df3b4479b1"
+        ],
+        "independent_origin_ids": [
+          "ORIGIN_SRC_c33038df3b4479b1"
+        ],
+        "fact_status": "尚未獨立證實",
+        "value": 19,
+        "unit": "元",
+        "period": null,
+        "scope": "全台",
+        "is_financial": false,
+        "checks": {
+          "V7": "pass",
+          "V8": "pass",
+          "V9": "pass",
+          "V10": null
+        },
+        "conflicting_claims": [],
+        "checked_at": "2026-12-17T09:19:26+08:00",
+        "versions_ref": "NEWS_0024_REV1",
+        "ai_model": "gemini-3.5-flash-lite"
+      }
+    ],
+    "verification": {
+      "status": "verified",
+      "checks": {
+        "V1": "pass",
+        "V2": "pass",
+        "V3": "pass",
+        "V4": "pass",
+        "V5": "pass"
+      },
+      "corroboration": 1,
+      "access": "open"
+    },
+    "fingerprint": "7f51c2d4c75d83a9",
+    "status": "tagged",
+    "type": "分析推論",
+    "added_run_id": "2026-12-17",
+    "fact_status": "尚未獨立證實",
+    "collection": "backfill"
+  },
+  {
+    "id": "NEWS_0025",
+    "revision_id": "NEWS_0025_REV1",
+    "company": "全家便利商店",
+    "scope": "familymart",
+    "companies": [
+      "全家便利商店"
+    ],
+    "event_identity": {
+      "action": "推出新品",
+      "object": "起司季8款新品與無蘿蔔起司馬鈴薯咖哩飯",
+      "event_time": "2026-12-02",
+      "location": "台灣",
+      "merge_basis": "新事件"
+    },
+    "event_status": "reported",
+    "ai_model": "gemini-3.5-flash-lite",
+    "updated_at": "2026-12-17T09:19:26+08:00",
+    "revision_history": [],
+    "published_at": "2026-12-02T16:00:00+08:00",
+    "event_date": "2026-12-02",
+    "quarter": "2026Q4",
+    "title": "「全家」邪惡美食來襲！起司季推8新品 無蘿蔔起司馬鈴薯咖哩飯亮相",
+    "summary": {
+      "zh": "全家便利商店推出起司季活動，集結漢堡、三明治等8款新品並端出無蘿蔔起司馬鈴薯咖哩飯。",
+      "en": "FamilyMart launched a cheese season event featuring 8 new products including burgers and sandwiches, along with a carrot-free cheese potato curry rice."
+    },
+    "media": "聯合新聞網",
+    "url": "https://udn.com/news/story/7270/9915853",
+    "url_resolved": true,
+    "citation": "聯合新聞網,2026-12-02,「全家」邪惡美食來襲！起司季推8新品 無蘿蔔起司馬鈴薯咖哩飯亮相",
+    "grade": "C",
+    "topic": "N3",
+    "related_topics": [],
+    "topic_versions": {
+      "search_version": "1.0",
+      "source_grading_version": "1.0",
+      "media_whitelist_version": "1.0",
+      "cross_validation_version": "1.0",
+      "extraction_version": "1.0",
+      "topics_version": "2.0",
+      "event_merge_version": "1.1",
+      "source_verification_version": "1.0",
+      "fact_check_version": "1.0",
+      "exclusion_version": "1.0",
+      "model_config_version": "1.0",
+      "prompt_version": "1.0",
+      "framework_version": "1.0",
+      "trend_version": "1.0",
+      "schema_version": "1.0",
+      "pipeline_version": "1.0",
+      "palette_version": "1.1",
+      "competitor_schedule_version": "1.0",
+      "pending_version": "1.0",
+      "relevance_version": "1.0"
+    },
+    "report_count": 1,
+    "topic_method": "llm",
+    "topic_basis": "推出起司季新品、咖哩飯與三明治等產品行銷活動",
+    "sentiment": "positive",
+    "bmc_element": "Value Propositions",
+    "activity_period": {
+      "from": null,
+      "to": "2026-12-08"
+    },
+    "sources": [
+      {
+        "source_id": "SRC_db483b16d02e3dbd",
+        "media": "聯合新聞網",
+        "url": "https://udn.com/news/story/7270/9915853",
+        "title": "「全家」邪惡美食來襲！起司季推8新品 無蘿蔔起司馬鈴薯咖哩飯亮相",
+        "date": "2026-12-02",
+        "grade": "C",
+        "verification": {
+          "status": "verified",
+          "access": "open",
+          "checks": {
+            "V1": "pass",
+            "V2": "pass",
+            "V3": "pass",
+            "V4": "pass",
+            "V5": "pass"
+          }
+        },
+        "processed_at": "2026-12-17T09:19:26+08:00",
+        "ai_model": "gemini-3.5-flash-lite",
+        "origin": "own_reporting",
+        "original_origin_id": "ORIGIN_SRC_db483b16d02e3dbd",
+        "original_origin_note": "記者自行採訪",
+        "versions_ref": "NEWS_0025_REV1",
+        "collection": "backfill"
+      }
+    ],
+    "facts": [
+      {
+        "fact_id": "NEWS_0025_F01",
+        "content": {
+          "zh": "全家推出起司季饗宴集結8款新品。",
+          "en": "FamilyMart launched a cheese feast with 8 new products."
+        },
+        "topic": "N3",
+        "source_ids": [
+          "SRC_db483b16d02e3dbd"
+        ],
+        "independent_origin_ids": [
+          "ORIGIN_SRC_db483b16d02e3dbd"
+        ],
+        "fact_status": "尚未獨立證實",
+        "value": 8,
+        "unit": "款",
+        "period": null,
+        "scope": "全台",
+        "is_financial": false,
+        "checks": {
+          "V7": "pass",
+          "V8": "pass",
+          "V9": "pass",
+          "V10": null
+        },
+        "conflicting_claims": [],
+        "checked_at": "2026-12-17T09:19:26+08:00",
+        "versions_ref": "NEWS_0025_REV1",
+        "ai_model": "gemini-3.5-flash-lite"
+      },
+      {
+        "fact_id": "NEWS_0025_F02",
+        "content": {
+          "zh": "好多系列三明治每月銷售超過10萬個。",
+          "en": "Hao Duo series sandwiches sell over 100,000 units per month."
+        },
+        "topic": "N3",
+        "source_ids": [
+          "SRC_db483b16d02e3dbd"
+        ],
+        "independent_origin_ids": [
+          "ORIGIN_SRC_db483b16d02e3dbd"
+        ],
+        "fact_status": "尚未獨立證實",
+        "value": 100000,
+        "unit": "個",
+        "period": "每月",
+        "scope": "全台",
+        "is_financial": false,
+        "checks": {
+          "V7": "pass",
+          "V8": "pass",
+          "V9": "pass",
+          "V10": null
+        },
+        "conflicting_claims": [],
+        "checked_at": "2026-12-17T09:19:26+08:00",
+        "versions_ref": "NEWS_0025_REV1",
+        "ai_model": "gemini-3.5-flash-lite"
+      },
+      {
+        "fact_id": "NEWS_0025_F03",
+        "content": {
+          "zh": "好多起司三明治售價59元。",
+          "en": "Hao Duo cheese sandwich is priced at 59 NTD."
+        },
+        "topic": "N3",
+        "source_ids": [
+          "SRC_db483b16d02e3dbd"
+        ],
+        "independent_origin_ids": [
+          "ORIGIN_SRC_db483b16d02e3dbd"
+        ],
+        "fact_status": "尚未獨立證實",
+        "value": 59,
+        "unit": "元",
+        "period": null,
+        "scope": "全台",
+        "is_financial": false,
+        "checks": {
+          "V7": "pass",
+          "V8": "pass",
+          "V9": "pass",
+          "V10": null
+        },
+        "conflicting_claims": [],
+        "checked_at": "2026-12-17T09:19:26+08:00",
+        "versions_ref": "NEWS_0025_REV1",
+        "ai_model": "gemini-3.5-flash-lite"
+      },
+      {
+        "fact_id": "NEWS_0025_F04",
+        "content": {
+          "zh": "無蘿蔔起司馬鈴薯咖哩飯售價89元。",
+          "en": "Carrot-free cheese potato curry rice is priced at 89 NTD."
+        },
+        "topic": "N3",
+        "source_ids": [
+          "SRC_db483b16d02e3dbd"
+        ],
+        "independent_origin_ids": [
+          "ORIGIN_SRC_db483b16d02e3dbd"
+        ],
+        "fact_status": "尚未獨立證實",
+        "value": 89,
+        "unit": "元",
+        "period": null,
+        "scope": "全台",
+        "is_financial": false,
+        "checks": {
+          "V7": "pass",
+          "V8": "pass",
+          "V9": "pass",
+          "V10": null
+        },
+        "conflicting_claims": [],
+        "checked_at": "2026-12-17T09:19:26+08:00",
+        "versions_ref": "NEWS_0025_REV1",
+        "ai_model": "gemini-3.5-flash-lite"
+      }
+    ],
+    "verification": {
+      "status": "verified",
+      "checks": {
+        "V1": "pass",
+        "V2": "pass",
+        "V3": "pass",
+        "V4": "pass",
+        "V5": "pass"
+      },
+      "corroboration": 1,
+      "access": "open"
+    },
+    "fingerprint": "b00fd7d7800954cf",
+    "status": "tagged",
+    "type": "分析推論",
+    "added_run_id": "2026-12-17",
+    "fact_status": "尚未獨立證實",
+    "collection": "backfill"
+  },
+  {
+    "id": "NEWS_0026",
+    "revision_id": "NEWS_0026_REV1",
+    "company": "全家便利商店",
+    "scope": "familymart",
+    "companies": [
+      "全家便利商店"
+    ],
+    "event_identity": {
+      "action": "提供",
+      "object": "災保特別加保管道",
+      "event_time": "2026-12-01",
+      "location": "全臺逾4400個全家便利商店",
+      "merge_basis": "新事件"
+    },
+    "event_status": "reported",
+    "ai_model": "gemini-3.5-flash-lite",
+    "updated_at": "2026-12-17T09:19:26+08:00",
+    "revision_history": [],
+    "published_at": "2026-11-30T16:00:00+08:00",
+    "event_date": "2026-11-30",
+    "quarter": "2026Q4",
+    "title": "勞保局增災保特別加保管道 12/1起全家FamiPort也可保",
+    "summary": {
+      "zh": "全家便利商店自12月1日起加入勞保局災保特別加保管道，民眾可透過全臺FamiPort機台進行投保。",
+      "en": "FamilyMart joined the Labor Insurance Bureau's special occupational accident insurance enrollment channels starting December 1, allowing citizens to apply via FamiPort machines across Taiwan."
+    },
+    "media": "自由時報",
+    "url": "https://ec.ltn.com.tw/article/breakingnews/5658074",
+    "url_resolved": true,
+    "citation": "自由時報,2026-11-30,勞保局增災保特別加保管道 12/1起全家FamiPort也可保",
+    "grade": "C",
+    "topic": "N4",
+    "related_topics": [
+      "N6"
+    ],
+    "topic_versions": {
+      "search_version": "1.0",
+      "source_grading_version": "1.0",
+      "media_whitelist_version": "1.0",
+      "cross_validation_version": "1.0",
+      "extraction_version": "1.0",
+      "topics_version": "2.0",
+      "event_merge_version": "1.1",
+      "source_verification_version": "1.0",
+      "fact_check_version": "1.0",
+      "exclusion_version": "1.0",
+      "model_config_version": "1.0",
+      "prompt_version": "1.0",
+      "framework_version": "1.0",
+      "trend_version": "1.0",
+      "schema_version": "1.0",
+      "pipeline_version": "1.0",
+      "palette_version": "1.1",
+      "competitor_schedule_version": "1.0",
+      "pending_version": "1.0",
+      "relevance_version": "1.0"
+    },
+    "report_count": 1,
+    "topic_method": "llm",
+    "topic_basis": "FamiPort提供繳費與申報等數位與便利服務",
+    "sentiment": "positive",
+    "bmc_element": "Customer Relationships",
+    "activity_period": {
+      "from": "2026-12-01",
+      "to": null
+    },
+    "sources": [
+      {
+        "source_id": "SRC_62ba8b6451fb0a23",
+        "media": "自由時報",
+        "url": "https://ec.ltn.com.tw/article/breakingnews/5658074",
+        "title": "勞保局增災保特別加保管道 12/1起全家FamiPort也可保",
+        "date": "2026-11-30",
+        "grade": "C",
+        "verification": {
+          "status": "verified",
+          "access": "open",
+          "checks": {
+            "V1": "pass",
+            "V2": "pass",
+            "V3": "pass",
+            "V4": "pass",
+            "V5": "pass"
+          }
+        },
+        "processed_at": "2026-12-17T09:19:26+08:00",
+        "ai_model": "gemini-3.5-flash-lite",
+        "origin": "own_reporting",
+        "original_origin_id": "ORIGIN_SRC_62ba8b6451fb0a23",
+        "original_origin_note": "記者自行採訪",
+        "versions_ref": "NEWS_0026_REV1",
+        "collection": "backfill"
+      }
+    ],
+    "facts": [
+      {
+        "fact_id": "NEWS_0026_F01",
+        "content": {
+          "zh": "全臺共有超過4400個全家便利商店內的多媒體事務機台可使用。",
+          "en": "There are over 4,400 multimedia kiosks inside FamilyMart available across Taiwan."
+        },
+        "topic": "N4",
+        "source_ids": [
+          "SRC_62ba8b6451fb0a23"
+        ],
+        "independent_origin_ids": [
+          "ORIGIN_SRC_62ba8b6451fb0a23"
+        ],
+        "fact_status": "尚未獨立證實",
+        "value": 4400,
+        "unit": "個",
+        "period": null,
+        "scope": "全臺",
+        "is_financial": false,
+        "checks": {
+          "V7": "pass",
+          "V8": "pass",
+          "V9": "pass",
+          "V10": null
+        },
+        "conflicting_claims": [],
+        "checked_at": "2026-12-17T09:19:26+08:00",
+        "versions_ref": "NEWS_0026_REV1",
+        "ai_model": "gemini-3.5-flash-lite"
+      }
+    ],
+    "verification": {
+      "status": "verified",
+      "checks": {
+        "V1": "pass",
+        "V2": "pass",
+        "V3": "pass",
+        "V4": "pass",
+        "V5": "pass"
+      },
+      "corroboration": 1,
+      "access": "open"
+    },
+    "fingerprint": "4e2484a0a0b8a396",
+    "status": "tagged",
+    "type": "分析推論",
+    "added_run_id": "2026-12-17",
+    "fact_status": "尚未獨立證實",
+    "collection": "backfill"
+  },
+  {
+    "id": "NEWS_0027",
+    "revision_id": "NEWS_0027_REV1",
+    "company": "全家便利商店",
+    "scope": "familymart",
+    "companies": [
+      "全家便利商店"
+    ],
+    "event_identity": {
+      "action": "新增勞工職業災害保險申報服務",
+      "object": "勞保局職業災害保險特別加保申報",
+      "event_time": "2026-12-01",
+      "location": "台灣全台4400個據點",
+      "merge_basis": "新事件"
+    },
+    "event_status": "reported",
+    "ai_model": "gemini-3.5-flash-lite",
+    "updated_at": "2026-12-17T09:19:26+08:00",
+    "revision_history": [],
+    "published_at": "2026-11-30T16:00:00+08:00",
+    "event_date": "2026-11-30",
+    "quarter": "2026Q4",
+    "title": "職業災害保險申辦更便利 12月起全家4400個據點可加保",
+    "summary": {
+      "zh": "全家便利商店自12月1日起全台超過4400個據點提供勞工職業災害保險加保申報與繳費服務。",
+      "en": "FamilyMart provides labor occupational accident insurance registration and payment services across more than 4400 locations in Taiwan starting from December 1."
+    },
+    "media": "聯合新聞網",
+    "url": "https://udn.com/news/story/7269/9910571",
+    "url_resolved": true,
+    "citation": "聯合新聞網,2026-11-30,職業災害保險申辦更便利 12月起全家4400個據點可加保",
+    "grade": "C",
+    "topic": "N4",
+    "related_topics": [
+      "N6"
+    ],
+    "topic_versions": {
+      "search_version": "1.0",
+      "source_grading_version": "1.0",
+      "media_whitelist_version": "1.0",
+      "cross_validation_version": "1.0",
+      "extraction_version": "1.0",
+      "topics_version": "2.0",
+      "event_merge_version": "1.1",
+      "source_verification_version": "1.0",
+      "fact_check_version": "1.0",
+      "exclusion_version": "1.0",
+      "model_config_version": "1.0",
+      "prompt_version": "1.0",
+      "framework_version": "1.0",
+      "trend_version": "1.0",
+      "schema_version": "1.0",
+      "pipeline_version": "1.0",
+      "palette_version": "1.1",
+      "competitor_schedule_version": "1.0",
+      "pending_version": "1.0",
+      "relevance_version": "1.0"
+    },
+    "report_count": 1,
+    "topic_method": "llm",
+    "topic_basis": "透過多媒體事務機台提供繳費與申報等數位便利服務",
+    "sentiment": "positive",
+    "bmc_element": "Customer Relationships",
+    "activity_period": {
+      "from": "2026-12-01",
+      "to": null
+    },
+    "sources": [
+      {
+        "source_id": "SRC_6a5231244662616f",
+        "media": "聯合新聞網",
+        "url": "https://udn.com/news/story/7269/9910571",
+        "title": "職業災害保險申辦更便利 12月起全家4400個據點可加保",
+        "date": "2026-11-30",
+        "grade": "C",
+        "verification": {
+          "status": "verified",
+          "access": "open",
+          "checks": {
+            "V1": "pass",
+            "V2": "pass",
+            "V3": "pass",
+            "V4": "pass",
+            "V5": "pass"
+          }
+        },
+        "processed_at": "2026-12-17T09:19:26+08:00",
+        "ai_model": "gemini-3.5-flash-lite",
+        "origin": "own_reporting",
+        "original_origin_id": "ORIGIN_SRC_6a5231244662616f",
+        "original_origin_note": "記者自行採訪",
+        "versions_ref": "NEWS_0027_REV1",
+        "collection": "backfill"
+      }
+    ],
+    "facts": [
+      {
+        "fact_id": "NEWS_0027_F01",
+        "content": {
+          "zh": "全家便利商店自12月1日起全台超過4400個據點可申報勞工職業災害保險。",
+          "en": "FamilyMart offers occupational accident insurance registration at over 4400 locations across Taiwan starting December 1."
+        },
+        "topic": "N4",
+        "source_ids": [
+          "SRC_6a5231244662616f"
+        ],
+        "independent_origin_ids": [
+          "ORIGIN_SRC_6a5231244662616f"
+        ],
+        "fact_status": "尚未獨立證實",
+        "value": 4400,
+        "unit": "個據點",
+        "period": "2026-12-01",
+        "scope": "全台",
+        "is_financial": false,
+        "checks": {
+          "V7": "pass",
+          "V8": "pass",
+          "V9": "pass",
+          "V10": null
+        },
+        "conflicting_claims": [],
+        "checked_at": "2026-12-17T09:19:26+08:00",
+        "versions_ref": "NEWS_0027_REV1",
+        "ai_model": "gemini-3.5-flash-lite"
+      },
+      {
+        "fact_id": "NEWS_0027_F02",
+        "content": {
+          "zh": "民眾於全家FamiPort完成申報後需支付超商手續費8元。",
+          "en": "Citizens must pay an 8 NTD convenience store fee after completing registration at FamilyMart FamiPort."
+        },
+        "topic": "N4",
+        "source_ids": [
+          "SRC_6a5231244662616f"
+        ],
+        "independent_origin_ids": [
+          "ORIGIN_SRC_6a5231244662616f"
+        ],
+        "fact_status": "尚未獨立證實",
+        "value": 8,
+        "unit": "元",
+        "period": null,
+        "scope": null,
+        "is_financial": false,
+        "checks": {
+          "V7": "pass",
+          "V8": "pass",
+          "V9": "pass",
+          "V10": null
+        },
+        "conflicting_claims": [],
+        "checked_at": "2026-12-17T09:19:26+08:00",
+        "versions_ref": "NEWS_0027_REV1",
+        "ai_model": "gemini-3.5-flash-lite"
+      }
+    ],
+    "verification": {
+      "status": "verified",
+      "checks": {
+        "V1": "pass",
+        "V2": "pass",
+        "V3": "pass",
+        "V4": "pass",
+        "V5": "pass"
+      },
+      "corroboration": 1,
+      "access": "open"
+    },
+    "fingerprint": "223190c569b56bdc",
+    "status": "tagged",
+    "type": "分析推論",
+    "added_run_id": "2026-12-17",
+    "fact_status": "尚未獨立證實",
+    "collection": "backfill"
+  },
+  {
+    "id": "NEWS_0028",
+    "revision_id": "NEWS_0028_REV2",
+    "company": "全家便利商店",
+    "scope": "familymart",
+    "companies": [
+      "全家便利商店"
+    ],
+    "event_identity": {
+      "action": "推出投票日限定咖啡與茶飲優惠",
+      "object": "Let’s Café特大杯經典美式/拿鐵、Let’s Tea金桔揪喝檸",
+      "event_time": "2026-11-28",
+      "location": "全台門市",
+      "merge_basis": "同一企業、3 天內、事件對象重疊 62%、摘要相近 44%"
+    },
+    "event_status": "reported",
+    "ai_model": "gemini-3.5-flash-lite",
+    "updated_at": "2026-12-17T09:19:26+08:00",
+    "revision_history": [
+      {
+        "revision_id": "NEWS_0028_REV2",
+        "change": "add_source",
+        "source_id": "SRC_cf27b48dd24d6c98",
+        "merge_basis": "同一企業、3 天內、事件對象重疊 62%、摘要相近 44%",
+        "updated_at": "2026-12-17T09:19:26+08:00",
+        "versions": {
+          "search_version": "1.0",
+          "source_grading_version": "1.0",
+          "media_whitelist_version": "1.0",
+          "cross_validation_version": "1.0",
+          "extraction_version": "1.0",
+          "topics_version": "2.0",
+          "event_merge_version": "1.1",
+          "source_verification_version": "1.0",
+          "fact_check_version": "1.0",
+          "exclusion_version": "1.0",
+          "model_config_version": "1.0",
+          "prompt_version": "1.0",
+          "framework_version": "1.0",
+          "trend_version": "1.0",
+          "schema_version": "1.0",
+          "pipeline_version": "1.0",
+          "palette_version": "1.1",
+          "competitor_schedule_version": "1.0",
+          "pending_version": "1.0",
+          "relevance_version": "1.0"
+        }
+      }
+    ],
+    "published_at": "2026-11-27T16:00:00+08:00",
+    "event_date": "2026-11-27",
+    "quarter": "2026Q4",
+    "title": "投票日限定優惠 全家超商這款Let’s Café咖啡只要39元",
+    "summary": {
+      "zh": "全家便利商店於投票日當天推出特大杯咖啡與茶飲單杯39元的限時優惠活動。",
+      "en": "FamilyMart launched a limited-time promotional campaign offering extra-large coffee and tea for 39 NTD on polling day."
+    },
+    "media": "自由時報",
+    "url": "https://ec.ltn.com.tw/article/breakingnews/5655445",
+    "url_resolved": true,
+    "citation": "自由時報,2026-11-27,投票日限定優惠 全家超商這款Let’s Café咖啡只要39元",
+    "grade": "C",
+    "topic": "N3",
+    "related_topics": [],
+    "topic_versions": {
+      "search_version": "1.0",
+      "source_grading_version": "1.0",
+      "media_whitelist_version": "1.0",
+      "cross_validation_version": "1.0",
+      "extraction_version": "1.0",
+      "topics_version": "2.0",
+      "event_merge_version": "1.1",
+      "source_verification_version": "1.0",
+      "fact_check_version": "1.0",
+      "exclusion_version": "1.0",
+      "model_config_version": "1.0",
+      "prompt_version": "1.0",
+      "framework_version": "1.0",
+      "trend_version": "1.0",
+      "schema_version": "1.0",
+      "pipeline_version": "1.0",
+      "palette_version": "1.1",
+      "competitor_schedule_version": "1.0",
+      "pending_version": "1.0",
+      "relevance_version": "1.0"
+    },
+    "report_count": 2,
+    "topic_method": "llm",
+    "topic_basis": "促銷與行銷活動相關",
+    "sentiment": "positive",
+    "bmc_element": "Value Propositions",
+    "activity_period": {
+      "from": "2026-11-28",
+      "to": "2026-11-28"
+    },
+    "sources": [
+      {
+        "source_id": "SRC_dd202e68c6dafa20",
+        "media": "自由時報",
+        "url": "https://ec.ltn.com.tw/article/breakingnews/5655445",
+        "title": "投票日限定優惠 全家超商這款Let’s Café咖啡只要39元",
+        "date": "2026-11-27",
+        "grade": "C",
+        "verification": {
+          "status": "verified",
+          "access": "open",
+          "checks": {
+            "V1": "pass",
+            "V2": "pass",
+            "V3": "pass",
+            "V4": "pass",
+            "V5": "pass"
+          }
+        },
+        "processed_at": "2026-12-17T09:19:26+08:00",
+        "ai_model": "gemini-3.5-flash-lite",
+        "origin": "own_reporting",
+        "original_origin_id": "ORIGIN_SRC_dd202e68c6dafa20",
+        "original_origin_note": "記者自行採訪",
+        "versions_ref": "NEWS_0028_REV1",
+        "collection": "backfill"
+      },
+      {
+        "source_id": "SRC_cf27b48dd24d6c98",
+        "media": "ETtoday",
+        "url": "https://www.ettoday.net/news/20261127/3278907.htm",
+        "title": "投票日超商咖啡優惠一次看！萊爾富買1送1、全家限時55折",
+        "date": "2026-11-27",
+        "grade": "C",
+        "verification": {
+          "status": "verified",
+          "access": "open",
+          "checks": {
+            "V1": "pass",
+            "V2": "pass",
+            "V3": "pass",
+            "V4": "pass",
+            "V5": "pass"
+          }
+        },
+        "processed_at": "2026-12-17T09:19:26+08:00",
+        "ai_model": "gemini-3.5-flash-lite",
+        "origin": "own_reporting",
+        "original_origin_id": "ORIGIN_SRC_cf27b48dd24d6c98",
+        "original_origin_note": "記者自行採訪",
+        "versions_ref": "NEWS_0028_REV2",
+        "collection": "backfill"
+      }
+    ],
+    "facts": [
+      {
+        "fact_id": "NEWS_0028_F01",
+        "content": {
+          "zh": "投票當天祭出指定咖啡與茶飲單杯39元優惠。",
+          "en": "Specified coffee and tea are offered at 39 NTD per cup on polling day."
+        },
+        "topic": "N3",
+        "source_ids": [
+          "SRC_dd202e68c6dafa20"
+        ],
+        "independent_origin_ids": [
+          "ORIGIN_SRC_dd202e68c6dafa20"
+        ],
+        "fact_status": "尚未獨立證實",
+        "value": 39,
+        "unit": "元",
+        "period": "2026-11-28",
+        "scope": "全台",
+        "is_financial": false,
+        "checks": {
+          "V7": "pass",
+          "V8": "pass",
+          "V9": "pass",
+          "V10": null
+        },
+        "conflicting_claims": [],
+        "checked_at": "2026-12-17T09:19:26+08:00",
+        "versions_ref": "NEWS_0028_REV1",
+        "ai_model": "gemini-3.5-flash-lite"
+      },
+      {
+        "fact_id": "NEWS_0028_F02",
+        "content": {
+          "zh": "全家11月28日投票日當天特大杯美式、拿鐵及金桔揪喝檸單杯39元。",
+          "en": "On FamilyMart's voting day on November 28, extra-large Americanos, lattes, and kumquat lemon tea were priced at 39 NTD per cup."
+        },
+        "topic": "N3",
+        "source_ids": [
+          "SRC_cf27b48dd24d6c98"
+        ],
+        "independent_origin_ids": [
+          "ORIGIN_SRC_cf27b48dd24d6c98"
+        ],
+        "fact_status": "尚未獨立證實",
+        "value": 39,
+        "unit": "元",
+        "period": "2026-11-28",
+        "scope": "全台",
+        "is_financial": false,
+        "checks": {
+          "V7": "pass",
+          "V8": "pass",
+          "V9": "pass",
+          "V10": null
+        },
+        "conflicting_claims": [],
+        "checked_at": "2026-12-17T09:19:26+08:00",
+        "versions_ref": "NEWS_0028_REV2",
+        "ai_model": "gemini-3.5-flash-lite"
+      }
+    ],
+    "verification": {
+      "status": "verified",
+      "checks": {
+        "V1": "pass",
+        "V2": "pass",
+        "V3": "pass",
+        "V4": "pass",
+        "V5": "pass"
+      },
+      "corroboration": 2,
+      "access": "open"
+    },
+    "fingerprint": "39033523e2fa078b",
+    "status": "tagged",
+    "type": "分析推論",
+    "added_run_id": "2026-12-17",
+    "fact_status": "尚未獨立證實",
+    "collection": "backfill"
+  },
+  {
+    "id": "NEWS_0029",
+    "revision_id": "NEWS_0029_REV1",
+    "company": "全家便利商店",
+    "scope": "familymart",
+    "companies": [
+      "全家便利商店"
+    ],
+    "event_identity": {
+      "action": "增加交通轉運與造勢周邊店舖備貨",
+      "object": "三角飯糰、FMC飲用水、茶葉蛋",
+      "event_time": "2026-11-27",
+      "location": "全台交通轉運與競選總部周邊店舖",
+      "merge_basis": "新事件"
+    },
+    "event_status": "reported",
+    "ai_model": "gemini-3.5-flash-lite",
+    "updated_at": "2026-12-17T09:19:26+08:00",
+    "revision_history": [],
+    "published_at": "2026-11-27T16:00:00+08:00",
+    "event_date": "2026-11-27",
+    "quarter": "2026Q4",
+    "title": "投票日限定優惠 全家超商這款Let’s Café咖啡只要39元",
+    "summary": {
+      "zh": "全家因應投票與造勢人潮，將特定據點的隨身鮮食與飲用水備貨量提升至平日三倍。",
+      "en": "FamilyMart increased inventory for portable fresh food and water to three times the usual amount in stores near transportation hubs and rally sites."
+    },
+    "media": "自由時報",
+    "url": "https://ec.ltn.com.tw/article/breakingnews/5655445",
+    "url_resolved": true,
+    "citation": "自由時報,2026-11-27,投票日限定優惠 全家超商這款Let’s Café咖啡只要39元",
+    "grade": "C",
+    "topic": "N2",
+    "related_topics": [
+      "N3"
+    ],
+    "topic_versions": {
+      "search_version": "1.0",
+      "source_grading_version": "1.0",
+      "media_whitelist_version": "1.0",
+      "cross_validation_version": "1.0",
+      "extraction_version": "1.0",
+      "topics_version": "2.0",
+      "event_merge_version": "1.1",
+      "source_verification_version": "1.0",
+      "fact_check_version": "1.0",
+      "exclusion_version": "1.0",
+      "model_config_version": "1.0",
+      "prompt_version": "1.0",
+      "framework_version": "1.0",
+      "trend_version": "1.0",
+      "schema_version": "1.0",
+      "pipeline_version": "1.0",
+      "palette_version": "1.1",
+      "competitor_schedule_version": "1.0",
+      "pending_version": "1.0",
+      "relevance_version": "1.0"
+    },
+    "report_count": 1,
+    "topic_method": "llm",
+    "topic_basis": "店舖備貨與店型相關",
+    "sentiment": "positive",
+    "bmc_element": "Channels",
+    "activity_period": {
+      "from": null,
+      "to": null
+    },
+    "sources": [
+      {
+        "source_id": "SRC_dd202e68c6dafa20",
+        "media": "自由時報",
+        "url": "https://ec.ltn.com.tw/article/breakingnews/5655445",
+        "title": "投票日限定優惠 全家超商這款Let’s Café咖啡只要39元",
+        "date": "2026-11-27",
+        "grade": "C",
+        "verification": {
+          "status": "verified",
+          "access": "open",
+          "checks": {
+            "V1": "pass",
+            "V2": "pass",
+            "V3": "pass",
+            "V4": "pass",
+            "V5": "pass"
+          }
+        },
+        "processed_at": "2026-12-17T09:19:26+08:00",
+        "ai_model": "gemini-3.5-flash-lite",
+        "origin": "own_reporting",
+        "original_origin_id": "ORIGIN_SRC_dd202e68c6dafa20",
+        "original_origin_note": "記者自行採訪",
+        "versions_ref": "NEWS_0029_REV1",
+        "collection": "backfill"
+      }
+    ],
+    "facts": [
+      {
+        "fact_id": "NEWS_0029_F01",
+        "content": {
+          "zh": "指定據點的三角飯糰、飲用水及茶葉蛋備貨量為平日3倍。",
+          "en": "Inventory for on-the-go rice balls, drinking water, and tea eggs at designated locations is three times the weekday level."
+        },
+        "topic": "N2",
+        "source_ids": [
+          "SRC_dd202e68c6dafa20"
+        ],
+        "independent_origin_ids": [
+          "ORIGIN_SRC_dd202e68c6dafa20"
+        ],
+        "fact_status": "尚未獨立證實",
+        "value": 3,
+        "unit": "倍",
+        "period": null,
+        "scope": "特定據點",
+        "is_financial": false,
+        "checks": {
+          "V7": "pass",
+          "V8": "pass",
+          "V9": "pass",
+          "V10": null
+        },
+        "conflicting_claims": [],
+        "checked_at": "2026-12-17T09:19:26+08:00",
+        "versions_ref": "NEWS_0029_REV1",
+        "ai_model": "gemini-3.5-flash-lite"
+      }
+    ],
+    "verification": {
+      "status": "verified",
+      "checks": {
+        "V1": "pass",
+        "V2": "pass",
+        "V3": "pass",
+        "V4": "pass",
+        "V5": "pass"
+      },
+      "corroboration": 1,
+      "access": "open"
+    },
+    "fingerprint": "39033523e2fa078b",
+    "status": "tagged",
+    "type": "分析推論",
+    "added_run_id": "2026-12-17",
+    "fact_status": "尚未獨立證實",
+    "collection": "backfill"
+  },
+  {
+    "id": "NEWS_0030",
+    "revision_id": "NEWS_0030_REV1",
+    "company": "全家便利商店",
+    "scope": "familymart",
+    "companies": [
+      "全家便利商店"
+    ],
+    "event_identity": {
+      "action": "推出康康5週末限時咖啡優惠",
+      "object": "大杯特濃美式、特濃拿鐵與厚奶拿鐵",
+      "event_time": "2026-11-27",
+      "location": "全台門市",
+      "merge_basis": "新事件"
+    },
+    "event_status": "reported",
+    "ai_model": "gemini-3.5-flash-lite",
+    "updated_at": "2026-12-17T09:19:26+08:00",
+    "revision_history": [],
+    "published_at": "2026-11-27T16:00:00+08:00",
+    "event_date": "2026-11-27",
+    "quarter": "2026Q4",
+    "title": "投票日超商咖啡優惠一次看！萊爾富買1送1、全家限時55折",
+    "summary": {
+      "zh": "全家自即日起至12月1日展開連續5天的康康5活動，指定特濃咖啡與厚奶拿鐵享有同品項第2杯10元優惠。",
+      "en": "FamilyMart held a 5-day weekend promotion starting from November 27, offering a second cup for 10 NTD on designated coffee items."
+    },
+    "media": "ETtoday",
+    "url": "https://www.ettoday.net/news/20261127/3278907.htm",
+    "url_resolved": true,
+    "citation": "ETtoday,2026-11-27,投票日超商咖啡優惠一次看！萊爾富買1送1、全家限時55折",
+    "grade": "C",
+    "topic": "N3",
+    "related_topics": [],
+    "topic_versions": {
+      "search_version": "1.0",
+      "source_grading_version": "1.0",
+      "media_whitelist_version": "1.0",
+      "cross_validation_version": "1.0",
+      "extraction_version": "1.0",
+      "topics_version": "2.0",
+      "event_merge_version": "1.1",
+      "source_verification_version": "1.0",
+      "fact_check_version": "1.0",
+      "exclusion_version": "1.0",
+      "model_config_version": "1.0",
+      "prompt_version": "1.0",
+      "framework_version": "1.0",
+      "trend_version": "1.0",
+      "schema_version": "1.0",
+      "pipeline_version": "1.0",
+      "palette_version": "1.1",
+      "competitor_schedule_version": "1.0",
+      "pending_version": "1.0",
+      "relevance_version": "1.0"
+    },
+    "report_count": 1,
+    "topic_method": "llm",
+    "topic_basis": "週末限時促銷活動，屬於產品與行銷。",
+    "sentiment": "positive",
+    "bmc_element": "Value Propositions",
+    "activity_period": {
+      "from": "2026-11-27",
+      "to": "2026-12-01"
+    },
+    "sources": [
+      {
+        "source_id": "SRC_cf27b48dd24d6c98",
+        "media": "ETtoday",
+        "url": "https://www.ettoday.net/news/20261127/3278907.htm",
+        "title": "投票日超商咖啡優惠一次看！萊爾富買1送1、全家限時55折",
+        "date": "2026-11-27",
+        "grade": "C",
+        "verification": {
+          "status": "verified",
+          "access": "open",
+          "checks": {
+            "V1": "pass",
+            "V2": "pass",
+            "V3": "pass",
+            "V4": "pass",
+            "V5": "pass"
+          }
+        },
+        "processed_at": "2026-12-17T09:19:26+08:00",
+        "ai_model": "gemini-3.5-flash-lite",
+        "origin": "own_reporting",
+        "original_origin_id": "ORIGIN_SRC_cf27b48dd24d6c98",
+        "original_origin_note": "記者自行採訪",
+        "versions_ref": "NEWS_0030_REV1",
+        "collection": "backfill"
+      }
+    ],
+    "facts": [
+      {
+        "fact_id": "NEWS_0030_F01",
+        "content": {
+          "zh": "康康5活動自即日起至12月1日連續5天，指定咖啡同品項第2杯10元。",
+          "en": "The Kang Kang 5 promotion runs for 5 consecutive days starting today until December 1, offering the second cup of designated coffee at 10 NTD."
+        },
+        "topic": "N3",
+        "source_ids": [
+          "SRC_cf27b48dd24d6c98"
+        ],
+        "independent_origin_ids": [
+          "ORIGIN_SRC_cf27b48dd24d6c98"
+        ],
+        "fact_status": "尚未獨立證實",
+        "value": 10,
+        "unit": "元",
+        "period": "2026-11-27至2026-12-01",
+        "scope": "全台",
+        "is_financial": false,
+        "checks": {
+          "V7": "pass",
+          "V8": "pass",
+          "V9": "pass",
+          "V10": null
+        },
+        "conflicting_claims": [],
+        "checked_at": "2026-12-17T09:19:26+08:00",
+        "versions_ref": "NEWS_0030_REV1",
+        "ai_model": "gemini-3.5-flash-lite"
+      }
+    ],
+    "verification": {
+      "status": "verified",
+      "checks": {
+        "V1": "pass",
+        "V2": "pass",
+        "V3": "pass",
+        "V4": "pass",
+        "V5": "pass"
+      },
+      "corroboration": 1,
+      "access": "open"
+    },
+    "fingerprint": "904ebef11d4f642d",
+    "status": "tagged",
+    "type": "分析推論",
+    "added_run_id": "2026-12-17",
+    "fact_status": "尚未獨立證實",
+    "collection": "backfill"
+  },
+  {
+    "id": "NEWS_0031",
+    "revision_id": "NEWS_0031_REV1",
+    "company": "全家便利商店",
+    "scope": "familymart",
+    "companies": [
+      "全家便利商店"
+    ],
+    "event_identity": {
+      "action": "推出新品鮮肉包及早餐組合優惠",
+      "object": "古早味鮮肉包與早餐搭配組合",
+      "event_time": "2026-11-27",
+      "location": "全台門市",
+      "merge_basis": "新事件"
+    },
+    "event_status": "reported",
+    "ai_model": "gemini-3.5-flash-lite",
+    "updated_at": "2026-12-17T09:19:26+08:00",
+    "revision_history": [],
+    "published_at": "2026-11-27T16:00:00+08:00",
+    "event_date": "2026-11-27",
+    "quarter": "2026Q4",
+    "title": "投票日超商咖啡優惠一次看！萊爾富買1送1、全家限時55折",
+    "summary": {
+      "zh": "全家推出古早味鮮肉包新品特價，並提供搭配指定品項的49元早餐組合優惠。",
+      "en": "FamilyMart launched a new traditional pork bun with a special discount and offered a breakfast combo for 49 NTD with designated items."
+    },
+    "media": "ETtoday",
+    "url": "https://www.ettoday.net/news/20261127/3278907.htm",
+    "url_resolved": true,
+    "citation": "ETtoday,2026-11-27,投票日超商咖啡優惠一次看！萊爾富買1送1、全家限時55折",
+    "grade": "C",
+    "topic": "N3",
+    "related_topics": [],
+    "topic_versions": {
+      "search_version": "1.0",
+      "source_grading_version": "1.0",
+      "media_whitelist_version": "1.0",
+      "cross_validation_version": "1.0",
+      "extraction_version": "1.0",
+      "topics_version": "2.0",
+      "event_merge_version": "1.1",
+      "source_verification_version": "1.0",
+      "fact_check_version": "1.0",
+      "exclusion_version": "1.0",
+      "model_config_version": "1.0",
+      "prompt_version": "1.0",
+      "framework_version": "1.0",
+      "trend_version": "1.0",
+      "schema_version": "1.0",
+      "pipeline_version": "1.0",
+      "palette_version": "1.1",
+      "competitor_schedule_version": "1.0",
+      "pending_version": "1.0",
+      "relevance_version": "1.0"
+    },
+    "report_count": 1,
+    "topic_method": "llm",
+    "topic_basis": "推出新品與早餐搭配優惠，屬於產品與行銷。",
+    "sentiment": "positive",
+    "bmc_element": "Value Propositions",
+    "activity_period": {
+      "from": "2026-11-27",
+      "to": "2027-01-05"
+    },
+    "sources": [
+      {
+        "source_id": "SRC_cf27b48dd24d6c98",
+        "media": "ETtoday",
+        "url": "https://www.ettoday.net/news/20261127/3278907.htm",
+        "title": "投票日超商咖啡優惠一次看！萊爾富買1送1、全家限時55折",
+        "date": "2026-11-27",
+        "grade": "C",
+        "verification": {
+          "status": "verified",
+          "access": "open",
+          "checks": {
+            "V1": "pass",
+            "V2": "pass",
+            "V3": "pass",
+            "V4": "pass",
+            "V5": "pass"
+          }
+        },
+        "processed_at": "2026-12-17T09:19:26+08:00",
+        "ai_model": "gemini-3.5-flash-lite",
+        "origin": "own_reporting",
+        "original_origin_id": "ORIGIN_SRC_cf27b48dd24d6c98",
+        "original_origin_note": "記者自行採訪",
+        "versions_ref": "NEWS_0031_REV1",
+        "collection": "backfill"
+      }
+    ],
+    "facts": [
+      {
+        "fact_id": "NEWS_0031_F01",
+        "content": {
+          "zh": "新品古早味鮮肉包即日起至2027年1月5日特價28元。",
+          "en": "The new traditional pork bun is on sale for 28 NTD from today until January 5, 2027."
+        },
+        "topic": "N3",
+        "source_ids": [
+          "SRC_cf27b48dd24d6c98"
+        ],
+        "independent_origin_ids": [
+          "ORIGIN_SRC_cf27b48dd24d6c98"
+        ],
+        "fact_status": "尚未獨立證實",
+        "value": 28,
+        "unit": "元",
+        "period": "2026-11-27至2027-01-05",
+        "scope": "全台",
+        "is_financial": false,
+        "checks": {
+          "V7": "pass",
+          "V8": "pass",
+          "V9": "pass",
+          "V10": null
+        },
+        "conflicting_claims": [],
+        "checked_at": "2026-12-17T09:19:26+08:00",
+        "versions_ref": "NEWS_0031_REV1",
+        "ai_model": "gemini-3.5-flash-lite"
+      }
+    ],
+    "verification": {
+      "status": "verified",
+      "checks": {
+        "V1": "pass",
+        "V2": "pass",
+        "V3": "pass",
+        "V4": "pass",
+        "V5": "pass"
+      },
+      "corroboration": 1,
+      "access": "open"
+    },
+    "fingerprint": "904ebef11d4f642d",
+    "status": "tagged",
+    "type": "分析推論",
+    "added_run_id": "2026-12-17",
+    "fact_status": "尚未獨立證實",
+    "collection": "backfill"
+  },
+  {
+    "id": "NEWS_0032",
+    "revision_id": "NEWS_0032_REV2",
+    "company": "全家便利商店",
+    "scope": "familymart",
+    "companies": [
+      "全家便利商店"
+    ],
+    "event_identity": {
+      "action": "開出",
+      "object": "統一發票千萬大獎與各類獎項",
+      "event_time": "2026-11-25",
+      "location": "台灣",
+      "merge_basis": "同一企業、3 天內、事件對象重疊 58%、摘要相近 48%"
+    },
+    "event_status": "reported",
+    "ai_model": "gemini-3.5-flash-lite",
+    "updated_at": "2026-12-17T09:19:26+08:00",
+    "revision_history": [
+      {
+        "revision_id": "NEWS_0032_REV2",
+        "change": "add_source",
+        "source_id": "SRC_932bff370714aa4d",
+        "merge_basis": "同一企業、3 天內、事件對象重疊 58%、摘要相近 48%",
+        "updated_at": "2026-12-17T09:19:26+08:00",
+        "versions": {
+          "search_version": "1.0",
+          "source_grading_version": "1.0",
+          "media_whitelist_version": "1.0",
+          "cross_validation_version": "1.0",
+          "extraction_version": "1.0",
+          "topics_version": "2.0",
+          "event_merge_version": "1.1",
+          "source_verification_version": "1.0",
+          "fact_check_version": "1.0",
+          "exclusion_version": "1.0",
+          "model_config_version": "1.0",
+          "prompt_version": "1.0",
+          "framework_version": "1.0",
+          "trend_version": "1.0",
+          "schema_version": "1.0",
+          "pipeline_version": "1.0",
+          "palette_version": "1.1",
+          "competitor_schedule_version": "1.0",
+          "pending_version": "1.0",
+          "relevance_version": "1.0"
+        }
+      }
+    ],
+    "published_at": "2026-11-25T16:00:00+08:00",
+    "event_date": "2026-11-25",
+    "quarter": "2026Q4",
+    "title": "全家超商開出2張千萬發票 花46元買礦泉水幸運抱走",
+    "summary": {
+      "zh": "全家便利商店公布115年9-10月期統一發票中獎結果，共開出2組千萬特別獎、2組200萬元特獎及多組頭獎與雲端發票專屬百萬獎。",
+      "en": "FamilyMart announced the winning results of the uniform invoices for September and October, issuing two 10-million-NTD special prizes, two 2-million-NTD grand prizes, and multiple other prizes."
+    },
+    "media": "自由時報",
+    "url": "https://ec.ltn.com.tw/article/breakingnews/5653186",
+    "url_resolved": true,
+    "citation": "自由時報,2026-11-25,全家超商開出2張千萬發票 花46元買礦泉水幸運抱走",
+    "grade": "C",
+    "topic": "N1",
+    "related_topics": [],
+    "topic_versions": {
+      "search_version": "1.0",
+      "source_grading_version": "1.0",
+      "media_whitelist_version": "1.0",
+      "cross_validation_version": "1.0",
+      "extraction_version": "1.0",
+      "topics_version": "2.0",
+      "event_merge_version": "1.1",
+      "source_verification_version": "1.0",
+      "fact_check_version": "1.0",
+      "exclusion_version": "1.0",
+      "model_config_version": "1.0",
+      "prompt_version": "1.0",
+      "framework_version": "1.0",
+      "trend_version": "1.0",
+      "schema_version": "1.0",
+      "pipeline_version": "1.0",
+      "palette_version": "1.1",
+      "competitor_schedule_version": "1.0",
+      "pending_version": "1.0",
+      "relevance_version": "1.0"
+    },
+    "report_count": 2,
+    "topic_method": "llm",
+    "topic_basis": "報導發票中獎屬於營收與消費相關的對外公布資訊",
+    "sentiment": "positive",
+    "bmc_element": "Revenue Streams",
+    "activity_period": {
+      "from": null,
+      "to": null
+    },
+    "sources": [
+      {
+        "source_id": "SRC_049bf82af95006ea",
+        "media": "自由時報",
+        "url": "https://ec.ltn.com.tw/article/breakingnews/5653186",
+        "title": "全家超商開出2張千萬發票 花46元買礦泉水幸運抱走",
+        "date": "2026-11-25",
+        "grade": "C",
+        "verification": {
+          "status": "verified",
+          "access": "open",
+          "checks": {
+            "V1": "pass",
+            "V2": "pass",
+            "V3": "pass",
+            "V4": "pass",
+            "V5": "pass"
+          }
+        },
+        "processed_at": "2026-12-17T09:19:26+08:00",
+        "ai_model": "gemini-3.5-flash-lite",
+        "origin": "company_announcement",
+        "original_origin_id": "ORIGIN_全家便利商店_ANNOUNCE_71ceb4525873c45c",
+        "original_origin_note": "內容來自公司公告或新聞稿",
+        "versions_ref": "NEWS_0032_REV1",
+        "collection": "backfill"
+      },
+      {
+        "source_id": "SRC_932bff370714aa4d",
+        "media": "聯合新聞網",
+        "url": "https://udn.com/news/story/7266/9901661",
+        "title": "只買水就中千萬！全家統一發票本期開出11組大獎 最低只花22元就中獎",
+        "date": "2026-11-25",
+        "grade": "C",
+        "verification": {
+          "status": "verified",
+          "access": "open",
+          "checks": {
+            "V1": "pass",
+            "V2": "pass",
+            "V3": "pass",
+            "V4": "pass",
+            "V5": "pass"
+          }
+        },
+        "processed_at": "2026-12-17T09:19:26+08:00",
+        "ai_model": "gemini-3.5-flash-lite",
+        "origin": "own_reporting",
+        "original_origin_id": "ORIGIN_SRC_932bff370714aa4d",
+        "original_origin_note": "記者自行採訪",
+        "versions_ref": "NEWS_0032_REV2",
+        "collection": "backfill"
+      }
+    ],
+    "facts": [
+      {
+        "fact_id": "NEWS_0032_F01",
+        "content": {
+          "zh": "全家便利商店本期開出2組1,000萬元特別獎。",
+          "en": "FamilyMart issued 2 sets of 10 million NTD special prizes in this period."
+        },
+        "topic": "N1",
+        "source_ids": [
+          "SRC_049bf82af95006ea"
+        ],
+        "independent_origin_ids": [],
+        "fact_status": "尚未獨立證實",
+        "value": 2,
+        "unit": "組",
+        "period": "115年9-10月",
+        "scope": "全台",
+        "is_financial": false,
+        "checks": {
+          "V7": "pass",
+          "V8": "pass",
+          "V9": "pass",
+          "V10": null
+        },
+        "conflicting_claims": [],
+        "checked_at": "2026-12-17T09:19:26+08:00",
+        "versions_ref": "NEWS_0032_REV1",
+        "ai_model": "gemini-3.5-flash-lite"
+      },
+      {
+        "fact_id": "NEWS_0032_F02",
+        "content": {
+          "zh": "全家便利商店115年9～10月期統一發票共開出11位幸運得主。",
+          "en": "FamilyMart issued 11 lucky winners for the September-October uniform invoices."
+        },
+        "topic": "N1",
+        "source_ids": [
+          "SRC_932bff370714aa4d"
+        ],
+        "independent_origin_ids": [
+          "ORIGIN_SRC_932bff370714aa4d"
+        ],
+        "fact_status": "尚未獨立證實",
+        "value": 11,
+        "unit": "位",
+        "period": "115年9～10月",
+        "scope": "全台",
+        "is_financial": false,
+        "checks": {
+          "V7": "pass",
+          "V8": "pass",
+          "V9": "pass",
+          "V10": null
+        },
+        "conflicting_claims": [],
+        "checked_at": "2026-12-17T09:19:26+08:00",
+        "versions_ref": "NEWS_0032_REV2",
+        "ai_model": "gemini-3.5-flash-lite"
+      }
+    ],
+    "verification": {
+      "status": "verified",
+      "checks": {
+        "V1": "pass",
+        "V2": "pass",
+        "V3": "pass",
+        "V4": "pass",
+        "V5": "pass"
+      },
+      "corroboration": 1,
+      "access": "open"
+    },
+    "fingerprint": "1ef9f5eb9930cbdc",
+    "status": "tagged",
+    "type": "分析推論",
+    "added_run_id": "2026-12-17",
+    "fact_status": "尚未獨立證實",
+    "collection": "backfill"
+  },
+  {
+    "id": "NEWS_0033",
+    "revision_id": "NEWS_0033_REV1",
+    "company": "全家便利商店",
+    "scope": "familymart",
+    "companies": [
+      "全家便利商店"
+    ],
+    "event_identity": {
+      "action": "合作推動",
+      "object": "移工在家一起學中文與我的移工筆友計畫",
+      "event_time": "2026-11-25",
+      "location": "台灣",
+      "merge_basis": "新事件"
+    },
+    "event_status": "reported",
+    "ai_model": "gemini-3.5-flash-lite",
+    "updated_at": "2026-12-17T09:19:26+08:00",
+    "revision_history": [],
+    "published_at": "2026-11-25T16:00:00+08:00",
+    "event_date": "2026-11-25",
+    "quarter": "2026Q4",
+    "title": "從不敢開口說中文，到收到一萬封筆友信：「全家」如何讓我們與移工不再只是擦肩而過？ | 綜合 | 要聞",
+    "summary": {
+      "zh": "全家便利商店攜手One-Forty推動移工中文學習與筆友計畫，利用店到店物流提供學習包，並舉辦實戰中文教室與校園交流。",
+      "en": "FamilyMart partnered with One-Forty to promote Chinese learning and pen pal programs for migrant workers, utilizing store-to-store logistics to distribute learning kits and hosting practical Chinese classrooms."
+    },
+    "media": "聯合新聞網",
+    "url": "https://udn.com/news/story/7314/9900577",
+    "url_resolved": true,
+    "citation": "聯合新聞網,2026-11-25,從不敢開口說中文，到收到一萬封筆友信：「全家」如何讓我們與移工不再只是擦肩而過？ | 綜合 | 要聞",
+    "grade": "C",
+    "topic": "N6",
+    "related_topics": [
+      "N4",
+      "N5"
+    ],
+    "topic_versions": {
+      "search_version": "1.0",
+      "source_grading_version": "1.0",
+      "media_whitelist_version": "1.0",
+      "cross_validation_version": "1.0",
+      "extraction_version": "1.0",
+      "topics_version": "2.0",
+      "event_merge_version": "1.1",
+      "source_verification_version": "1.0",
+      "fact_check_version": "1.0",
+      "exclusion_version": "1.0",
+      "model_config_version": "1.0",
+      "prompt_version": "1.0",
+      "framework_version": "1.0",
+      "trend_version": "1.0",
+      "schema_version": "1.0",
+      "pipeline_version": "1.0",
+      "palette_version": "1.1",
+      "competitor_schedule_version": "1.0",
+      "pending_version": "1.0",
+      "relevance_version": "1.0"
+    },
+    "report_count": 1,
+    "topic_method": "llm",
+    "topic_basis": "與非營利組織合作推動移工教育與友善服務行動",
+    "sentiment": "positive",
+    "bmc_element": "Key Partnerships",
+    "activity_period": {
+      "from": null,
+      "to": null
+    },
+    "sources": [
+      {
+        "source_id": "SRC_864f5772879a2bfe",
+        "media": "聯合新聞網",
+        "url": "https://udn.com/news/story/7314/9900577",
+        "title": "從不敢開口說中文，到收到一萬封筆友信：「全家」如何讓我們與移工不再只是擦肩而過？ | 綜合 | 要聞",
+        "date": "2026-11-25",
+        "grade": "C",
+        "verification": {
+          "status": "verified",
+          "access": "open",
+          "checks": {
+            "V1": "pass",
+            "V2": "pass",
+            "V3": "pass",
+            "V4": "pass",
+            "V5": "pass"
+          }
+        },
+        "processed_at": "2026-12-17T09:19:26+08:00",
+        "ai_model": "gemini-3.5-flash-lite",
+        "origin": "own_reporting",
+        "original_origin_id": "ORIGIN_SRC_864f5772879a2bfe",
+        "original_origin_note": "記者自行採訪",
+        "versions_ref": "NEWS_0033_REV1",
+        "collection": "backfill"
+      }
+    ],
+    "facts": [
+      {
+        "fact_id": "NEWS_0033_F01",
+        "content": {
+          "zh": "全家便利商店擁有超過4,500家店舖提供店到店物流服務。",
+          "en": "FamilyMart has over 4,500 stores providing store-to-store logistics services."
+        },
+        "topic": "N6",
+        "source_ids": [
+          "SRC_864f5772879a2bfe"
+        ],
+        "independent_origin_ids": [
+          "ORIGIN_SRC_864f5772879a2bfe"
+        ],
+        "fact_status": "尚未獨立證實",
+        "value": 4500,
+        "unit": "家",
+        "period": null,
+        "scope": "全台",
+        "is_financial": false,
+        "checks": {
+          "V7": "pass",
+          "V8": "pass",
+          "V9": "pass",
+          "V10": null
+        },
+        "conflicting_claims": [],
+        "checked_at": "2026-12-17T09:19:26+08:00",
+        "versions_ref": "NEWS_0033_REV1",
+        "ai_model": "gemini-3.5-flash-lite"
+      },
+      {
+        "fact_id": "NEWS_0033_F02",
+        "content": {
+          "zh": "移工在家一起學中文計畫每年提供3,000份中文學習包。",
+          "en": "The migrant worker Chinese learning program provides 3,000 Chinese learning kits annually."
+        },
+        "topic": "N6",
+        "source_ids": [
+          "SRC_864f5772879a2bfe"
+        ],
+        "independent_origin_ids": [
+          "ORIGIN_SRC_864f5772879a2bfe"
+        ],
+        "fact_status": "尚未獨立證實",
+        "value": 3000,
+        "unit": "份",
+        "period": "每年",
+        "scope": "全台",
+        "is_financial": false,
+        "checks": {
+          "V7": "pass",
+          "V8": "pass",
+          "V9": "pass",
+          "V10": null
+        },
+        "conflicting_claims": [],
+        "checked_at": "2026-12-17T09:19:26+08:00",
+        "versions_ref": "NEWS_0033_REV1",
+        "ai_model": "gemini-3.5-flash-lite"
+      },
+      {
+        "fact_id": "NEWS_0033_F03",
+        "content": {
+          "zh": "移工實戰中文教室已累計舉辦16場。",
+          "en": "The practical Chinese classroom for migrant workers has held a cumulative 16 sessions."
+        },
+        "topic": "N6",
+        "source_ids": [
+          "SRC_864f5772879a2bfe"
+        ],
+        "independent_origin_ids": [
+          "ORIGIN_SRC_864f5772879a2bfe"
+        ],
+        "fact_status": "尚未獨立證實",
+        "value": 16,
+        "unit": "場",
+        "period": null,
+        "scope": "全台",
+        "is_financial": false,
+        "checks": {
+          "V7": "pass",
+          "V8": "pass",
+          "V9": "pass",
+          "V10": null
+        },
+        "conflicting_claims": [],
+        "checked_at": "2026-12-17T09:19:26+08:00",
+        "versions_ref": "NEWS_0033_REV1",
+        "ai_model": "gemini-3.5-flash-lite"
+      },
+      {
+        "fact_id": "NEWS_0033_F04",
+        "content": {
+          "zh": "我的移工筆友計畫共有134所學校參與。",
+          "en": "A total of 134 schools participated in the migrant worker pen pal program."
+        },
+        "topic": "N6",
+        "source_ids": [
+          "SRC_864f5772879a2bfe"
+        ],
+        "independent_origin_ids": [
+          "ORIGIN_SRC_864f5772879a2bfe"
+        ],
+        "fact_status": "尚未獨立證實",
+        "value": 134,
+        "unit": "所",
+        "period": null,
+        "scope": "全台19個縣市",
+        "is_financial": false,
+        "checks": {
+          "V7": "pass",
+          "V8": "pass",
+          "V9": "pass",
+          "V10": null
+        },
+        "conflicting_claims": [],
+        "checked_at": "2026-12-17T09:19:26+08:00",
+        "versions_ref": "NEWS_0033_REV1",
+        "ai_model": "gemini-3.5-flash-lite"
+      },
+      {
+        "fact_id": "NEWS_0033_F05",
+        "content": {
+          "zh": "我的移工筆友計畫累計收到超過1萬封信件。",
+          "en": "The migrant worker pen pal program has cumulatively received over 10,000 letters."
+        },
+        "topic": "N6",
+        "source_ids": [
+          "SRC_864f5772879a2bfe"
+        ],
+        "independent_origin_ids": [
+          "ORIGIN_SRC_864f5772879a2bfe"
+        ],
+        "fact_status": "尚未獨立證實",
+        "value": 10000,
+        "unit": "封",
+        "period": null,
+        "scope": "全台",
+        "is_financial": false,
+        "checks": {
+          "V7": "pass",
+          "V8": "pass",
+          "V9": "pass",
+          "V10": null
+        },
+        "conflicting_claims": [],
+        "checked_at": "2026-12-17T09:19:26+08:00",
+        "versions_ref": "NEWS_0033_REV1",
+        "ai_model": "gemini-3.5-flash-lite"
+      }
+    ],
+    "verification": {
+      "status": "verified",
+      "checks": {
+        "V1": "pass",
+        "V2": "pass",
+        "V3": "pass",
+        "V4": "pass",
+        "V5": "pass"
+      },
+      "corroboration": 1,
+      "access": "open"
+    },
+    "fingerprint": "5a66cc0af830d50c",
+    "status": "tagged",
+    "type": "分析推論",
+    "added_run_id": "2026-12-17",
+    "fact_status": "尚未獨立證實",
+    "collection": "backfill"
+  },
+  {
+    "id": "NEWS_0034",
+    "revision_id": "NEWS_0034_REV1",
+    "company": "全家便利商店",
+    "scope": "familymart",
+    "companies": [
+      "全家便利商店"
+    ],
+    "event_identity": {
+      "action": "推出發票獎金放大術加碼活動",
+      "object": "未綁定金融帳戶且1,000元以下的統一發票",
+      "event_time": "2026-11-25",
+      "location": "全台全家門市",
+      "merge_basis": "新事件"
+    },
+    "event_status": "reported",
+    "ai_model": "gemini-3.5-flash-lite",
+    "updated_at": "2026-12-17T09:19:26+08:00",
+    "revision_history": [],
+    "published_at": "2026-11-25T16:00:00+08:00",
+    "event_date": "2026-11-25",
+    "quarter": "2026Q4",
+    "title": "只買水就中千萬！全家統一發票本期開出11組大獎 最低只花22元就中獎",
+    "summary": {
+      "zh": "全家推出發票獎金放大術活動，消費者在門市兌領千元以下發票獎金並存入指定支付工具或悠遊卡、一卡通，即可獲得10%購物金回饋。",
+      "en": "FamilyMart launched a promotion campaign where customers can receive a 10% shopping credit rebate when redeeming uniform invoice prizes under 1,000 NTD at stores."
+    },
+    "media": "聯合新聞網",
+    "url": "https://udn.com/news/story/7266/9901661",
+    "url_resolved": true,
+    "citation": "聯合新聞網,2026-11-25,只買水就中千萬！全家統一發票本期開出11組大獎 最低只花22元就中獎",
+    "grade": "C",
+    "topic": "N4",
+    "related_topics": [
+      "N3"
+    ],
+    "topic_versions": {
+      "search_version": "1.0",
+      "source_grading_version": "1.0",
+      "media_whitelist_version": "1.0",
+      "cross_validation_version": "1.0",
+      "extraction_version": "1.0",
+      "topics_version": "2.0",
+      "event_merge_version": "1.1",
+      "source_verification_version": "1.0",
+      "fact_check_version": "1.0",
+      "exclusion_version": "1.0",
+      "model_config_version": "1.0",
+      "prompt_version": "1.0",
+      "framework_version": "1.0",
+      "trend_version": "1.0",
+      "schema_version": "1.0",
+      "pipeline_version": "1.0",
+      "palette_version": "1.1",
+      "competitor_schedule_version": "1.0",
+      "pending_version": "1.0",
+      "relevance_version": "1.0"
+    },
+    "report_count": 1,
+    "topic_method": "llm",
+    "topic_basis": "會員與支付工具相關的兌獎加碼服務",
+    "sentiment": "positive",
+    "bmc_element": "Customer Relationships",
+    "activity_period": {
+      "from": null,
+      "to": null
+    },
+    "sources": [
+      {
+        "source_id": "SRC_932bff370714aa4d",
+        "media": "聯合新聞網",
+        "url": "https://udn.com/news/story/7266/9901661",
+        "title": "只買水就中千萬！全家統一發票本期開出11組大獎 最低只花22元就中獎",
+        "date": "2026-11-25",
+        "grade": "C",
+        "verification": {
+          "status": "verified",
+          "access": "open",
+          "checks": {
+            "V1": "pass",
+            "V2": "pass",
+            "V3": "pass",
+            "V4": "pass",
+            "V5": "pass"
+          }
+        },
+        "processed_at": "2026-12-17T09:19:26+08:00",
+        "ai_model": "gemini-3.5-flash-lite",
+        "origin": "own_reporting",
+        "original_origin_id": "ORIGIN_SRC_932bff370714aa4d",
+        "original_origin_note": "記者自行採訪",
+        "versions_ref": "NEWS_0034_REV1",
+        "collection": "backfill"
+      }
+    ],
+    "facts": [
+      {
+        "fact_id": "NEWS_0034_F01",
+        "content": {
+          "zh": "消費者至全家門市兌領千元以下統一發票獎金可享10%購物金回饋，最高回饋100元。",
+          "en": "Customers can enjoy a 10% shopping credit rebate up to 100 NTD when redeeming invoice prizes at FamilyMart."
+        },
+        "topic": "N4",
+        "source_ids": [
+          "SRC_932bff370714aa4d"
+        ],
+        "independent_origin_ids": [
+          "ORIGIN_SRC_932bff370714aa4d"
+        ],
+        "fact_status": "尚未獨立證實",
+        "value": 10,
+        "unit": "%",
+        "period": null,
+        "scope": "全台門市",
+        "is_financial": false,
+        "checks": {
+          "V7": "pass",
+          "V8": "pass",
+          "V9": "pass",
+          "V10": null
+        },
+        "conflicting_claims": [],
+        "checked_at": "2026-12-17T09:19:26+08:00",
+        "versions_ref": "NEWS_0034_REV1",
+        "ai_model": "gemini-3.5-flash-lite"
+      }
+    ],
+    "verification": {
+      "status": "verified",
+      "checks": {
+        "V1": "pass",
+        "V2": "pass",
+        "V3": "pass",
+        "V4": "pass",
+        "V5": "pass"
+      },
+      "corroboration": 1,
+      "access": "open"
+    },
+    "fingerprint": "e7e025e05d760b2c",
+    "status": "tagged",
+    "type": "分析推論",
+    "added_run_id": "2026-12-17",
+    "fact_status": "尚未獨立證實",
+    "collection": "backfill"
+  },
+  {
+    "id": "NEWS_0035",
+    "revision_id": "NEWS_0035_REV2",
+    "company": "全家便利商店",
+    "scope": "familymart",
+    "companies": [
+      "全家便利商店"
+    ],
+    "event_identity": {
+      "action": "推出",
+      "object": "三麗鷗白金限定吊飾與聖誕應景商品",
+      "event_time": "2026-11-24",
+      "location": null,
+      "merge_basis": "同一企業、3 天內、事件對象重疊 60%、摘要相近 20%"
+    },
+    "event_status": "reported",
+    "ai_model": "gemini-3.5-flash-lite",
+    "updated_at": "2026-12-17T09:19:26+08:00",
+    "revision_history": [
+      {
+        "revision_id": "NEWS_0035_REV2",
+        "change": "add_source",
+        "source_id": "SRC_e501386ef40c2b36",
+        "merge_basis": "同一企業、3 天內、事件對象重疊 60%、摘要相近 20%",
+        "updated_at": "2026-12-17T09:19:26+08:00",
+        "versions": {
+          "search_version": "1.0",
+          "source_grading_version": "1.0",
+          "media_whitelist_version": "1.0",
+          "cross_validation_version": "1.0",
+          "extraction_version": "1.0",
+          "topics_version": "2.0",
+          "event_merge_version": "1.1",
+          "source_verification_version": "1.0",
+          "fact_check_version": "1.0",
+          "exclusion_version": "1.0",
+          "model_config_version": "1.0",
+          "prompt_version": "1.0",
+          "framework_version": "1.0",
+          "trend_version": "1.0",
+          "schema_version": "1.0",
+          "pipeline_version": "1.0",
+          "palette_version": "1.1",
+          "competitor_schedule_version": "1.0",
+          "pending_version": "1.0",
+          "relevance_version": "1.0"
+        },
+        "previous": {
+          "published_at": "2026-11-24T16:00:00+08:00",
+          "quarter": "2026Q4"
+        }
+      }
+    ],
+    "published_at": "2026-11-23T16:00:00+08:00",
+    "event_date": "2026-11-23",
+    "quarter": "2026Q4",
+    "title": "影音／搶聖誕商機！PK全家三麗鷗白金吊飾 7-11抽黃金、萊爾富IP商品",
+    "summary": {
+      "zh": "全家便利商店搶攻聖誕商機，推出獨家三麗鷗白金限定吊飾及三眼怪、帕恰狗等應景商品。",
+      "en": "FamilyMart is targeting the Christmas business opportunity by launching exclusive Sanrio platinum-limited charms and seasonal merchandise such as Toy Story and Pochacco."
+    },
+    "media": "TVBS",
+    "url": "https://news.tvbs.com.tw/life/4055357",
+    "url_resolved": true,
+    "citation": "TVBS,2026-11-24,影音／搶聖誕商機！PK全家三麗鷗白金吊飾 7-11抽黃金、萊爾富IP商品",
+    "grade": "C",
+    "topic": "N3",
+    "related_topics": [],
+    "topic_versions": {
+      "search_version": "1.0",
+      "source_grading_version": "1.0",
+      "media_whitelist_version": "1.0",
+      "cross_validation_version": "1.0",
+      "extraction_version": "1.0",
+      "topics_version": "2.0",
+      "event_merge_version": "1.1",
+      "source_verification_version": "1.0",
+      "fact_check_version": "1.0",
+      "exclusion_version": "1.0",
+      "model_config_version": "1.0",
+      "prompt_version": "1.0",
+      "framework_version": "1.0",
+      "trend_version": "1.0",
+      "schema_version": "1.0",
+      "pipeline_version": "1.0",
+      "palette_version": "1.1",
+      "competitor_schedule_version": "1.0",
+      "pending_version": "1.0",
+      "relevance_version": "1.0"
+    },
+    "report_count": 2,
+    "topic_method": "llm",
+    "topic_basis": "報導提到全家推出三麗鷗白金吊飾等新品搶攻節慶商機",
+    "sentiment": "positive",
+    "bmc_element": "Value Propositions",
+    "activity_period": {
+      "from": null,
+      "to": null
+    },
+    "sources": [
+      {
+        "source_id": "SRC_f868a98be92d8e9c",
+        "media": "TVBS",
+        "url": "https://news.tvbs.com.tw/life/4055357",
+        "title": "影音／搶聖誕商機！PK全家三麗鷗白金吊飾 7-11抽黃金、萊爾富IP商品",
+        "date": "2026-11-24",
+        "grade": "C",
+        "verification": {
+          "status": "verified",
+          "access": "open",
+          "checks": {
+            "V1": "pass",
+            "V2": "pass",
+            "V3": "pass",
+            "V4": "pass",
+            "V5": "pass"
+          }
+        },
+        "processed_at": "2026-12-17T09:19:26+08:00",
+        "ai_model": "gemini-3.5-flash-lite",
+        "origin": "own_reporting",
+        "original_origin_id": "ORIGIN_SRC_f868a98be92d8e9c",
+        "original_origin_note": "記者自行採訪",
+        "versions_ref": "NEWS_0035_REV1",
+        "collection": "backfill"
+      },
+      {
+        "source_id": "SRC_e501386ef40c2b36",
+        "media": "TVBS",
+        "url": "https://news.tvbs.com.tw/travel/4055064",
+        "title": "未賣先爆紅！全家推「三麗鷗白金聖誕吊飾」 咖啡轉角店積木超吸睛",
+        "date": "2026-11-23",
+        "grade": "C",
+        "verification": {
+          "status": "verified",
+          "access": "open",
+          "checks": {
+            "V1": "pass",
+            "V2": "pass",
+            "V3": "pass",
+            "V4": "pass",
+            "V5": "pass"
+          }
+        },
+        "processed_at": "2026-12-17T09:19:26+08:00",
+        "ai_model": "gemini-3.5-flash-lite",
+        "origin": "own_reporting",
+        "original_origin_id": "ORIGIN_SRC_e501386ef40c2b36",
+        "original_origin_note": "記者自行採訪",
+        "versions_ref": "NEWS_0035_REV2",
+        "collection": "backfill"
+      }
+    ],
+    "facts": [
+      {
+        "fact_id": "NEWS_0035_F01",
+        "content": {
+          "zh": "全家便利商店預計帶動相關業績成長1至2成。",
+          "en": "FamilyMart expects related sales to grow by 10% to 20%."
+        },
+        "topic": "N3",
+        "source_ids": [
+          "SRC_f868a98be92d8e9c"
+        ],
+        "independent_origin_ids": [
+          "ORIGIN_SRC_f868a98be92d8e9c"
+        ],
+        "fact_status": "尚未獨立證實",
+        "value": 15,
+        "unit": "%",
+        "period": null,
+        "scope": "相關業績",
+        "is_financial": true,
+        "checks": {
+          "V7": "pass",
+          "V8": "pass",
+          "V9": "pass",
+          "V10": null
+        },
+        "conflicting_claims": [],
+        "checked_at": "2026-12-17T09:19:26+08:00",
+        "versions_ref": "NEWS_0035_REV1",
+        "ai_model": "gemini-3.5-flash-lite"
+      },
+      {
+        "fact_id": "NEWS_0035_F02",
+        "content": {
+          "zh": "全家自11月25日起開賣三麗鷗白金聖誕絨毛吊飾。",
+          "en": "FamilyMart starts selling Sanrio Platinum Christmas plush pendants from November 25."
+        },
+        "topic": "N3",
+        "source_ids": [
+          "SRC_e501386ef40c2b36"
+        ],
+        "independent_origin_ids": [
+          "ORIGIN_SRC_e501386ef40c2b36"
+        ],
+        "fact_status": "尚未獨立證實",
+        "value": 99,
+        "unit": "元",
+        "period": null,
+        "scope": "全台",
+        "is_financial": false,
+        "checks": {
+          "V7": "pass",
+          "V8": "pass",
+          "V9": "pass",
+          "V10": null
+        },
+        "conflicting_claims": [],
+        "checked_at": "2026-12-17T09:19:26+08:00",
+        "versions_ref": "NEWS_0035_REV2",
+        "ai_model": "gemini-3.5-flash-lite"
+      }
+    ],
+    "verification": {
+      "status": "verified",
+      "checks": {
+        "V1": "pass",
+        "V2": "pass",
+        "V3": "pass",
+        "V4": "pass",
+        "V5": "pass"
+      },
+      "corroboration": 2,
+      "access": "open"
+    },
+    "fingerprint": "e2b907fe046d1d94",
+    "status": "tagged",
+    "type": "分析推論",
+    "added_run_id": "2026-12-17",
+    "fact_status": "尚未獨立證實",
+    "collection": "backfill"
+  },
+  {
+    "id": "NEWS_0036",
+    "revision_id": "NEWS_0036_REV2",
+    "company": "全家便利商店",
+    "scope": "familymart",
+    "companies": [
+      "全家便利商店"
+    ],
+    "event_identity": {
+      "action": "推出",
+      "object": "咖啡買一送一優惠",
+      "event_time": "2026-11-23",
+      "location": null,
+      "merge_basis": "同一企業、3 天內、摘要相近 80%"
+    },
+    "event_status": "reported",
+    "ai_model": "gemini-3.5-flash-lite",
+    "updated_at": "2026-12-17T09:19:26+08:00",
+    "revision_history": [
+      {
+        "revision_id": "NEWS_0036_REV2",
+        "change": "add_source",
+        "source_id": "SRC_69e4fe3603d34d00",
+        "merge_basis": "同一企業、3 天內、摘要相近 80%",
+        "updated_at": "2026-12-17T09:19:26+08:00",
+        "versions": {
+          "search_version": "1.0",
+          "source_grading_version": "1.0",
+          "media_whitelist_version": "1.0",
+          "cross_validation_version": "1.0",
+          "extraction_version": "1.0",
+          "topics_version": "2.0",
+          "event_merge_version": "1.1",
+          "source_verification_version": "1.0",
+          "fact_check_version": "1.0",
+          "exclusion_version": "1.0",
+          "model_config_version": "1.0",
+          "prompt_version": "1.0",
+          "framework_version": "1.0",
+          "trend_version": "1.0",
+          "schema_version": "1.0",
+          "pipeline_version": "1.0",
+          "palette_version": "1.1",
+          "competitor_schedule_version": "1.0",
+          "pending_version": "1.0",
+          "relevance_version": "1.0"
+        },
+        "previous": {
+          "published_at": "2026-11-24T16:00:00+08:00",
+          "quarter": "2026Q4"
+        }
+      }
+    ],
+    "published_at": "2026-11-23T16:00:00+08:00",
+    "event_date": "2026-11-23",
+    "quarter": "2026Q4",
+    "title": "影音／搶聖誕商機！PK全家三麗鷗白金吊飾 7-11抽黃金、萊爾富IP商品",
+    "summary": {
+      "zh": "全家便利商店推出大單品美式與拿鐵買一送一優惠。",
+      "en": "FamilyMart launched buy-one-get-one-free promotions for large single-origin Americano and latte."
+    },
+    "media": "TVBS",
+    "url": "https://news.tvbs.com.tw/life/4055357",
+    "url_resolved": true,
+    "citation": "TVBS,2026-11-24,影音／搶聖誕商機！PK全家三麗鷗白金吊飾 7-11抽黃金、萊爾富IP商品",
+    "grade": "C",
+    "topic": "N3",
+    "related_topics": [],
+    "topic_versions": {
+      "search_version": "1.0",
+      "source_grading_version": "1.0",
+      "media_whitelist_version": "1.0",
+      "cross_validation_version": "1.0",
+      "extraction_version": "1.0",
+      "topics_version": "2.0",
+      "event_merge_version": "1.1",
+      "source_verification_version": "1.0",
+      "fact_check_version": "1.0",
+      "exclusion_version": "1.0",
+      "model_config_version": "1.0",
+      "prompt_version": "1.0",
+      "framework_version": "1.0",
+      "trend_version": "1.0",
+      "schema_version": "1.0",
+      "pipeline_version": "1.0",
+      "palette_version": "1.1",
+      "competitor_schedule_version": "1.0",
+      "pending_version": "1.0",
+      "relevance_version": "1.0"
+    },
+    "report_count": 2,
+    "topic_method": "llm",
+    "topic_basis": "超商推出咖啡優惠活動屬於促銷與行銷範疇",
+    "sentiment": "positive",
+    "bmc_element": "Value Propositions",
+    "activity_period": {
+      "from": null,
+      "to": null
+    },
+    "sources": [
+      {
+        "source_id": "SRC_f868a98be92d8e9c",
+        "media": "TVBS",
+        "url": "https://news.tvbs.com.tw/life/4055357",
+        "title": "影音／搶聖誕商機！PK全家三麗鷗白金吊飾 7-11抽黃金、萊爾富IP商品",
+        "date": "2026-11-24",
+        "grade": "C",
+        "verification": {
+          "status": "verified",
+          "access": "open",
+          "checks": {
+            "V1": "pass",
+            "V2": "pass",
+            "V3": "pass",
+            "V4": "pass",
+            "V5": "pass"
+          }
+        },
+        "processed_at": "2026-12-17T09:19:26+08:00",
+        "ai_model": "gemini-3.5-flash-lite",
+        "origin": "own_reporting",
+        "original_origin_id": "ORIGIN_SRC_f868a98be92d8e9c",
+        "original_origin_note": "記者自行採訪",
+        "versions_ref": "NEWS_0036_REV1",
+        "collection": "backfill"
+      },
+      {
+        "source_id": "SRC_69e4fe3603d34d00",
+        "media": "TVBS",
+        "url": "https://news.tvbs.com.tw/life/4054794",
+        "title": "超商咖啡優惠懶人包！7/11大杯拿鐵2杯99元 全家、萊爾富買1送1",
+        "date": "2026-11-23",
+        "grade": "C",
+        "verification": {
+          "status": "verified",
+          "access": "open",
+          "checks": {
+            "V1": "pass",
+            "V2": "pass",
+            "V3": "pass",
+            "V4": "pass",
+            "V5": "pass"
+          }
+        },
+        "processed_at": "2026-12-17T09:19:26+08:00",
+        "ai_model": "gemini-3.5-flash-lite",
+        "origin": "own_reporting",
+        "original_origin_id": "ORIGIN_SRC_69e4fe3603d34d00",
+        "original_origin_note": "記者自行採訪",
+        "versions_ref": "NEWS_0036_REV2",
+        "collection": "backfill"
+      }
+    ],
+    "facts": [],
+    "verification": {
+      "status": "verified",
+      "checks": {
+        "V1": "pass",
+        "V2": "pass",
+        "V3": "pass",
+        "V4": "pass",
+        "V5": "pass"
+      },
+      "corroboration": 2,
+      "access": "open"
+    },
+    "fingerprint": "e2b907fe046d1d94",
+    "status": "tagged",
+    "type": "分析推論",
+    "added_run_id": "2026-12-17",
+    "fact_status": "尚未獨立證實",
+    "collection": "backfill"
+  },
+  {
+    "id": "NEWS_0037",
+    "revision_id": "NEWS_0037_REV1",
+    "company": "全家便利商店",
+    "scope": "familymart",
+    "companies": [
+      "全家便利商店"
+    ],
+    "event_identity": {
+      "action": "推出",
+      "object": "咖啡轉角店積木",
+      "event_time": "2026-11-25",
+      "location": "台灣全台門市",
+      "merge_basis": "新事件"
+    },
+    "event_status": "reported",
+    "ai_model": "gemini-3.5-flash-lite",
+    "updated_at": "2026-12-17T09:19:26+08:00",
+    "revision_history": [],
+    "published_at": "2026-11-23T16:00:00+08:00",
+    "event_date": "2026-11-23",
+    "quarter": "2026Q4",
+    "title": "未賣先爆紅！全家推「三麗鷗白金聖誕吊飾」 咖啡轉角店積木超吸睛",
+    "summary": {
+      "zh": "全家便利商店推出購買現調飲品加價購咖啡轉角店積木的活動。",
+      "en": "FamilyMart introduced a purchase-with-purchase campaign for coffee corner shop building blocks with freshly made beverages."
+    },
+    "media": "TVBS",
+    "url": "https://news.tvbs.com.tw/travel/4055064",
+    "url_resolved": true,
+    "citation": "TVBS,2026-11-23,未賣先爆紅！全家推「三麗鷗白金聖誕吊飾」 咖啡轉角店積木超吸睛",
+    "grade": "C",
+    "topic": "N3",
+    "related_topics": [],
+    "topic_versions": {
+      "search_version": "1.0",
+      "source_grading_version": "1.0",
+      "media_whitelist_version": "1.0",
+      "cross_validation_version": "1.0",
+      "extraction_version": "1.0",
+      "topics_version": "2.0",
+      "event_merge_version": "1.1",
+      "source_verification_version": "1.0",
+      "fact_check_version": "1.0",
+      "exclusion_version": "1.0",
+      "model_config_version": "1.0",
+      "prompt_version": "1.0",
+      "framework_version": "1.0",
+      "trend_version": "1.0",
+      "schema_version": "1.0",
+      "pipeline_version": "1.0",
+      "palette_version": "1.1",
+      "competitor_schedule_version": "1.0",
+      "pending_version": "1.0",
+      "relevance_version": "1.0"
+    },
+    "report_count": 1,
+    "topic_method": "llm",
+    "topic_basis": "屬於咖啡相關周邊新品與促銷活動",
+    "sentiment": "positive",
+    "bmc_element": "Value Propositions",
+    "activity_period": {
+      "from": null,
+      "to": null
+    },
+    "sources": [
+      {
+        "source_id": "SRC_e501386ef40c2b36",
+        "media": "TVBS",
+        "url": "https://news.tvbs.com.tw/travel/4055064",
+        "title": "未賣先爆紅！全家推「三麗鷗白金聖誕吊飾」 咖啡轉角店積木超吸睛",
+        "date": "2026-11-23",
+        "grade": "C",
+        "verification": {
+          "status": "verified",
+          "access": "open",
+          "checks": {
+            "V1": "pass",
+            "V2": "pass",
+            "V3": "pass",
+            "V4": "pass",
+            "V5": "pass"
+          }
+        },
+        "processed_at": "2026-12-17T09:19:26+08:00",
+        "ai_model": "gemini-3.5-flash-lite",
+        "origin": "own_reporting",
+        "original_origin_id": "ORIGIN_SRC_e501386ef40c2b36",
+        "original_origin_note": "記者自行採訪",
+        "versions_ref": "NEWS_0037_REV1",
+        "collection": "backfill"
+      }
+    ],
+    "facts": [
+      {
+        "fact_id": "NEWS_0037_F01",
+        "content": {
+          "zh": "購買Let's Café現調飲品任2杯加價59元可獲咖啡轉角店積木。",
+          "en": "Purchase any 2 Let's Café freshly made drinks and add 59 NTD to get the coffee corner shop building blocks."
+        },
+        "topic": "N3",
+        "source_ids": [
+          "SRC_e501386ef40c2b36"
+        ],
+        "independent_origin_ids": [
+          "ORIGIN_SRC_e501386ef40c2b36"
+        ],
+        "fact_status": "尚未獨立證實",
+        "value": 59,
+        "unit": "元",
+        "period": null,
+        "scope": "全台",
+        "is_financial": false,
+        "checks": {
+          "V7": "pass",
+          "V8": "pass",
+          "V9": "pass",
+          "V10": null
+        },
+        "conflicting_claims": [],
+        "checked_at": "2026-12-17T09:19:26+08:00",
+        "versions_ref": "NEWS_0037_REV1",
+        "ai_model": "gemini-3.5-flash-lite"
+      }
+    ],
+    "verification": {
+      "status": "verified",
+      "checks": {
+        "V1": "pass",
+        "V2": "pass",
+        "V3": "pass",
+        "V4": "pass",
+        "V5": "pass"
+      },
+      "corroboration": 1,
+      "access": "open"
+    },
+    "fingerprint": "e1b381e62f5fd6f6",
+    "status": "tagged",
+    "type": "分析推論",
+    "added_run_id": "2026-12-17",
+    "fact_status": "尚未獨立證實",
+    "collection": "backfill"
+  },
+  {
+    "id": "NEWS_0038",
+    "revision_id": "NEWS_0038_REV1",
+    "company": "全家便利商店",
+    "scope": "familymart",
+    "companies": [
+      "全家便利商店"
+    ],
+    "event_identity": {
+      "action": "升級並促銷",
+      "object": "Let's Café單品咖啡",
+      "event_time": "2026-11-25",
+      "location": "全台門市",
+      "merge_basis": "新事件"
+    },
+    "event_status": "reported",
+    "ai_model": "gemini-3.5-flash-lite",
+    "updated_at": "2026-12-17T09:19:26+08:00",
+    "revision_history": [],
+    "published_at": "2026-11-23T16:00:00+08:00",
+    "event_date": "2026-11-23",
+    "quarter": "2026Q4",
+    "title": "全家咖啡升級了！美式59元、拿鐵69元 還有兩款新甜點",
+    "summary": {
+      "zh": "全家宣布Let's Café單品咖啡巴西黃水晶於11月25日升級上市，並推出大杯單品美式與拿鐵的限時優惠。",
+      "en": "FamilyMart announced the upgraded launch of its Let's Cafe single-origin coffee starting November 25, alongside limited-time promotional pricing for Americano and Latte."
+    },
+    "media": "聯合新聞網",
+    "url": "https://udn.com/news/story/7270/9895839",
+    "url_resolved": true,
+    "citation": "聯合新聞網,2026-11-23,全家咖啡升級了！美式59元、拿鐵69元 還有兩款新甜點",
+    "grade": "C",
+    "topic": "N3",
+    "related_topics": [
+      "N1"
+    ],
+    "topic_versions": {
+      "search_version": "1.0",
+      "source_grading_version": "1.0",
+      "media_whitelist_version": "1.0",
+      "cross_validation_version": "1.0",
+      "extraction_version": "1.0",
+      "topics_version": "2.0",
+      "event_merge_version": "1.1",
+      "source_verification_version": "1.0",
+      "fact_check_version": "1.0",
+      "exclusion_version": "1.0",
+      "model_config_version": "1.0",
+      "prompt_version": "1.0",
+      "framework_version": "1.0",
+      "trend_version": "1.0",
+      "schema_version": "1.0",
+      "pipeline_version": "1.0",
+      "palette_version": "1.1",
+      "competitor_schedule_version": "1.0",
+      "pending_version": "1.0",
+      "relevance_version": "1.0"
+    },
+    "report_count": 1,
+    "topic_method": "llm",
+    "topic_basis": "針對鮮食與咖啡產品進行升級與行銷促銷",
+    "sentiment": "positive",
+    "bmc_element": "Value Propositions",
+    "activity_period": {
+      "from": "2026-11-25",
+      "to": "2026-12-08"
+    },
+    "sources": [
+      {
+        "source_id": "SRC_b1dfafc9f119a54f",
+        "media": "聯合新聞網",
+        "url": "https://udn.com/news/story/7270/9895839",
+        "title": "全家咖啡升級了！美式59元、拿鐵69元 還有兩款新甜點",
+        "date": "2026-11-23",
+        "grade": "C",
+        "verification": {
+          "status": "verified",
+          "access": "open",
+          "checks": {
+            "V1": "pass",
+            "V2": "pass",
+            "V3": "pass",
+            "V4": "pass",
+            "V5": "pass"
+          }
+        },
+        "processed_at": "2026-12-17T09:19:26+08:00",
+        "ai_model": "gemini-3.5-flash-lite",
+        "origin": "company_announcement",
+        "original_origin_id": "ORIGIN_全家便利商店_ANNOUNCE_b54c64f76b8ecd13",
+        "original_origin_note": "內容來自公司公告或新聞稿",
+        "versions_ref": "NEWS_0038_REV1",
+        "collection": "backfill"
+      }
+    ],
+    "facts": [
+      {
+        "fact_id": "NEWS_0038_F01",
+        "content": {
+          "zh": "大杯單品美式優惠價59元",
+          "en": "Large single-origin Americano promotional price is 59 NTD."
+        },
+        "topic": "N3",
+        "source_ids": [
+          "SRC_b1dfafc9f119a54f"
+        ],
+        "independent_origin_ids": [],
+        "fact_status": "尚未獨立證實",
+        "value": 59,
+        "unit": "元",
+        "period": "2026-11-25至2026-12-08",
+        "scope": "全台",
+        "is_financial": false,
+        "checks": {
+          "V7": "pass",
+          "V8": "pass",
+          "V9": "pass",
+          "V10": null
+        },
+        "conflicting_claims": [],
+        "checked_at": "2026-12-17T09:19:26+08:00",
+        "versions_ref": "NEWS_0038_REV1",
+        "ai_model": "gemini-3.5-flash-lite"
+      },
+      {
+        "fact_id": "NEWS_0038_F02",
+        "content": {
+          "zh": "單品拿鐵優惠價69元",
+          "en": "Single-origin Latte promotional price is 69 NTD."
+        },
+        "topic": "N3",
+        "source_ids": [
+          "SRC_b1dfafc9f119a54f"
+        ],
+        "independent_origin_ids": [],
+        "fact_status": "尚未獨立證實",
+        "value": 69,
+        "unit": "元",
+        "period": "2026-11-25至2026-12-08",
+        "scope": "全台",
+        "is_financial": false,
+        "checks": {
+          "V7": "pass",
+          "V8": "pass",
+          "V9": "pass",
+          "V10": null
+        },
+        "conflicting_claims": [],
+        "checked_at": "2026-12-17T09:19:26+08:00",
+        "versions_ref": "NEWS_0038_REV1",
+        "ai_model": "gemini-3.5-flash-lite"
+      }
+    ],
+    "verification": {
+      "status": "verified",
+      "checks": {
+        "V1": "pass",
+        "V2": "pass",
+        "V3": "pass",
+        "V4": "pass",
+        "V5": "pass"
+      },
+      "corroboration": 1,
+      "access": "open"
+    },
+    "fingerprint": "fa23a86249c37402",
+    "status": "tagged",
+    "type": "分析推論",
+    "added_run_id": "2026-12-17",
+    "fact_status": "尚未獨立證實",
+    "collection": "backfill"
+  },
+  {
+    "id": "NEWS_0039",
+    "revision_id": "NEWS_0039_REV1",
+    "company": "全家便利商店",
+    "scope": "familymart",
+    "companies": [
+      "全家便利商店"
+    ],
+    "event_identity": {
+      "action": "推出",
+      "object": "甜點新品",
+      "event_time": "2026-11-25",
+      "location": "全台門市",
+      "merge_basis": "新事件"
+    },
+    "event_status": "reported",
+    "ai_model": "gemini-3.5-flash-lite",
+    "updated_at": "2026-12-17T09:19:26+08:00",
+    "revision_history": [],
+    "published_at": "2026-11-23T16:00:00+08:00",
+    "event_date": "2026-11-23",
+    "quarter": "2026Q4",
+    "title": "全家咖啡升級了！美式59元、拿鐵69元 還有兩款新甜點",
+    "summary": {
+      "zh": "全家擴大甜點陣容，推出牛乳吉棒棒與典藏莓果Q堤等新品，搶攻下午茶市場。",
+      "en": "FamilyMart expanded its dessert lineup with new items like milk churros and berry donuts to target the afternoon tea market."
+    },
+    "media": "聯合新聞網",
+    "url": "https://udn.com/news/story/7270/9895839",
+    "url_resolved": true,
+    "citation": "聯合新聞網,2026-11-23,全家咖啡升級了！美式59元、拿鐵69元 還有兩款新甜點",
+    "grade": "C",
+    "topic": "N3",
+    "related_topics": [],
+    "topic_versions": {
+      "search_version": "1.0",
+      "source_grading_version": "1.0",
+      "media_whitelist_version": "1.0",
+      "cross_validation_version": "1.0",
+      "extraction_version": "1.0",
+      "topics_version": "2.0",
+      "event_merge_version": "1.1",
+      "source_verification_version": "1.0",
+      "fact_check_version": "1.0",
+      "exclusion_version": "1.0",
+      "model_config_version": "1.0",
+      "prompt_version": "1.0",
+      "framework_version": "1.0",
+      "trend_version": "1.0",
+      "schema_version": "1.0",
+      "pipeline_version": "1.0",
+      "palette_version": "1.1",
+      "competitor_schedule_version": "1.0",
+      "pending_version": "1.0",
+      "relevance_version": "1.0"
+    },
+    "report_count": 1,
+    "topic_method": "llm",
+    "topic_basis": "推出新品甜點以拓展產品線與行銷",
+    "sentiment": "positive",
+    "bmc_element": "Value Propositions",
+    "activity_period": {
+      "from": "2026-11-25",
+      "to": "2026-12-22"
+    },
+    "sources": [
+      {
+        "source_id": "SRC_b1dfafc9f119a54f",
+        "media": "聯合新聞網",
+        "url": "https://udn.com/news/story/7270/9895839",
+        "title": "全家咖啡升級了！美式59元、拿鐵69元 還有兩款新甜點",
+        "date": "2026-11-23",
+        "grade": "C",
+        "verification": {
+          "status": "verified",
+          "access": "open",
+          "checks": {
+            "V1": "pass",
+            "V2": "pass",
+            "V3": "pass",
+            "V4": "pass",
+            "V5": "pass"
+          }
+        },
+        "processed_at": "2026-12-17T09:19:26+08:00",
+        "ai_model": "gemini-3.5-flash-lite",
+        "origin": "company_announcement",
+        "original_origin_id": "ORIGIN_全家便利商店_ANNOUNCE_1353952cfc91efde",
+        "original_origin_note": "內容來自公司公告或新聞稿",
+        "versions_ref": "NEWS_0039_REV1",
+        "collection": "backfill"
+      }
+    ],
+    "facts": [
+      {
+        "fact_id": "NEWS_0039_F01",
+        "content": {
+          "zh": "牛乳吉棒棒售價39元",
+          "en": "Milk churros are priced at 39 NTD."
+        },
+        "topic": "N3",
+        "source_ids": [
+          "SRC_b1dfafc9f119a54f"
+        ],
+        "independent_origin_ids": [],
+        "fact_status": "尚未獨立證實",
+        "value": 39,
+        "unit": "元",
+        "period": "2026-11-25起",
+        "scope": "全台",
+        "is_financial": false,
+        "checks": {
+          "V7": "pass",
+          "V8": "pass",
+          "V9": "pass",
+          "V10": null
+        },
+        "conflicting_claims": [],
+        "checked_at": "2026-12-17T09:19:26+08:00",
+        "versions_ref": "NEWS_0039_REV1",
+        "ai_model": "gemini-3.5-flash-lite"
+      },
+      {
+        "fact_id": "NEWS_0039_F02",
+        "content": {
+          "zh": "典藏莓果Q堤售價39元",
+          "en": "Collection berry Q-donut is priced at 39 NTD."
+        },
+        "topic": "N3",
+        "source_ids": [
+          "SRC_b1dfafc9f119a54f"
+        ],
+        "independent_origin_ids": [],
+        "fact_status": "尚未獨立證實",
+        "value": 39,
+        "unit": "元",
+        "period": "2026-12-02起",
+        "scope": "全台",
+        "is_financial": false,
+        "checks": {
+          "V7": "pass",
+          "V8": "pass",
+          "V9": "pass",
+          "V10": null
+        },
+        "conflicting_claims": [],
+        "checked_at": "2026-12-17T09:19:26+08:00",
+        "versions_ref": "NEWS_0039_REV1",
+        "ai_model": "gemini-3.5-flash-lite"
+      }
+    ],
+    "verification": {
+      "status": "verified",
+      "checks": {
+        "V1": "pass",
+        "V2": "pass",
+        "V3": "pass",
+        "V4": "pass",
+        "V5": "pass"
+      },
+      "corroboration": 1,
+      "access": "open"
+    },
+    "fingerprint": "fa23a86249c37402",
+    "status": "tagged",
+    "type": "分析推論",
+    "added_run_id": "2026-12-17",
+    "fact_status": "尚未獨立證實",
+    "collection": "backfill"
+  },
+  {
+    "id": "NEWS_0040",
+    "revision_id": "NEWS_0040_REV1",
+    "company": "全家便利商店",
+    "scope": "familymart",
+    "companies": [
+      "全家便利商店"
+    ],
+    "event_identity": {
+      "action": "推出",
+      "object": "周邊商品與聯名杯套",
+      "event_time": "2026-11-25",
+      "location": "全台門市",
+      "merge_basis": "新事件"
+    },
+    "event_status": "reported",
+    "ai_model": "gemini-3.5-flash-lite",
+    "updated_at": "2026-12-17T09:19:26+08:00",
+    "revision_history": [],
+    "published_at": "2026-11-23T16:00:00+08:00",
+    "event_date": "2026-11-23",
+    "quarter": "2026Q4",
+    "title": "全家咖啡升級了！美式59元、拿鐵69元 還有兩款新甜點",
+    "summary": {
+      "zh": "全家推出咖啡轉角店積木與三麗鷗聖誕版立體熱飲杯套，帶動冬季周邊商品買氣。",
+      "en": "FamilyMart launched corner coffee shop building blocks and Sanrio Christmas 3D cup sleeves to boost winter merchandise sales."
+    },
+    "media": "聯合新聞網",
+    "url": "https://udn.com/news/story/7270/9895839",
+    "url_resolved": true,
+    "citation": "聯合新聞網,2026-11-23,全家咖啡升級了！美式59元、拿鐵69元 還有兩款新甜點",
+    "grade": "C",
+    "topic": "N3",
+    "related_topics": [],
+    "topic_versions": {
+      "search_version": "1.0",
+      "source_grading_version": "1.0",
+      "media_whitelist_version": "1.0",
+      "cross_validation_version": "1.0",
+      "extraction_version": "1.0",
+      "topics_version": "2.0",
+      "event_merge_version": "1.1",
+      "source_verification_version": "1.0",
+      "fact_check_version": "1.0",
+      "exclusion_version": "1.0",
+      "model_config_version": "1.0",
+      "prompt_version": "1.0",
+      "framework_version": "1.0",
+      "trend_version": "1.0",
+      "schema_version": "1.0",
+      "pipeline_version": "1.0",
+      "palette_version": "1.1",
+      "competitor_schedule_version": "1.0",
+      "pending_version": "1.0",
+      "relevance_version": "1.0"
+    },
+    "report_count": 1,
+    "topic_method": "llm",
+    "topic_basis": "透過周邊商品與IP合作進行行銷促銷活動",
+    "sentiment": "positive",
+    "bmc_element": "Value Propositions",
+    "activity_period": {
+      "from": "2026-11-25",
+      "to": null
+    },
+    "sources": [
+      {
+        "source_id": "SRC_b1dfafc9f119a54f",
+        "media": "聯合新聞網",
+        "url": "https://udn.com/news/story/7270/9895839",
+        "title": "全家咖啡升級了！美式59元、拿鐵69元 還有兩款新甜點",
+        "date": "2026-11-23",
+        "grade": "C",
+        "verification": {
+          "status": "verified",
+          "access": "open",
+          "checks": {
+            "V1": "pass",
+            "V2": "pass",
+            "V3": "pass",
+            "V4": "pass",
+            "V5": "pass"
+          }
+        },
+        "processed_at": "2026-12-17T09:19:26+08:00",
+        "ai_model": "gemini-3.5-flash-lite",
+        "origin": "company_announcement",
+        "original_origin_id": "ORIGIN_全家便利商店_ANNOUNCE_a7c82447b507b6b9",
+        "original_origin_note": "內容來自公司公告或新聞稿",
+        "versions_ref": "NEWS_0040_REV1",
+        "collection": "backfill"
+      }
+    ],
+    "facts": [
+      {
+        "fact_id": "NEWS_0040_F01",
+        "content": {
+          "zh": "咖啡轉角店積木加價購金額59元",
+          "en": "Coffee corner shop block add-on purchase price is 59 NTD."
+        },
+        "topic": "N3",
+        "source_ids": [
+          "SRC_b1dfafc9f119a54f"
+        ],
+        "independent_origin_ids": [],
+        "fact_status": "尚未獨立證實",
+        "value": 59,
+        "unit": "元",
+        "period": "2026-11-25起",
+        "scope": "全台",
+        "is_financial": false,
+        "checks": {
+          "V7": "pass",
+          "V8": "pass",
+          "V9": "pass",
+          "V10": null
+        },
+        "conflicting_claims": [],
+        "checked_at": "2026-12-17T09:19:26+08:00",
+        "versions_ref": "NEWS_0040_REV1",
+        "ai_model": "gemini-3.5-flash-lite"
+      }
+    ],
+    "verification": {
+      "status": "verified",
+      "checks": {
+        "V1": "pass",
+        "V2": "pass",
+        "V3": "pass",
+        "V4": "pass",
+        "V5": "pass"
+      },
+      "corroboration": 1,
+      "access": "open"
+    },
+    "fingerprint": "fa23a86249c37402",
+    "status": "tagged",
+    "type": "分析推論",
+    "added_run_id": "2026-12-17",
+    "fact_status": "尚未獨立證實",
+    "collection": "backfill"
+  },
+  {
+    "id": "NEWS_0041",
+    "revision_id": "NEWS_0041_REV1",
+    "company": "全家便利商店",
+    "scope": "familymart",
+    "companies": [
+      "全家便利商店"
+    ],
+    "event_identity": {
+      "action": "推出咖啡與飲品優惠活動",
+      "object": "大單品美式、拿鐵等",
+      "event_time": "2026-11-23",
+      "location": "全台門市",
+      "merge_basis": "新事件"
+    },
+    "event_status": "reported",
+    "ai_model": "gemini-3.5-flash-lite",
+    "updated_at": "2026-12-17T09:19:26+08:00",
+    "revision_history": [],
+    "published_at": "2026-11-23T16:00:00+08:00",
+    "event_date": "2026-11-23",
+    "quarter": "2026Q4",
+    "title": "超商周一咖啡優惠懶人包　全家、萊爾富「買1送1」",
+    "summary": {
+      "zh": "全家便利商店推出秋厚飲與單品咖啡買一送一及特價等促銷活動。",
+      "en": "FamilyMart launched promotions including buy-one-get-one-free offers for single-origin coffee and seasonal thick drinks."
+    },
+    "media": "ETtoday",
+    "url": "https://www.ettoday.net/news/20261123/3276854.htm",
+    "url_resolved": true,
+    "citation": "ETtoday,2026-11-23,超商周一咖啡優惠懶人包　全家、萊爾富「買1送1」",
+    "grade": "C",
+    "topic": "N3",
+    "related_topics": [
+      "N4"
+    ],
+    "topic_versions": {
+      "search_version": "1.0",
+      "source_grading_version": "1.0",
+      "media_whitelist_version": "1.0",
+      "cross_validation_version": "1.0",
+      "extraction_version": "1.0",
+      "topics_version": "2.0",
+      "event_merge_version": "1.1",
+      "source_verification_version": "1.0",
+      "fact_check_version": "1.0",
+      "exclusion_version": "1.0",
+      "model_config_version": "1.0",
+      "prompt_version": "1.0",
+      "framework_version": "1.0",
+      "trend_version": "1.0",
+      "schema_version": "1.0",
+      "pipeline_version": "1.0",
+      "palette_version": "1.1",
+      "competitor_schedule_version": "1.0",
+      "pending_version": "1.0",
+      "relevance_version": "1.0"
+    },
+    "report_count": 1,
+    "topic_method": "llm",
+    "topic_basis": "屬於產品促銷與行銷活動",
+    "sentiment": "positive",
+    "bmc_element": "Value Propositions",
+    "activity_period": {
+      "from": "2026-11-23",
+      "to": "2026-12-08"
+    },
+    "sources": [
+      {
+        "source_id": "SRC_2268782a28970b35",
+        "media": "ETtoday",
+        "url": "https://www.ettoday.net/news/20261123/3276854.htm",
+        "title": "超商周一咖啡優惠懶人包　全家、萊爾富「買1送1」",
+        "date": "2026-11-23",
+        "grade": "C",
+        "verification": {
+          "status": "verified",
+          "access": "open",
+          "checks": {
+            "V1": "pass",
+            "V2": "pass",
+            "V3": "pass",
+            "V4": "pass",
+            "V5": "pass"
+          }
+        },
+        "processed_at": "2026-12-17T09:19:26+08:00",
+        "ai_model": "gemini-3.5-flash-lite",
+        "origin": "own_reporting",
+        "original_origin_id": "ORIGIN_SRC_2268782a28970b35",
+        "original_origin_note": "記者自行採訪",
+        "versions_ref": "NEWS_0041_REV1",
+        "collection": "backfill"
+      }
+    ],
+    "facts": [
+      {
+        "fact_id": "NEWS_0041_F01",
+        "content": {
+          "zh": "全家大單品美式與拿鐵享買1送1。",
+          "en": "FamilyMart offered buy-one-get-one-free for large single-origin Americano and Latte."
+        },
+        "topic": "N3",
+        "source_ids": [
+          "SRC_2268782a28970b35"
+        ],
+        "independent_origin_ids": [
+          "ORIGIN_SRC_2268782a28970b35"
+        ],
+        "fact_status": "尚未獨立證實",
+        "value": null,
+        "unit": null,
+        "period": null,
+        "scope": "全台",
+        "is_financial": false,
+        "checks": {
+          "V7": "pass",
+          "V8": null,
+          "V9": "pass",
+          "V10": null
+        },
+        "conflicting_claims": [],
+        "checked_at": "2026-12-17T09:19:26+08:00",
+        "versions_ref": "NEWS_0041_REV1",
+        "ai_model": "gemini-3.5-flash-lite"
+      },
+      {
+        "fact_id": "NEWS_0041_F02",
+        "content": {
+          "zh": "巴西黃水晶單品美式特價59元。",
+          "en": "Brazil Crystal single-origin Americano was discounted to 59 NTD."
+        },
+        "topic": "N3",
+        "source_ids": [
+          "SRC_2268782a28970b35"
+        ],
+        "independent_origin_ids": [
+          "ORIGIN_SRC_2268782a28970b35"
+        ],
+        "fact_status": "尚未獨立證實",
+        "value": 59,
+        "unit": "元",
+        "period": null,
+        "scope": "全台",
+        "is_financial": false,
+        "checks": {
+          "V7": "pass",
+          "V8": "pass",
+          "V9": "pass",
+          "V10": null
+        },
+        "conflicting_claims": [],
+        "checked_at": "2026-12-17T09:19:26+08:00",
+        "versions_ref": "NEWS_0041_REV1",
+        "ai_model": "gemini-3.5-flash-lite"
+      }
+    ],
+    "verification": {
+      "status": "verified",
+      "checks": {
+        "V1": "pass",
+        "V2": "pass",
+        "V3": "pass",
+        "V4": "pass",
+        "V5": "pass"
+      },
+      "corroboration": 1,
+      "access": "open"
+    },
+    "fingerprint": "6366e906e25f1b81",
+    "status": "tagged",
+    "type": "分析推論",
+    "added_run_id": "2026-12-17",
+    "fact_status": "尚未獨立證實",
+    "collection": "backfill"
+  },
+  {
+    "id": "NEWS_0042",
+    "revision_id": "NEWS_0042_REV1",
+    "company": "全家便利商店",
+    "scope": "familymart",
+    "companies": [
+      "全家便利商店"
+    ],
+    "event_identity": {
+      "action": "更換三麗鷗聖誕版立體杯套",
+      "object": "熱飲杯套",
+      "event_time": "2026-11-25",
+      "location": "全台門市",
+      "merge_basis": "新事件"
+    },
+    "event_status": "reported",
+    "ai_model": "gemini-3.5-flash-lite",
+    "updated_at": "2026-12-17T09:19:26+08:00",
+    "revision_history": [],
+    "published_at": "2026-11-23T16:00:00+08:00",
+    "event_date": "2026-11-23",
+    "quarter": "2026Q4",
+    "title": "超商周一咖啡優惠懶人包　全家、萊爾富「買1送1」",
+    "summary": {
+      "zh": "全家熱飲將於11月25日起換上三麗鷗聖誕版立體杯套。",
+      "en": "FamilyMart will introduce Sanrio Christmas 3D cup sleeves for hot drinks starting November 25."
+    },
+    "media": "ETtoday",
+    "url": "https://www.ettoday.net/news/20261123/3276854.htm",
+    "url_resolved": true,
+    "citation": "ETtoday,2026-11-23,超商周一咖啡優惠懶人包　全家、萊爾富「買1送1」",
+    "grade": "C",
+    "topic": "N3",
+    "related_topics": [],
+    "topic_versions": {
+      "search_version": "1.0",
+      "source_grading_version": "1.0",
+      "media_whitelist_version": "1.0",
+      "cross_validation_version": "1.0",
+      "extraction_version": "1.0",
+      "topics_version": "2.0",
+      "event_merge_version": "1.1",
+      "source_verification_version": "1.0",
+      "fact_check_version": "1.0",
+      "exclusion_version": "1.0",
+      "model_config_version": "1.0",
+      "prompt_version": "1.0",
+      "framework_version": "1.0",
+      "trend_version": "1.0",
+      "schema_version": "1.0",
+      "pipeline_version": "1.0",
+      "palette_version": "1.1",
+      "competitor_schedule_version": "1.0",
+      "pending_version": "1.0",
+      "relevance_version": "1.0"
+    },
+    "report_count": 1,
+    "topic_method": "llm",
+    "topic_basis": "屬於產品包裝與行銷活動",
+    "sentiment": "positive",
+    "bmc_element": "Value Propositions",
+    "activity_period": {
+      "from": "2026-11-25",
+      "to": null
+    },
+    "sources": [
+      {
+        "source_id": "SRC_2268782a28970b35",
+        "media": "ETtoday",
+        "url": "https://www.ettoday.net/news/20261123/3276854.htm",
+        "title": "超商周一咖啡優惠懶人包　全家、萊爾富「買1送1」",
+        "date": "2026-11-23",
+        "grade": "C",
+        "verification": {
+          "status": "verified",
+          "access": "open",
+          "checks": {
+            "V1": "pass",
+            "V2": "pass",
+            "V3": "pass",
+            "V4": "pass",
+            "V5": "pass"
+          }
+        },
+        "processed_at": "2026-12-17T09:19:26+08:00",
+        "ai_model": "gemini-3.5-flash-lite",
+        "origin": "own_reporting",
+        "original_origin_id": "ORIGIN_SRC_2268782a28970b35",
+        "original_origin_note": "記者自行採訪",
+        "versions_ref": "NEWS_0042_REV1",
+        "collection": "backfill"
+      }
+    ],
+    "facts": [
+      {
+        "fact_id": "NEWS_0042_F01",
+        "content": {
+          "zh": "11月25日起熱飲換上三麗鷗聖誕版立體杯套。",
+          "en": "Hot drinks will feature Sanrio Christmas 3D cup sleeves from November 25."
+        },
+        "topic": "N3",
+        "source_ids": [
+          "SRC_2268782a28970b35"
+        ],
+        "independent_origin_ids": [
+          "ORIGIN_SRC_2268782a28970b35"
+        ],
+        "fact_status": "尚未獨立證實",
+        "value": null,
+        "unit": null,
+        "period": "2026-11-25起",
+        "scope": "全台",
+        "is_financial": false,
+        "checks": {
+          "V7": "pass",
+          "V8": null,
+          "V9": "pass",
+          "V10": null
+        },
+        "conflicting_claims": [],
+        "checked_at": "2026-12-17T09:19:26+08:00",
+        "versions_ref": "NEWS_0042_REV1",
+        "ai_model": "gemini-3.5-flash-lite"
+      }
+    ],
+    "verification": {
+      "status": "verified",
+      "checks": {
+        "V1": "pass",
+        "V2": "pass",
+        "V3": "pass",
+        "V4": "pass",
+        "V5": "pass"
+      },
+      "corroboration": 1,
+      "access": "open"
+    },
+    "fingerprint": "6366e906e25f1b81",
+    "status": "tagged",
+    "type": "分析推論",
+    "added_run_id": "2026-12-17",
+    "fact_status": "尚未獨立證實",
+    "collection": "backfill"
+  },
+  {
+    "id": "NEWS_0043",
+    "revision_id": "NEWS_0043_REV1",
+    "company": "全家便利商店",
+    "scope": "familymart",
+    "companies": [
+      "全家便利商店"
+    ],
+    "event_identity": {
+      "action": "推出週末優惠活動",
+      "object": "多項商品買1送1與咖啡第2杯10元",
+      "event_time": "2026-11-20",
+      "location": "台灣全台門市",
+      "merge_basis": "新事件"
+    },
+    "event_status": "reported",
+    "ai_model": "gemini-3.5-flash-lite",
+    "updated_at": "2026-12-17T09:19:26+08:00",
+    "revision_history": [],
+    "published_at": "2026-11-20T16:00:00+08:00",
+    "event_date": "2026-11-20",
+    "quarter": "2026Q4",
+    "title": "超商周末優惠！燒仙草、咖啡「買1送1」　全家連5天5折起",
+    "summary": {
+      "zh": "全家便利商店自20日起推出連續5天的週末優惠，包含指定商品買1送1、咖啡第2杯10元及霜淇淋優惠。",
+      "en": "FamilyMart launched a 5-day weekend promotion starting from the 20th, featuring buy-one-get-one-free items, second cup of coffee for 10 NTD, and soft-serve discounts."
+    },
+    "media": "ETtoday",
+    "url": "https://www.ettoday.net/news/20261120/3275114.htm",
+    "url_resolved": true,
+    "citation": "ETtoday,2026-11-20,超商周末優惠！燒仙草、咖啡「買1送1」　全家連5天5折起",
+    "grade": "C",
+    "topic": "N3",
+    "related_topics": [
+      "N1"
+    ],
+    "topic_versions": {
+      "search_version": "1.0",
+      "source_grading_version": "1.0",
+      "media_whitelist_version": "1.0",
+      "cross_validation_version": "1.0",
+      "extraction_version": "1.0",
+      "topics_version": "2.0",
+      "event_merge_version": "1.1",
+      "source_verification_version": "1.0",
+      "fact_check_version": "1.0",
+      "exclusion_version": "1.0",
+      "model_config_version": "1.0",
+      "prompt_version": "1.0",
+      "framework_version": "1.0",
+      "trend_version": "1.0",
+      "schema_version": "1.0",
+      "pipeline_version": "1.0",
+      "palette_version": "1.1",
+      "competitor_schedule_version": "1.0",
+      "pending_version": "1.0",
+      "relevance_version": "1.0"
+    },
+    "report_count": 1,
+    "topic_method": "llm",
+    "topic_basis": "屬於產品促銷與行銷活動範疇",
+    "sentiment": "positive",
+    "bmc_element": "Value Propositions",
+    "activity_period": {
+      "from": "2026-11-20",
+      "to": "2026-11-24"
+    },
+    "sources": [
+      {
+        "source_id": "SRC_33938e82fd49a2e9",
+        "media": "ETtoday",
+        "url": "https://www.ettoday.net/news/20261120/3275114.htm",
+        "title": "超商周末優惠！燒仙草、咖啡「買1送1」　全家連5天5折起",
+        "date": "2026-11-20",
+        "grade": "C",
+        "verification": {
+          "status": "verified",
+          "access": "open",
+          "checks": {
+            "V1": "pass",
+            "V2": "pass",
+            "V3": "pass",
+            "V4": "pass",
+            "V5": "pass"
+          }
+        },
+        "processed_at": "2026-12-17T09:19:26+08:00",
+        "ai_model": "gemini-3.5-flash-lite",
+        "origin": "own_reporting",
+        "original_origin_id": "ORIGIN_SRC_33938e82fd49a2e9",
+        "original_origin_note": "記者自行採訪",
+        "versions_ref": "NEWS_0043_REV1",
+        "collection": "backfill"
+      }
+    ],
+    "facts": [
+      {
+        "fact_id": "NEWS_0043_F01",
+        "content": {
+          "zh": "全家推出連續5天指定商品買1送1與咖啡促銷優惠。",
+          "en": "FamilyMart launched 5 consecutive days of buy-one-get-one-free and coffee promotions."
+        },
+        "topic": "N3",
+        "source_ids": [
+          "SRC_33938e82fd49a2e9"
+        ],
+        "independent_origin_ids": [
+          "ORIGIN_SRC_33938e82fd49a2e9"
+        ],
+        "fact_status": "尚未獨立證實",
+        "value": 5,
+        "unit": "天",
+        "period": "2026-11-20至2026-11-24",
+        "scope": "全台",
+        "is_financial": false,
+        "checks": {
+          "V7": "pass",
+          "V8": "pass",
+          "V9": "pass",
+          "V10": null
+        },
+        "conflicting_claims": [],
+        "checked_at": "2026-12-17T09:19:26+08:00",
+        "versions_ref": "NEWS_0043_REV1",
+        "ai_model": "gemini-3.5-flash-lite"
+      }
+    ],
+    "verification": {
+      "status": "verified",
+      "checks": {
+        "V1": "pass",
+        "V2": "pass",
+        "V3": "pass",
+        "V4": "pass",
+        "V5": "pass"
+      },
+      "corroboration": 1,
+      "access": "open"
+    },
+    "fingerprint": "f2619535b6d40bab",
     "status": "tagged",
     "type": "分析推論",
     "added_run_id": "2026-12-17",
