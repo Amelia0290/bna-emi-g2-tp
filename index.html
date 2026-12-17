@@ -510,7 +510,7 @@ html[data-theme="dark"] .stock-card .up{color:#ff8a80}html[data-theme="dark"] .s
       const res=await fetch(STOCK_LIVE,{cache:'no-store'}),d=await res.json();
       if(!res.ok||d.status!=='ok'||!d.record)throw new Error(d.status||res.status);
       const base=rowsShown||SNAP,rows=base.some(x=>x.date===d.record.date)?base:base.concat(d.record);  // 網站已有同一天的櫃買官方資料就保留
-      note=['已向櫃買中心查詢最新資料','Fetched the latest data from TPEx'];busy=false;show(rows);
+      note=['已查詢最新收盤價','Fetched the latest close'];busy=false;show(rows);
     }catch(e){
       const d=await fetch('data/auto_stock_5903.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null);
       note=['暫時查不到即時資料，已改讀網站資料','Live data unavailable; showing the site data'];busy=false;
