@@ -1180,7 +1180,7 @@ html[lang="en"] #hub .zh,html:not([lang="en"]) #hub .en{display:none}
     function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
     let currentLang='en';
     const _setLanguage=setLanguage;
-    setLanguage=function(l){currentLang=l;_setLanguage(l);store('tpda-lang-v2',l);stopAudio(true)};
+    setLanguage=function(l){currentLang=l;_setLanguage(l);stopAudio(true)};
 
     /* ===== Light / Dark mode ===== */
     const themeBtn=document.getElementById('theme-toggle');
@@ -1339,7 +1339,7 @@ html[lang="en"] #hub .zh,html:not([lang="en"]) #hub .en{display:none}
     const onScroll=()=>{toTop.hidden=window.scrollY<600};
     window.addEventListener('scroll',onScroll,{passive:true});onScroll();
 
-    setLanguage(store('tpda-lang-v2')==='zh'?'zh':'en');
+    setLanguage('en');
     showPage(Math.max(0,pageOf(location.hash)));
     /* sidebar layout */
 
