@@ -27,5 +27,18 @@
     ],
     "kind": "news_marketing",
     "collected_at": "2026-12-17T15:13:36+08:00"
+  },
+  {
+    "url": "https://ec.ltn.com.tw/article/breakingnews/5676129",
+    "title": "全球AI伺服器預估連2年成長逾15％ 專家揭：電力與融資成關鍵變數",
+    "media": "自由時報",
+    "grade": "C",
+    "published_at": "2026-12-17T18:50:23+08:00",
+    "scope": "competitor",
+    "companies": [
+      "OK mart"
+    ],
+    "kind": "news_marketing",
+    "collected_at": "2026-12-17T20:50:52+08:00"
   }
 ]
