@@ -263,6 +263,13 @@ class BackfillTests(Base):
             self.saved.append((backfill, name, getattr(backfill, name)))
             setattr(backfill, name, value)
 
+
+    def test_spans_split_by_week(self):
+        from datetime import date
+        got = self.bf.spans(date(2026, 11, 18), date(2026, 12, 9))
+        self.assertEqual([(a.isoformat(), b.isoformat()) for a, b in got],
+                         [("2026-11-18", "2026-11-24"), ("2026-11-25", "2026-12-01"),
+                          ("2026-12-02", "2026-12-08"), ("2026-12-09", "2026-12-09")])
     def test_backfill_week(self):
         from datetime import date
         s = news_lib.config("settings.json")

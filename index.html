@@ -452,7 +452,7 @@ html:not([data-theme="dark"]) .lang-controls button{color:#4a403a;border-color:#
     .tv-role,.tv-id{margin:0;font-size:.85rem;color:var(--sub);overflow-wrap:anywhere}
     .tv-work{margin:.3rem 0 0;padding-top:.4rem;border-top:1px solid var(--line);font-size:.9rem;overflow-wrap:anywhere}
 </style>
-<style>body.side-collapsed #ask-nav{display:block;width:100%;box-sizing:border-box;margin-left:0;margin-right:0;padding-left:0;padding-right:0;text-align:center}body.side-collapsed .sidebar nav a{justify-content:center;padding-left:0;padding-right:0}</style></head>
+<style>body.side-collapsed #ask-nav{display:block;width:100%;box-sizing:border-box;margin-left:0;margin-right:0;padding-left:0;padding-right:0;text-align:center}body.side-collapsed .sidebar nav a{justify-content:center;padding-left:0;padding-right:0}</style><style>.ask-bmc{display:grid;gap:.5rem;margin:.8rem 0;grid-template-columns:repeat(10,minmax(0,1fr));grid-template-areas:"partners partners activities activities value value relationships relationships segments segments" "partners partners resources resources value value channels channels segments segments" "costs costs costs costs costs revenue revenue revenue revenue revenue"}.ask-cell{border:1px solid var(--line);border-radius:8px;padding:.6rem;min-width:0;overflow-wrap:anywhere;background:var(--card)}.ask-cell.has-news{background:var(--tint);border-color:#a8988d}.ask-cell h5{margin:0 0 .35rem;font-size:.95rem}.ask-cell h5 b{font-weight:600;color:var(--green)}.ask-cell ul{list-style:none;margin:0;padding:0}.ask-cell li{margin:.35rem 0;font-size:.85rem;line-height:1.35}.ask-cell li small,.ask-cell .x-none{display:block;color:var(--sub);font-size:.78rem}.ask-cell details summary{cursor:pointer;font-size:.8rem;color:var(--link)}.ask-unmapped li{font-size:.88rem;margin:.3rem 0}@media(max-width:900px){.ask-bmc{grid-template-areas:none;grid-template-columns:repeat(2,minmax(0,1fr))}.ask-bmc .ask-cell{grid-area:auto!important}}@media(max-width:430px){.ask-bmc{grid-template-columns:1fr}}</style></head>
 <body>
   
   <button type="button" class="side-toggle" id="side-toggle" aria-controls="sidebar" aria-expanded="true" aria-label="收合或展開導覽列 / Toggle menu">☰</button>
@@ -1663,11 +1663,42 @@ const onLang=fn=>{new MutationObserver(fn).observe(document.documentElement,{att
     meta.filter(x=>x[1]).forEach(x=>card.append(el('p',x[0]+T('：',': ')+x[1],'source')));
     if(s==='llm_unavailable'){card.append(el('p',T('AI 說明暫時無法產生','The AI explanation is unavailable right now')));retry()}
     else card.append(el('p',data.answer||''));
+    if(data.bmc_grid&&Array.isArray(data.bmc_grid.cells))card.append(...grid(data.bmc_grid));
+    else{
     (data.metrics||[]).forEach(m=>card.append(el('p',`${m.name}${T('：',': ')}${m.current} ${m.unit}`+(m.previous==null?'':`（${T('前期','previous')} ${m.previous} ${m.unit}）`))));
     if((data.bmc_elements||[]).length)card.append(el('p',T('BMC 要素：','BMC blocks: ')+data.bmc_elements.join(T('、',', '))));
     (data.sources||[]).forEach(x=>{const p=el('p',null,'source');p.append(link(x.url,x.id));card.append(p)});
+    }
     card.append(el('p',T('分析推論','Analytical inference'),'source'));
     out.append(card);return out;
+  }
+  // 第二題：BMC 九宮格，每格放近 30 天歸到這一格的新聞（每則只歸一個主要格子）
+  const AREA={'Key Partnerships':'partners','Key Activities':'activities','Key Resources':'resources','Value Propositions':'value','Customer Relationships':'relationships','Channels':'channels','Customer Segments':'segments','Cost Structure':'costs','Revenue Streams':'revenue'};
+  function newsItem(n){
+    const li=el('li');li.append(link(n.url,n.title||n.id));
+    li.append(el('small',[n.date,n.media,n.fact_status].filter(Boolean).join(' · ')));return li;
+  }
+  function grid(g){
+    const wrap=el('div',null,'ask-bmc'),showPrev=g.cells.some(c=>c.previous>0);
+    g.cells.forEach(c=>{
+      const cell=el('div',null,'ask-cell'+(c.count?' has-news':''));cell.style.gridArea=AREA[c.element]||'auto';
+      const h=el('h5',c.name+' ');h.append(el('b',c.count?T(`${c.count} 則`,`${c.count} ${c.count===1?'item':'items'}`):'0'));cell.append(h);
+      if(showPrev)cell.append(el('small',T(`前 30 天 ${c.previous} 則`,`Previous 30 days: ${c.previous}`),'x-none'));
+      const evs=Array.isArray(c.events)?c.events:[];
+      if(!evs.length)cell.append(el('span',T('近 30 天沒有新聞歸到這一格','No news in the last 30 days'),'x-none'));
+      else{
+        const ul=el('ul');evs.slice(0,3).forEach(n=>ul.append(newsItem(n)));cell.append(ul);
+        if(evs.length>3){const d=el('details');d.append(el('summary',T(`還有 ${evs.length-3} 則`,`${evs.length-3} more`)));const more=el('ul');evs.slice(3).forEach(n=>more.append(newsItem(n)));d.append(more);cell.append(d)}
+      }
+      wrap.append(cell);
+    });
+    const parts=[wrap];
+    if((g.unmapped||[]).length){
+      const box=el('div',null,'ask-unmapped');box.append(el('p',T(`未對應 BMC 的新聞（永續與外部環境）：${g.unmapped.length} 則`,`News with no BMC block (sustainability and environment): ${g.unmapped.length}`),'source'));
+      const ul=el('ul');g.unmapped.forEach(n=>ul.append(newsItem(n)));box.append(ul);parts.push(box);
+    }
+    parts.push(el('p',T('每則新聞依主題只歸到一個主要格子。主題對照表沒有直接對應「顧客區隔」，所以這一格通常是空的。','Each news item goes to one main block by its topic. No topic maps directly to Customer Segments, so that block is usually empty.'),'source'));
+    return parts;
   }
   async function ask(task){
     if(busy)return;busy=true;const lang=en()?'en':'zh';draw();

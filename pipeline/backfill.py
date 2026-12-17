@@ -106,17 +106,28 @@ def candidates(parsed_by_query, settings, grades, start, end):
     return reps, stats
 
 
+def spans(start, end, days=7):
+    """把期間切成每段最多 7 天，避免一次查詢的筆數上限漏掉新聞。"""
+    out, s = [], start
+    while s <= end:
+        e = min(s + timedelta(days=days - 1), end)
+        out.append((s, e))
+        s = e + timedelta(days=1)
+    return out
+
+
 def fetch_searches(settings, start, end):
     out = []
     for company, q in queries(settings):
-        url = search_url(settings, q, start, end)
-        try:
-            parsed = feedparser.parse(url, agent=settings["http"]["user_agent"])
-        except Exception as e:  # pragma: no cover - 網路錯誤
-            print(f"search error {q}: {e}", file=sys.stderr)
-            parsed = None
-        out.append((company, q, parsed))
-        time.sleep(1)
+        for s, e in spans(start, end):
+            url = search_url(settings, q, s, e)
+            try:
+                parsed = feedparser.parse(url, agent=settings["http"]["user_agent"])
+            except Exception as err:  # pragma: no cover - 網路錯誤
+                print(f"search error {q} {s}~{e}: {err}", file=sys.stderr)
+                parsed = None
+            out.append((company, q, parsed))
+            time.sleep(1)
     return out
 
 

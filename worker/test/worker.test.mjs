@@ -36,6 +36,25 @@ test("recent_news_bmc groups last 30 days by BMC", () => {
   assert.equal(r.type, "分析推論");
 });
 
+test("recent_news_bmc fills the nine-block grid", () => {
+  const r = recentNewsBmc(NEWS, "zh", NOW);
+  assert.equal(r.grid.cells.length, 9);
+  assert.deepEqual(r.grid.cells.map((c) => c.element), ["Key Partnerships", "Key Activities", "Key Resources",
+    "Value Propositions", "Customer Relationships", "Channels", "Customer Segments", "Cost Structure", "Revenue Streams"]);
+  const cr = r.grid.cells.find((c) => c.element === "Customer Relationships");
+  assert.equal(cr.name, "顧客關係");
+  assert.equal(cr.count, 1);
+  assert.equal(cr.previous, 1);
+  assert.deepEqual(cr.events[0], { id: "NEWS_0001", date: "2026-12-10", title: "NEWS_0001", url: "https://www.ettoday.net/news/NEWS_0001",
+    media: null, topic: "會員與數位服務", fact_status: "已查證" });
+  assert.equal(r.grid.cells.find((c) => c.element === "Channels").count, 0);
+  assert.deepEqual(r.grid.cells.find((c) => c.element === "Channels").events, []);
+  assert.deepEqual(r.grid.unmapped.map((e) => e.id), ["NEWS_0003"]);
+  const en = recentNewsBmc(NEWS, "en", NOW).grid;
+  assert.equal(en.cells[3].name, "Value Propositions");
+  assert.equal(en.cells[3].events[0].title, "event NEWS_0002");
+});
+
 test("recent_news_bmc no data", () => {
   assert.equal(recentNewsBmc([], "zh", NOW), null);
   assert.equal(recentNewsBmc([ev("N", "全家便利商店", "2026-10-01", "N3", "Value Propositions")], "en", NOW), null);
@@ -61,6 +80,7 @@ function env(files, llmText = "近 30 天的事件集中在顧客關係與價值
     if (String(url).includes("generativelanguage")) {
       const body = JSON.parse(opts.body);
       assert.match(body.contents[0].parts[0].text, /<data>/);
+      assert.doesNotMatch(body.contents[0].parts[0].text, /cells|unmapped/, "九宮格不送進 AI 提示");
       return new Response(JSON.stringify({ candidates: [{ content: { parts: [{ text: llmText }] } }] }));
     }
     const name = String(url).split("/data/")[1];
@@ -82,8 +102,11 @@ test("endpoint answers both news tasks", async () => {
   assert.equal(r.status, "ok");
   assert.equal(r.question, "近 30 天的動作影響 BMC 哪一格？");
   assert.equal(r.context, undefined, "內部資料不回傳");
+  assert.equal(r.grid, undefined);
+  assert.equal(r.bmc_grid.cells.length, 9, "九宮格回傳給網頁");
   r = await (await ask(e, "competitor_compare")).json();
   assert.equal(r.status, "ok");
+  assert.equal(r.bmc_grid, undefined);
   assert.match(r.answer, /不比較門市數/);
   assert.equal(e.kv.get("count:2026-12-16") ?? [...e.kv.values()][0], "2");
 });

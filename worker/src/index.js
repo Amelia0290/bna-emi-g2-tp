@@ -63,7 +63,8 @@ export default {
 
       await env.COUNTER.put(key, String(used + 1), { expirationTtl: 172800 });
 
-      const { context, note, ...pub } = result;
+      // grid (recent_news_bmc only) goes to the page, not to the LLM prompt.
+      const { context, note, grid, ...pub } = result;
       let answer = null;
       try {
         answer = await explain(env, base.question, pub, lang, context);
@@ -71,7 +72,7 @@ export default {
       } catch (e) {
         console.log("LLM error:", e.message);
       }
-      return send({ ...base, ...pub, answer, status: answer ? "ok" : "llm_unavailable" });
+      return send({ ...base, ...pub, ...(grid ? { bmc_grid: grid } : {}), answer, status: answer ? "ok" : "llm_unavailable" });
     } catch (e) {
       console.log("error:", e.message);
       return send({ status: "error" }, 500);
@@ -146,6 +147,12 @@ const TOPICS = {
   N5: ["供應鏈與物流", "Supply chain and logistics"], N6: ["投資與結盟", "Investment and alliances"],
   N7: ["永續與外部環境", "Sustainability and environment"]
 };
+// The nine BMC blocks in canvas order (left to right, then the bottom row).
+const BMC9 = [
+  ["Key Partnerships", "關鍵夥伴"], ["Key Activities", "關鍵活動"], ["Key Resources", "關鍵資源"],
+  ["Value Propositions", "價值主張"], ["Customer Relationships", "顧客關係"], ["Channels", "通路"],
+  ["Customer Segments", "顧客區隔"], ["Cost Structure", "成本結構"], ["Revenue Streams", "收益流"]
+];
 const CAUSAL = ["因為", "導致", "造成", "使得", "促使", "所以", "歸因於", "because", "caused", "led to", "due to", "resulted in"];
 
 function shiftDay(day, n) {
@@ -203,7 +210,23 @@ export function recentNewsBmc(events, lang, now) {
     unit: zh ? "則事件" : "events"
   }));
   const unverified = cur.filter((e) => e.fact_status && e.fact_status !== "已查證").length;
-  const recent = [...cur].sort((a, b) => day(b).localeCompare(day(a)));
+  const recent = [...cur].sort((a, b) => day(b).localeCompare(day(a)) || String(b.id).localeCompare(String(a.id)));
+  const item = (e) => ({
+    id: e.id, date: day(e),
+    title: zh ? e.title || (e.summary || {}).zh || "" : (e.summary || {}).en || e.title || "",
+    url: sourceUrl(e), media: e.sources?.[0]?.media || null,
+    topic: TOPICS[e.topic][zh ? 0 : 1], fact_status: e.fact_status || null
+  });
+  const grid = {
+    cells: BMC9.map(([el, zhName]) => ({
+      element: el,
+      name: zh ? zhName : el,
+      count: recent.filter((e) => e.bmc_element === el).length,
+      previous: prev.filter((e) => e.bmc_element === el).length,
+      events: recent.filter((e) => e.bmc_element === el).map(item)
+    })),
+    unmapped: recent.filter((e) => !e.bmc_element).map(item)
+  };
   return {
     data_as_of: (latest(all, (e) => e.updated_at) || now).slice(0, 10),
     coverage: { from: w.from, to: w.to },
@@ -211,6 +234,7 @@ export function recentNewsBmc(events, lang, now) {
     bmc_elements: ordered.map(([bmc]) => bmc).filter(Boolean),
     sources: recent.filter(sourceUrl).slice(0, 10).map((e) => ({ id: e.id, url: sourceUrl(e) })),
     type: "分析推論",
+    grid,
     context: {
       previous_window: { from: w.prevFrom, to: w.prevTo },
       events: recent.slice(0, 20).map((e) => brief(e, zh)),
