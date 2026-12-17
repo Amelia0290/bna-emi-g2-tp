@@ -452,7 +452,7 @@ html:not([data-theme="dark"]) .lang-controls button{color:#4a403a;border-color:#
     .tv-role,.tv-id{margin:0;font-size:.85rem;color:var(--sub);overflow-wrap:anywhere}
     .tv-work{margin:.3rem 0 0;padding-top:.4rem;border-top:1px solid var(--line);font-size:.9rem;overflow-wrap:anywhere}
 </style>
-<style>body.side-collapsed #ask-nav{display:block;width:100%;box-sizing:border-box;margin-left:0;margin-right:0;padding-left:0;padding-right:0;text-align:center}body.side-collapsed .sidebar nav a{justify-content:center;padding-left:0;padding-right:0}</style><style>.ask-bmc{display:grid;gap:.5rem;margin:.8rem 0;grid-template-columns:repeat(10,minmax(0,1fr));grid-template-areas:"partners partners activities activities value value relationships relationships segments segments" "partners partners resources resources value value channels channels segments segments" "costs costs costs costs costs revenue revenue revenue revenue revenue"}.ask-cell{border:1px solid var(--line);border-radius:8px;padding:.6rem;min-width:0;overflow-wrap:anywhere;background:var(--card)}.ask-cell.has-news{background:var(--tint);border-color:#a8988d}.ask-cell h5{margin:0 0 .35rem;font-size:.95rem}.ask-cell h5 b{font-weight:600;color:var(--green)}.ask-cell ul{list-style:none;margin:0;padding:0}.ask-cell li{margin:.35rem 0;font-size:.85rem;line-height:1.35}.ask-cell li small,.ask-cell .x-none{display:block;color:var(--sub);font-size:.78rem}.ask-cell details summary{cursor:pointer;font-size:.8rem;color:var(--link)}.ask-unmapped li{font-size:.88rem;margin:.3rem 0}@media(max-width:900px){.ask-bmc{grid-template-areas:none;grid-template-columns:repeat(2,minmax(0,1fr))}.ask-bmc .ask-cell{grid-area:auto!important}}@media(max-width:430px){.ask-bmc{grid-template-columns:1fr}}</style></head>
+<style>body.side-collapsed #ask-nav{display:block;width:100%;box-sizing:border-box;margin-left:0;margin-right:0;padding-left:0;padding-right:0;text-align:center}body.side-collapsed .sidebar nav a{justify-content:center;padding-left:0;padding-right:0}</style><style>.ask-bmc{display:grid;gap:.5rem;margin:.8rem 0;grid-template-columns:repeat(10,minmax(0,1fr));grid-template-areas:"partners partners activities activities value value relationships relationships segments segments" "partners partners resources resources value value channels channels segments segments" "costs costs costs costs costs revenue revenue revenue revenue revenue"}.ask-cell{border:1px solid var(--line);border-radius:8px;padding:.6rem;min-width:0;overflow-wrap:anywhere;background:var(--card)}.ask-cell.has-news{background:var(--tint);border-color:#a8988d}.ask-cell h5{margin:0 0 .35rem;font-size:.95rem}.ask-cell h5 b{font-weight:600;color:var(--green)}.ask-cell ul{list-style:none;margin:0;padding:0}.ask-cell li{margin:.35rem 0;font-size:.85rem;line-height:1.35}.ask-cell li small,.ask-cell .x-none{display:block;color:var(--sub);font-size:.78rem}.ask-cell details summary,.ask-unmapped details summary{cursor:pointer;font-size:.8rem;color:var(--link)}.ask-verdict{margin:0 0 .4rem;font-size:.88rem;line-height:1.45}.ask-links[open] summary{margin-bottom:.2rem}.ask-unmapped li{font-size:.88rem;margin:.3rem 0}@media(max-width:900px){.ask-bmc{grid-template-areas:none;grid-template-columns:repeat(2,minmax(0,1fr))}.ask-bmc .ask-cell{grid-area:auto!important}}@media(max-width:430px){.ask-bmc{grid-template-columns:1fr}}</style></head>
 <body>
   
   <button type="button" class="side-toggle" id="side-toggle" aria-controls="sidebar" aria-expanded="true" aria-label="收合或展開導覽列 / Toggle menu">☰</button>
@@ -1679,24 +1679,39 @@ const onLang=fn=>{new MutationObserver(fn).observe(document.documentElement,{att
     const li=el('li');li.append(link(n.url,n.title||n.id));
     li.append(el('small',[n.date,n.media,n.fact_status].filter(Boolean).join(' · ')));return li;
   }
+  // 每格先給一句結論（主要主題、與前 30 天比較、未證實則數），新聞連結收進可展開區塊
+  function verdict(evs,prev){
+    const tally={};evs.forEach(n=>{if(n.topic)tally[n.topic]=(tally[n.topic]||0)+1});
+    const top=Object.entries(tally).sort((a,b)=>b[1]-a[1]);
+    const parts=[];
+    if(top.length)parts.push(top.length===1||top[0][1]>top[1][1]?T(`以「${top[0][0]}」為主（${top[0][1]}/${evs.length}）`,`Mostly ${top[0][0]} (${top[0][1]}/${evs.length})`):T(`主題分散：${top.slice(0,2).map(x=>x[0]).join('、')}`,`Mixed: ${top.slice(0,2).map(x=>x[0]).join(', ')}`));
+    if(typeof prev==='number'){const d=evs.length-prev;parts.push(d>0?T(`比前 30 天多 ${d} 則`,`${d} more than the previous 30 days`):d<0?T(`比前 30 天少 ${-d} 則`,`${-d} fewer than the previous 30 days`):T('與前 30 天持平','Same as the previous 30 days'))}
+    const unv=evs.filter(n=>n.fact_status&&n.fact_status!=='已查證').length;
+    if(unv)parts.push(T(`${unv} 則尚未獨立證實`,`${unv} not independently verified`));
+    return parts.join(T('；','; '))+T('。','.');
+  }
+  function linkList(evs,zh,en){
+    const d=el('details',null,'ask-links');d.append(el('summary',T(zh,en)));
+    const ul=el('ul');evs.forEach(n=>ul.append(newsItem(n)));d.append(ul);return d;
+  }
   function grid(g){
-    const wrap=el('div',null,'ask-bmc'),showPrev=g.cells.some(c=>c.previous>0);
+    const wrap=el('div',null,'ask-bmc');
     g.cells.forEach(c=>{
       const cell=el('div',null,'ask-cell'+(c.count?' has-news':''));cell.style.gridArea=AREA[c.element]||'auto';
       const h=el('h5',c.name+' ');h.append(el('b',c.count?T(`${c.count} 則`,`${c.count} ${c.count===1?'item':'items'}`):'0'));cell.append(h);
-      if(showPrev)cell.append(el('small',T(`前 30 天 ${c.previous} 則`,`Previous 30 days: ${c.previous}`),'x-none'));
       const evs=Array.isArray(c.events)?c.events:[];
-      if(!evs.length)cell.append(el('span',T('近 30 天沒有新聞歸到這一格','No news in the last 30 days'),'x-none'));
-      else{
-        const ul=el('ul');evs.slice(0,3).forEach(n=>ul.append(newsItem(n)));cell.append(ul);
-        if(evs.length>3){const d=el('details');d.append(el('summary',T(`還有 ${evs.length-3} 則`,`${evs.length-3} more`)));const more=el('ul');evs.slice(3).forEach(n=>more.append(newsItem(n)));d.append(more);cell.append(d)}
+      if(!evs.length){
+        cell.append(el('p',c.previous>0?T(`近 30 天沒有新聞歸到這一格（前 30 天 ${c.previous} 則）。`,`No news in the last 30 days (previous 30 days: ${c.previous}).`):T('近 30 天沒有新聞歸到這一格。','No news in the last 30 days.'),'ask-verdict x-none'));
+      }else{
+        cell.append(el('p',verdict(evs,c.previous),'ask-verdict'));
+        cell.append(linkList(evs,`看 ${evs.length} 則新聞`,`Show ${evs.length} ${evs.length===1?'item':'items'}`));
       }
       wrap.append(cell);
     });
     const parts=[wrap];
     if((g.unmapped||[]).length){
-      const box=el('div',null,'ask-unmapped');box.append(el('p',T(`未對應 BMC 的新聞（永續與外部環境）：${g.unmapped.length} 則`,`News with no BMC block (sustainability and environment): ${g.unmapped.length}`),'source'));
-      const ul=el('ul');g.unmapped.forEach(n=>ul.append(newsItem(n)));box.append(ul);parts.push(box);
+      const box=el('div',null,'ask-unmapped');box.append(el('p',T(`未對應 BMC 的新聞（永續與外部環境）：${g.unmapped.length} 則。`,`News with no BMC block (sustainability and environment): ${g.unmapped.length}.`),'source'));
+      box.append(linkList(g.unmapped,`看 ${g.unmapped.length} 則新聞`,`Show ${g.unmapped.length} ${g.unmapped.length===1?'item':'items'}`));parts.push(box);
     }
     parts.push(el('p',T('每則新聞依主題只歸到一個主要格子。主題對照表沒有直接對應「顧客區隔」，所以這一格通常是空的。','Each news item goes to one main block by its topic. No topic maps directly to Customer Segments, so that block is usually empty.'),'source'));
     return parts;
