@@ -96,11 +96,13 @@ export default {
 
 // ---- Stock card backup: TPEx per-stock monthly trading table (small JSON, unlike the 5 MB open-data list) ----
 const STOCK_CODE = "5903";
+// 櫃買中心會把 Cloudflare 的請求導到錯誤頁：不跟隨轉址、5 秒逾時，失敗就換下一個來源
+const fast = () => ({ redirect: "manual", signal: AbortSignal.timeout(5000) });
 const STOCK_URL = "https://www.tpex.org.tw/www/zh-tw/afterTrading/tradingStock";
 
 async function stockMonth(day) {
   const url = `${STOCK_URL}?code=${STOCK_CODE}&date=${day.replaceAll("-", "/")}&response=json`;
-  const r = await fetch(url, { cf: { cacheTtl: 300, cacheEverything: true }, headers: { "User-Agent": "bna-emi-g2-tp (course project)" } });
+  const r = await fetch(url, { ...fast(), cf: { cacheTtl: 300, cacheEverything: true }, headers: { "User-Agent": "bna-emi-g2-tp (course project)" } });
   if (!r.ok) throw new Error("tpex http " + r.status);
   const d = await r.json();
   const t = d?.tables?.[0];
@@ -120,16 +122,71 @@ async function stockMonth(day) {
   });
 }
 
+// 備援：櫃買中心開放資料（全部上櫃股票約 5 MB）。只用字串找出 5903 那一筆再解析，避免超過 Worker 的 CPU 時間。
+const OPEN_URL = "https://www.tpex.org.tw/openapi/v1/tpex_mainboard_daily_close_quotes";
+async function openDataRow() {
+  const r = await fetch(OPEN_URL, { ...fast(), cf: { cacheTtl: 300, cacheEverything: true }, headers: { "Accept": "application/json" } });
+  if (!r.ok) throw new Error("tpex openapi http " + r.status);
+  const text = await r.text();
+  const at = text.search(new RegExp(`"SecuritiesCompanyCode"\\s*:\\s*"${STOCK_CODE}"`));
+  if (at < 0) return [];
+  const row = JSON.parse(text.slice(text.lastIndexOf("{", at), text.indexOf("}", at) + 1));
+  const num = (v) => { const n = Number(String(v).replace(/[,+\s]/g, "")); return Number.isFinite(n) ? n : null; };
+  const d = String(row.Date);  // 民國年 1151217
+  return [{
+    date: `${Number(d.slice(0, -4)) + 1911}-${d.slice(-4, -2)}-${d.slice(-2)}`,
+    open: num(row.Open), high: num(row.High), low: num(row.Low), close: num(row.Close), change: num(row.Change),
+    volume_shares: num(row.TradingShares), turnover_twd: num(row.TransactionAmount), source: "櫃買中心開放資料", source_url: OPEN_URL
+  }];
+}
+
+// 第三備援：證交所基本市況報導（MIS），上櫃股票也有。櫃買中心擋 Cloudflare 的請求時使用。
+// 成交量只含盤中交易，可能比櫃買中心的日成交量略少；沒有成交金額。
+const MIS_URL = "https://mis.twse.com.tw/stock/api/getStockInfo.jsp";
+async function misRow() {
+  const r = await fetch(`${MIS_URL}?ex_ch=otc_${STOCK_CODE}.tw&json=1&delay=0`, { ...fast(), headers: { "Accept": "application/json" } });
+  if (!r.ok) throw new Error("mis http " + r.status);
+  const m = (await r.json())?.msgArray?.[0];
+  if (!m || m.c !== STOCK_CODE) return [];
+  const num = (v) => { const n = Number(v); return v != null && v !== "-" && Number.isFinite(n) ? n : null; };
+  const close = num(m.z) ?? num(m.pz), prev = num(m.y), d = String(m.d);
+  return [{
+    date: `${d.slice(0, 4)}-${d.slice(4, 6)}-${d.slice(6, 8)}`, open: num(m.o), high: num(m.h), low: num(m.l), close,
+    change: close != null && prev != null ? Math.round((close - prev) * 100) / 100 : null,
+    volume_shares: num(m.v) == null ? null : num(m.v) * 1000, turnover_twd: null,
+    source: "證交所基本市況報導", source_url: "https://mis.twse.com.tw/"
+  }];
+}
+
 export async function latestStock(today) {
-  let rows = await stockMonth(today);
-  if (!rows.length) {  // 月初還沒有交易日：查上個月
-    const [y, m] = today.split("-").map(Number);
-    rows = await stockMonth(m === 1 ? `${y - 1}-12-01` : `${y}-${String(m - 1).padStart(2, "0")}-01`);
+  // 依序嘗試：證交所 MIS → 櫃買中心個股資料 → 櫃買中心開放資料；資料日期取最新的一個
+  const sources = [
+    () => misRow(),
+    async () => {
+      let rows = await stockMonth(today);
+      if (!rows.length) {  // 月初還沒有交易日：查上個月
+        const [y, m] = today.split("-").map(Number);
+        rows = await stockMonth(m === 1 ? `${y - 1}-12-01` : `${y}-${String(m - 1).padStart(2, "0")}-01`);
+      }
+      return rows;
+    },
+    () => openDataRow()
+  ];
+  let rows = [], errors = 0;
+  for (const get of sources) {
+    try {
+      rows = await get();
+      if (rows.length) break;
+    } catch (e) {
+      errors += 1;
+      console.log("stock source failed:", e.message);
+    }
   }
+  if (!rows.length && errors === sources.length) throw new Error("all stock sources failed");
   const ok = rows.filter((r) => [r.open, r.high, r.low, r.close].every((v) => v > 0)
     && r.low <= Math.min(r.open, r.close) && r.high >= Math.max(r.open, r.close) && r.date <= today);
   const rec = ok.sort((a, b) => a.date.localeCompare(b.date)).at(-1);
-  return rec ? { ...rec, source: "櫃買中心個股日成交資訊", source_url: STOCK_URL, fetched_at: taipeiNow(), live: true } : null;
+  return rec ? { source: "櫃買中心個股日成交資訊", source_url: STOCK_URL, ...rec, fetched_at: taipeiNow(), live: true } : null;
 }
 
 // Compare the latest verified quarter (YTD) with the same quarter last year.

@@ -509,7 +509,7 @@ html[data-theme="dark"] .stock-card .up{color:#ff8a80}html[data-theme="dark"] .s
     try{
       const res=await fetch(STOCK_LIVE,{cache:'no-store'}),d=await res.json();
       if(!res.ok||d.status!=='ok'||!d.record)throw new Error(d.status||res.status);
-      const rows=(rowsShown||SNAP).filter(x=>x.date!==d.record.date).concat(d.record);
+      const base=rowsShown||SNAP,rows=base.some(x=>x.date===d.record.date)?base:base.concat(d.record);  // 網站已有同一天的櫃買官方資料就保留
       note=['已向櫃買中心查詢最新資料','Fetched the latest data from TPEx'];busy=false;show(rows);
     }catch(e){
       const d=await fetch('data/auto_stock_5903.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null);
@@ -528,7 +528,7 @@ html[data-theme="dark"] .stock-card .up{color:#ff8a80}html[data-theme="dark"] .s
     const rb=bi('button','重新整理','Refresh','stock-refresh');rb.type='button';rb.disabled=busy;
     rb.title=document.documentElement.lang==='en'?'Fetch the latest close from TPEx':'向櫃買中心查詢最新收盤價';rb.onclick=refresh;
     head.append(bi('h3',today?'全家（5903）今日收盤價':'全家（5903）最近交易日收盤價',today?'FamilyMart (5903) today\'s close':'FamilyMart (5903) latest close'),rb);
-    const src=r.live?['櫃買中心個股日成交資訊','TPEx daily trading data']:['櫃買中心開放資料','TPEx open data'];
+    const src={'櫃買中心個股日成交資訊':['櫃買中心個股日成交資訊','TPEx daily trading data'],'證交所基本市況報導':['證交所基本市況報導（成交量不含盤後）','TWSE market info (volume excludes after-hours)']}[r.source]||['櫃買中心開放資料','TPEx open data'];
     const dateLine=bi('p',`資料日期 ${r.date}`,`Data date ${r.date}`,'home-sub');
     if(!today)dateLine.append(bi('span','不是今天的資料','Not today\'s data','stock-stale'),' ');
     dateLine.append(bi('span',`｜來源：${src[0]}｜不提供買賣建議`,`| Source: ${src[1]} | Not investment advice`));

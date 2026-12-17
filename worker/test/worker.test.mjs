@@ -144,7 +144,7 @@ test("latestStock falls back to last month and skips bad rows", async () => {
   const calls = stockFetch({ "2026-12": TPEX([]), "2026-11": TPEX([["115/11/30", "10", "1,000", "100", "99", "98", "100", "0", "1"],
     ["115/11/27", "10", "1,000", "100", "101", "99", "100", "0", "1"]]) });
   const r = await latestStock("2026-12-01");
-  assert.equal(calls.length, 2);
+  assert.equal(calls.filter((u) => u.includes("tradingStock")).length, 2);
   assert.equal(r.date, "2026-11-27", "最高價低於開盤的那天不採用");
 });
 
@@ -160,4 +160,31 @@ test("stock endpoint: ok, method check, source error", async () => {
   assert.equal((await worker.fetch(new Request("https://w.example/api/stock", { method: "POST" }), e)).status, 405);
   globalThis.fetch = async () => new Response("down", { status: 503 });
   assert.equal((await get()).status, 502);
+});
+
+test("latestStock falls back to TPEx open data when the per-stock page is blocked", async () => {
+  globalThis.fetch = async (url) => {
+    if (String(url).includes("tradingStock")) throw new TypeError("Too many redirects.");
+    return new Response('[{"Date":"1151217","SecuritiesCompanyCode":"5902","Close":"1.00"},' +
+      '{"Date":"1151217","SecuritiesCompanyCode":"5903","CompanyName":"全家","Close":"186.50","Change":"-3.00 ","Open":"189.50",' +
+      '"High":"189.50","Low":"186.00","TradingShares":"37808","TransactionAmount":"7088179"}]');
+  };
+  const r = await latestStock("2026-12-17");
+  assert.equal(r.date, "2026-12-17");
+  assert.equal(r.close, 186.5);
+  assert.equal(r.volume_shares, 37808);
+  assert.equal(r.source, "櫃買中心開放資料");
+});
+
+test("latestStock uses TWSE MIS when TPEx blocks both pages", async () => {
+  globalThis.fetch = async (url) => {
+    if (String(url).includes("tpex.org.tw")) throw new TypeError("Too many redirects.");
+    return new Response(JSON.stringify({ msgArray: [{ c: "5903", d: "20261217", z: "-", pz: "186.5000", o: "189.5000",
+      h: "189.5000", l: "186.0000", y: "189.5000", v: "35" }] }));
+  };
+  const r = await latestStock("2026-12-17");
+  assert.equal(r.close, 186.5);
+  assert.equal(r.change, -3);
+  assert.equal(r.volume_shares, 35000);
+  assert.equal(r.source, "證交所基本市況報導");
 });
