@@ -347,3 +347,45 @@ class MergeRuleTests(unittest.TestCase):
         self.assertEqual(out[0]["merged_ids"], ["COMP_0001"])
         self.assertEqual(out[0]["report_count"], 2)
         self.assertEqual(len(log), 1)
+
+
+class FactDedupeTests(unittest.TestCase):
+    def event(self):
+        src = lambda sid, oid: {"source_id": sid, "original_origin_id": oid, "origin": "own_reporting", "grade": "B"}
+        fact = lambda n, zh, sid, value=None, unit=None: {
+            "fact_id": f"COMP_0009_F{n:02d}", "content": {"zh": zh, "en": zh}, "source_ids": [sid],
+            "value": value, "unit": unit, "period": None, "scope": None, "is_financial": False,
+            "conflicting_claims": []}
+        return {"id": "COMP_0009", "company": "統一超商", "verification": {},
+                "sources": [src("S1", "O1"), src("S2", "O2")],
+                "facts": [fact(1, "機場型商場布局9家7-ELEVEN門市。", "S1", 9, "家"),
+                          fact(2, "高雄國際機場每年約有700萬人次旅運商機。", "S1", 700, "萬人次"),
+                          fact(3, "統一超商全台機場店已達9家。", "S2", 9, "家")]}
+
+    def test_fold_keeps_first_and_merges_sources(self):
+        ev = self.event()
+        gone = process_news.fold_facts(ev, [["COMP_0009_F01", "COMP_0009_F03"]])
+        self.assertEqual(gone, ["COMP_0009_F03"])
+        self.assertEqual([f["fact_id"] for f in ev["facts"]], ["COMP_0009_F01", "COMP_0009_F02"])
+        self.assertEqual(ev["facts"][0]["source_ids"], ["S1", "S2"])
+        self.assertEqual(ev["facts"][0]["fact_status"], "已查證")  # 兩個獨立採訪來源
+
+    def test_fold_ignores_unknown_and_single_ids(self):
+        ev = self.event()
+        self.assertEqual(process_news.fold_facts(ev, [["COMP_0009_F01"], ["X", "COMP_0009_F02"]]), [])
+        self.assertEqual(len(ev["facts"]), 3)
+
+    def test_dedupe_asks_llm_and_tolerates_bad_answer(self):
+        ev = self.event()
+        llm = FakeLLM({"機場店已達9家": {"groups": [["COMP_0009_F01", "COMP_0009_F03"]]}})
+        self.assertEqual(process_news.dedupe_facts(ev, llm), ["COMP_0009_F03"])
+        ev2 = self.event()
+        self.assertEqual(process_news.dedupe_facts(ev2, FakeLLM({})), [])  # 回傳格式不對時不動資料
+        self.assertEqual(len(ev2["facts"]), 3)
+
+    def test_new_fact_id_after_removal_does_not_collide(self):
+        ev = self.event()
+        process_news.fold_facts(ev, [["COMP_0009_F01", "COMP_0009_F03"]])
+        self.assertEqual(process_news.next_fact_id(ev), "COMP_0009_F03")
+        ev["facts"].append({"fact_id": "COMP_0009_F03"})
+        self.assertEqual(process_news.next_fact_id(ev), "COMP_0009_F04")

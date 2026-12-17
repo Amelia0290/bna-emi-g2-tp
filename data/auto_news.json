@@ -925,9 +925,11 @@
         },
         "topic": "N3",
         "source_ids": [
-          "SRC_580b02dd37758e6f"
+          "SRC_580b02dd37758e6f",
+          "SRC_3cc54bf4a2dbf2f6"
         ],
         "independent_origin_ids": [
+          "ORIGIN_SRC_3cc54bf4a2dbf2f6",
           "ORIGIN_SRC_580b02dd37758e6f"
         ],
         "fact_status": "尚未獨立證實",
@@ -940,12 +942,13 @@
           "V7": "pass",
           "V8": "pass",
           "V9": "pass",
-          "V10": null
+          "V10": "pass"
         },
         "conflicting_claims": [],
         "checked_at": "2026-12-17T03:01:59+08:00",
         "versions_ref": "NEWS_0006_REV1",
-        "ai_model": "gemini-3.5-flash-lite"
+        "ai_model": "gemini-3.5-flash-lite",
+        "usable_in_calculation": false
       },
       {
         "fact_id": "NEWS_0006_F02",
@@ -977,37 +980,8 @@
         "conflicting_claims": [],
         "checked_at": "2026-12-17T03:01:59+08:00",
         "versions_ref": "NEWS_0006_REV1",
-        "ai_model": "gemini-3.5-flash-lite"
-      },
-      {
-        "fact_id": "NEWS_0006_F03",
-        "content": {
-          "zh": "全家便利商店推出6款冬季限定人生巧克力鮮食新品。",
-          "en": "FamilyMart launched 6 winter-limited chocolate fresh food new products."
-        },
-        "topic": "N3",
-        "source_ids": [
-          "SRC_3cc54bf4a2dbf2f6"
-        ],
-        "independent_origin_ids": [
-          "ORIGIN_SRC_3cc54bf4a2dbf2f6"
-        ],
-        "fact_status": "尚未獨立證實",
-        "value": 6,
-        "unit": "款",
-        "period": null,
-        "scope": "全台",
-        "is_financial": false,
-        "checks": {
-          "V7": "pass",
-          "V8": "pass",
-          "V9": "pass",
-          "V10": null
-        },
-        "conflicting_claims": [],
-        "checked_at": "2026-12-17T03:01:59+08:00",
-        "versions_ref": "NEWS_0007_REV1",
-        "ai_model": "gemini-3.5-flash-lite"
+        "ai_model": "gemini-3.5-flash-lite",
+        "usable_in_calculation": false
       },
       {
         "fact_id": "NEWS_0006_F04",
@@ -1037,7 +1011,8 @@
         "conflicting_claims": [],
         "checked_at": "2026-12-17T03:01:59+08:00",
         "versions_ref": "NEWS_0007_REV1",
-        "ai_model": "gemini-3.5-flash-lite"
+        "ai_model": "gemini-3.5-flash-lite",
+        "usable_in_calculation": false
       },
       {
         "fact_id": "NEWS_0006_F05",
@@ -1067,7 +1042,8 @@
         "conflicting_claims": [],
         "checked_at": "2026-12-17T03:01:59+08:00",
         "versions_ref": "NEWS_0007_REV1",
-        "ai_model": "gemini-3.5-flash-lite"
+        "ai_model": "gemini-3.5-flash-lite",
+        "usable_in_calculation": false
       }
     ],
     "verification": {
@@ -1757,9 +1733,11 @@
         },
         "topic": "N3",
         "source_ids": [
-          "SRC_b5f7f1706ccd93e6"
+          "SRC_b5f7f1706ccd93e6",
+          "SRC_a5fc8eeece725412"
         ],
         "independent_origin_ids": [
+          "ORIGIN_SRC_a5fc8eeece725412",
           "ORIGIN_SRC_b5f7f1706ccd93e6"
         ],
         "fact_status": "尚未獨立證實",
@@ -1772,42 +1750,13 @@
           "V7": "pass",
           "V8": "pass",
           "V9": "pass",
-          "V10": null
+          "V10": "pass"
         },
         "conflicting_claims": [],
         "checked_at": "2026-12-17T09:19:26+08:00",
         "versions_ref": "NEWS_0010_REV1",
-        "ai_model": "gemini-3.5-flash-lite"
-      },
-      {
-        "fact_id": "NEWS_0010_F02",
-        "content": {
-          "zh": "全家推出Fami!ce霜淇淋不限口味2支55元優惠。",
-          "en": "FamilyMart offered any two Fami!ce soft-serve flavors for 55 NTD."
-        },
-        "topic": "N3",
-        "source_ids": [
-          "SRC_a5fc8eeece725412"
-        ],
-        "independent_origin_ids": [
-          "ORIGIN_SRC_a5fc8eeece725412"
-        ],
-        "fact_status": "尚未獨立證實",
-        "value": 55,
-        "unit": "元",
-        "period": "2026-12-11至2026-12-15",
-        "scope": "全台",
-        "is_financial": false,
-        "checks": {
-          "V7": "pass",
-          "V8": "pass",
-          "V9": "pass",
-          "V10": null
-        },
-        "conflicting_claims": [],
-        "checked_at": "2026-12-17T09:19:26+08:00",
-        "versions_ref": "NEWS_0010_REV2",
-        "ai_model": "gemini-3.5-flash-lite"
+        "ai_model": "gemini-3.5-flash-lite",
+        "usable_in_calculation": false
       }
     ],
     "verification": {
@@ -2405,9 +2354,12 @@
         },
         "topic": "N2",
         "source_ids": [
-          "SRC_ffad874be1841e00"
+          "SRC_ffad874be1841e00",
+          "SRC_c8c3e83a336df622"
         ],
-        "independent_origin_ids": [],
+        "independent_origin_ids": [
+          "ORIGIN_SRC_c8c3e83a336df622"
+        ],
         "fact_status": "尚未獨立證實",
         "value": 30,
         "unit": "%",
@@ -2418,12 +2370,13 @@
           "V7": "pass",
           "V8": "pass",
           "V9": "pass",
-          "V10": null
+          "V10": "pass"
         },
         "conflicting_claims": [],
         "checked_at": "2026-12-17T09:19:26+08:00",
         "versions_ref": "NEWS_0014_REV1",
-        "ai_model": "gemini-3.5-flash-lite"
+        "ai_model": "gemini-3.5-flash-lite",
+        "usable_in_calculation": false
       },
       {
         "fact_id": "NEWS_0014_F02",
@@ -2451,37 +2404,8 @@
         "conflicting_claims": [],
         "checked_at": "2026-12-17T09:19:26+08:00",
         "versions_ref": "NEWS_0014_REV1",
-        "ai_model": "gemini-3.5-flash-lite"
-      },
-      {
-        "fact_id": "NEWS_0014_F03",
-        "content": {
-          "zh": "全家在台北車站商圈推出首間人機協作概念店全翔店。",
-          "en": "FamilyMart launched its first human-machine collaboration concept store, Quanxiang Store, in the Taipei Main Station business district."
-        },
-        "topic": "N2",
-        "source_ids": [
-          "SRC_c8c3e83a336df622"
-        ],
-        "independent_origin_ids": [
-          "ORIGIN_SRC_c8c3e83a336df622"
-        ],
-        "fact_status": "尚未獨立證實",
-        "value": null,
-        "unit": null,
-        "period": null,
-        "scope": "單店",
-        "is_financial": false,
-        "checks": {
-          "V7": "pass",
-          "V8": null,
-          "V9": "pass",
-          "V10": null
-        },
-        "conflicting_claims": [],
-        "checked_at": "2026-12-17T09:19:26+08:00",
-        "versions_ref": "NEWS_0014_REV2",
-        "ai_model": "gemini-3.5-flash-lite"
+        "ai_model": "gemini-3.5-flash-lite",
+        "usable_in_calculation": false
       },
       {
         "fact_id": "NEWS_0014_F04",
@@ -2511,7 +2435,8 @@
         "conflicting_claims": [],
         "checked_at": "2026-12-17T09:19:26+08:00",
         "versions_ref": "NEWS_0014_REV2",
-        "ai_model": "gemini-3.5-flash-lite"
+        "ai_model": "gemini-3.5-flash-lite",
+        "usable_in_calculation": false
       },
       {
         "fact_id": "NEWS_0014_F05",
@@ -2541,7 +2466,8 @@
         "conflicting_claims": [],
         "checked_at": "2026-12-17T09:19:26+08:00",
         "versions_ref": "NEWS_0014_REV2",
-        "ai_model": "gemini-3.5-flash-lite"
+        "ai_model": "gemini-3.5-flash-lite",
+        "usable_in_calculation": false
       }
     ],
     "verification": {
@@ -4957,16 +4883,18 @@
     ],
     "facts": [
       {
-        "fact_id": "NEWS_0028_F01",
+        "fact_id": "NEWS_0028_F02",
         "content": {
-          "zh": "投票當天祭出指定咖啡與茶飲單杯39元優惠。",
-          "en": "Specified coffee and tea are offered at 39 NTD per cup on polling day."
+          "zh": "全家11月28日投票日當天特大杯美式、拿鐵及金桔揪喝檸單杯39元。",
+          "en": "On FamilyMart's voting day on November 28, extra-large Americanos, lattes, and kumquat lemon tea were priced at 39 NTD per cup."
         },
         "topic": "N3",
         "source_ids": [
+          "SRC_cf27b48dd24d6c98",
           "SRC_dd202e68c6dafa20"
         ],
         "independent_origin_ids": [
+          "ORIGIN_SRC_cf27b48dd24d6c98",
           "ORIGIN_SRC_dd202e68c6dafa20"
         ],
         "fact_status": "尚未獨立證實",
@@ -4979,42 +4907,13 @@
           "V7": "pass",
           "V8": "pass",
           "V9": "pass",
-          "V10": null
-        },
-        "conflicting_claims": [],
-        "checked_at": "2026-12-17T09:19:26+08:00",
-        "versions_ref": "NEWS_0028_REV1",
-        "ai_model": "gemini-3.5-flash-lite"
-      },
-      {
-        "fact_id": "NEWS_0028_F02",
-        "content": {
-          "zh": "全家11月28日投票日當天特大杯美式、拿鐵及金桔揪喝檸單杯39元。",
-          "en": "On FamilyMart's voting day on November 28, extra-large Americanos, lattes, and kumquat lemon tea were priced at 39 NTD per cup."
-        },
-        "topic": "N3",
-        "source_ids": [
-          "SRC_cf27b48dd24d6c98"
-        ],
-        "independent_origin_ids": [
-          "ORIGIN_SRC_cf27b48dd24d6c98"
-        ],
-        "fact_status": "尚未獨立證實",
-        "value": 39,
-        "unit": "元",
-        "period": "2026-11-28",
-        "scope": "全台",
-        "is_financial": false,
-        "checks": {
-          "V7": "pass",
-          "V8": "pass",
-          "V9": "pass",
-          "V10": null
+          "V10": "pass"
         },
         "conflicting_claims": [],
         "checked_at": "2026-12-17T09:19:26+08:00",
         "versions_ref": "NEWS_0028_REV2",
-        "ai_model": "gemini-3.5-flash-lite"
+        "ai_model": "gemini-3.5-flash-lite",
+        "usable_in_calculation": false
       }
     ],
     "verification": {

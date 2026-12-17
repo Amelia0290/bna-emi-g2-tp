@@ -634,7 +634,7 @@
           "ORIGIN_SRC_764720beb28687cc",
           "ORIGIN_SRC_cd8434dd9b1e998d"
         ],
-        "fact_status": "尚未獨立證實",
+        "fact_status": "已查證",
         "value": 7000000,
         "unit": "人次",
         "period": "每年",
@@ -649,7 +649,8 @@
         "conflicting_claims": [],
         "checked_at": "2026-12-17T03:01:59+08:00",
         "versions_ref": "COMP_0006_REV1",
-        "ai_model": "gemini-3.5-flash-lite"
+        "ai_model": "gemini-3.5-flash-lite",
+        "usable_in_calculation": false
       },
       {
         "fact_id": "COMP_0006_F02",
@@ -681,37 +682,8 @@
         "conflicting_claims": [],
         "checked_at": "2026-12-17T03:01:59+08:00",
         "versions_ref": "COMP_0006_REV1",
-        "ai_model": "gemini-3.5-flash-lite"
-      },
-      {
-        "fact_id": "COMP_0006_F03",
-        "content": {
-          "zh": "機場型商場布局9家7-ELEVEN門市。",
-          "en": "The airport-type malls feature 9 7-ELEVEN stores."
-        },
-        "topic": "N2",
-        "source_ids": [
-          "SRC_cd8434dd9b1e998d"
-        ],
-        "independent_origin_ids": [
-          "ORIGIN_SRC_cd8434dd9b1e998d"
-        ],
-        "fact_status": "尚未獨立證實",
-        "value": 9,
-        "unit": "家",
-        "period": null,
-        "scope": "機場型商場",
-        "is_financial": false,
-        "checks": {
-          "V7": "pass",
-          "V8": "pass",
-          "V9": "pass",
-          "V10": null
-        },
-        "conflicting_claims": [],
-        "checked_at": "2026-12-17T03:01:59+08:00",
-        "versions_ref": "COMP_0006_REV1",
-        "ai_model": "gemini-3.5-flash-lite"
+        "ai_model": "gemini-3.5-flash-lite",
+        "usable_in_calculation": false
       },
       {
         "fact_id": "COMP_0006_F04",
@@ -721,12 +693,14 @@
         },
         "topic": "N2",
         "source_ids": [
-          "SRC_4f2aeefac069f5ea"
+          "SRC_4f2aeefac069f5ea",
+          "SRC_cd8434dd9b1e998d"
         ],
         "independent_origin_ids": [
-          "ORIGIN_SRC_4f2aeefac069f5ea"
+          "ORIGIN_SRC_4f2aeefac069f5ea",
+          "ORIGIN_SRC_cd8434dd9b1e998d"
         ],
-        "fact_status": "尚未獨立證實",
+        "fact_status": "已查證",
         "value": 9,
         "unit": "家",
         "period": null,
@@ -736,12 +710,13 @@
           "V7": "pass",
           "V8": "pass",
           "V9": "pass",
-          "V10": null
+          "V10": "pass"
         },
         "conflicting_claims": [],
         "checked_at": "2026-12-17T03:01:59+08:00",
         "versions_ref": "COMP_0001_REV1",
-        "ai_model": "gemini-3.5-flash-lite"
+        "ai_model": "gemini-3.5-flash-lite",
+        "usable_in_calculation": false
       }
     ],
     "verification": {
@@ -2998,38 +2973,6 @@
     ],
     "facts": [
       {
-        "fact_id": "COMP_0021_F01",
-        "content": {
-          "zh": "7-ELEVEN外籍夥伴已突破1300人。",
-          "en": "7-ELEVEN has exceeded 1,300 foreign partners."
-        },
-        "topic": "N3",
-        "source_ids": [
-          "SRC_920328156457df72",
-          "SRC_85d90b1ee2fe6ec5"
-        ],
-        "independent_origin_ids": [
-          "ORIGIN_SRC_85d90b1ee2fe6ec5",
-          "ORIGIN_SRC_920328156457df72"
-        ],
-        "fact_status": "尚未獨立證實",
-        "value": 1300,
-        "unit": "人",
-        "period": "2026",
-        "scope": "全台",
-        "is_financial": false,
-        "checks": {
-          "V7": "pass",
-          "V8": "pass",
-          "V9": "pass",
-          "V10": "pass"
-        },
-        "conflicting_claims": [],
-        "checked_at": "2026-12-17T09:19:26+08:00",
-        "versions_ref": "COMP_0021_REV1",
-        "ai_model": "gemini-3.5-flash-lite"
-      },
-      {
         "fact_id": "COMP_0021_F02",
         "content": {
           "zh": "外籍生示範店已達24家。",
@@ -3057,7 +3000,8 @@
         "conflicting_claims": [],
         "checked_at": "2026-12-17T09:19:26+08:00",
         "versions_ref": "COMP_0021_REV1",
-        "ai_model": "gemini-3.5-flash-lite"
+        "ai_model": "gemini-3.5-flash-lite",
+        "usable_in_calculation": false
       },
       {
         "fact_id": "COMP_0021_F03",
@@ -3067,10 +3011,12 @@
         },
         "topic": "N3",
         "source_ids": [
-          "SRC_85d90b1ee2fe6ec5"
+          "SRC_85d90b1ee2fe6ec5",
+          "SRC_920328156457df72"
         ],
         "independent_origin_ids": [
-          "ORIGIN_SRC_85d90b1ee2fe6ec5"
+          "ORIGIN_SRC_85d90b1ee2fe6ec5",
+          "ORIGIN_SRC_920328156457df72"
         ],
         "fact_status": "尚未獨立證實",
         "value": 1300,
@@ -3082,12 +3028,13 @@
           "V7": "pass",
           "V8": "pass",
           "V9": "pass",
-          "V10": null
+          "V10": "pass"
         },
         "conflicting_claims": [],
         "checked_at": "2026-12-17T09:19:26+08:00",
         "versions_ref": "COMP_0021_REV2",
-        "ai_model": "gemini-3.5-flash-lite"
+        "ai_model": "gemini-3.5-flash-lite",
+        "usable_in_calculation": false
       }
     ],
     "verification": {
@@ -4044,36 +3991,6 @@
     ],
     "facts": [
       {
-        "fact_id": "COMP_0027_F01",
-        "content": {
-          "zh": "全台限量11萬個聖誕福袋。",
-          "en": "A limited quantity of 110,000 Christmas lucky bags available across Taiwan."
-        },
-        "topic": "N3",
-        "source_ids": [
-          "SRC_f9e131241d5d4731"
-        ],
-        "independent_origin_ids": [
-          "ORIGIN_SRC_f9e131241d5d4731"
-        ],
-        "fact_status": "尚未獨立證實",
-        "value": 110000,
-        "unit": "個",
-        "period": null,
-        "scope": "全台",
-        "is_financial": false,
-        "checks": {
-          "V7": "pass",
-          "V8": "pass",
-          "V9": "pass",
-          "V10": null
-        },
-        "conflicting_claims": [],
-        "checked_at": "2026-12-17T09:19:26+08:00",
-        "versions_ref": "COMP_0027_REV1",
-        "ai_model": "gemini-3.5-flash-lite"
-      },
-      {
         "fact_id": "COMP_0027_F02",
         "content": {
           "zh": "統一超商推出共56款聖誕福袋，限量11萬個。",
@@ -4081,10 +3998,12 @@
         },
         "topic": "N3",
         "source_ids": [
-          "SRC_a5f5f7b8d67ae5b9"
+          "SRC_a5f5f7b8d67ae5b9",
+          "SRC_f9e131241d5d4731"
         ],
         "independent_origin_ids": [
-          "ORIGIN_SRC_a5f5f7b8d67ae5b9"
+          "ORIGIN_SRC_a5f5f7b8d67ae5b9",
+          "ORIGIN_SRC_f9e131241d5d4731"
         ],
         "fact_status": "尚未獨立證實",
         "value": 56,
@@ -4096,12 +4015,13 @@
           "V7": "pass",
           "V8": "pass",
           "V9": "pass",
-          "V10": null
+          "V10": "pass"
         },
         "conflicting_claims": [],
         "checked_at": "2026-12-17T09:19:26+08:00",
         "versions_ref": "COMP_0027_REV2",
-        "ai_model": "gemini-3.5-flash-lite"
+        "ai_model": "gemini-3.5-flash-lite",
+        "usable_in_calculation": false
       },
       {
         "fact_id": "COMP_0027_F03",
@@ -4131,7 +4051,8 @@
         "conflicting_claims": [],
         "checked_at": "2026-12-17T09:19:26+08:00",
         "versions_ref": "COMP_0027_REV2",
-        "ai_model": "gemini-3.5-flash-lite"
+        "ai_model": "gemini-3.5-flash-lite",
+        "usable_in_calculation": false
       },
       {
         "fact_id": "COMP_0027_F04",
@@ -4161,7 +4082,8 @@
         "conflicting_claims": [],
         "checked_at": "2026-12-17T09:19:26+08:00",
         "versions_ref": "COMP_0027_REV3",
-        "ai_model": "gemini-3.5-flash-lite"
+        "ai_model": "gemini-3.5-flash-lite",
+        "usable_in_calculation": false
       },
       {
         "fact_id": "COMP_0027_F05",
@@ -4191,7 +4113,8 @@
         "conflicting_claims": [],
         "checked_at": "2026-12-17T09:19:26+08:00",
         "versions_ref": "COMP_0027_REV3",
-        "ai_model": "gemini-3.5-flash-lite"
+        "ai_model": "gemini-3.5-flash-lite",
+        "usable_in_calculation": false
       }
     ],
     "verification": {
@@ -4608,9 +4531,11 @@
         },
         "topic": "N3",
         "source_ids": [
-          "SRC_a11cbf79c66f864d"
+          "SRC_a11cbf79c66f864d",
+          "SRC_4825d8524a50b7a6"
         ],
         "independent_origin_ids": [
+          "ORIGIN_SRC_4825d8524a50b7a6",
           "ORIGIN_SRC_a11cbf79c66f864d"
         ],
         "fact_status": "尚未獨立證實",
@@ -4623,12 +4548,13 @@
           "V7": "pass",
           "V8": "pass",
           "V9": "pass",
-          "V10": null
+          "V10": "pass"
         },
         "conflicting_claims": [],
         "checked_at": "2026-12-17T09:19:26+08:00",
         "versions_ref": "COMP_0029_REV1",
-        "ai_model": "gemini-3.5-flash-lite"
+        "ai_model": "gemini-3.5-flash-lite",
+        "usable_in_calculation": false
       },
       {
         "fact_id": "COMP_0029_F02",
@@ -4658,37 +4584,8 @@
         "conflicting_claims": [],
         "checked_at": "2026-12-17T09:19:26+08:00",
         "versions_ref": "COMP_0029_REV2",
-        "ai_model": "gemini-3.5-flash-lite"
-      },
-      {
-        "fact_id": "COMP_0029_F03",
-        "content": {
-          "zh": "最終由萊者不巨店拿下981個讚獲勝。",
-          "en": "The winning name \"萊者不巨店\" won with 981 likes."
-        },
-        "topic": "N3",
-        "source_ids": [
-          "SRC_4825d8524a50b7a6"
-        ],
-        "independent_origin_ids": [
-          "ORIGIN_SRC_4825d8524a50b7a6"
-        ],
-        "fact_status": "尚未獨立證實",
-        "value": 981,
-        "unit": "個讚",
-        "period": null,
-        "scope": "台北小巨蛋新門市",
-        "is_financial": false,
-        "checks": {
-          "V7": "pass",
-          "V8": "pass",
-          "V9": "pass",
-          "V10": null
-        },
-        "conflicting_claims": [],
-        "checked_at": "2026-12-17T09:19:26+08:00",
-        "versions_ref": "COMP_0029_REV2",
-        "ai_model": "gemini-3.5-flash-lite"
+        "ai_model": "gemini-3.5-flash-lite",
+        "usable_in_calculation": false
       }
     ],
     "verification": {
@@ -5462,9 +5359,11 @@
         },
         "topic": "N3",
         "source_ids": [
-          "SRC_f8d1de019172aeb9"
+          "SRC_f8d1de019172aeb9",
+          "SRC_e47d89be1f04a841"
         ],
         "independent_origin_ids": [
+          "ORIGIN_SRC_e47d89be1f04a841",
           "ORIGIN_SRC_f8d1de019172aeb9"
         ],
         "fact_status": "尚未獨立證實",
@@ -5477,12 +5376,13 @@
           "V7": "pass",
           "V8": "pass",
           "V9": "pass",
-          "V10": null
+          "V10": "pass"
         },
         "conflicting_claims": [],
         "checked_at": "2026-12-17T09:19:26+08:00",
         "versions_ref": "COMP_0033_REV1",
-        "ai_model": "gemini-3.5-flash-lite"
+        "ai_model": "gemini-3.5-flash-lite",
+        "usable_in_calculation": false
       },
       {
         "fact_id": "COMP_0033_F02",
@@ -5512,7 +5412,8 @@
         "conflicting_claims": [],
         "checked_at": "2026-12-17T09:19:26+08:00",
         "versions_ref": "COMP_0033_REV1",
-        "ai_model": "gemini-3.5-flash-lite"
+        "ai_model": "gemini-3.5-flash-lite",
+        "usable_in_calculation": false
       },
       {
         "fact_id": "COMP_0033_F03",
@@ -5542,7 +5443,8 @@
         "conflicting_claims": [],
         "checked_at": "2026-12-17T09:19:26+08:00",
         "versions_ref": "COMP_0033_REV1",
-        "ai_model": "gemini-3.5-flash-lite"
+        "ai_model": "gemini-3.5-flash-lite",
+        "usable_in_calculation": false
       },
       {
         "fact_id": "COMP_0033_F04",
@@ -5572,7 +5474,8 @@
         "conflicting_claims": [],
         "checked_at": "2026-12-17T09:19:26+08:00",
         "versions_ref": "COMP_0033_REV1",
-        "ai_model": "gemini-3.5-flash-lite"
+        "ai_model": "gemini-3.5-flash-lite",
+        "usable_in_calculation": false
       },
       {
         "fact_id": "COMP_0033_F05",
@@ -5602,7 +5505,8 @@
         "conflicting_claims": [],
         "checked_at": "2026-12-17T09:19:26+08:00",
         "versions_ref": "COMP_0033_REV2",
-        "ai_model": "gemini-3.5-flash-lite"
+        "ai_model": "gemini-3.5-flash-lite",
+        "usable_in_calculation": false
       },
       {
         "fact_id": "COMP_0033_F06",
@@ -5632,37 +5536,8 @@
         "conflicting_claims": [],
         "checked_at": "2026-12-17T09:19:26+08:00",
         "versions_ref": "COMP_0033_REV2",
-        "ai_model": "gemini-3.5-flash-lite"
-      },
-      {
-        "fact_id": "COMP_0033_F07",
-        "content": {
-          "zh": "發財卡100元限量100萬張。",
-          "en": "The 100 NTD fortune card is limited to 1 million cards."
-        },
-        "topic": "N3",
-        "source_ids": [
-          "SRC_e47d89be1f04a841"
-        ],
-        "independent_origin_ids": [
-          "ORIGIN_SRC_e47d89be1f04a841"
-        ],
-        "fact_status": "尚未獨立證實",
-        "value": 1000000,
-        "unit": "張",
-        "period": null,
-        "scope": "全台",
-        "is_financial": false,
-        "checks": {
-          "V7": "pass",
-          "V8": "pass",
-          "V9": "pass",
-          "V10": null
-        },
-        "conflicting_claims": [],
-        "checked_at": "2026-12-17T09:19:26+08:00",
-        "versions_ref": "COMP_0033_REV2",
-        "ai_model": "gemini-3.5-flash-lite"
+        "ai_model": "gemini-3.5-flash-lite",
+        "usable_in_calculation": false
       }
     ],
     "verification": {
@@ -6066,37 +5941,6 @@
     ],
     "facts": [
       {
-        "fact_id": "COMP_0035_F01",
-        "content": {
-          "zh": "7-ELEVEN本期開出4張1,000萬元特別獎。",
-          "en": "7-ELEVEN issued 4 special prizes of 10 million NTD this period."
-        },
-        "topic": "N4",
-        "source_ids": [
-          "SRC_37228d1abaecdd4c",
-          "SRC_2ba09ea5b4e4ee0e"
-        ],
-        "independent_origin_ids": [
-          "ORIGIN_SRC_37228d1abaecdd4c"
-        ],
-        "fact_status": "尚未獨立證實",
-        "value": 4,
-        "unit": "張",
-        "period": "115年9～10月期",
-        "scope": "全台",
-        "is_financial": true,
-        "checks": {
-          "V7": "pass",
-          "V8": "pass",
-          "V9": "pass",
-          "V10": "pass"
-        },
-        "conflicting_claims": [],
-        "checked_at": "2026-12-17T09:19:26+08:00",
-        "versions_ref": "COMP_0035_REV1",
-        "ai_model": "gemini-3.5-flash-lite"
-      },
-      {
         "fact_id": "COMP_0035_F02",
         "content": {
           "zh": "7-ELEVEN本期開出3張200萬元特獎。",
@@ -6125,38 +5969,8 @@
         "conflicting_claims": [],
         "checked_at": "2026-12-17T09:19:26+08:00",
         "versions_ref": "COMP_0035_REV1",
-        "ai_model": "gemini-3.5-flash-lite"
-      },
-      {
-        "fact_id": "COMP_0035_F03",
-        "content": {
-          "zh": "7-ELEVEN本期開出5張雲端發票專屬獎100萬元。",
-          "en": "7-ELEVEN issued 5 cloud receipt exclusive prizes of 1 million NTD this period."
-        },
-        "topic": "N4",
-        "source_ids": [
-          "SRC_37228d1abaecdd4c",
-          "SRC_2ba09ea5b4e4ee0e"
-        ],
-        "independent_origin_ids": [
-          "ORIGIN_SRC_37228d1abaecdd4c"
-        ],
-        "fact_status": "尚未獨立證實",
-        "value": 5,
-        "unit": "張",
-        "period": "115年9～10月期",
-        "scope": "全台",
-        "is_financial": true,
-        "checks": {
-          "V7": "pass",
-          "V8": "pass",
-          "V9": "pass",
-          "V10": "pass"
-        },
-        "conflicting_claims": [],
-        "checked_at": "2026-12-17T09:19:26+08:00",
-        "versions_ref": "COMP_0035_REV1",
-        "ai_model": "gemini-3.5-flash-lite"
+        "ai_model": "gemini-3.5-flash-lite",
+        "usable_in_calculation": false
       },
       {
         "fact_id": "COMP_0035_F04",
@@ -6166,9 +5980,12 @@
         },
         "topic": "N4",
         "source_ids": [
-          "SRC_de15e2155a86adec"
+          "SRC_de15e2155a86adec",
+          "SRC_37228d1abaecdd4c",
+          "SRC_2ba09ea5b4e4ee0e"
         ],
         "independent_origin_ids": [
+          "ORIGIN_SRC_37228d1abaecdd4c",
           "ORIGIN_SRC_de15e2155a86adec"
         ],
         "fact_status": "來源資訊矛盾",
@@ -6193,7 +6010,8 @@
         ],
         "checked_at": "2026-12-17T09:19:26+08:00",
         "versions_ref": "COMP_0035_REV3",
-        "ai_model": "gemini-3.5-flash-lite"
+        "ai_model": "gemini-3.5-flash-lite",
+        "usable_in_calculation": false
       },
       {
         "fact_id": "COMP_0035_F05",
@@ -6203,9 +6021,12 @@
         },
         "topic": "N4",
         "source_ids": [
-          "SRC_de15e2155a86adec"
+          "SRC_de15e2155a86adec",
+          "SRC_37228d1abaecdd4c",
+          "SRC_2ba09ea5b4e4ee0e"
         ],
         "independent_origin_ids": [
+          "ORIGIN_SRC_37228d1abaecdd4c",
           "ORIGIN_SRC_de15e2155a86adec"
         ],
         "fact_status": "尚未獨立證實",
@@ -6218,12 +6039,13 @@
           "V7": "pass",
           "V8": "pass",
           "V9": "pass",
-          "V10": null
+          "V10": "pass"
         },
         "conflicting_claims": [],
         "checked_at": "2026-12-17T09:19:26+08:00",
         "versions_ref": "COMP_0035_REV3",
-        "ai_model": "gemini-3.5-flash-lite"
+        "ai_model": "gemini-3.5-flash-lite",
+        "usable_in_calculation": false
       }
     ],
     "verification": {

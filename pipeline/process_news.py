@@ -96,6 +96,7 @@ def event_instruction(companies, topics):
         "origin：報導內容主要來自公司公告或新聞稿填 company_announcement；記者自行採訪填 own_reporting；看不出來填 unknown。",
         "activity_from、activity_to：行銷活動或合作的有效期間，報導有寫才填 YYYY-MM-DD，否則 null。",
         "facts：最多 5 項重要事實，每項中英各一句；有數字才填 value、unit、period、scope（合併/個體/全台等口徑），否則 null。",
+        "facts 之間不可重複：意思相同的事實（例如同一個數字換句話說）只寫一項。",
         "is_financial：營收、獲利、毛利等財務數字填 true。只能寫報導裡明確寫出的事實。",
         "sentiment：對該企業商業影響方向 positive 或 negative，判斷不出填 null。",
         "new_terms：若出現七類詞彙表沒有、但能幫助分類的新詞，最多 3 個，附建議主題與理由；沒有就空陣列。",
@@ -297,13 +298,74 @@ def merge_facts(ev, new_facts, source_id):
             same.setdefault("conflicting_claims", []).append({"value": nf["value"], "source_ids": [source_id]})
 
 
+def next_fact_id(ev):
+    nums = [int(m.group(1)) for f in ev["facts"] if (m := re.search(r"_F(\d+)$", f.get("fact_id", "")))]
+    return f"{ev['id']}_F{max(nums, default=0) + 1:02d}"
+
+
 def make_fact(ev, nf, source_id):
-    n = len(ev["facts"]) + 1
-    return {"fact_id": f"{ev['id']}_F{n:02d}", "content": {"zh": nf["zh"], "en": nf["en"]}, "topic": ev["topic"],
+    return {"fact_id": next_fact_id(ev), "content": {"zh": nf["zh"], "en": nf["en"]}, "topic": ev["topic"],
             "source_ids": [source_id], "independent_origin_ids": [], "fact_status": "尚未獨立證實",
             "value": nf["value"], "unit": nf["unit"], "period": nf["period"], "scope": nf["scope"],
             "is_financial": nf["is_financial"], "checks": {}, "conflicting_claims": [],
             "checked_at": None, "versions_ref": None, "ai_model": None}
+
+
+# ---------------- 同義事實合併 ----------------
+# merge_facts 只用字面相似度判斷重複；不同媒體換句話說的同一件事（如「機場店已達 9 家」與「機場型商場布局 9 家門市」）
+# 字面差很多，數字相同的也可能是不同事（兩種便當都賣 89 元），所以交給 AI 判斷意思是否相同。
+FACT_DEDUPE_INSTRUCTION = "\n".join([
+    "任務：下面是同一則新聞事件整理出的事實清單，每項前面有編號。",
+    "找出意思相同、只是寫法不同的事實，分成一組；只有說的是同一件事、同一個數字與對象才算相同。",
+    "數字相同但對象不同（例如兩種商品各自的售價）不算相同；一項比另一項多出新資訊時也不算相同。",
+    "groups：每組列出 2 個以上的編號，把資訊最完整的那一項放在第一個；沒有重複就回傳空陣列。",
+])
+
+
+def fact_dedupe_schema(ids):
+    return {"type": "object", "required": ["groups"],
+            "properties": {"groups": {"type": "array", "items": {"type": "array", "minItems": 2,
+                                                                  "items": {"enum": ids}}}}}
+
+
+def fold_facts(ev, groups):
+    """把 groups（每組第一個 fact_id 保留）中其餘事實的來源併入保留項後刪除；回傳刪除的 fact_id。"""
+    by_id = {f["fact_id"]: f for f in ev["facts"]}
+    removed = set()
+    for g in groups or []:
+        ids = [i for i in dict.fromkeys(g) if i in by_id and i not in removed]
+        if len(ids) < 2:
+            continue
+        keep = by_id[ids[0]]
+        for i in ids[1:]:
+            other = by_id[i]
+            for sid in other["source_ids"]:
+                if sid not in keep["source_ids"]:
+                    keep["source_ids"].append(sid)
+            for c in other.get("conflicting_claims") or []:
+                keep.setdefault("conflicting_claims", []).append(c)
+            if (other.get("value") is not None and keep.get("value") is not None
+                    and other.get("unit") == keep.get("unit") and other["value"] != keep["value"]):
+                keep.setdefault("conflicting_claims", []).append({"value": other["value"],
+                                                                  "source_ids": list(other["source_ids"])})
+            removed.add(i)
+    if removed:
+        ev["facts"] = [f for f in ev["facts"] if f["fact_id"] not in removed]
+        refresh_facts(ev)
+    return sorted(removed)
+
+
+def dedupe_facts(ev, llm):
+    """請 AI 找出同一事件內意思相同的事實並合併；少於 2 項不呼叫。回傳刪除的 fact_id。"""
+    if len(ev["facts"]) < 2:
+        return []
+    ids = [f["fact_id"] for f in ev["facts"]]
+    data = "\n".join(f"{f['fact_id']}：{f['content']['zh']}" for f in ev["facts"])
+    out = llm.generate_json(FACT_DEDUPE_INSTRUCTION, data, fact_dedupe_schema(ids))
+    groups = out.get("groups") if isinstance(out, dict) else None
+    if not isinstance(groups, list):
+        return []
+    return fold_facts(ev, [g for g in groups if isinstance(g, list)])
 
 
 # ---------------- 主流程 ----------------
@@ -492,6 +554,21 @@ def run_job(job_name, ctx):
         else:
             new_ids.extend(apply_stores(output, result, source, p, job, state, now, model))
         pending.remove(p)
+
+    if job["mode"] == "events" and not llm_stopped:
+        for ev in output:
+            if ev["id"] not in new_ids or len(ev["facts"]) < 2:
+                continue
+            try:
+                gone = dedupe_facts(ev, llm)
+            except LLMUnavailable as e:
+                warnings.append(f"llm_unavailable: {e}；同義事實合併改天再做")
+                break
+            except LLMInvalid as e:
+                warnings.append(f"llm_invalid fact_dedupe {ev['id']}: {e}")
+                continue
+            if gone:
+                warnings.append(f"fact_dedupe {ev['id']}: 合併 {len(gone)} 項意思相同的事實（{'、'.join(gone)}）")
 
     for p in pending:
         p.pop("new_today", None)
@@ -689,7 +766,7 @@ def consolidate(events):
                 same = next((x for x in main["facts"] if similarity(x["content"]["zh"], f["content"]["zh"]) >= 0.6), None)
                 if same is None:
                     nf = copy.deepcopy(f)
-                    nf["fact_id"] = f"{main['id']}_F{len(main['facts']) + 1:02d}"
+                    nf["fact_id"] = next_fact_id(main)
                     main["facts"].append(nf)
                 else:
                     for sid in f["source_ids"]:
