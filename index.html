@@ -467,7 +467,7 @@ html:not([data-theme="dark"]) .lang-controls button{color:#4a403a;border-color:#
   <header class="masthead" id="top">
     <div class="shell">
       <div class="topline">
-      <h1><span lang="zh-Hant" data-language="zh">全家便利商店</span> <span lang="en" data-language="en">FamilyMart Taiwan</span></h1>
+      <h1><span lang="zh-Hant" data-language="zh">全家便利商店</span> <span lang="en" data-language="en">FamilyMart Taiwan</span><span class="page-crumb" id="page-crumb" aria-hidden="true" hidden><b></b><span></span></span></h1>
         <div class="lang-controls" id="language-controls" role="group" aria-label="Language" hidden>
           <button type="button" data-set-language="zh" lang="zh-Hant" aria-pressed="true" aria-label="切換為繁體中文" title="切換為繁體中文">中</button>
           <button type="button" data-set-language="en" lang="en" aria-pressed="false" aria-label="Switch to English" title="Switch to English">EN</button>
@@ -733,6 +733,7 @@ html[lang="en"] #hub .zh,html:not([lang="en"]) #hub .en{display:none}
     </div>
     <div class="bar" id="hub-topics" role="group" aria-label="主題篩選 Topic filter"></div>
     <div id="hub-dist" class="dist"></div>
+    <p class="source unv-note"><span class="zh">標示「<span class="unv-tag">⚠ 待查證</span>」的項目：部分資訊尚未獨立證實或來源矛盾。</span><span class="en">Items marked <span class="unv-tag">⚠ Unverified</span> have details that are unverified or conflicting.</span></p>
     <div id="hub-feed"></div>
     <button type="button" class="trend-btn" id="hub-more" hidden><span class="zh">顯示更多</span><span class="en">Show more</span></button>
   </div>
@@ -830,25 +831,32 @@ html[lang="en"] #hub .zh,html:not([lang="en"]) #hub .en{display:none}
     // 同日、同公司、同標題的多則重點合併成一張卡，其餘重點收合在「展開」內
     const groups=[],byKey={};
     shown.forEach(i=>{const k=i.date+'|'+i.company+'|'+i.title;if(!byKey[k]){byKey[k]=[];groups.push(byKey[k])}byKey[k].push(i)});
-    const srcLine=i=>{const src=el('p',null,'source');const seen=new Set();
+    const srcLine=(i,tag)=>{const src=el(tag||'p',null,'source');const seen=new Set();
       i.sources.forEach(s=>{const lb=s.media||s.title||s.url||'';if(seen.has(s.url||lb))return;if(seen.size)src.append('；');seen.add(s.url||lb);src.append(link(s.url,lb))});return src};
     const unverified=i=>(i.status&&i.status!=='已查證')||i.facts.some(x=>x.fact_status&&x.fact_status!=='已查證');
     list.replaceChildren(...groups.slice(0,limit).map(g=>{
       const i=g[0],card=el('article',null,'card'),head=el('p',null,'date');
       head.append(i.date+' · '+(i.company===FM&&document.documentElement.lang==='en'?'FamilyMart':i.company));if(topics[i.topic])head.append(' · ',topicLabel(i.topic));
+      // 「查看重點」：在卡片內展開整理好的重點（facts）與原文連結，不直接跳到新聞原文
+      const facts=[],fseen=new Set();g.forEach(x=>x.facts.forEach(ft=>{const c=ft.content||{},k=c.zh||c.en;if(k&&!fseen.has(k)){fseen.add(k);facts.push(ft)}}));
+      const panel=el('div',null,'key-panel');panel.hidden=true;
+      if(facts.length){const ul=el('ul');facts.forEach(ft=>{const li=el('li');li.append(bi(ft.content.zh||'',ft.content.en));
+        if(ft.fact_status&&ft.fact_status!=='已查證'){const t=el('span',null,'key-status');t.append(bi(ft.fact_status,ft.fact_status==='來源矛盾'?'Conflicting':'Unverified'));li.append(' ',t)}ul.append(li)});panel.append(ul)}
+      else{const p=el('p',null,'source');p.append(bi('這則新聞尚未整理出逐條重點。','No itemized key points for this item yet.'));panel.append(p)}
+      const ps=srcLine(i);if(ps.textContent){ps.prepend(bi('原文：','Original: '));panel.append(ps)}
+      const kb=el('button',null,'key-link');kb.type='button';kb.setAttribute('aria-expanded','false');kb.append(bi('查看重點','Key points'));
+      kb.onclick=()=>{panel.hidden=!panel.hidden;kb.setAttribute('aria-expanded',String(!panel.hidden))};head.append(' · ',kb);
+      if(g.some(unverified)){const u=el('span',null,'unv-tag');u.title=document.documentElement.lang==='en'?'Some details are unverified or conflicting.':'部分資訊尚未獨立證實或來源矛盾。';u.append(bi('⚠ 待查證','⚠ Unverified'));head.append(' ',u)}
       card.append(head,el('h4',i.title));
       if(i.sum){const p=el('p');p.append(bi(i.sum.zh||'',i.sum.en));card.append(p)}
-      card.append(srcLine(i));
+      card.append(panel);
       if(g.length>1){
         const d=el('details',null,'more-points'),s=el('summary');
         s.append(bi('展開另外 '+(g.length-1)+' 則重點','Show '+(g.length-1)+' more points'));d.append(s);
         const ul=el('ul');
         g.slice(1).forEach(x=>{const li=el('li');if(x.sum)li.append(bi(x.sum.zh||'',x.sum.en));
-          const sl=srcLine(x);if(sl.textContent&&sl.textContent!==srcLine(i).textContent){li.append(' ',sl)}ul.append(li)});
+          const sl=srcLine(x);const hrefs=e=>[...e.querySelectorAll('a')].map(a=>a.href).join(' ');if(sl.textContent&&hrefs(sl)!==hrefs(srcLine(i))){li.append(' ',sl)}ul.append(li)});
         d.append(ul);card.append(d);
-      }
-      if(g.some(unverified)){
-        const w=el('p',null,'source');w.append(bi('部分資訊尚未獨立證實或來源矛盾。','Some details are unverified or conflicting.'));card.append(w);
       }
       return card;
     }));
@@ -1322,7 +1330,16 @@ html[lang="en"] #hub .zh,html:not([lang="en"]) #hub .en{display:none}
       navLinks.forEach((a,n)=>{if(n===i)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
       stepButtons.forEach(b=>b.disabled=b.dataset.step==='-1'?i===0:i===pages.length-1);
       if(pages[i].id==='news-timeline')renderTrend();
+      /* 頁首：目前模組名稱接在「全家便利商店」後面，切換時淡入；首頁不顯示 */
+      const crumb=document.getElementById('page-crumb'),h=pages[i].querySelector('h2');
+      if(i===0||!h){crumb.hidden=true}else{
+        const lang=document.documentElement.lang==='en'?'en':'zh',name=(h.querySelector(`[data-language="${lang}"]`)||h).textContent.trim();
+        const changed=crumb.hidden||crumb.lastChild.textContent!==name;
+        crumb.firstChild.textContent=String(i).padStart(2,'0');crumb.lastChild.textContent=name;crumb.hidden=false;
+        if(changed){crumb.classList.remove('is-in');void crumb.offsetWidth;crumb.classList.add('is-in')}
+      }
     }
+    pages.forEach((p,n)=>{const h=p.querySelector('h2');if(h&&n>0)h.classList.add('title-moved')});
     function toPageStart(){window.scrollTo({top:0,behavior:'instant'})}
     function goPage(i){showPage(i);history.pushState(null,'','#'+pages[i].id);toPageStart()}
     navLinks.forEach((a,n)=>a.addEventListener('click',e=>{e.preventDefault();goPage(n);if(narrow.matches)setSide(true)}));
@@ -1565,6 +1582,19 @@ new MutationObserver(lang).observe(document.documentElement,{attributes:true,att
 .x-scroll table{border-collapse:collapse;width:100%;font-size:.88rem;font-variant-numeric:tabular-nums}
 .x-scroll th,.x-scroll td{border-bottom:1px solid var(--line);padding:.35rem .5rem;text-align:left;white-space:nowrap}
 .x-dot{display:inline-block;width:.7rem;height:.7rem;border-radius:50%;margin-right:.35rem}
+#hub-feed button.key-link{all:unset;cursor:pointer;color:var(--green);font-weight:600;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:3px}#hub-feed button.key-link:focus-visible{outline:2px solid var(--green);outline-offset:2px}#hub-feed button.key-link[aria-expanded="true"]{text-decoration-style:dotted}.key-panel{margin:.5rem 0 .2rem;padding:.5rem .8rem;border-left:3px solid var(--green);background:var(--tint)}.key-panel ul{margin:0;padding-left:1.1rem}.key-panel li{margin:.25rem 0;font-size:.92rem;line-height:1.55}.key-panel .source{margin:.4rem 0 0}.key-status{font-size:.75em;color:var(--sub);white-space:nowrap}
+#hub-feed .date .source{display:inline;margin:0}.unv-tag{display:inline-block;font-size:.78em;font-weight:600;color:#8a5a00;background:#fbf0d9;border:1px solid #e8d3a6;border-radius:4px;padding:0 .35em;line-height:1.5;cursor:help;white-space:nowrap}
+[data-theme="dark"] .unv-tag{color:#f0c674;background:#3a3020;border-color:#5c4a28}
+.page-crumb{display:inline-flex;align-items:baseline;gap:.5em;margin-left:.55em;padding-left:.65em;border-left:1.5px solid color-mix(in srgb,currentColor 35%,transparent);font-size:.56em;font-weight:500;letter-spacing:.03em;line-height:1.2;vertical-align:.22em;white-space:nowrap;max-width:42vw;overflow:hidden}
+.page-crumb[hidden]{display:none}
+.page-crumb b{font-weight:600;font-size:.62em;letter-spacing:.16em;opacity:.55;font-variant-numeric:tabular-nums}
+.page-crumb>span{overflow:hidden;text-overflow:ellipsis;opacity:.82}
+.page-crumb.is-in>*{animation:crumb-in .42s cubic-bezier(.2,.7,.2,1) both}.page-crumb.is-in>span{animation-delay:.05s}
+@keyframes crumb-in{from{opacity:0;transform:translateY(.45em)}}
+@media(prefers-reduced-motion:reduce){.page-crumb.is-in>*{animation:none}}
+@media(max-width:600px){.page-crumb{display:flex;margin:.15rem 0 0;padding:0;border:0;font-size:.5em;max-width:none}}
+.title-moved{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.plain-panel{border:0;background:none;padding:0}
 .x-controls{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem .75rem;margin:.6rem 0}.x-controls>.x-bar{margin:0;flex-wrap:nowrap;min-width:0}.x-controls .x-range select{flex:0 1 auto;max-width:9em}.x-controls .x-label{min-width:0}
 .x-range{margin:.4rem 0}.x-range select{min-height:40px;flex:1 1 7.5em;max-width:11em}.x-range .trend-btn{min-height:36px}.x-range-sum{margin:.2rem 0 .4rem}
 .x-box{margin-top:1rem}
@@ -1660,7 +1690,7 @@ const onLang=fn=>{new MutationObserver(fn).observe(document.documentElement,{att
     const sum=el('p',`${Y} Q${S.quarter}｜${fmt(cur[S.quarter-1],m)}｜${T('較前一年同季','vs. same quarter a year earlier')} ${diff(cur[S.quarter-1],prev[S.quarter-1],m)}`);
     sum.style.fontWeight='700';
     const note=el('p',T(`單位：${unit}。`,`Unit: ${unit}. `)+(S.view!=='trend'?'':hasPrev?T(`實線 ${Y} 年，虛線 ${Y-1} 年。`,`Solid: ${Y}. Dashed: ${Y-1}.`):T(`實線 ${Y} 年。`,`Solid: ${Y}.`))+(hasPrev?'':T(` 本圖尚未收錄 ${Y-1} 年季度資料，無法與前一年比較。`,` ${Y-1} quarterly data is not included yet, so no year-on-year comparison.`)),'source');
-    const det=el('details',null,'support-panel');det.open=!!ui.open;det.ontoggle=()=>ui.open=det.open;
+    const det=el('details',null,'support-panel plain-panel');det.open=!!ui.open;det.ontoggle=()=>ui.open=det.open;
     det.append(el('summary',T('數據、公式與來源','Figures, formulas and sources')));
     const t=el('table'),tr=cells=>{const r=el('tr');cells.forEach(c=>{const d=el('td');d.append(c);r.append(d)});t.append(r)};
     tr([T('期間','Period'),T('營業收入（仟元）','Revenue (NT$ thousand)'),T('營業毛利（仟元）','Gross profit'),T('營業利益（仟元）','Operating income'),T('資料型態','Data type')]);
