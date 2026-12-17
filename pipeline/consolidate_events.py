@@ -8,7 +8,7 @@
 import sys
 
 import run_news
-from news_lib import DATA, VERSIONS, config, iso, load_json, new_report_path, now_tw, write_json
+from news_lib import DATA, VERSIONS, config, iso, load_json, new_report_path, now_tw, write_json, write_report
 from process_news import consolidate
 
 
@@ -33,7 +33,9 @@ def main():
                                               previous=load_json(run_news.DA, None)))
     path = new_report_path(now.date().isoformat())
     report["run_id"] = path.stem
-    write_json(path, report)
+    report.setdefault("job", "consolidate_events")
+    report.setdefault("as_of", now.date().isoformat())
+    write_report(path, report)
     return 0
 
 

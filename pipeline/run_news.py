@@ -15,7 +15,7 @@ from datetime import timedelta
 
 import collect
 from llm_client import Gemini, LLMInvalid, LLMUnavailable
-from news_lib import (DATA, FM, Fetcher, VERSIONS, config, has_causal_word, iso, load_json, new_report_path,
+from news_lib import (DATA, FM, Fetcher, VERSIONS, config, has_causal_word, iso, load_json, new_report_path, write_report,
                       now_tw, parse_dt, write_json)
 from process_news import JOBS, PENDING, QUEUE, quarter_of, run_job
 
@@ -211,7 +211,7 @@ def run(job_name, fetcher=None, llm=None, now=None, feeds=None):
     if res["stop"]:
         # 停損：不更新正式資料，只寫日報與狀態
         report["warnings"].append(f"stopped: {res['stop']}；正式資料維持上次版本")
-        write_json(report_path, report)
+        write_report(report_path, report)
         write_json(STATE, state)
         print(f"{job_name}: stopped ({res['stop']}), report {report_path.name}")
         return report
@@ -231,7 +231,7 @@ def run(job_name, fetcher=None, llm=None, now=None, feeds=None):
         state["last_success_at"] = iso(now)
         state["last_run_id"] = report_path.stem
         state["no_verified_news_streak"] = state.get("familymart_daily_fault_streak", 0)
-    write_json(report_path, report)
+    write_report(report_path, report)
     write_json(STATE, state)
     print(f"{job_name}: new {len(report['new_ids'])}, pending {report['quality']['news_pending']}, "
           f"checked {report['quality']['news_checked']}, warnings {len(report['warnings'])}")

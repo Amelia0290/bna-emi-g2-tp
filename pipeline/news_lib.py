@@ -94,6 +94,42 @@ def new_report_path(as_of):
     raise RuntimeError("too many runs today")
 
 
+def write_report(path, report):
+    """寫入本次報告，並重建 reports/index.json 供網頁列出歷次報告。舊報告不改動。"""
+    write_json(path, report)
+    rebuild_report_index()
+
+
+def rebuild_report_index():
+    runs, last_by_job = [], {}
+    files = []
+    for p in REPORTS.glob("????-??-??_??.json"):
+        r = load_json(p, None)
+        if isinstance(r, dict):
+            files.append((r.get("generated_at") or "", p.stem, r))
+    for gen, run_id, r in sorted(files):
+        job = r.get("job")
+        covered = r.get("covered") or r.get("period")
+        derived = False
+        # 早期報告的 covered.from 誤記成本次時間：網頁改以同一工作上一次報告的時間推算，不改動原報告檔
+        if covered and covered.get("from") and covered.get("from") == covered.get("to"):
+            covered, derived = {"from": last_by_job.get(job), "to": covered["to"]}, True
+        if job and gen:
+            last_by_job[job] = gen
+        new_ids = r.get("new_ids")
+        if new_ids is None:
+            new_ids = [i for j in (r.get("jobs") or {}).values() for i in (j.get("new_ids") or [])]
+        q = r.get("quality") or {}
+        warnings = r.get("warnings") or []
+        runs.append({"run_id": run_id, "job": job, "generated_at": gen or None, "as_of": r.get("as_of") or gen[:10] or None,
+                     "covered": covered, "covered_derived": derived, "new_count": len(new_ids),
+                     "status": q.get("job_status") or ("stopped" if any(str(w).startswith("stopped") for w in warnings)
+                                                       else "ok"),
+                     "warnings": len(warnings)})
+    runs.sort(key=lambda x: (x["generated_at"] or "", x["run_id"]), reverse=True)
+    write_json(REPORTS / "index.json", {"schema_version": "1.0", "runs": runs})
+
+
 # ---------- 文字比對 ----------
 _MEDIA_TAIL = re.compile(r"\s*[|｜\-－—–]\s*[^|｜\-－—–]{1,20}$")
 

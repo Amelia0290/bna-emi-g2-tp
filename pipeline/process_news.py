@@ -593,10 +593,12 @@ def run_job(job_name, ctx):
         stop = stop or "weekly_source_fault"
     q["job_status"] = f"stopped_{stop}" if stop else "ok"
 
+    # 涵蓋期間：從上一次成功執行到這次；要在更新 state 之前取，否則 from 會等於 to
+    prev_success = state.get("jobs", {}).get(job_name, {}).get("last_success_at") or state.get("news_collect_started")
     if not stop:
         state.setdefault("jobs", {})[job_name] = {"last_success_at": iso(now)}
     report = {"job": job_name, "as_of": now.date().isoformat(), "generated_at": iso(now),
-              "covered": {"from": state.get("jobs", {}).get(job_name, {}).get("last_success_at"), "to": iso(now)},
+              "covered": {"from": prev_success if prev_success != iso(now) else None, "to": iso(now)},
               "new_ids": new_ids, "llm_calls_reports": len(selected), "warnings": warnings,
               "ai_model": model, "versions": VERSIONS, "quality": q}
     return {"report": report, "output": output, "pending": pending, "queue": queue, "state": state, "stop": stop,

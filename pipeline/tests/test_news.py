@@ -146,9 +146,19 @@ class FamilyMartJobTests(Base):
         self.assertEqual(trends["quarters"][-1]["quarter"], "2026Q4")
         self.assertEqual(trends["quarters"][-1]["by_topic"]["N4"], 1)
         # 第二次執行：日報不覆蓋（T48），已收過的網址不重複處理
-        run_news.run("familymart_daily", fetcher=FakeFetcher(pages), llm=llm, now=NOW, feeds=feeds)
+        first = json.loads((self.reports / "2026-12-16_01.json").read_text(encoding="utf-8"))
+        later = NOW + timedelta(hours=6)
+        run_news.run("familymart_daily", fetcher=FakeFetcher(pages), llm=llm, now=later, feeds=feeds)
         self.assertTrue((self.reports / "2026-12-16_02.json").exists())
         self.assertEqual(len(self.load("auto_news.json")), 1)
+        # 舊報告內容不變；新報告的涵蓋期間從上一次成功執行開始
+        self.assertEqual(json.loads((self.reports / "2026-12-16_01.json").read_text(encoding="utf-8")), first)
+        second = json.loads((self.reports / "2026-12-16_02.json").read_text(encoding="utf-8"))
+        self.assertEqual(second["covered"]["from"], first["generated_at"])
+        self.assertEqual(second["covered"]["to"], second["generated_at"])
+        index = json.loads((self.reports / "index.json").read_text(encoding="utf-8"))
+        self.assertEqual([r["run_id"] for r in index["runs"]], ["2026-12-16_02", "2026-12-16_01"])
+        self.assertFalse(index["runs"][0]["covered_derived"])
 
     def test_no_key_keeps_pending(self):
         urls = [f"https://www.ettoday.net/news/{i}" for i in range(7)]

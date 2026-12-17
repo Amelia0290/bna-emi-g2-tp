@@ -1,0 +1,198 @@
+{
+  "schema_version": "1.0",
+  "runs": [
+    {
+      "run_id": "2026-12-17_14",
+      "job": "familymart_daily",
+      "generated_at": "2026-12-17T20:50:52+08:00",
+      "as_of": "2026-12-17",
+      "covered": {
+        "from": "2026-12-17T10:27:12+08:00",
+        "to": "2026-12-17T20:50:52+08:00"
+      },
+      "covered_derived": true,
+      "new_count": 0,
+      "status": "ok",
+      "warnings": 0
+    },
+    {
+      "run_id": "2026-12-17_13",
+      "job": "competitor_daily",
+      "generated_at": "2026-12-17T11:57:53+08:00",
+      "as_of": "2026-12-17",
+      "covered": {
+        "from": null,
+        "to": "2026-12-17T11:57:53+08:00"
+      },
+      "covered_derived": true,
+      "new_count": 0,
+      "status": "ok",
+      "warnings": 0
+    },
+    {
+      "run_id": "2026-12-17_12",
+      "job": "familymart_daily",
+      "generated_at": "2026-12-17T10:27:12+08:00",
+      "as_of": "2026-12-17",
+      "covered": {
+        "from": "2026-12-17T09:57:16+08:00",
+        "to": "2026-12-17T10:27:12+08:00"
+      },
+      "covered_derived": true,
+      "new_count": 0,
+      "status": "ok",
+      "warnings": 0
+    },
+    {
+      "run_id": "2026-12-17_11",
+      "job": "familymart_daily",
+      "generated_at": "2026-12-17T09:57:16+08:00",
+      "as_of": "2026-12-17",
+      "covered": {
+        "from": "2026-12-17T09:11:42+08:00",
+        "to": "2026-12-17T09:57:16+08:00"
+      },
+      "covered_derived": true,
+      "new_count": 0,
+      "status": "ok",
+      "warnings": 0
+    },
+    {
+      "run_id": "2026-12-17_10",
+      "job": "backfill",
+      "generated_at": "2026-12-17T09:19:26+08:00",
+      "as_of": "2026-12-17",
+      "covered": {
+        "from": "2026-11-18",
+        "to": "2026-12-09"
+      },
+      "covered_derived": false,
+      "new_count": 57,
+      "status": "ok",
+      "warnings": 0
+    },
+    {
+      "run_id": "2026-12-17_09",
+      "job": "familymart_daily",
+      "generated_at": "2026-12-17T09:11:42+08:00",
+      "as_of": "2026-12-17",
+      "covered": {
+        "from": "2026-12-17T03:14:34+08:00",
+        "to": "2026-12-17T09:11:42+08:00"
+      },
+      "covered_derived": true,
+      "new_count": 0,
+      "status": "ok",
+      "warnings": 0
+    },
+    {
+      "run_id": "2026-12-17_08",
+      "job": "familymart_daily",
+      "generated_at": "2026-12-17T03:14:34+08:00",
+      "as_of": "2026-12-17",
+      "covered": {
+        "from": "2026-12-17T03:01:03+08:00",
+        "to": "2026-12-17T03:14:34+08:00"
+      },
+      "covered_derived": true,
+      "new_count": 0,
+      "status": "ok",
+      "warnings": 0
+    },
+    {
+      "run_id": "2026-12-17_07",
+      "job": "consolidate_events",
+      "generated_at": "2026-12-17T03:13:55+08:00",
+      "as_of": "2026-12-17",
+      "covered": null,
+      "covered_derived": false,
+      "new_count": 0,
+      "status": "ok",
+      "warnings": 0
+    },
+    {
+      "run_id": "2026-12-17_06",
+      "job": "backfill",
+      "generated_at": "2026-12-17T03:01:59+08:00",
+      "as_of": "2026-12-17",
+      "covered": {
+        "from": "2026-12-10",
+        "to": "2026-12-17"
+      },
+      "covered_derived": false,
+      "new_count": 30,
+      "status": "ok",
+      "warnings": 0
+    },
+    {
+      "run_id": "2026-12-17_05",
+      "job": "familymart_daily",
+      "generated_at": "2026-12-17T03:01:03+08:00",
+      "as_of": "2026-12-17",
+      "covered": {
+        "from": "2026-12-17T02:54:33+08:00",
+        "to": "2026-12-17T03:01:03+08:00"
+      },
+      "covered_derived": true,
+      "new_count": 1,
+      "status": "ok",
+      "warnings": 0
+    },
+    {
+      "run_id": "2026-12-17_04",
+      "job": "backfill",
+      "generated_at": "2026-12-17T02:55:57+08:00",
+      "as_of": "2026-12-17",
+      "covered": {
+        "from": "2026-12-10",
+        "to": "2026-12-17"
+      },
+      "covered_derived": false,
+      "new_count": 0,
+      "status": "ok",
+      "warnings": 2
+    },
+    {
+      "run_id": "2026-12-17_03",
+      "job": "familymart_daily",
+      "generated_at": "2026-12-17T02:54:33+08:00",
+      "as_of": "2026-12-17",
+      "covered": {
+        "from": "2026-12-17T02:46:49+08:00",
+        "to": "2026-12-17T02:54:33+08:00"
+      },
+      "covered_derived": true,
+      "new_count": 0,
+      "status": "ok",
+      "warnings": 1
+    },
+    {
+      "run_id": "2026-12-17_02",
+      "job": "familymart_daily",
+      "generated_at": "2026-12-17T02:46:49+08:00",
+      "as_of": "2026-12-17",
+      "covered": {
+        "from": "2026-12-17T02:30:37+08:00",
+        "to": "2026-12-17T02:46:49+08:00"
+      },
+      "covered_derived": true,
+      "new_count": 0,
+      "status": "ok",
+      "warnings": 1
+    },
+    {
+      "run_id": "2026-12-17_01",
+      "job": "familymart_daily",
+      "generated_at": "2026-12-17T02:30:37+08:00",
+      "as_of": "2026-12-17",
+      "covered": {
+        "from": null,
+        "to": "2026-12-17T02:30:37+08:00"
+      },
+      "covered_derived": true,
+      "new_count": 0,
+      "status": "ok",
+      "warnings": 1
+    }
+  ]
+}

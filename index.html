@@ -727,6 +727,8 @@ html[lang="en"] #hub .zh,html:not([lang="en"]) #hub .en{display:none}
 #hub .tiles strong{display:block;font-size:1.6rem;font-variant-numeric:tabular-nums;line-height:1.3}
 #hub select,#hub input{font:inherit;font-size:.9rem;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:.3rem .5rem;min-height:36px;max-width:100%}
 #hub .card{margin:.6rem 0}
+#hub #hub-runs{max-height:24rem;overflow:auto}
+#hub #hub-runs td,#hub #hub-runs th{white-space:nowrap;font-variant-numeric:tabular-nums}
 #hub .tiles .card{margin:0}
 #hub .more-points{background:transparent;border:0;padding:0;margin:.2rem 0 .4rem}
 #hub .more-points summary{cursor:pointer;color:var(--link);font-size:.92em}
@@ -796,6 +798,12 @@ html[lang="en"] #hub .zh,html:not([lang="en"]) #hub .en{display:none}
     <h3><span class="zh">查核狀態</span><span class="en">Check status</span></h3>
     <div class="tiles" id="hub-quality"></div>
     <p class="source"><span class="zh">來源自動查核與事實查證可提高可追溯性，不保證內容完全正確；尚未證實、矛盾資訊不可當作確定事實。</span><span class="en">Automated source and fact checks improve traceability but do not guarantee accuracy. Unverified or conflicting information is not established fact.</span></p>
+  </div>
+
+  <div id="hub-runs-wrap" hidden>
+    <h3><span class="zh">排程報告紀錄</span><span class="en">Scheduled report history</span></h3>
+    <div class="scroll" id="hub-runs"></div>
+    <p class="source"><span class="zh">每次排程都另存一份報告（reports/日期_序號.json），新報告不會覆蓋舊報告。涵蓋期間為上一次成功執行到本次執行；標「*」者為早期報告，期間依同一工作的上一份報告推算。時間為台灣時間。</span><span class="en">Each scheduled run saves its own report (reports/date_number.json); new reports never overwrite old ones. Coverage runs from the previous successful run to this one. Rows marked * are early reports whose period is derived from the previous report of the same job. Times are Taiwan time.</span></p>
   </div>
 </div>
 </div>
@@ -965,6 +973,30 @@ html[lang="en"] #hub .zh,html:not([lang="en"]) #hub .en{display:none}
     });
     $('hub-stores').replaceChildren(t);
   }
+  function runs(){
+    const list=arr((D.runs||{}).runs).filter(r=>/^\d{4}-\d{2}-\d{2}_\d{2}$/.test(r.run_id||''));
+    $('hub-runs-wrap').hidden=!list.length;
+    if(!list.length)return;
+    const JOB={familymart_daily:['全家每日新聞','FamilyMart daily news'],competitor_daily:['競爭者每日新聞','Competitor daily news'],competitor_weekly:['競爭者每週門市數','Competitor weekly store counts'],backfill:['新聞回補','News backfill'],consolidate_events:['合併重複事件','Merge duplicate events']};
+    const tm=v=>{if(!v)return '';const m=String(v).match(/^(\d{4}-\d{2}-\d{2})(?:T(\d{2}:\d{2}))?/);return m?m[1]+(m[2]?' '+m[2]:''):String(v)};
+    const t=el('table'),head=el('tr');
+    [['報告編號','Report'],['工作','Job'],['執行時間','Run at'],['涵蓋期間','Coverage'],['新增則數','New items'],['狀態','Status']].forEach(h=>{const c=el('th');c.append(bi(...h));head.append(c)});
+    t.append(head);
+    list.forEach(r=>{
+      const tr=el('tr'),cell=(...kids)=>{const td=el('td');td.append(...kids);tr.append(td);return td};
+      const a=el('a',r.run_id);a.href='reports/'+r.run_id+'.json';a.target='_blank';a.rel='noopener';cell(a);
+      const j=JOB[r.job];cell(j?bi(...j):(r.job||'—'));
+      cell(tm(r.generated_at)||'—');
+      const c=r.covered;
+      if(!c)cell(bi('不適用（整理既有資料）','N/A (tidies existing data)'));
+      else if(!c.from)cell(bi('首次執行，至 ','First run, up to '),tm(c.to));
+      else cell(tm(c.from)+' – '+tm(c.to)+(r.covered_derived?' *':''));
+      cell(String(r.new_count??0));
+      cell(r.status==='ok'?bi('完成','Done'):bi('停損，正式資料未更新','Stopped; live data unchanged'));
+      t.append(tr);
+    });
+    $('hub-runs').replaceChildren(t);
+  }
   function quality(){
     const r=D.report||{},q=r.quality,out=[];
     const add=(zh,en,v,note)=>{if(typeof v==='number')out.push(tile(bi(zh,en),String(v),note))};
@@ -995,7 +1027,7 @@ html[lang="en"] #hub .zh,html:not([lang="en"]) #hub .en{display:none}
     $('hub-mode').replaceChildren(snapOn?bi('每日資料尚未上線，目前顯示本頁已整理的新聞快照。','Daily data is not live yet. Showing the news snapshot compiled for this page.'):bi('每日自動更新，已通過自動查核，未經人工確認。','Updated daily. Passed automated checks. Not manually reviewed.'));
     if(snapOn&&!snapInit){snapInit=true;f.days=''}
     topics=snapOn||arr(D.news).some(i=>/^N/.test(i.topic))?SETS.N:SETS.C;
-    controls();status();tiles();feed();trend();stock();stores();quality()}
+    controls();status();tiles();feed();trend();stock();stores();quality();runs()}
   async function load(){
     if(loading)return;loading=true;
     const names={news:'auto_news',trends:'auto_news_trends',da:'auto_da',stock:'auto_stock_5903',rivals:'competitor_news',stores:'competitor_stores',pending:'auto_news_pending',state:'state'};
@@ -1003,6 +1035,7 @@ html[lang="en"] #hub .zh,html:not([lang="en"]) #hub .en{display:none}
     const next={};Object.keys(names).forEach((k,i)=>next[k]=values[i]);
     const run=(next.state||{}).last_run_id;
     next.report=/^\d{4}-\d{2}-\d{2}_\d{2}$/.test(run||'')?await get('reports/'+run+'.json'):null;
+    next.runs=await get('reports/index.json');
     // 讀取失敗的檔案保留上一次成功的內容
     Object.keys(next).forEach(k=>{if(next[k]==null)next[k]=D[k]});
     D=next;
@@ -1135,7 +1168,7 @@ html[lang="en"] #hub .zh,html:not([lang="en"]) #hub .en{display:none}
 </div></details>
 <details class="appendix-toggle" id="run-frequency"><summary><span lang="zh-Hant" data-language="zh">D. Agent 執行頻率（台灣時間）</span> <span lang="en" data-language="en">D. Agent run frequency (Taiwan time)</span></summary>
 <div class="appendix-body">
-<ul class="tight"><li><span lang="zh-Hant" data-language="zh">季度財報：GitHub Actions 每天 06:00 檢查櫃買中心開放資料，有新的一季才寫入。第一次執行為 2026-12-16（上傳程式時觸發，成功）；資料期間為 2020 Q1 至 2026 Q3。</span> <span lang="en" data-language="en">Quarterly financials: GitHub Actions checks TPEx open data daily at 06:00 and writes only when a new quarter appears. First run: 16 December 2026 (triggered by a code upload, successful). Data period: 2020 Q1 to 2026 Q3.</span></li><li><span lang="zh-Hant" data-language="zh">股價：GitHub Actions 於平日 15:30、18:30 抓取櫃買中心收盤資料。第一次執行為 2026-12-17 00:16（上傳程式時觸發，成功，當時最新交易日為 2026-12-16）。</span> <span lang="en" data-language="en">Share price: GitHub Actions fetches the TPEx closing data on weekdays at 15:30 and 18:30. First run: 17 December 2026, 00:16 (triggered by a code upload, successful; latest trading day then was 16 December 2026).</span></li><li><span lang="zh-Hant" data-language="zh">新聞：GitHub Actions 每小時從白名單 RSS 收集新聞。每天 06:00 處理全家新聞，08:00 處理統一超商、萊爾富、OK mart 新聞，每週一 10:00 更新四大超商門市數。每次最多用 AI 整理 5 篇，通過來源與事實檢查才寫入網站。第一次執行為 2026-12-17（手動觸發）。</span> <span lang="en" data-language="en">News: GitHub Actions collects news from the approved RSS feeds every hour. FamilyMart news is processed daily at 06:00, 7-Eleven, Hi-Life and OK mart news at 08:00, and the four chains' store counts every Monday at 10:00. Up to 5 articles per run are summarised by AI, and only articles that pass the source and fact checks are added. First run: 17 December 2026 (triggered manually).</span></li><li><span lang="zh-Hant" data-language="zh">問 Agent：使用者按下按鈕時才執行，由 Cloudflare Worker 呼叫 Gemini 產生分析。每個 IP 每分鐘最多 10 次，全站每天最多 100 次。2026-12-17 上線。</span> <span lang="en" data-language="en">Ask Agent: runs only when a user presses a button. A Cloudflare Worker calls Gemini to write the analysis. Limits: 10 requests per IP per minute and 100 per day for the whole site. Live since 17 December 2026.</span></li></ul>
+<ul class="tight"><li><span lang="zh-Hant" data-language="zh">季度財報：GitHub Actions 每天 06:00 檢查櫃買中心開放資料，有新的一季才寫入。第一次執行為 2026-12-16（上傳程式時觸發，成功）；資料期間為 2020 Q1 至 2026 Q3。</span> <span lang="en" data-language="en">Quarterly financials: GitHub Actions checks TPEx open data daily at 06:00 and writes only when a new quarter appears. First run: 16 December 2026 (triggered by a code upload, successful). Data period: 2020 Q1 to 2026 Q3.</span></li><li><span lang="zh-Hant" data-language="zh">股價：GitHub Actions 於平日 15:30、18:30 抓取櫃買中心收盤資料。第一次執行為 2026-12-17 00:16（上傳程式時觸發，成功，當時最新交易日為 2026-12-16）。</span> <span lang="en" data-language="en">Share price: GitHub Actions fetches the TPEx closing data on weekdays at 15:30 and 18:30. First run: 17 December 2026, 00:16 (triggered by a code upload, successful; latest trading day then was 16 December 2026).</span></li><li><span lang="zh-Hant" data-language="zh">新聞：GitHub Actions 每小時從白名單 RSS 收集新聞。每天 06:00 處理全家新聞，08:00 處理統一超商、萊爾富、OK mart 新聞，每週一 10:00 更新四大超商門市數。每次最多用 AI 整理 5 篇，通過來源與事實檢查才寫入網站。第一次執行為 2026-12-17（手動觸發）。</span> <span lang="en" data-language="en">News: GitHub Actions collects news from the approved RSS feeds every hour. FamilyMart news is processed daily at 06:00, 7-Eleven, Hi-Life and OK mart news at 08:00, and the four chains' store counts every Monday at 10:00. Up to 5 articles per run are summarised by AI, and only articles that pass the source and fact checks are added. First run: 17 December 2026 (triggered manually).</span></li><li><span lang="zh-Hant" data-language="zh">問 Agent：使用者按下按鈕時才執行，由 Cloudflare Worker 呼叫 Gemini 產生分析。每個 IP 每分鐘最多 10 次，全站每天最多 100 次。2026-12-17 上線。</span> <span lang="en" data-language="en">Ask Agent: runs only when a user presses a button. A Cloudflare Worker calls Gemini to write the analysis. Limits: 10 requests per IP per minute and 100 per day for the whole site. Live since 17 December 2026.</span></li><li><span lang="zh-Hant" data-language="zh">報告保存：每次排程都另存一份報告（reports/日期_序號.json），標明執行時間與涵蓋期間，新報告不覆蓋舊報告；完整清單見「情報」頁的「排程報告紀錄」。</span> <span lang="en" data-language="en">Report history: every scheduled run saves its own report (reports/date_number.json) with its run time and coverage period, and new reports never overwrite old ones. See “Scheduled report history” on the intelligence page.</span></li></ul>
 </div></details>
 </div>
 </section>

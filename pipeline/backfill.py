@@ -23,7 +23,7 @@ import feedparser
 import collect
 from llm_client import Gemini, LLMInvalid, LLMUnavailable
 from news_lib import (DATA, FM, GRADE_ORDER, Fetcher, VERSIONS, config, grade_for_host, host_of, iso, load_json,
-                      new_report_path, now_tw, parse_dt, similarity, write_json)
+                      new_report_path, now_tw, write_report, parse_dt, similarity, write_json)
 from process_news import JOBS, PENDING, jobs_for, run_job
 import run_news
 
@@ -290,7 +290,11 @@ def run(start, end, fetcher=None, llm=None, searches=None, resolver=None, now=No
 
     path = new_report_path(now.date().isoformat())
     report["run_id"] = path.stem
-    write_json(path, report)
+    report.setdefault("job", "backfill")
+    report.setdefault("as_of", now.date().isoformat())
+    report.setdefault("generated_at", iso(now))
+    report["covered"] = {"from": start.isoformat(), "to": end.isoformat()}
+    write_report(path, report)
     print(f"backfill {start}~{end}: reps {len(reps)}, resolved {len(queue)}, llm calls {paced.calls}, "
           f"pending {len(bf_pending)}, stopped {paced.stopped}, report {path.name}")
     for name, j in report["jobs"].items():
