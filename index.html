@@ -697,6 +697,11 @@ html[lang="en"] #hub .zh,html:not([lang="en"]) #hub .en{display:none}
 #hub select,#hub input{font:inherit;font-size:.9rem;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:.3rem .5rem;min-height:36px;max-width:100%}
 #hub .card{margin:.6rem 0}
 #hub .tiles .card{margin:0}
+#hub .more-points{background:transparent;border:0;padding:0;margin:.2rem 0 .4rem}
+#hub .more-points summary{cursor:pointer;color:var(--link);font-size:.92em}
+#hub .more-points ul{margin:.4rem 0 0;padding-left:1.2rem}
+#hub .more-points li{margin:.3rem 0}
+#hub .more-points li .source{display:inline;margin:0}
 #hub .warn{color:var(--down);font-weight:600}
 #hub button[aria-pressed="true"]{outline:2px solid var(--green)}
 #hub .dot{display:inline-block;width:.7rem;height:.7rem;border-radius:50%;margin-right:.35rem}
@@ -822,21 +827,33 @@ html[lang="en"] #hub .zh,html:not([lang="en"]) #hub .en{display:none}
       return [topicLabel(c),track,el('span',String(n))];
     }));
     const list=$('hub-feed');
-    list.replaceChildren(...shown.slice(0,limit).map(i=>{
-      const card=el('article',null,'card'),head=el('p',null,'date');
+    // 同日、同公司、同標題的多則重點合併成一張卡，其餘重點收合在「展開」內
+    const groups=[],byKey={};
+    shown.forEach(i=>{const k=i.date+'|'+i.company+'|'+i.title;if(!byKey[k]){byKey[k]=[];groups.push(byKey[k])}byKey[k].push(i)});
+    const srcLine=i=>{const src=el('p',null,'source');const seen=new Set();
+      i.sources.forEach(s=>{const lb=s.media||s.title||s.url||'';if(seen.has(s.url||lb))return;if(seen.size)src.append('；');seen.add(s.url||lb);src.append(link(s.url,lb))});return src};
+    const unverified=i=>(i.status&&i.status!=='已查證')||i.facts.some(x=>x.fact_status&&x.fact_status!=='已查證');
+    list.replaceChildren(...groups.slice(0,limit).map(g=>{
+      const i=g[0],card=el('article',null,'card'),head=el('p',null,'date');
       head.append(i.date+' · '+(i.company===FM&&document.documentElement.lang==='en'?'FamilyMart':i.company));if(topics[i.topic])head.append(' · ',topicLabel(i.topic));
       card.append(head,el('h4',i.title));
       if(i.sum){const p=el('p');p.append(bi(i.sum.zh||'',i.sum.en));card.append(p)}
-      const src=el('p',null,'source');
-      i.sources.forEach((s,n)=>{if(n)src.append('；');src.append(link(s.url,s.media||s.title||s.url||''))});
-      card.append(src);
-      if((i.status&&i.status!=='已查證')||i.facts.some(x=>x.fact_status&&x.fact_status!=='已查證')){
+      card.append(srcLine(i));
+      if(g.length>1){
+        const d=el('details',null,'more-points'),s=el('summary');
+        s.append(bi('展開另外 '+(g.length-1)+' 則重點','Show '+(g.length-1)+' more points'));d.append(s);
+        const ul=el('ul');
+        g.slice(1).forEach(x=>{const li=el('li');if(x.sum)li.append(bi(x.sum.zh||'',x.sum.en));
+          const sl=srcLine(x);if(sl.textContent&&sl.textContent!==srcLine(i).textContent){li.append(' ',sl)}ul.append(li)});
+        d.append(ul);card.append(d);
+      }
+      if(g.some(unverified)){
         const w=el('p',null,'source');w.append(bi('部分資訊尚未獨立證實或來源矛盾。','Some details are unverified or conflicting.'));card.append(w);
       }
       return card;
     }));
     if(!shown.length){const p=el('p',null,'source');p.append(bi('這個條件下沒有情報。','No items match these filters.'));list.append(p)}
-    $('hub-more').hidden=shown.length<=limit;
+    $('hub-more').hidden=groups.length<=limit;
   }
   function tiles(){
     const all=items(),out=[];
