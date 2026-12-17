@@ -1,6 +1,6 @@
 {
   "as_of": "2026-12-17",
-  "collection_started": "2026-12-17T09:19:26+08:00",
+  "collection_started": null,
   "quarters": [
     {
       "quarter": "2026Q4",
@@ -21,11 +21,5 @@
   "versions": {
     "trend_version": "1.0",
     "topics_version": "2.0"
-  },
-  "backfill": {
-    "from": "2026-11-18",
-    "to": "2026-12-09",
-    "method": "PRD F.6",
-    "note": "此期間含一次性回補，來源為 Google News 搜尋，與每日收集方式不同，則數不宜直接比較"
   }
 }

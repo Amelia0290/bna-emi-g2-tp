@@ -1,0 +1,61 @@
+{
+  "job": "familymart_daily",
+  "as_of": "2026-12-17",
+  "generated_at": "2026-12-17T09:57:16+08:00",
+  "covered": {
+    "from": "2026-12-17T09:57:16+08:00",
+    "to": "2026-12-17T09:57:16+08:00"
+  },
+  "new_ids": [],
+  "llm_calls_reports": 0,
+  "warnings": [],
+  "ai_model": "gemini-3.5-flash-lite",
+  "versions": {
+    "search_version": "1.0",
+    "source_grading_version": "1.0",
+    "media_whitelist_version": "1.0",
+    "cross_validation_version": "1.0",
+    "extraction_version": "1.0",
+    "topics_version": "2.0",
+    "event_merge_version": "1.1",
+    "source_verification_version": "1.0",
+    "fact_check_version": "1.0",
+    "exclusion_version": "1.0",
+    "model_config_version": "1.0",
+    "prompt_version": "1.0",
+    "framework_version": "1.0",
+    "trend_version": "1.0",
+    "schema_version": "1.0",
+    "pipeline_version": "1.0",
+    "palette_version": "1.1",
+    "competitor_schedule_version": "1.0",
+    "pending_version": "1.0",
+    "relevance_version": "1.0"
+  },
+  "quality": {
+    "news_checked": 0,
+    "news_verified": 0,
+    "news_excluded": 0,
+    "noise_excluded": 0,
+    "news_pending": 0,
+    "pending_expired": 0,
+    "technical_warnings": 0,
+    "job_status": "ok",
+    "company_status": {
+      "全家便利商店": "ok"
+    },
+    "exclusion_reasons": {
+      "not_public": 0,
+      "domain_mismatch": 0,
+      "title_mismatch": 0,
+      "date_mismatch": 0,
+      "content_unavailable": 0,
+      "unresolved_url": 0,
+      "timeout": 0
+    },
+    "label_agreement_rate": null
+  },
+  "candidates": 0,
+  "llm_available": true,
+  "run_id": "2026-12-17_11"
+}

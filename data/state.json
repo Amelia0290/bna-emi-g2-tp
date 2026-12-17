@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
-  "last_success_at": "2026-12-17T09:11:42+08:00",
-  "last_run_id": "2026-12-17_09",
+  "last_success_at": "2026-12-17T09:57:16+08:00",
+  "last_run_id": "2026-12-17_11",
   "next_news_seq": 44,
   "next_competitor_seq": 45,
   "next_partnership_seq": 1,
@@ -11,7 +11,7 @@
   "news_collect_started": null,
   "jobs": {
     "familymart_daily": {
-      "last_success_at": "2026-12-17T09:11:42+08:00"
+      "last_success_at": "2026-12-17T09:57:16+08:00"
     }
   },
   "familymart_daily_fault_streak": 0,
