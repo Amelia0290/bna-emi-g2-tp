@@ -1861,7 +1861,7 @@ const onLang=fn=>{new MutationObserver(fn).observe(document.documentElement,{att
   }
   // 第一題：最新焦點。最新收盤價、全家焦點（依來源等級與報導家數排序），以及同業動態：
   // 同業依公司分組，只顯示期間內有事件的公司，沒有就整塊不出現
-  const RIVAL_LOGO={'統一超商':['7-eleven.png','#f58220'],'萊爾富':['hi-life.png','#e60012'],'OK mart':['okmart.png','#d7141a']};
+  const RIVAL_LOGO={'統一超商':['7-eleven.png','#f58220'],'萊爾富':['hi-life.png','#e60012'],'OK mart':['okmart.png','#0145eb']};
   function focusItem(i,showCo){
     const li=el('li',null,i.is_fm?'is-fm':'');
     if(showCo)li.append(el('span',i.company,'focus-co'));
