@@ -214,7 +214,7 @@
     .kpi-scale{grid-template-columns:2.8em minmax(0,1fr) 3.8em}
   }
   
-.bmc-toolbar,.bmc-legend{display:flex;justify-content:space-between;align-items:center;gap:.7rem;flex-wrap:wrap;margin:.7rem 0;color:var(--sub);font-size:.88rem}.bmc-toolbar label{cursor:pointer}.bmc-canvas{grid-template-rows:repeat(2,minmax(86px,auto)) minmax(60px,auto)}.bmc-choice{font:inherit;font-weight:650;color:var(--ink);cursor:pointer;text-align:center;transition:background .15s,border-color .15s;min-height:65px}.bmc-choice{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.35rem}.bmc-desc{display:block;font-size:.8rem;font-weight:400;line-height:1.45;color:var(--sub)}.bmc-choice[aria-pressed="true"] .bmc-desc{color:inherit}.bmc-choice:hover{border-color:var(--green);box-shadow:inset 0 0 0 1px var(--green)}.bmc-choice.is-related{background:var(--tint);border-color:#a6968b}.bmc-choice[aria-pressed="true"]{background:#6e5d56;color:#fff;border-color:#6e5d56;box-shadow:inset 0 0 0 1px #6e5d56}.bmc-legend{justify-content:flex-start}.bmc-legend>span{display:inline-flex;align-items:center;gap:.35rem}.bmc-legend i{width:13px;height:13px;border-radius:3px;display:inline-block}.selected-key{background:#6e5d56}.related-key{background:var(--tint);border:1px solid #a6968b}.bmc-info{margin-top:.7rem;min-height:220px}.bmc-detail h3{font-size:1.3rem;color:var(--green)}.bmc-detail h4,.bmc-info>h4{font-size:.92rem;margin-top:.9rem}.bmc-related{font-size:.92rem}.bmc-links{display:flex;gap:.4rem;flex-wrap:wrap}.bmc-links button{font:inherit;font-size:.85rem;color:var(--ink);background:var(--tint);border:1px solid var(--line);border-radius:6px;padding:.4rem .65rem;cursor:pointer}.bmc-note{font-size:.8rem;color:var(--sub);margin-top:.8rem}#business-model{container-type:inline-size}@container(max-width:720px){.bmc-canvas{grid-template-areas:none;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:none}.bmc-canvas .model-cell{grid-area:auto!important}}@container(max-width:380px){.bmc-canvas{grid-template-columns:1fr}}
+.bmc-toolbar,.bmc-legend{display:flex;justify-content:space-between;align-items:center;gap:.7rem;flex-wrap:wrap;margin:.7rem 0;color:var(--sub);font-size:.88rem}.bmc-toolbar label{cursor:pointer}.bmc-canvas{grid-template-rows:repeat(2,minmax(86px,auto)) minmax(60px,auto)}.bmc-choice{font:inherit;font-weight:650;color:var(--ink);cursor:pointer;text-align:center;transition:background .15s,border-color .15s;min-height:65px}.bmc-choice{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.35rem}.bmc-desc{display:block;font-size:.8rem;font-weight:400;line-height:1.45;color:var(--sub)}.bmc-choice[aria-pressed="true"] .bmc-desc{color:inherit}.bmc-related .bmc-news-meta{display:block;color:var(--sub);font-size:.78rem}.bmc-related .bmc-news-note{list-style:none;color:var(--sub);font-size:.85rem}.bmc-choice:hover{border-color:var(--green);box-shadow:inset 0 0 0 1px var(--green)}.bmc-choice.is-related{background:var(--tint);border-color:#a6968b}.bmc-choice[aria-pressed="true"]{background:#6e5d56;color:#fff;border-color:#6e5d56;box-shadow:inset 0 0 0 1px #6e5d56}.bmc-legend{justify-content:flex-start}.bmc-legend>span{display:inline-flex;align-items:center;gap:.35rem}.bmc-legend i{width:13px;height:13px;border-radius:3px;display:inline-block}.selected-key{background:#6e5d56}.related-key{background:var(--tint);border:1px solid #a6968b}.bmc-info{margin-top:.7rem;min-height:220px}.bmc-detail h3{font-size:1.3rem;color:var(--green)}.bmc-detail h4,.bmc-info>h4{font-size:.92rem;margin-top:.9rem}.bmc-related{font-size:.92rem}.bmc-links{display:flex;gap:.4rem;flex-wrap:wrap}.bmc-links button{font:inherit;font-size:.85rem;color:var(--ink);background:var(--tint);border:1px solid var(--line);border-radius:6px;padding:.4rem .65rem;cursor:pointer}.bmc-note{font-size:.8rem;color:var(--sub);margin-top:.8rem}#business-model{container-type:inline-size}@container(max-width:720px){.bmc-canvas{grid-template-areas:none;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:none}.bmc-canvas .model-cell{grid-area:auto!important}}@container(max-width:380px){.bmc-canvas{grid-template-columns:1fr}}
 
 /* Team table: stable column sizing and language-aware wrapping */
 @media (min-width: 601px) {
@@ -1966,6 +1966,39 @@ const onLang=fn=>{new MutationObserver(fn).observe(document.documentElement,{att
 <script>
 (function(){function o(){var h=location.hash.slice(1);if(!h)return;var t=document.getElementById(h);if(!t)return;var d=t.closest('details');while(d){d.open=true;d=d.parentElement&&d.parentElement.closest('details');}}
 window.addEventListener('hashchange',o);o();})();
+</script>
+<script>
+/* BMC 面板「相關新聞」：讀每日新聞資料，依 bmc_element 自動更新（最新 5 則） */
+(function(){
+  var MAP={'Key Partnerships':'partners','Key Activities':'activities','Key Resources':'resources','Value Propositions':'value','Customer Relationships':'relationships','Channels':'channels','Customer Segments':'segments','Cost Structure':'costs','Revenue Streams':'revenue'};
+  var MAX=5;
+  function item(e,en){
+    var li=document.createElement('li'),a=document.createElement('a');
+    a.href=e.url||(e.sources&&e.sources[0]&&e.sources[0].url)||'#news-timeline';a.target='_blank';a.rel='noopener';
+    a.textContent=en?((e.summary||{}).en||e.title||e.id):(e.title||(e.summary||{}).zh||e.id);
+    var sm=document.createElement('small');sm.className='bmc-news-meta';sm.textContent=[String(e.published_at).slice(0,10),e.media].filter(Boolean).join(' · ');
+    li.append(a,' ',sm);return li;
+  }
+  function note(txt){var li=document.createElement('li');li.className='bmc-news-note';li.textContent=txt;return li}
+  fetch('data/auto_news.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(list){
+    if(!Array.isArray(list))return;
+    var by={};
+    list.filter(function(e){return e&&e.status==='tagged'&&e.company==='全家便利商店'&&MAP[e.bmc_element]&&typeof e.published_at==='string'})
+      .sort(function(a,b){return b.published_at.localeCompare(a.published_at)})
+      .forEach(function(e){(by[MAP[e.bmc_element]]=by[MAP[e.bmc_element]]||[]).push(e)});
+    Object.keys(MAP).forEach(function(k){
+      var key=MAP[k],panel=document.getElementById('panel-bmc-'+key);if(!panel)return;
+      var evs=by[key]||[];
+      panel.querySelectorAll('ul.bmc-related').forEach(function(ul){
+        var en=(ul.closest('[data-language]')||{}).getAttribute&&ul.closest('[data-language]').getAttribute('data-language')==='en';
+        ul.replaceChildren();
+        if(!evs.length){ul.append(note(en?'No news has been tagged to this block yet.':'目前沒有新聞歸到這一格。'));return}
+        evs.slice(0,MAX).forEach(function(e){ul.append(item(e,en))});
+        if(evs.length>MAX)ul.append(note(en?(evs.length-MAX)+' more in News & Trends.':'另有 '+(evs.length-MAX)+' 則，見「新聞與趨勢」。'));
+      });
+    });
+  }).catch(function(){});
+})();
 </script>
 </body>
 </html>
