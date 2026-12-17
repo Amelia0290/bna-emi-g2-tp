@@ -1532,6 +1532,7 @@ new MutationObserver(lang).observe(document.documentElement,{attributes:true,att
 .x-scroll table{border-collapse:collapse;width:100%;font-size:.88rem;font-variant-numeric:tabular-nums}
 .x-scroll th,.x-scroll td{border-bottom:1px solid var(--line);padding:.35rem .5rem;text-align:left;white-space:nowrap}
 .x-dot{display:inline-block;width:.7rem;height:.7rem;border-radius:50%;margin-right:.35rem}
+.x-range{margin:.4rem 0}.x-range select{min-height:40px;flex:1 1 7.5em;max-width:11em}.x-range .trend-btn{min-height:36px}.x-range-sum{margin:.2rem 0 .4rem}
 .x-box{margin-top:1rem}
 .x-empty{color:var(--sub)}
 .x-side{display:block;margin:.6rem .4rem 0;width:calc(100% - .8rem)}
@@ -1731,7 +1732,7 @@ const onLang=fn=>{new MutationObserver(fn).observe(document.documentElement,{att
   });
   window.NEWS_SNAPSHOT=items;
   const host=$('news-count'),fbar=$('news-filter');if(!host||!fbar)return;
-  const F={topic:'',scope:''},off=new Set();let view='trend';
+  const F={topic:'',scope:''},off=new Set();let view='trend',from='',to='';
   const match=i=>(!F.topic||i.topic===F.topic)&&(!F.scope||i.scope===F.scope);
   function filter(){
     items.forEach(i=>i.li.hidden=!match(i));
@@ -1751,7 +1752,9 @@ const onLang=fn=>{new MutationObserver(fn).observe(document.documentElement,{att
     const quarters=[...document.querySelectorAll('#search-trends .quarter-panel')].map(p=>p.id.replace('quarter-','').toUpperCase().replace('-',' '));
     const qof=d=>d.slice(0,4)+' Q'+Math.ceil(Number(d.slice(5,7))/3);
     const today=new Date(Date.now()+8*3600e3).toISOString().slice(0,10),now=qof(today);
-    const data=quarters.map(q=>({q,n:TOPICS.map(t=>items.filter(i=>qof(i.date)===q&&i.topic===t[0]).length),total:items.filter(i=>qof(i.date)===q).length}));
+    if(!quarters.includes(from))from=quarters[0];if(!quarters.includes(to))to=quarters[quarters.length-1];
+    const shown=quarters.slice(quarters.indexOf(from),quarters.indexOf(to)+1);
+    const data=shown.map(q=>({q,n:TOPICS.map(t=>items.filter(i=>qof(i.date)===q&&i.topic===t[0]).length),total:items.filter(i=>qof(i.date)===q).length}));
     const W=Math.max(300,Math.min(720,host.clientWidth-8||720)),H=250,L=30,R=12,Tp=12,B=44,step=(W-L-R)/data.length,max=Math.max(1,...data.map(d=>d.total));
     const x=i=>L+step*(i+.5),y=n=>Tp+(H-Tp-B)*(1-n/max),g=svg('svg',{viewBox:`0 0 ${W} ${H}`,role:'img','aria-label':T('季度新聞則數','News count by quarter')});
     const defs=svg('defs',{});TOPICS.forEach(t=>{const p=svg('pattern',{id:'hatch-'+t[0],width:6,height:6,patternUnits:'userSpaceOnUse',patternTransform:'rotate(45)'});p.append(svg('rect',{width:6,height:6,fill:t[3],opacity:.35}),svg('rect',{width:3,height:6,fill:t[3]}));defs.append(p)});g.append(defs);
@@ -1767,11 +1770,27 @@ const onLang=fn=>{new MutationObserver(fn).observe(document.documentElement,{att
     }else data.forEach((d,i)=>{let acc=0;TOPICS.forEach((t,k)=>{const n=d.n[k];if(!n||off.has(t[0]))return;
       const r=svg('rect',{x:x(i)-step*.3,y:y(acc+n),width:step*.6,height:y(acc)-y(acc+n),fill:d.q===now?`url(#hatch-${t[0]})`:t[3]});r.append(svg('title',{},`${d.q} ${T(t[1],t[2])}: ${n}`));g.append(r);acc+=n})});
     const bar=el('div',null,'x-bar');bar.append(btn(T('趨勢','Trend'),view==='trend',()=>{view='trend';chart()}),btn(T('組成','Composition'),view==='composition',()=>{view='composition';chart()}));
+    /* 時間範圍：起訖兩個下拉選單＋快速選項，選了圖表跟著變 */
+    const qlabel=q=>{const [yr,qq]=q.split(' ');return T(`${yr} 年 ${qq}`,`${qq} ${yr}`)};
+    const pick=(val,label,fn)=>{const s=el('select');s.setAttribute('aria-label',label);
+      quarters.forEach(q=>{const o=el('option',qlabel(q));o.value=q;o.selected=q===val;s.append(o)});s.onchange=()=>fn(s.value);return s};
+    const set=(a,b)=>{from=a;to=b;chart()};
+    const range=el('div',null,'x-bar x-range');range.setAttribute('role','group');range.setAttribute('aria-label',T('時間範圍','Time range'));
+    range.append(el('span',T('時間','Period'),'x-label'),
+      pick(from,T('起','From'),v=>set(v,quarters.indexOf(v)>quarters.indexOf(to)?v:to)),el('span',T('至','to')),
+      pick(to,T('迄','To'),v=>set(quarters.indexOf(v)<quarters.indexOf(from)?v:from,v)));
+    const years=[...new Set(quarters.map(q=>q.slice(0,4)))],last=quarters.length-1;
+    const presets=[[T('全部','All'),quarters[0],quarters[last]],[T('近 4 季','Last 4 quarters'),quarters[Math.max(0,last-3)],quarters[last]],
+      ...years.map(yr=>{const qs=quarters.filter(q=>q.startsWith(yr));return [yr,qs[0],qs[qs.length-1]]})];
+    const quick=el('div',null,'x-bar x-range');
+    presets.filter((p,k)=>presets.findIndex(o=>o[1]===p[1]&&o[2]===p[2])===k).forEach(([label,a,b])=>quick.append(btn(label,from===a&&to===b,()=>set(a,b))));
+    const count=data.reduce((n,d)=>n+d.total,0);
+    const sum=el('p',from===to?T(`${qlabel(from)}，共 ${count} 則`,`${qlabel(from)}: ${count} items`):T(`${qlabel(from)} 至 ${qlabel(to)}，共 ${count} 則`,`${qlabel(from)} to ${qlabel(to)}: ${count} items`),'source x-range-sum');
     const legend=el('div',null,'x-bar');
     TOPICS.map(t=>[t[0],T(t[1],t[2]),t[3]]).concat(view==='trend'?[['all',T('總則數','Total'),'var(--ink)']]:[]).forEach(([id,label,c])=>{
       const b=btn(null,!off.has(id),()=>{off.has(id)?off.delete(id):off.add(id);chart()}),s=el('span',null,'x-dot');s.style.background=c;b.append(s,label);legend.append(b)});
     const wrap=el('div',null,'x-scroll');wrap.append(g);
-    host.replaceChildren(el('h3',T('季度新聞則數（全家）','Quarterly news count (FamilyMart)')),bar,wrap,legend,
+    host.replaceChildren(el('h3',T('季度新聞則數（全家）','Quarterly news count (FamilyMart)')),bar,range,quick,sum,wrap,legend,
       el('p',T(`單位：則。只計本頁收錄的 ${items.length} 則新聞快照，不代表完整媒體報導量，不宜據此判斷趨勢。`,`Unit: items. Counts only the ${items.length} news items collected on this page, not total media coverage, so it should not be read as a trend.`),'source'));
   }
   onLang(()=>{filter();chart()});
