@@ -19,7 +19,7 @@
   ],
   "note": "已採用的獨立事件數，不等同完整媒體報導量或營運成果；只含自動收集開始後的季度",
   "versions": {
-    "trend_version": "1.0",
+    "trend_version": "1.1",
     "topics_version": "2.0"
   }
 }
