@@ -1914,7 +1914,7 @@ const onLang=fn=>{new MutationObserver(fn).observe(document.documentElement,{att
   function evList(list){
     const ul=el('ul',null,'cmp-evs');
     [...list].sort((a,b)=>b.published_at.localeCompare(a.published_at)).forEach(e=>{
-      const li=el('li'),title=en()?((e.summary||{}).en||e.title):(e.title||(e.summary||{}).zh||e.id);
+      const li=el('li'),title=e.title||e.id;  // 只顯示新聞標題（原文標題，中英文版相同），點擊開原文
       li.append(link(e.url||(e.sources&&e.sources[0]&&e.sources[0].url),title||e.id));
       li.append(el('small',[e.published_at.slice(0,10),tName(e.topic),e.media||(e.sources&&e.sources[0]&&e.sources[0].media),e.fact_status].filter(Boolean).join(' · ')));
       ul.append(li);
@@ -2082,7 +2082,7 @@ document.addEventListener('click',function(e){var a=e.target.closest('a[data-ope
   function item(e,en){
     var li=document.createElement('li'),a=document.createElement('a');
     a.href=e.url||(e.sources&&e.sources[0]&&e.sources[0].url)||'#news-timeline';a.target='_blank';a.rel='noopener';
-    a.textContent=en?((e.summary||{}).en||e.title||e.id):(e.title||(e.summary||{}).zh||e.id);
+    a.textContent=e.title||e.id;  // 只顯示新聞標題，點擊開原文
     var sm=document.createElement('small');sm.className='bmc-news-meta';sm.textContent=[String(e.published_at).slice(0,10),e.media].filter(Boolean).join(' · ');
     li.append(a,' ',sm);return li;
   }
