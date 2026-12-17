@@ -406,7 +406,9 @@ export function latestFocus(news, rivals, stock, state, lang, now) {
       stock: st ? { date: st.date, close: st.close, change: st.change, source: st.source || null, source_url: st.source_url || null } : null
     },
     context: {
-      task: zh ? "寫成「今日摘要」：先一句總結今天的重點，再點出全家與競業各自值得注意的事件。" : "Write a 'today's summary': one line on the main point, then notable FamilyMart and competitor events.",
+      task: zh
+        ? "寫成今日摘要的內文（不要寫「今日摘要」標題）：先一句總結今天的重點，再點出全家與競業各自值得注意的事件。事件名稱前不要加「尚未獨立證實」；若有尚未獨立證實的事件，只在段落最後用一句話統一說明。"
+        : "Write the body of today's summary (no 'Today's summary' heading): one line on the main point, then notable FamilyMart and competitor events. Do not label each event as unverified; if any are not independently verified, say so once in a final sentence.",
       familymart_events: top.map((e) => brief(e, zh)),
       competitor_events: rivalGroups.flatMap((g) => g.list.slice(0, 3)).map((e) => brief(e, zh)),
       stock: st ? { date: st.date, close: st.close, change: st.change } : null,
@@ -422,7 +424,7 @@ async function explain(env, question, result, lang, context) {
   let text = await callGemini(env, question, result, lang, context, false);
   if (context && hasCausal(text)) text = await callGemini(env, question, result, lang, context, true);
   if (context && hasCausal(text)) throw new Error("causal wording");
-  return text;
+  return text.replace(/^\s*(今日摘要|today'?s summary)\s*[:：]\s*/i, "");
 }
 
 async function callGemini(env, question, result, lang, context, strict) {

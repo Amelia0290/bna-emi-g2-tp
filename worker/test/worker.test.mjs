@@ -126,6 +126,8 @@ test("endpoint answers both news tasks", async () => {
   assert.equal(r.focus.items[0].id, "NEWS_0001", "焦點清單回傳給網頁");
   assert.equal(r.context, undefined);
   assert.equal((await (await ask(e, "competitor_compare")).json()).status, "invalid_task", "第三題已移除");
+  const e2 = env({ "auto_news.json": NEWS, "competitor_news.json": RIVALS, "auto_stock_5903.json": STOCK, "state.json": STATE }, "今日摘要：全家今天推出新品。");
+  assert.equal((await (await ask(e2, "latest_focus")).json()).answer, "全家今天推出新品。", "開頭重複的標題會拿掉");
   assert.equal(e.kv.get("count:2026-12-16") ?? [...e.kv.values()][0], "2");
 });
 
