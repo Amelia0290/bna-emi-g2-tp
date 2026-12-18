@@ -7496,5 +7496,206 @@
     "added_run_id": "2026-12-17",
     "fact_status": "尚未獨立證實",
     "collection": "backfill"
+  },
+  {
+    "id": "COMP_0045",
+    "revision_id": "COMP_0045_REV1",
+    "company": "統一超商",
+    "scope": "competitor",
+    "companies": [
+      "統一超商"
+    ],
+    "event_identity": {
+      "action": "合作推出",
+      "object": "OPENPOINT 點數兌換穩定幣年底加碼祭服務",
+      "event_time": "2026-12-23",
+      "location": "全台 7-ELEVEN 門市",
+      "merge_basis": "新事件"
+    },
+    "event_status": "reported",
+    "ai_model": "gemini-3.5-flash-lite",
+    "updated_at": "2026-12-18T11:18:32+08:00",
+    "revision_history": [],
+    "published_at": "2026-12-17T12:23:19+08:00",
+    "event_date": "2026-12-17",
+    "quarter": "2026Q4",
+    "title": "7-ELEVEN 攜手幣託推年底加碼祭 OPENPOINT 換穩定幣放大1.5倍",
+    "summary": {
+      "zh": "統一超商攜手幣託集團自 12 月 23 日起推出 OPENPOINT 點數換幣年底加碼祭，提供兌換 USDT 或 USDC 享 50% 加碼等優惠。",
+      "en": "Uni-President Enterprises Corp. partnered with BitoGroup starting December 23 to launch a year-end campaign allowing customers to redeem OPENPOINT points for stablecoins with a 50% bonus."
+    },
+    "media": "聯合新聞網",
+    "url": "https://udn.com/news/story/7239/9945830",
+    "url_resolved": true,
+    "citation": "聯合新聞網,2026-12-17,7-ELEVEN 攜手幣託推年底加碼祭 OPENPOINT 換穩定幣放大1.5倍",
+    "grade": "C",
+    "topic": "N4",
+    "related_topics": [
+      "N3",
+      "N6"
+    ],
+    "topic_versions": {
+      "search_version": "1.0",
+      "source_grading_version": "1.0",
+      "media_whitelist_version": "1.0",
+      "cross_validation_version": "1.0",
+      "extraction_version": "1.0",
+      "topics_version": "2.0",
+      "event_merge_version": "1.2",
+      "source_verification_version": "1.1",
+      "fact_check_version": "1.1",
+      "exclusion_version": "1.0",
+      "model_config_version": "1.0",
+      "prompt_version": "1.0",
+      "framework_version": "1.0",
+      "trend_version": "1.1",
+      "schema_version": "1.0",
+      "pipeline_version": "1.0",
+      "palette_version": "1.1",
+      "competitor_schedule_version": "1.0",
+      "pending_version": "1.0",
+      "relevance_version": "1.0"
+    },
+    "report_count": 1,
+    "topic_method": "llm",
+    "topic_basis": "結合 OPENPOINT 點數與數位應用服務，屬於會員與數位服務範疇",
+    "sentiment": "positive",
+    "bmc_element": "Customer Relationships",
+    "activity_period": {
+      "from": "2026-12-23",
+      "to": "2026-12-31"
+    },
+    "sources": [
+      {
+        "source_id": "SRC_5b9a72547ac4cd77",
+        "media": "聯合新聞網",
+        "url": "https://udn.com/news/story/7239/9945830",
+        "title": "7-ELEVEN 攜手幣託推年底加碼祭 OPENPOINT 換穩定幣放大1.5倍",
+        "date": "2026-12-17",
+        "grade": "C",
+        "verification": {
+          "status": "verified",
+          "access": "open",
+          "checks": {
+            "V1": "pass",
+            "V2": "pass",
+            "V3": "pass",
+            "V4": "pass",
+            "V5": "pass"
+          }
+        },
+        "processed_at": "2026-12-18T11:18:32+08:00",
+        "ai_model": "gemini-3.5-flash-lite",
+        "kind": "rss",
+        "companies": [
+          "統一超商"
+        ],
+        "wire_origin": null,
+        "sketch": [
+          5741221,
+          781865,
+          4215437,
+          1362214,
+          7310027,
+          121932,
+          1650925,
+          263151,
+          3281797,
+          8241,
+          2045341,
+          972021,
+          77764,
+          2266728,
+          3286722,
+          2071511,
+          124379,
+          4609105,
+          3621789,
+          1816279,
+          90648,
+          3839951,
+          1157308,
+          182051,
+          5303208,
+          36925,
+          3746030,
+          9231080,
+          1858522,
+          1139116,
+          1340526,
+          1610149,
+          28032,
+          4382736,
+          546979,
+          2730305,
+          2994883,
+          3029947,
+          323914,
+          372069,
+          1535930,
+          1372738,
+          2806962,
+          2174340,
+          2604094,
+          812350,
+          636105,
+          3913746
+        ],
+        "origin": "own_reporting",
+        "original_origin_id": "ORIGIN_SRC_5b9a72547ac4cd77",
+        "original_origin_note": "記者自行採訪",
+        "versions_ref": "COMP_0045_REV1"
+      }
+    ],
+    "facts": [
+      {
+        "fact_id": "COMP_0045_F01",
+        "content": {
+          "zh": "透過 OPENPOINT App 兌換 USDT 或 USDC 享 50% 加碼回饋。",
+          "en": "Redeeming USDT or USDC via the OPENPOINT App enjoys a 50% bonus reward."
+        },
+        "topic": "N4",
+        "source_ids": [
+          "SRC_5b9a72547ac4cd77"
+        ],
+        "independent_origin_ids": [
+          "ORIGIN_SRC_5b9a72547ac4cd77"
+        ],
+        "fact_status": "尚未獨立證實",
+        "value": 50,
+        "unit": "%",
+        "period": "2026-12-23至2026-12-31",
+        "scope": "全台",
+        "is_financial": false,
+        "checks": {
+          "V7": "pass",
+          "V8": "pass",
+          "V9": "pass",
+          "V10": null
+        },
+        "conflicting_claims": [],
+        "checked_at": "2026-12-18T11:18:32+08:00",
+        "versions_ref": "COMP_0045_REV1",
+        "ai_model": "gemini-3.5-flash-lite",
+        "usable_in_calculation": false
+      }
+    ],
+    "verification": {
+      "status": "verified",
+      "checks": {
+        "V1": "pass",
+        "V2": "pass",
+        "V3": "pass",
+        "V4": "pass",
+        "V5": "pass"
+      },
+      "corroboration": 1,
+      "access": "open"
+    },
+    "fingerprint": "1f92a3a438cd5c8a",
+    "status": "tagged",
+    "type": "分析推論",
+    "added_run_id": "2026-12-18",
+    "fact_status": "尚未獨立證實"
   }
 ]

@@ -26,7 +26,10 @@
       "統一超商"
     ],
     "kind": "news_marketing",
-    "collected_at": "2026-12-17T15:13:36+08:00"
+    "collected_at": "2026-12-17T15:13:36+08:00",
+    "done_jobs": [
+      "competitor_daily"
+    ]
   },
   {
     "url": "https://ec.ltn.com.tw/article/breakingnews/5676129",
@@ -39,7 +42,10 @@
       "OK mart"
     ],
     "kind": "news_marketing",
-    "collected_at": "2026-12-17T20:50:52+08:00"
+    "collected_at": "2026-12-17T20:50:52+08:00",
+    "done_jobs": [
+      "competitor_daily"
+    ]
   },
   {
     "url": "https://udn.com/news/story/7241/9947579",
@@ -52,6 +58,9 @@
       "OK mart"
     ],
     "kind": "news_marketing",
-    "collected_at": "2026-12-18T09:05:39+08:00"
+    "collected_at": "2026-12-18T09:05:39+08:00",
+    "done_jobs": [
+      "competitor_daily"
+    ]
   }
 ]

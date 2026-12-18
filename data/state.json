@@ -3,7 +3,7 @@
   "last_success_at": "2026-12-18T09:05:39+08:00",
   "last_run_id": "2026-12-18_01",
   "next_news_seq": 44,
-  "next_competitor_seq": 45,
+  "next_competitor_seq": 46,
   "next_partnership_seq": 1,
   "last_stock_date": null,
   "no_verified_news_streak": 0,
@@ -14,7 +14,7 @@
       "last_success_at": "2026-12-18T09:05:39+08:00"
     },
     "competitor_daily": {
-      "last_success_at": "2026-12-17T11:57:53+08:00"
+      "last_success_at": "2026-12-18T11:18:32+08:00"
     }
   },
   "familymart_daily_fault_streak": 0,
