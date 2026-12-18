@@ -4,7 +4,7 @@ import os
 import sys
 import time
 import urllib.request
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -14,6 +14,34 @@ KEYS = ("revenue", "cost", "gross_profit", "operating_income")
 STORE = ROOT / "data" / "auto_financials_5903.json"
 QUARANTINE = ROOT / "data" / "auto_financials_quarantine.json"
 TAIPEI = timezone(timedelta(hours=8))
+
+# 台灣上市櫃公司財報公告期間（證券交易法第 36 條）：季末隔天起，到法定最晚公告日。
+# 年度財報 3/31；第一季 5/15；第二季 8/14；第三季 11/14。
+# 期限後多查 GRACE_DAYS 天：櫃買中心開放資料可能比公開資訊觀測站晚出現（延遲天數未實測）。
+WINDOWS = (
+    ((1, 1), (3, 31), "前一年度全年"),
+    ((4, 1), (5, 15), "第一季"),
+    ((7, 1), (8, 14), "第二季"),
+    ((10, 1), (11, 14), "第三季"),
+)
+GRACE_DAYS = 7
+
+
+def reporting_window(day):
+    """day 在公告期間內時回傳 (名稱, 開始日, 最後檢查日)，否則回傳 None。"""
+    for (sm, sd), (em, ed), label in WINDOWS:
+        start, end = date(day.year, sm, sd), date(day.year, em, ed) + timedelta(days=GRACE_DAYS)
+        if start <= day <= end:
+            return label, start, end
+    return None
+
+
+def next_window(day):
+    """下一個公告期間的 (名稱, 開始日)。"""
+    for year in (day.year, day.year + 1):
+        for (sm, sd), _, label in WINDOWS:
+            if date(year, sm, sd) > day:
+                return label, date(year, sm, sd)
 
 
 def fetch():
@@ -90,7 +118,16 @@ def write(path, data):
     os.replace(tmp, path)
 
 
-def main():
+def main(argv=None):
+    force = "--force" in (sys.argv[1:] if argv is None else argv)
+    today = datetime.now(TAIPEI).date()
+    window = reporting_window(today)
+    if not window and not force:
+        label, start = next_window(today)
+        print(f"financial_status: skipped (不在財報公告期間；下一次從 {start} 開始，{label}財報)")
+        return 0
+    if window:
+        print(f"財報公告期間：{window[0]}財報，{window[1]} 至 {window[2]}（含 {GRACE_DAYS} 天緩衝）")
     fields = json.loads((ROOT / "pipeline" / "config" / "financial_field_map.json").read_text(encoding="utf-8"))
     store = json.loads(STORE.read_text(encoding="utf-8"))
     now = datetime.now(TAIPEI).isoformat(timespec="seconds")

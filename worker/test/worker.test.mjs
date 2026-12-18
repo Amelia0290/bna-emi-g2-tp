@@ -1,7 +1,7 @@
 // 本機測試：node --test worker/test  （假的 KV、限流與資料檔，不連網）
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import worker, { recentNewsBmc, latestFocus, latestStock } from "../src/index.js";
+import worker, { recentNewsBmc, latestFocus, latestStock, profitQuality } from "../src/index.js";
 
 const NOW = "2026-12-16T10:00:00+08:00";
 const ev = (id, company, date, topic, bmc, extra = {}) => ({
@@ -129,6 +129,64 @@ test("endpoint answers both news tasks", async () => {
   const e2 = env({ "auto_news.json": NEWS, "competitor_news.json": RIVALS, "auto_stock_5903.json": STOCK, "state.json": STATE }, "今日摘要：全家今天推出新品。");
   assert.equal((await (await ask(e2, "latest_focus")).json()).answer, "全家今天推出新品。", "開頭重複的標題會拿掉");
   assert.equal(e.kv.get("count:2026-12-16") ?? [...e.kv.values()][0], "2");
+});
+
+// 第二題：財務資料（千元）。ytd 為累計，single 為單季
+const fin = (year, season, ytd, single = ytd) => ({
+  period: `${year}Q${season}`, year, season, verification: { status: "verified" }, fetched_at: "2026-12-16T23:30:00+08:00",
+  source_url: "https://mopsov.twse.com.tw/mops/web/t164sb04",
+  ytd: { revenue: ytd[0], gross_profit: ytd[1], operating_income: ytd[2] },
+  single: { revenue: single[0], gross_profit: single[1], operating_income: single[2] }
+});
+const FIN = [
+  fin(2025, 3, [81222081, 29717421, 1454424], [28499647, 10482971, 582664]),
+  fin(2026, 3, [86534716, 30869491, 1487757], [29548586, 10773274, 633823]),
+  { ...fin(2026, 4, [1, 1, 1]), verification: { status: "pending" } } // 未查證，不採用
+];
+
+test("profit_quality gives a fixed verdict with YTD and quarter tables", () => {
+  const r = profitQuality(FIN, "zh");
+  assert.equal(r.verdict.code, "partly");
+  assert.equal(r.verdict.label, "部分有");
+  assert.match(r.verdict.rule, /^判斷方式/);
+  assert.deepEqual(r.coverage, { from: "2026-01-01", to: "2026-09-30" });
+  const [ytd, q] = r.tables;
+  assert.equal(ytd.title, "前三季累計");
+  assert.deepEqual(ytd.columns, ["2026 前三季", "2025 前三季"]);
+  assert.deepEqual(ytd.rows.map((x) => [x.name, x.current, x.previous, x.change]), [
+    ["營業收入", 86535, 81222, 6.54], ["營業毛利", 30869, 29717, 3.88], ["營業利益", 1488, 1454, 2.29],
+    ["毛利率", 35.67, 36.59, -0.92], ["營業利益率", 1.72, 1.79, -0.07]
+  ]);
+  assert.equal(q.title, "單季：第三季");
+  assert.equal(q.rows[4].change, 0.11, "差異用表內四捨五入後的數字計算");
+  assert.equal(r.sources[0].id, "公開資訊觀測站 2026Q3");
+  assert.equal(profitQuality(FIN, "en").verdict.label, "Partly");
+});
+
+test("profit_quality verdict rules", () => {
+  const v = (cur) => profitQuality([fin(2025, 2, [100, 30, 10]), fin(2026, 2, cur)], "zh").verdict.code;
+  assert.equal(v([110, 34, 12]), "yes", "營業利益成長、營業利益率上升");
+  assert.equal(v([110, 33, 10.5]), "partly", "營業利益成長、營業利益率下降");
+  assert.equal(v([110, 30, 9]), "no", "營業利益減少");
+  assert.equal(v([95, 30, 11]), "no_growth", "營收沒有成長");
+  assert.equal(profitQuality([fin(2026, 1, [110, 33, 11])], "zh"), null, "沒有去年同期");
+  assert.equal(profitQuality([fin(2025, 1, [100, 30, 10]), fin(2026, 1, [110, 33, 11])], "zh").tables.length, 1, "第一季不另列單季表");
+});
+
+test("endpoint profit_quality sends verdict and tables to the AI", async () => {
+  const e = env({ "auto_financials_5903.json": FIN }, "部分有。營收年增 6.54%，營業利益增加 2.29%。");
+  let prompt = null;
+  const base = globalThis.fetch;
+  globalThis.fetch = async (url, opts) => { if (String(url).includes("generativelanguage")) prompt = JSON.parse(opts.body); return base(url, opts); };
+  const r = await (await ask(e, "profit_quality")).json();
+  assert.equal(r.status, "ok");
+  assert.equal(r.verdict.label, "部分有");
+  assert.equal(r.tables.length, 2);
+  assert.equal(r.metrics, undefined);
+  const data = JSON.parse(prompt.contents[0].parts[0].text.match(/<data>(.*)<\/data>/s)[1]);
+  assert.deepEqual(data.verdict, { label: "部分有" }, "判斷規則不送進 AI");
+  assert.equal(data.tables[0].rows[2].change, 2.29);
+  assert.match(prompt.systemInstruction.parts[0].text, /verdict\.label，開頭不要再寫/);
 });
 
 test("endpoint no_data, causal answer, rate limit", async () => {

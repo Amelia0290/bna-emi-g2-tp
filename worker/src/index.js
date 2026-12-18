@@ -216,38 +216,57 @@ export function profitQuality(rows, lang) {
   if (!usable(cur) || !usable(prev)) return null;
 
   const round = (n) => Math.round(n * 100) / 100;
-  const million = (r) => Math.round(r.ytd.revenue / 1e3);
-  const margin = (r, k) => (r.ytd[k] / r.ytd.revenue) * 100;
-  const signed = (n) => (n >= 0 ? "+" : "") + n.toFixed(2);
   const growth = (cur.ytd.revenue / prev.ytd.revenue - 1) * 100;
   const zh = lang === "zh";
 
-  const ratio = (k, zhName, enName) => {
-    const diff = margin(cur, k) - margin(prev, k);
+  // 比較表：金額（百萬元）與年增率、利潤率與百分點差異。b = "ytd" 或 "single"
+  const table = (b, title, curLabel, prevLabel) => {
+    const c = cur[b], p = prev[b];
+    const g = (k) => round((c[k] / p[k] - 1) * 100);
+    const m = (x, k) => (x[k] / x.revenue) * 100;
+    const amount = (k, zhName, enName) => ({ name: zh ? zhName : enName, current: Math.round(c[k] / 1e3), previous: Math.round(p[k] / 1e3), change: g(k), change_unit: "%" });
+    const ratio = (k, zhName, enName) => ({ name: zh ? zhName : enName, current: round(m(c, k)), previous: round(m(p, k)), change: round(round(m(c, k)) - round(m(p, k))), change_unit: "pp", is_ratio: true });
     return {
-      name: zh ? `${zhName}（差異 ${signed(diff)} 個百分點）` : `${enName} (change ${signed(diff)} pp)`,
-      current: round(margin(cur, k)),
-      previous: round(margin(prev, k)),
-      unit: "%"
+      title, unit: zh ? "百萬元" : "TWD million", columns: [curLabel, prevLabel],
+      rows: [
+        amount("revenue", "營業收入", "Revenue"), amount("gross_profit", "營業毛利", "Gross profit"),
+        amount("operating_income", "營業利益", "Operating income"),
+        ratio("gross_profit", "毛利率", "Gross margin"), ratio("operating_income", "營業利益率", "Operating margin")
+      ]
     };
+  };
+  const span = zh ? ["第一季", "上半年", "前三季", "全年"][cur.season - 1] : ["Q1", "H1", "Q1–Q3", "Full year"][cur.season - 1];
+  const ytdTable = table("ytd",
+    zh ? (cur.season === 1 ? "第一季" : `${span}累計`) : (cur.season === 1 ? "First quarter" : `Year to date (${span})`),
+    `${cur.year} ${span}`, `${prev.year} ${span}`);
+  const singleOk = (r) => r && ["revenue", "gross_profit", "operating_income"].every((k) => Number.isFinite(r.single?.[k])) && r.single.revenue > 0 && r.single.operating_income !== 0;
+  const tables = [ytdTable];
+  if (cur.season > 1 && singleOk(cur) && singleOk(prev)) {
+    tables.push(table("single",
+      zh ? `單季：第${"一二三四"[cur.season - 1]}季` : `Quarter only: Q${cur.season}`,
+      `${cur.year} Q${cur.season}`, `${prev.year} Q${prev.season}`));
+  }
+
+  // 結論：以累計營業利益判斷（固定規則，不交給 AI）
+  const op = ytdTable.rows[2], opm = ytdTable.rows[4];
+  const code = growth <= 0 ? "no_growth" : op.change < 0 ? "no" : opm.change >= 0 ? "yes" : "partly";
+  const LABEL = { yes: ["有", "Yes"], partly: ["部分有", "Partly"], no: ["沒有", "No"], no_growth: ["營收未成長", "Revenue did not grow"] };
+  const verdict = {
+    code,
+    label: LABEL[code][zh ? 0 : 1],
+    rule: zh
+      ? "判斷方式：以營業利益判斷。營業利益成長而且營業利益率上升，判為「有」；營業利益成長但營業利益率下降，判為「部分有」；營業利益減少，判為「沒有」。"
+      : "How this is judged: by operating income. If operating income grew and operating margin rose, the answer is “Yes”. If operating income grew but operating margin fell, it is “Partly”. If operating income fell, it is “No”."
   };
 
   const quarterEnd = ["03-31", "06-30", "09-30", "12-31"][cur.season - 1];
   return {
     data_as_of: [cur.fetched_at, prev.fetched_at].sort().at(-1).slice(0, 10),
     coverage: { from: `${cur.year}-01-01`, to: `${cur.year}-${quarterEnd}` },
-    metrics: [
-      {
-        name: zh ? `累計營業收入（年增 ${signed(growth)}%）` : `YTD revenue (YoY ${signed(growth)}%)`,
-        current: million(cur),
-        previous: million(prev),
-        unit: zh ? "百萬元" : "TWD million"
-      },
-      ratio("gross_profit", "毛利率", "Gross margin"),
-      ratio("operating_income", "營業利益率", "Operating margin")
-    ],
+    verdict,
+    tables,
     bmc_elements: [],
-    sources: [cur, prev].filter((r) => r.source_url).map((r) => ({ id: r.period, url: r.source_url })),
+    sources: [cur, prev].filter((r) => r.source_url).map((r) => ({ id: (zh ? "公開資訊觀測站 " : "MOPS ") + r.period, url: r.source_url })),
     type: "分析推論"
   };
 }
@@ -452,9 +471,20 @@ async function callGemini(env, question, result, lang, context, strict) {
          "提到尚未獨立證實的事件時要說明尚未獨立證實。"]
       : []),
     ...(strict ? ["絕對不要使用「因為、導致、造成、使得、所以」等因果詞。"] : []),
+    ...(result.verdict
+      ? ["verdict 是已依固定規則判定的結論，不可更改，也不要重述判斷規則。",
+         "網頁已在說明上方顯示 verdict.label，開頭不要再寫這個詞，但說明內容必須與它一致。",
+         "先用 tables 第一個表（累計）的營收、營業毛利、營業利益年增率說明獲利金額的變化，再說明毛利率、營業利益率的變化。",
+         "若有第二個表（單季），最後用一句說明單季的營業利益年增率與營業利益率變化。",
+         "數字照抄表內數值：金額變動加 %，利潤率變動以「個百分點」表示。"]
+      : []),
     "只輸出純文字段落。"
   ].join("\n");
-  const data = JSON.stringify({ coverage: result.coverage, metrics: result.metrics, ...(context ? { details: context } : {}) });
+  const data = JSON.stringify({
+    coverage: result.coverage,
+    ...(result.verdict ? { verdict: { label: result.verdict.label }, tables: result.tables } : { metrics: result.metrics }),
+    ...(context ? { details: context } : {})
+  });
 
   const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${env.GEMINI_MODEL}:generateContent`, {
     method: "POST",
