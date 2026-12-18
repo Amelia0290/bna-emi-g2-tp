@@ -107,8 +107,9 @@ async function stockMonth(day) {
   const d = await r.json();
   const t = d?.tables?.[0];
   if (d?.stat !== "ok" || !t || !Array.isArray(t.data)) return [];
-  const col = (name) => t.fields.findIndex((f) => String(f).replace(/\s/g, "") === name);
-  const i = { date: col("日期"), lots: col("成交張數"), amount: col("成交仟元"), open: col("開盤"), high: col("最高"),
+  // 欄位名稱可給多個：櫃買中心現在用「成交仟股」（1 仟股 = 1 張），舊版是「成交張數」
+  const col = (...names) => t.fields.findIndex((f) => names.includes(String(f).replace(/\s/g, "")));
+  const i = { date: col("日期"), lots: col("成交仟股", "成交張數"), amount: col("成交仟元"), open: col("開盤"), high: col("最高"),
     low: col("最低"), close: col("收盤"), change: col("漲跌") };
   if (Object.values(i).some((n) => n < 0)) throw new Error("tpex fields changed");
   const num = (v) => { const n = Number(String(v).replace(/[,+\s]/g, "")); return Number.isFinite(n) ? n : null; };

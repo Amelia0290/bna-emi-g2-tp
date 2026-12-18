@@ -160,6 +160,16 @@ test("latestStock picks the newest valid day and converts units", async () => {
   assert.equal(r.turnover_twd, 7088000);
 });
 
+test("latestStock reads TPEx's current volume field name (成交仟股)", async () => {
+  const rows = [["115/12/17", "38", "7,088", "189.50", "189.50", "186.00", "186.50", "-3.00", "509"]];
+  const fields = TPEX([]).tables[0].fields.map((f) => (f === "成交張數" ? "成交仟股" : f));
+  stockFetch({ "2026-12": { stat: "ok", tables: [{ fields, data: rows }] } });
+  const r = await latestStock("2026-12-17");
+  assert.equal(r.date, "2026-12-17");
+  assert.equal(r.open, 189.5);
+  assert.equal(r.volume_shares, 38000);
+});
+
 test("latestStock falls back to last month and skips bad rows", async () => {
   const calls = stockFetch({ "2026-12": TPEX([]), "2026-11": TPEX([["115/11/30", "10", "1,000", "100", "99", "98", "100", "0", "1"],
     ["115/11/27", "10", "1,000", "100", "101", "99", "100", "0", "1"]]) });
