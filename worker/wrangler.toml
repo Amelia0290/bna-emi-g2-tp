@@ -7,6 +7,7 @@ ALLOWED_ORIGIN = "https://hongcherry405-web.github.io"
 SITE_BASE_URL = "https://hongcherry405-web.github.io/bna-emi-g2-tp"
 GEMINI_MODEL = "gemini-3.5-flash-lite"
 DAILY_TOTAL_LIMIT = "100"
+GITHUB_REPO = "hongcherry405-web/bna-emi-g2-tp"
 
 [[kv_namespaces]]
 binding = "COUNTER"
@@ -20,3 +21,4 @@ simple = { limit = 10, period = 60 }
 # LLM_API_KEY is a secret. Set it in Cloudflare (Settings > Variables and Secrets)
 # or with: npx wrangler secret put LLM_API_KEY
 # Never write the key in this file.
+# GITHUB_TOKEN is a secret too (Refresh button): npx wrangler secret put GITHUB_TOKEN

@@ -1,7 +1,10 @@
 // BNA-EMI Group 2 (FamilyMart) Agent back end, Cloudflare Worker.
 // Endpoints: POST /api/analyze  body: { "task": "...", "lang": "zh" | "en" }
 //            GET  /api/stock    latest 5903 daily close, fetched live from TPEx (backup for the stock card)
-// Secrets (set in Cloudflare, never in this repo): LLM_API_KEY (Gemini API key)
+//            POST /api/stock/refresh  ask GitHub to run the daily-stock workflow now (stock card's Refresh button)
+// Secrets (set in Cloudflare, never in this repo): LLM_API_KEY (Gemini API key),
+//   GITHUB_TOKEN (fine-grained token, this repo only, Actions: read and write)
+import { requestStockRefresh } from "./refresh.js";
 
 const TASKS = ["latest_focus", "profit_quality", "recent_news_bmc"];
 
@@ -25,8 +28,19 @@ export default {
     });
 
     const path = new URL(request.url).pathname;
-    if (path !== "/api/analyze" && path !== "/api/stock") return new Response("Not found", { status: 404 });
+    if (path !== "/api/analyze" && path !== "/api/stock" && path !== "/api/stock/refresh") return new Response("Not found", { status: 404 });
     if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: cors });
+    if (path === "/api/stock/refresh") {
+      if (request.method !== "POST") return send({ status: "invalid_request" }, 405);
+      const ip = request.headers.get("CF-Connecting-IP") || "unknown";
+      if (!(await env.IP_LIMITER.limit({ key: ip })).success) return send({ status: "rate_limited" }, 429);
+      try {
+        return send(await requestStockRefresh(env, loadData));
+      } catch (e) {
+        console.log("refresh error:", e.message);
+        return send({ status: "error" }, 500);
+      }
+    }
     if (path === "/api/stock") {
       if (request.method !== "GET") return send({ status: "invalid_request" }, 405);
       const ip = request.headers.get("CF-Connecting-IP") || "unknown";

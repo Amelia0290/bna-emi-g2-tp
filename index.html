@@ -494,7 +494,8 @@ html:not([data-theme="dark"]) .lang-controls button{color:#4a403a;border-color:#
 html[data-theme="dark"] .stock-badge-gray{color:#d5ccc5;background:#3a3532;border-color:#57504b}html[data-theme="dark"] .stock-badge-blue{color:#a9cdf2;background:#1f2f42;border-color:#35506e}html[data-theme="dark"] .stock-badge-amber{color:#f0c674;background:#3a3020;border-color:#5c4a28}
 .stock-card p{margin:0}
 .stock-px{display:flex;align-items:baseline;gap:.4rem;font-variant-numeric:tabular-nums}.stock-px-label{font-size:.82rem;font-weight:600;color:var(--sub,#6b625c)}
-.stock-px-value{font-weight:700}.stock-close .stock-px-value{font-size:1.6rem}.stock-open .stock-px-value{font-size:1.25rem}
+.stock-px-value{font-weight:700}.stock-px .stock-px-pending{font-size:1.05rem!important;font-weight:600;color:var(--sub,#6b625c)}
+.stock-prev{flex-basis:100%}.stock-prev>p{display:inline;margin:0}.stock-close .stock-px-value{font-size:1.6rem}.stock-open .stock-px-value{font-size:1.25rem}
 @media(max-width:430px){.stock-close .stock-px-value{font-size:1.25rem}.stock-open .stock-px-value{font-size:1.05rem}}
 .stock-card .up{color:#b3261e;font-weight:700}.stock-card .down{color:#1b6e3c;font-weight:700}
 html[data-theme="dark"] .stock-card .up{color:#ff8a80}html[data-theme="dark"] .stock-card .down{color:#7fd39b}
@@ -512,7 +513,6 @@ html[data-theme="dark"] .stock-card .up{color:#ff8a80}html[data-theme="dark"] .s
   let rowsShown=null;
   /* 動態產生的中英文字不在語言切換的清單裡，切換語言時重畫一次 */
   document.getElementById('language-controls').addEventListener('click',e=>{if(e.target.closest('[data-set-language]')&&rowsShown)setTimeout(()=>show(rowsShown))});
-  const STOCK_LIVE='https://bna-g2-agent.bna-g2-tp.workers.dev/api/stock';  // Cloudflare Worker：即時向櫃買中心查詢
   let note=null,busy=false;  // note：按下重新整理後的結果說明 [zh,en]
   /* 依日期查詢：讀 data/stock_history_5903.json（2024 起每日開盤、收盤），第一次查詢才載入 */
   let hist=null,hol={},qState=null;  // hol：證交所公告的休市日 {日期:{name,source}}；qState：{date} 或 {error:[zh,en]}
@@ -525,7 +525,7 @@ html[data-theme="dark"] .stock-card .up{color:#ff8a80}html[data-theme="dark"] .s
     if(dow===0||dow===6)return ['今日週末休市','Weekend: market closed','gray'];
     if(hol[day])return [`今日休市（${hol[day].name}）`,'Market holiday today','gray'];
     if(hm<540)return ['今日尚未開盤・09:00 開盤','Not open yet · opens 09:00','gray'];
-    if(hm<810)return ['盤中交易中・13:30 收盤後更新','Trading now · updates after 13:30 close','blue'];
+    if(hm<810)return ['盤中交易中・13:30 收盤後更新','Trading now · updates after 13:30 close','blue','trading'];
     return ['已收盤・收盤價更新中','Closed · today\'s close is on the way','amber'];
   }
   let badgeKey='';
@@ -572,18 +572,32 @@ html[data-theme="dark"] .stock-card .up{color:#ff8a80}html[data-theme="dark"] .s
     w.append(res);return w;
   }
   /* 備用：使用者發現資料不是今天時，自己按按鈕向 Worker 即時查詢；查不到再重讀網站資料檔 */
+  /* 「重新整理」：櫃買中心擋 Cloudflare，改請 GitHub 馬上跑股價排程（全站 10 分鐘一次），再等網站資料檔更新 */
+  const STOCK_REFRESH='https://bna-g2-agent.bna-g2-tp.workers.dev/api/stock/refresh';
+  const latestOf=rows=>(rows||[]).map(x=>x&&x.date).filter(Boolean).sort().at(-1)||'';
+  let watchTimer=null;
+  function watch(){
+    const from=latestOf(rowsShown||SNAP),until=Date.now()+8*60e3;clearInterval(watchTimer);
+    watchTimer=setInterval(async()=>{
+      const d=await fetch('data/auto_stock_5903.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null);
+      if(Array.isArray(d)&&latestOf(d)>from){clearInterval(watchTimer);note=['已更新為最新收盤價','Updated to the latest close'];show(d);return}
+      if(Date.now()>until){clearInterval(watchTimer);note=['GitHub 還在更新，請過幾分鐘再重新整理網頁','GitHub is still updating; reload the page in a few minutes'];show(rowsShown||SNAP)}
+    },20000);
+  }
   async function refresh(){
-    if(busy)return;busy=true;note=['更新中…','Updating…'];show(rowsShown||SNAP);
-    try{
-      const res=await fetch(STOCK_LIVE,{cache:'no-store'}),d=await res.json();
-      if(!res.ok||d.status!=='ok'||!d.record)throw new Error(d.status||res.status);
-      const base=rowsShown||SNAP,rows=base.some(x=>x.date===d.record.date)?base:base.concat(d.record);  // 網站已有同一天的櫃買官方資料就保留
-      note=['已查詢最新收盤價','Fetched the latest close'];busy=false;show(rows);
-    }catch(e){
-      const d=await fetch('data/auto_stock_5903.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null);
-      note=['暫時查不到即時資料，已改讀網站資料','Live data unavailable; showing the site data'];busy=false;
-      show(Array.isArray(d)&&d.length?d:(rowsShown||SNAP));
-    }
+    if(busy)return;busy=true;note=['送出更新請求中…','Sending the update request…'];show(rowsShown||SNAP);
+    const d=await fetch(STOCK_REFRESH,{method:'POST',cache:'no-store'}).then(r=>r.json()).catch(()=>({status:'error'}));
+    busy=false;
+    const min=Math.max(1,Math.ceil((d.retry_after||0)/60));
+    const msg={
+      dispatched:['已請 GitHub 抓取最新收盤價，約 2–3 分鐘後自動更新','Asked GitHub for the latest close; updates in about 2–3 minutes'],
+      cooldown:[`剛剛已有人要求更新，請稍候；${min} 分鐘後可再按一次`,`An update was just requested; you can try again in ${min} min`],
+      up_to_date:['已經是今天的收盤價','Already showing today\'s close'],
+      before_close:['還沒收盤，13:30 收盤後才有今天的收盤價','Not closed yet; today\'s close comes after 13:30'],
+      market_closed:['今天休市，沒有新的收盤價','Market closed today; no new close']
+    }[d.status]||['暫時無法要求更新；股價每天收盤後會自動更新','Can\'t request an update now; prices update automatically after each close'];
+    note=msg;show(rowsShown||SNAP);
+    if(d.status==='dispatched'||d.status==='cooldown')watch();
   }
   function show(rows){rowsShown=rows;const focused=document.activeElement===qInput;
     const r=rows.filter(x=>x.date&&typeof x.close==='number').sort((a,b)=>a.date.localeCompare(b.date)).at(-1);
@@ -591,25 +605,27 @@ html[data-theme="dark"] .stock-card .up{color:#ff8a80}html[data-theme="dark"] .s
     const today=r.date===new Date(Date.now()+8*3600e3).toISOString().slice(0,10);
     const c=Number(r.change)||0,move=r.change==null?'漲跌值未提供 / Change n/a':(c>0?'▲ ':c<0?'▼ ':'')+Math.abs(c).toFixed(2),lots=Math.round(r.volume_shares/1000).toLocaleString('en-US');
     /* 開盤價與收盤價並列，各自標註 */
-    const px=(zl,el,v,cls)=>{const w=document.createElement('p');w.className='stock-px '+cls;const ok=typeof v==='number';
-      w.append(bi('span',zl,el,'stock-px-label'),bi('span',ok?v.toFixed(2)+' 元':'—',ok?'NT$'+v.toFixed(2):'—','stock-px-value'));return w};
-    const price=px('收盤價','Close',r.close,'stock-close'),openP=px('開盤價','Open',r.open,'stock-open'),diff=document.createElement('p');
+    const px=(zl,el,v,cls)=>{const w=document.createElement('p');w.className='stock-px '+cls;const ok=typeof v==='number',txt=Array.isArray(v);
+      w.append(bi('span',zl,el,'stock-px-label'),bi('span',ok?v.toFixed(2)+' 元':txt?v[0]:'—',ok?'NT$'+v.toFixed(2):txt?v[1]:'—','stock-px-value'+(txt?' stock-px-pending':'')));return w};
+    /* 盤中（09:00–13:30）：網站還沒有今天的價格，今天兩格寫明尚無資料，前一交易日價格改放下方小字 */
+    const st=session(r.date),trading=st&&st[3]==='trading';
+    const price=px('收盤價','Close',trading?['尚未收盤','Not closed yet']:r.close,'stock-close'),
+      openP=px('開盤價','Open',trading?['收盤後更新','After the close']:r.open,'stock-open'),diff=document.createElement('p');
     diff.textContent=move;diff.className=c>0?'up':c<0?'down':'';
     const head=document.createElement('div');head.className='stock-head';
     const rb=bi('button','重新整理','Refresh','stock-refresh');rb.type='button';rb.disabled=busy;
-    rb.title=document.documentElement.lang==='en'?'Fetch the latest close from TPEx':'向櫃買中心查詢最新收盤價';rb.onclick=refresh;
-    const title=bi('h3',today?'全家（5903）今日收盤價':'全家（5903）最近交易日收盤價',today?'FamilyMart (5903) today\'s close':'FamilyMart (5903) latest close');
-    const st=session(r.date);badgeKey=st?st[0]:'';
+    rb.title=document.documentElement.lang==='en'?'Ask GitHub to fetch the latest close now':'請 GitHub 馬上抓取最新收盤價';rb.onclick=refresh;
+    const title=trading?bi('h3','全家（5903）今日股價','FamilyMart (5903) today'):bi('h3',today?'全家（5903）今日收盤價':'全家（5903）最近交易日收盤價',today?'FamilyMart (5903) today\'s close':'FamilyMart (5903) latest close');
+    badgeKey=st?st[0]:'';
     if(st)title.append(bi('span',st[0],st[1],'stock-badge stock-badge-'+st[2]));
     head.append(title,rb);
     const src={'櫃買中心個股日成交資訊':['櫃買中心個股日成交資訊','TPEx daily trading data'],'證交所基本市況報導':['證交所基本市況報導（成交量不含盤後）','TWSE market info (volume excludes after-hours)']}[r.source]||['櫃買中心開放資料','TPEx open data'];
-    const dateLine=bi('p',`資料日期 ${r.date}`,`Data date ${r.date}`,'home-sub');
-    dateLine.append(bi('span',`｜來源：${src[0]}｜不提供買賣建議`,`| Source: ${src[1]} | Not investment advice`));
-    box.replaceChildren(
-      head,
-      openP,price,diff,
-      bi('p',`高 ${r.high.toFixed(2)}｜低 ${r.low.toFixed(2)}｜量 ${lots} 張`,`High ${r.high.toFixed(2)} | Low ${r.low.toFixed(2)} | Volume ${lots} lots`,'home-sub'),
-      dateLine);
+    const dateLine=trading?bi('p',`來源：${src[0]}｜不提供買賣建議`,`Source: ${src[1]} | Not investment advice`,'home-sub'):bi('p',`資料日期 ${r.date}`,`Data date ${r.date}`,'home-sub');
+    if(!trading)dateLine.append(bi('span',`｜來源：${src[0]}｜不提供買賣建議`,`| Source: ${src[1]} | Not investment advice`));
+    const hl=[`高 ${r.high.toFixed(2)}｜低 ${r.low.toFixed(2)}｜量 ${lots} 張`,`High ${r.high.toFixed(2)} | Low ${r.low.toFixed(2)} | Volume ${lots} lots`];
+    if(trading){const prev=bi('p',`前一交易日 ${r.date}：開盤 ${r.open.toFixed(2)}｜收盤 ${r.close.toFixed(2)}｜`,`Previous trading day ${r.date}: open ${r.open.toFixed(2)} | close ${r.close.toFixed(2)} | `,'home-sub stock-prev');
+      prev.append(diff,bi('span',`｜${hl[0]}`,` | ${hl[1]}`));box.replaceChildren(head,openP,price,prev,dateLine)}
+    else box.replaceChildren(head,openP,price,diff,bi('p',hl[0],hl[1],'home-sub'),dateLine);
     if(note)box.append(bi('p',note[0],note[1],'home-sub stock-note'));
     box.append(queryBox());if(focused)qInput.focus();  // 重畫後保留游標，鍵盤輸入日期不中斷
   }
