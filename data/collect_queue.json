@@ -40,5 +40,18 @@
     ],
     "kind": "news_marketing",
     "collected_at": "2026-12-17T20:50:52+08:00"
+  },
+  {
+    "url": "https://udn.com/news/story/7241/9947579",
+    "title": "台灣客赴韓破200萬人次 Klook 統計台灣女性新玩法與景點爆紅招數",
+    "media": "聯合新聞網",
+    "grade": "C",
+    "published_at": "2026-12-18T07:36:47+08:00",
+    "scope": "competitor",
+    "companies": [
+      "OK mart"
+    ],
+    "kind": "news_marketing",
+    "collected_at": "2026-12-18T09:05:39+08:00"
   }
 ]
