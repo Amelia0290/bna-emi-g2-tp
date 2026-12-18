@@ -1,0 +1,667 @@
+[
+ {
+  "date": "2024-01-01",
+  "name": "中華民國開國紀念日",
+  "note": "依規定放假1日。",
+  "source": "臺灣證券交易所市場開休市日期",
+  "source_url": "https://www.twse.com.tw/zh/trading/holiday.html"
+ },
+ {
+  "date": "2024-02-06",
+  "name": "市場無交易，僅辦理結算交割作業",
+  "note": "",
+  "source": "臺灣證券交易所市場開休市日期",
+  "source_url": "https://www.twse.com.tw/zh/trading/holiday.html"
+ },
+ {
+  "date": "2024-02-07",
+  "name": "市場無交易，僅辦理結算交割作業",
+  "note": "",
+  "source": "臺灣證券交易所市場開休市日期",
+  "source_url": "https://www.twse.com.tw/zh/trading/holiday.html"
+ },
+ {
+  "date": "2024-02-08",
+  "name": "農曆除夕前一日",
+  "note": "2月8日（星期四）調整放假，於2月17日（星期六）補行上班，但不交易亦不交割。",
+  "source": "臺灣證券交易所市場開休市日期",
+  "source_url": "https://www.twse.com.tw/zh/trading/holiday.html"
+ },
+ {
+  "date": "2024-02-09",
+  "name": "農曆除夕",
+  "note": "依規定放假1日。",
+  "source": "臺灣證券交易所市場開休市日期",
+  "source_url": "https://www.twse.com.tw/zh/trading/holiday.html"
+ },
+ {
+  "date": "2024-02-10",
+  "name": "農曆春節",
+  "note": "依規定於2月10日至2月12日放假3日。 2月10日及2月11日適逢星期六及星期日，於2月13日（星期二）及2月14日（星期三）補假2日。",
+  "source": "臺灣證券交易所市場開休市日期",
+  "source_url": "https://www.twse.com.tw/zh/trading/holiday.html"
+ },
+ {
+  "date": "2024-02-11",
+  "name": "農曆春節",
+  "note": "依規定於2月10日至2月12日放假3日。 2月10日及2月11日適逢星期六及星期日，於2月13日（星期二）及2月14日（星期三）補假2日。",
+  "source": "臺灣證券交易所市場開休市日期",
+  "source_url": "https://www.twse.com.tw/zh/trading/holiday.html"
+ },
+ {
+  "date": "2024-02-12",
+  "name": "農曆春節",
+  "note": "依規定於2月10日至2月12日放假3日。 2月10日及2月11日適逢星期六及星期日，於2月13日（星期二）及2月14日（星期三）補假2日。",
+  "source": "臺灣證券交易所市場開休市日期",
+  "source_url": "https://www.twse.com.tw/zh/trading/holiday.html"
+ },
+ {
+  "date": "2024-02-13",
+  "name": "農曆春節",
+  "note": "依規定於2月10日至2月12日放假3日。 2月10日及2月11日適逢星期六及星期日，於2月13日（星期二）及2月14日（星期三）補假2日。",
+  "source": "臺灣證券交易所市場開休市日期",
+  "source_url": "https://www.twse.com.tw/zh/trading/holiday.html"
+ },
+ {
+  "date": "2024-02-14",
+  "name": "農曆春節",
+  "note": "依規定於2月10日至2月12日放假3日。 2月10日及2月11日適逢星期六及星期日，於2月13日（星期二）及2月14日（星期三）補假2日。",
+  "source": "臺灣證券交易所市場開休市日期",
+  "source_url": "https://www.twse.com.tw/zh/trading/holiday.html"
+ },
+ {
+  "date": "2024-02-28",
+  "name": "和平紀念日",
+  "note": "依規定放假1日。",
+  "source": "臺灣證券交易所市場開休市日期",
+  "source_url": "https://www.twse.com.tw/zh/trading/holiday.html"
+ },
+ {
+  "date": "2024-04-04",
+  "name": "兒童節",
+  "note": "依規定放假1日。",
+  "source": "臺灣證券交易所市場開休市日期",
+  "source_url": "https://www.twse.com.tw/zh/trading/holiday.html"
+ },
+ {
+  "date": "2024-04-05",
+  "name": "民族掃墓節",
+  "note": "依規定放假1日。",
+  "source": "臺灣證券交易所市場開休市日期",
+  "source_url": "https://www.twse.com.tw/zh/trading/holiday.html"
+ },
+ {
+  "date": "2024-05-01",
+  "name": "勞動節",
+  "note": "依規定放假1日。",
+  "source": "臺灣證券交易所市場開休市日期",
+  "source_url": "https://www.twse.com.tw/zh/trading/holiday.html"
+ },
+ {
+  "date": "2024-06-10",
+  "name": "端午節",
+  "note": "依規定放假1日。",
+  "source": "臺灣證券交易所市場開休市日期",
+  "source_url": "https://www.twse.com.tw/zh/trading/holiday.html"
+ },
+ {
+  "date": "2024-07-24",
+  "name": "凱米颱風",
+  "note": "台北市停止上班，證交所、櫃買中心宣布停止交易一日。",
+  "source": "臺灣證券交易所公告",
+  "source_url": "https://www.twse.com.tw/zh/about/news/news/list.html"
+ },
+ {
+  "date": "2024-07-25",
+  "name": "凱米颱風",
+  "note": "台北市停止上班，證交所、櫃買中心宣布停止交易一日。",
+  "source": "臺灣證券交易所公告",
+  "source_url": "https://www.twse.com.tw/zh/about/news/news/list.html"
+ },
+ {
+  "date": "2024-09-17",
+  "name": "中秋節",
+  "note": "依規定放假1日。",
+  "source": "臺灣證券交易所市場開休市日期",
+  "source_url": "https://www.twse.com.tw/zh/trading/holiday.html"
+ },
+ {
+  "date": "2024-10-02",
+  "name": "山陀兒颱風",
+  "note": "台北市停止上班，證交所、櫃買中心宣布停止交易一日。",
+  "source": "臺灣證券交易所公告",
+  "source_url": "https://www.twse.com.tw/zh/about/news/news/list.html"
+ },
+ {
+  "date": "2024-10-03",
+  "name": "山陀兒颱風",
+  "note": "台北市停止上班，證交所、櫃買中心宣布停止交易一日。",
+  "source": "臺灣證券交易所公告",
+  "source_url": "https://www.twse.com.tw/zh/about/news/news/list.html"
+ },
+ {
+  "date": "2024-10-10",
+  "name": "國慶日",
+  "note": "依規定放假1日。",
+  "source": "臺灣證券交易所市場開休市日期",
+  "source_url": "https://www.twse.com.tw/zh/trading/holiday.html"
+ },
+ {
+  "date": "2024-10-31",
+  "name": "康芮颱風",
+  "note": "台北市停止上班，證交所、櫃買中心宣布停止交易一日。",
+  "source": "臺灣證券交易所公告",
+  "source_url": "https://www.twse.com.tw/zh/about/news/news/list.html"
+ },
+ {
+  "date": "2025-01-01",
+  "name": "中華民國開國紀念日",
+  "note": "依規定放假1日。",
+  "source": "臺灣證券交易所市場開休市日期",
+  "source_url": "https://www.twse.com.tw/zh/trading/holiday.html"
+ },
+ {
+  "date": "2025-01-23",
+  "name": "市場無交易，僅辦理結算交割作業",
+  "note": "",
+  "source": "臺灣證券交易所市場開休市日期",
+  "source_url": "https://www.twse.com.tw/zh/trading/holiday.html"
+ },
+ {
+  "date": "2025-01-24",
+  "name": "市場無交易，僅辦理結算交割作業",
+  "note": "",
+  "source": "臺灣證券交易所市場開休市日期",
+  "source_url": "https://www.twse.com.tw/zh/trading/holiday.html"
+ },
+ {
+  "date": "2025-01-27",
+  "name": "農曆除夕前一日",
+  "note": "1月27日（星期一）調整放假，於2月8日（星期六）補行上班，但不交易亦不交割。",
+  "source": "臺灣證券交易所市場開休市日期",
+  "source_url": "https://www.twse.com.tw/zh/trading/holiday.html"
+ },
+ {
+  "date": "2025-01-28",
+  "name": "農曆除夕",
+  "note": "依規定放假1日。",
+  "source": "臺灣證券交易所市場開休市日期",
+  "source_url": "https://www.twse.com.tw/zh/trading/holiday.html"
+ },
+ {
+  "date": "2025-01-29",
+  "name": "農曆春節",
+  "note": "依規定於1月29日至1月31日放假3日。",
+  "source": "臺灣證券交易所市場開休市日期",
+  "source_url": "https://www.twse.com.tw/zh/trading/holiday.html"
+ },
+ {
+  "date": "2025-01-30",
+  "name": "農曆春節",
+  "note": "依規定於1月29日至1月31日放假3日。",
+  "source": "臺灣證券交易所市場開休市日期",
+  "source_url": "https://www.twse.com.tw/zh/trading/holiday.html"
+ },
+ {
+  "date": "2025-01-31",
+  "name": "農曆春節",
+  "note": "依規定於1月29日至1月31日放假3日。",
+  "source": "臺灣證券交易所市場開休市日期",
+  "source_url": "https://www.twse.com.tw/zh/trading/holiday.html"
+ },
+ {
+  "date": "2025-02-28",
+  "name": "和平紀念日",
+  "note": "依規定放假1日。",
+  "source": "臺灣證券交易所市場開休市日期",
+  "source_url": "https://www.twse.com.tw/zh/trading/holiday.html"
+ },
+ {
+  "date": "2025-04-03",
+  "name": "兒童節及民族掃墓節",
+  "note": "兒童節與民族掃墓節為4月4日（星期五），依規定於前一日4月3日（星期四）放假。",
+  "source": "臺灣證券交易所市場開休市日期",
+  "source_url": "https://www.twse.com.tw/zh/trading/holiday.html"
+ },
+ {
+  "date": "2025-04-04",
+  "name": "兒童節及民族掃墓節",
+  "note": "依規定放假1日。",
+  "source": "臺灣證券交易所市場開休市日期",
+  "source_url": "https://www.twse.com.tw/zh/trading/holiday.html"
+ },
+ {
+  "date": "2025-05-01",
+  "name": "勞動節",
+  "note": "依規定放假1日。",
+  "source": "臺灣證券交易所市場開休市日期",
+  "source_url": "https://www.twse.com.tw/zh/trading/holiday.html"
+ },
+ {
+  "date": "2025-05-30",
+  "name": "端午節",
+  "note": "端午節為5月31日適逢星期六，依規定於前一日5月30日（星期五）補假。",
+  "source": "臺灣證券交易所市場開休市日期",
+  "source_url": "https://www.twse.com.tw/zh/trading/holiday.html"
+ },
+ {
+  "date": "2025-05-31",
+  "name": "端午節",
+  "note": "依規定放假1日。",
+  "source": "臺灣證券交易所市場開休市日期",
+  "source_url": "https://www.twse.com.tw/zh/trading/holiday.html"
+ },
+ {
+  "date": "2025-09-28",
+  "name": "孔子誕辰紀念日/ 教師節",
+  "note": "依規定放假1日。",
+  "source": "臺灣證券交易所市場開休市日期",
+  "source_url": "https://www.twse.com.tw/zh/trading/holiday.html"
+ },
+ {
+  "date": "2025-09-29",
+  "name": "孔子誕辰紀念日/ 教師節",
+  "note": "孔子誕辰紀念日/教師節為9月28日適逢星期日，依規定於後一日9月29日（星期一）補假。",
+  "source": "臺灣證券交易所市場開休市日期",
+  "source_url": "https://www.twse.com.tw/zh/trading/holiday.html"
+ },
+ {
+  "date": "2025-10-06",
+  "name": "中秋節",
+  "note": "依規定放假1日。",
+  "source": "臺灣證券交易所市場開休市日期",
+  "source_url": "https://www.twse.com.tw/zh/trading/holiday.html"
+ },
+ {
+  "date": "2025-10-10",
+  "name": "國慶日",
+  "note": "依規定放假1日。",
+  "source": "臺灣證券交易所市場開休市日期",
+  "source_url": "https://www.twse.com.tw/zh/trading/holiday.html"
+ },
+ {
+  "date": "2025-10-24",
+  "name": "臺灣光復暨金門古寧頭大捷紀念日",
+  "note": "臺灣光復暨金門古寧頭大捷紀念日為10月25日適逢星期六，依規定於前一日10月24日（星期五）補假。",
+  "source": "臺灣證券交易所市場開休市日期",
+  "source_url": "https://www.twse.com.tw/zh/trading/holiday.html"
+ },
+ {
+  "date": "2025-10-25",
+  "name": "臺灣光復暨金門古寧頭大捷紀念日",
+  "note": "依規定放假1日。",
+  "source": "臺灣證券交易所市場開休市日期",
+  "source_url": "https://www.twse.com.tw/zh/trading/holiday.html"
+ },
+ {
+  "date": "2025-12-25",
+  "name": "行憲紀念日",
+  "note": "依規定放假1日。",
+  "source": "臺灣證券交易所市場開休市日期",
+  "source_url": "https://www.twse.com.tw/zh/trading/holiday.html"
+ },
+ {
+  "date": "2026-01-01",
+  "name": "中華民國開國紀念日",
+  "note": "依規定放假1日。",
+  "source": "臺灣證券交易所市場開休市日期",
+  "source_url": "https://www.twse.com.tw/zh/trading/holiday.html"
+ },
+ {
+  "date": "2026-02-12",
+  "name": "市場無交易，僅辦理結算交割作業",
+  "note": "",
+  "source": "臺灣證券交易所市場開休市日期",
+  "source_url": "https://www.twse.com.tw/zh/trading/holiday.html"
+ },
+ {
+  "date": "2026-02-13",
+  "name": "市場無交易，僅辦理結算交割作業",
+  "note": "",
+  "source": "臺灣證券交易所市場開休市日期",
+  "source_url": "https://www.twse.com.tw/zh/trading/holiday.html"
+ },
+ {
+  "date": "2026-02-15",
+  "name": "農曆除夕及春節",
+  "note": "依規定於2月15日至2月19日放假5日。2月15日適逢星期日，於2月20日（星期五）補假。",
+  "source": "臺灣證券交易所市場開休市日期",
+  "source_url": "https://www.twse.com.tw/zh/trading/holiday.html"
+ },
+ {
+  "date": "2026-02-16",
+  "name": "農曆除夕及春節",
+  "note": "依規定於2月15日至2月19日放假5日。2月15日適逢星期日，於2月20日（星期五）補假。",
+  "source": "臺灣證券交易所市場開休市日期",
+  "source_url": "https://www.twse.com.tw/zh/trading/holiday.html"
+ },
+ {
+  "date": "2026-02-17",
+  "name": "農曆除夕及春節",
+  "note": "依規定於2月15日至2月19日放假5日。2月15日適逢星期日，於2月20日（星期五）補假。",
+  "source": "臺灣證券交易所市場開休市日期",
+  "source_url": "https://www.twse.com.tw/zh/trading/holiday.html"
+ },
+ {
+  "date": "2026-02-18",
+  "name": "農曆除夕及春節",
+  "note": "依規定於2月15日至2月19日放假5日。2月15日適逢星期日，於2月20日（星期五）補假。",
+  "source": "臺灣證券交易所市場開休市日期",
+  "source_url": "https://www.twse.com.tw/zh/trading/holiday.html"
+ },
+ {
+  "date": "2026-02-19",
+  "name": "農曆除夕及春節",
+  "note": "依規定於2月15日至2月19日放假5日。2月15日適逢星期日，於2月20日（星期五）補假。",
+  "source": "臺灣證券交易所市場開休市日期",
+  "source_url": "https://www.twse.com.tw/zh/trading/holiday.html"
+ },
+ {
+  "date": "2026-02-20",
+  "name": "農曆除夕及春節",
+  "note": "依規定於2月15日至2月19日放假5日。2月15日適逢星期日，於2月20日（星期五）補假。",
+  "source": "臺灣證券交易所市場開休市日期",
+  "source_url": "https://www.twse.com.tw/zh/trading/holiday.html"
+ },
+ {
+  "date": "2026-02-27",
+  "name": "和平紀念日",
+  "note": "和平紀念日為2月28日適逢星期六，於2月27日（星期五）補假。",
+  "source": "臺灣證券交易所市場開休市日期",
+  "source_url": "https://www.twse.com.tw/zh/trading/holiday.html"
+ },
+ {
+  "date": "2026-02-28",
+  "name": "和平紀念日",
+  "note": "依規定放假1日。",
+  "source": "臺灣證券交易所市場開休市日期",
+  "source_url": "https://www.twse.com.tw/zh/trading/holiday.html"
+ },
+ {
+  "date": "2026-04-03",
+  "name": "兒童節及民族掃墓節",
+  "note": "兒童節為4月4日適逢星期六，於4月3日（星期五）補假。",
+  "source": "臺灣證券交易所市場開休市日期",
+  "source_url": "https://www.twse.com.tw/zh/trading/holiday.html"
+ },
+ {
+  "date": "2026-04-04",
+  "name": "兒童節及民族掃墓節",
+  "note": "依規定放假1日。",
+  "source": "臺灣證券交易所市場開休市日期",
+  "source_url": "https://www.twse.com.tw/zh/trading/holiday.html"
+ },
+ {
+  "date": "2026-04-05",
+  "name": "兒童節及民族掃墓節",
+  "note": "依規定放假1日。",
+  "source": "臺灣證券交易所市場開休市日期",
+  "source_url": "https://www.twse.com.tw/zh/trading/holiday.html"
+ },
+ {
+  "date": "2026-04-06",
+  "name": "兒童節及民族掃墓節",
+  "note": "民族掃墓節為4月5日適逢星期日，於4月6日（星期一）補假。",
+  "source": "臺灣證券交易所市場開休市日期",
+  "source_url": "https://www.twse.com.tw/zh/trading/holiday.html"
+ },
+ {
+  "date": "2026-05-01",
+  "name": "勞動節",
+  "note": "依規定放假1日。",
+  "source": "臺灣證券交易所市場開休市日期",
+  "source_url": "https://www.twse.com.tw/zh/trading/holiday.html"
+ },
+ {
+  "date": "2026-06-19",
+  "name": "端午節",
+  "note": "依規定放假1日。",
+  "source": "臺灣證券交易所市場開休市日期",
+  "source_url": "https://www.twse.com.tw/zh/trading/holiday.html"
+ },
+ {
+  "date": "2026-07-10",
+  "name": "巴威颱風",
+  "note": "台北市停止上班，證交所、櫃買中心宣布停止交易一日。",
+  "source": "臺灣證券交易所公告（中央社、經濟日報報導）",
+  "source_url": "https://money.udn.com/money/story/5607/9618494"
+ },
+ {
+  "date": "2026-09-25",
+  "name": "中秋節",
+  "note": "依規定放假1日。",
+  "source": "臺灣證券交易所市場開休市日期",
+  "source_url": "https://www.twse.com.tw/zh/trading/holiday.html"
+ },
+ {
+  "date": "2026-09-28",
+  "name": "孔子誕辰紀念日/ 教師節",
+  "note": "依規定放假1日。",
+  "source": "臺灣證券交易所市場開休市日期",
+  "source_url": "https://www.twse.com.tw/zh/trading/holiday.html"
+ },
+ {
+  "date": "2026-10-09",
+  "name": "國慶日",
+  "note": "國慶日為10月10日適逢星期六，於10月9日（星期五）補假。",
+  "source": "臺灣證券交易所市場開休市日期",
+  "source_url": "https://www.twse.com.tw/zh/trading/holiday.html"
+ },
+ {
+  "date": "2026-10-10",
+  "name": "國慶日",
+  "note": "依規定放假1日。",
+  "source": "臺灣證券交易所市場開休市日期",
+  "source_url": "https://www.twse.com.tw/zh/trading/holiday.html"
+ },
+ {
+  "date": "2026-10-23",
+  "name": "薔琵颱風",
+  "note": "台北市停止上班，證交所、櫃買中心宣布停止交易一日。",
+  "source": "臺灣證券交易所公告（中央社報導）",
+  "source_url": "https://www.cna.com.tw/news/afe/202610220388.aspx"
+ },
+ {
+  "date": "2026-10-25",
+  "name": "臺灣光復暨金門古寧頭大捷紀念日",
+  "note": "依規定放假1日。",
+  "source": "臺灣證券交易所市場開休市日期",
+  "source_url": "https://www.twse.com.tw/zh/trading/holiday.html"
+ },
+ {
+  "date": "2026-10-26",
+  "name": "臺灣光復暨金門古寧頭大捷紀念日",
+  "note": "臺灣光復暨金門古寧頭大捷紀念日為10月25日適逢星期日，於10月26日（星期一）補假。",
+  "source": "臺灣證券交易所市場開休市日期",
+  "source_url": "https://www.twse.com.tw/zh/trading/holiday.html"
+ },
+ {
+  "date": "2026-12-25",
+  "name": "行憲紀念日",
+  "note": "依規定放假1日。",
+  "source": "臺灣證券交易所市場開休市日期",
+  "source_url": "https://www.twse.com.tw/zh/trading/holiday.html"
+ },
+ {
+  "date": "2027-01-01",
+  "name": "中華民國開國紀念日",
+  "note": "依規定放假1日。",
+  "source": "臺灣證券交易所市場開休市日期",
+  "source_url": "https://www.twse.com.tw/zh/trading/holiday.html"
+ },
+ {
+  "date": "2027-02-02",
+  "name": "市場無交易，僅辦理結算交割作業。",
+  "note": "",
+  "source": "臺灣證券交易所市場開休市日期",
+  "source_url": "https://www.twse.com.tw/zh/trading/holiday.html"
+ },
+ {
+  "date": "2027-02-03",
+  "name": "市場無交易，僅辦理結算交割作業。",
+  "note": "",
+  "source": "臺灣證券交易所市場開休市日期",
+  "source_url": "https://www.twse.com.tw/zh/trading/holiday.html"
+ },
+ {
+  "date": "2027-02-04",
+  "name": "農曆除夕及春節",
+  "note": "依規定於2月4日至2月10日放假7日。2月6日及2月7日(初一及初二)適逢例假日，於2月9日（星期二）及2月10日（星期三）補假。",
+  "source": "臺灣證券交易所市場開休市日期",
+  "source_url": "https://www.twse.com.tw/zh/trading/holiday.html"
+ },
+ {
+  "date": "2027-02-05",
+  "name": "農曆除夕及春節",
+  "note": "依規定於2月4日至2月10日放假7日。2月6日及2月7日(初一及初二)適逢例假日，於2月9日（星期二）及2月10日（星期三）補假。",
+  "source": "臺灣證券交易所市場開休市日期",
+  "source_url": "https://www.twse.com.tw/zh/trading/holiday.html"
+ },
+ {
+  "date": "2027-02-06",
+  "name": "農曆除夕及春節",
+  "note": "依規定於2月4日至2月10日放假7日。2月6日及2月7日(初一及初二)適逢例假日，於2月9日（星期二）及2月10日（星期三）補假。",
+  "source": "臺灣證券交易所市場開休市日期",
+  "source_url": "https://www.twse.com.tw/zh/trading/holiday.html"
+ },
+ {
+  "date": "2027-02-07",
+  "name": "農曆除夕及春節",
+  "note": "依規定於2月4日至2月10日放假7日。2月6日及2月7日(初一及初二)適逢例假日，於2月9日（星期二）及2月10日（星期三）補假。",
+  "source": "臺灣證券交易所市場開休市日期",
+  "source_url": "https://www.twse.com.tw/zh/trading/holiday.html"
+ },
+ {
+  "date": "2027-02-08",
+  "name": "農曆除夕及春節",
+  "note": "依規定於2月4日至2月10日放假7日。2月6日及2月7日(初一及初二)適逢例假日，於2月9日（星期二）及2月10日（星期三）補假。",
+  "source": "臺灣證券交易所市場開休市日期",
+  "source_url": "https://www.twse.com.tw/zh/trading/holiday.html"
+ },
+ {
+  "date": "2027-02-09",
+  "name": "農曆除夕及春節",
+  "note": "依規定於2月4日至2月10日放假7日。2月6日及2月7日(初一及初二)適逢例假日，於2月9日（星期二）及2月10日（星期三）補假。",
+  "source": "臺灣證券交易所市場開休市日期",
+  "source_url": "https://www.twse.com.tw/zh/trading/holiday.html"
+ },
+ {
+  "date": "2027-02-10",
+  "name": "農曆除夕及春節",
+  "note": "依規定於2月4日至2月10日放假7日。2月6日及2月7日(初一及初二)適逢例假日，於2月9日（星期二）及2月10日（星期三）補假。",
+  "source": "臺灣證券交易所市場開休市日期",
+  "source_url": "https://www.twse.com.tw/zh/trading/holiday.html"
+ },
+ {
+  "date": "2027-02-28",
+  "name": "和平紀念日",
+  "note": "依規定放假1日。",
+  "source": "臺灣證券交易所市場開休市日期",
+  "source_url": "https://www.twse.com.tw/zh/trading/holiday.html"
+ },
+ {
+  "date": "2027-03-01",
+  "name": "和平紀念日",
+  "note": "和平紀念日為2月28日適逢星期日，於3月1日（星期一）補假1日。",
+  "source": "臺灣證券交易所市場開休市日期",
+  "source_url": "https://www.twse.com.tw/zh/trading/holiday.html"
+ },
+ {
+  "date": "2027-04-04",
+  "name": "兒童節及民族掃墓節",
+  "note": "依規定放假1日。",
+  "source": "臺灣證券交易所市場開休市日期",
+  "source_url": "https://www.twse.com.tw/zh/trading/holiday.html"
+ },
+ {
+  "date": "2027-04-05",
+  "name": "兒童節及民族掃墓節",
+  "note": "依規定放假1日。",
+  "source": "臺灣證券交易所市場開休市日期",
+  "source_url": "https://www.twse.com.tw/zh/trading/holiday.html"
+ },
+ {
+  "date": "2027-04-06",
+  "name": "兒童節及民族掃墓節",
+  "note": "兒童節為4月4日適逢星期日，於4月6日（星期二）補假1日。",
+  "source": "臺灣證券交易所市場開休市日期",
+  "source_url": "https://www.twse.com.tw/zh/trading/holiday.html"
+ },
+ {
+  "date": "2027-04-30",
+  "name": "勞動節",
+  "note": "勞動節為5月1日適逢星期六，於4月30日（星期五）補假1日。",
+  "source": "臺灣證券交易所市場開休市日期",
+  "source_url": "https://www.twse.com.tw/zh/trading/holiday.html"
+ },
+ {
+  "date": "2027-05-01",
+  "name": "勞動節",
+  "note": "依規定放假1日。",
+  "source": "臺灣證券交易所市場開休市日期",
+  "source_url": "https://www.twse.com.tw/zh/trading/holiday.html"
+ },
+ {
+  "date": "2027-06-09",
+  "name": "端午節",
+  "note": "依規定放假1日。",
+  "source": "臺灣證券交易所市場開休市日期",
+  "source_url": "https://www.twse.com.tw/zh/trading/holiday.html"
+ },
+ {
+  "date": "2027-09-15",
+  "name": "中秋節",
+  "note": "依規定放假1日。",
+  "source": "臺灣證券交易所市場開休市日期",
+  "source_url": "https://www.twse.com.tw/zh/trading/holiday.html"
+ },
+ {
+  "date": "2027-09-28",
+  "name": "孔子誕辰紀念日/ 教師節",
+  "note": "依規定放假1日。",
+  "source": "臺灣證券交易所市場開休市日期",
+  "source_url": "https://www.twse.com.tw/zh/trading/holiday.html"
+ },
+ {
+  "date": "2027-10-10",
+  "name": "國慶日",
+  "note": "依規定放假1日。",
+  "source": "臺灣證券交易所市場開休市日期",
+  "source_url": "https://www.twse.com.tw/zh/trading/holiday.html"
+ },
+ {
+  "date": "2027-10-11",
+  "name": "國慶日",
+  "note": "國慶日為10月10日適逢星期日，於10月11日（星期一）補假1日。",
+  "source": "臺灣證券交易所市場開休市日期",
+  "source_url": "https://www.twse.com.tw/zh/trading/holiday.html"
+ },
+ {
+  "date": "2027-10-25",
+  "name": "臺灣光復暨金門古寧頭大捷紀念日",
+  "note": "依規定放假1日。",
+  "source": "臺灣證券交易所市場開休市日期",
+  "source_url": "https://www.twse.com.tw/zh/trading/holiday.html"
+ },
+ {
+  "date": "2027-12-24",
+  "name": "行憲紀念日",
+  "note": "行憲紀念日為12月25日適逢星期六，於12月24日（星期五）補假1日。",
+  "source": "臺灣證券交易所市場開休市日期",
+  "source_url": "https://www.twse.com.tw/zh/trading/holiday.html"
+ },
+ {
+  "date": "2027-12-25",
+  "name": "行憲紀念日",
+  "note": "依規定放假1日。",
+  "source": "臺灣證券交易所市場開休市日期",
+  "source_url": "https://www.twse.com.tw/zh/trading/holiday.html"
+ },
+ {
+  "date": "2027-12-31",
+  "name": "117年中華民國開國紀念日",
+  "note": "中華民國開國紀念日為117年1月1日適逢星期六，於116年12月31日（星期五）補假1日。",
+  "source": "臺灣證券交易所市場開休市日期",
+  "source_url": "https://www.twse.com.tw/zh/trading/holiday.html"
+ }
+]

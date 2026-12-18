@@ -488,10 +488,20 @@ html:not([data-theme="dark"]) .lang-controls button{color:#4a403a;border-color:#
 .stock-card{display:flex;flex-wrap:wrap;align-items:baseline;gap:.4rem 1.2rem;margin:.8rem 0;border-top:3px solid #8a7b72}
 .stock-card h3{margin:0;font-size:.95rem}.stock-head{display:flex;align-items:center;justify-content:space-between;gap:.8rem;flex-basis:100%}
 .stock-refresh{font:inherit;font-size:.82rem;font-weight:600;color:var(--green);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:.25rem .7rem;min-height:32px;cursor:pointer;white-space:nowrap}.stock-refresh::before{content:'↻ '}.stock-refresh:hover{background:var(--tint)}.stock-refresh:disabled{opacity:.6;cursor:progress}
-.stock-stale{display:inline-block;margin-left:.4rem;font-size:.78em;font-weight:600;color:#8a5a00;background:#fbf0d9;border:1px solid #e8d3a6;border-radius:4px;padding:0 .35em}html[data-theme="dark"] .stock-stale{color:#f0c674;background:#3a3020;border-color:#5c4a28}.stock-note{flex-basis:100%}
+.stock-note{flex-basis:100%}
+.stock-card h3 .stock-badge{display:inline-block;margin-left:.5rem;font-size:.78rem;font-weight:600;border:1px solid;border-radius:4px;padding:0 .4em;vertical-align:.1em}
+.stock-badge-gray{color:#5e5650;background:#efeae6;border-color:#d8cfc8}.stock-badge-blue{color:#1d4f86;background:#e6f0fa;border-color:#b9d3ee}.stock-badge-amber{color:#7a4f00;background:#fbf0d9;border-color:#e8d3a6}
+html[data-theme="dark"] .stock-badge-gray{color:#d5ccc5;background:#3a3532;border-color:#57504b}html[data-theme="dark"] .stock-badge-blue{color:#a9cdf2;background:#1f2f42;border-color:#35506e}html[data-theme="dark"] .stock-badge-amber{color:#f0c674;background:#3a3020;border-color:#5c4a28}
 .stock-card p{margin:0}
+.stock-px{display:flex;align-items:baseline;gap:.4rem;font-variant-numeric:tabular-nums}.stock-px-label{font-size:.82rem;font-weight:600;color:var(--sub,#6b625c)}
+.stock-px-value{font-weight:700}.stock-close .stock-px-value{font-size:1.6rem}.stock-open .stock-px-value{font-size:1.25rem}
+@media(max-width:430px){.stock-close .stock-px-value{font-size:1.25rem}.stock-open .stock-px-value{font-size:1.05rem}}
 .stock-card .up{color:#b3261e;font-weight:700}.stock-card .down{color:#1b6e3c;font-weight:700}
 html[data-theme="dark"] .stock-card .up{color:#ff8a80}html[data-theme="dark"] .stock-card .down{color:#7fd39b}
+.stock-query{flex-basis:100%;border-top:1px dashed var(--line);padding-top:.6rem;margin-top:.2rem;display:grid;gap:.4rem}
+.stock-query form{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem}.stock-query label{font-size:.85rem;font-weight:600}
+.stock-query input{font:inherit;font-size:.9rem;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:.25rem .5rem;min-height:32px}
+.stock-qres{font-size:.92rem;font-variant-numeric:tabular-nums}.stock-qres b{font-size:1.05rem}
 </style>
 <script>
 (()=>{
@@ -504,6 +514,63 @@ html[data-theme="dark"] .stock-card .up{color:#ff8a80}html[data-theme="dark"] .s
   document.getElementById('language-controls').addEventListener('click',e=>{if(e.target.closest('[data-set-language]')&&rowsShown)setTimeout(()=>show(rowsShown))});
   const STOCK_LIVE='https://bna-g2-agent.bna-g2-tp.workers.dev/api/stock';  // Cloudflare Worker：即時向櫃買中心查詢
   let note=null,busy=false;  // note：按下重新整理後的結果說明 [zh,en]
+  /* 依日期查詢：讀 data/stock_history_5903.json（2024 起每日開盤、收盤），第一次查詢才載入 */
+  let hist=null,hol={},qState=null;  // hol：證交所公告的休市日 {日期:{name,source}}；qState：{date} 或 {error:[zh,en]}
+  const holReady=fetch('data/market_holidays_tw.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null)
+    .then(d=>{if(Array.isArray(d))for(const x of d)hol[x.date]=x});
+  /* 今天的交易狀態（台北時間）。卡片價格不是今天的時候，在標題旁標註：[中文, 英文, 顏色] */
+  function session(latest){
+    const now=new Date(Date.now()+8*3600e3),day=now.toISOString().slice(0,10),hm=now.getUTCHours()*60+now.getUTCMinutes(),dow=now.getUTCDay();
+    if(latest===day)return null;
+    if(dow===0||dow===6)return ['今日週末休市','Weekend: market closed','gray'];
+    if(hol[day])return [`今日休市（${hol[day].name}）`,'Market holiday today','gray'];
+    if(hm<540)return ['今日尚未開盤・09:00 開盤','Not open yet · opens 09:00','gray'];
+    if(hm<810)return ['盤中交易中・13:30 收盤後更新','Trading now · updates after 13:30 close','blue'];
+    return ['已收盤・收盤價更新中','Closed · today\'s close is on the way','amber'];
+  }
+  let badgeKey='';
+  const qInput=document.createElement('input');qInput.type='date';qInput.id='stock-date';qInput.min='2024-01-02';
+  qInput.max=new Date(Date.now()+8*3600e3).toISOString().slice(0,10);
+  /* 點選日期就直接顯示開盤、收盤價。用鍵盤逐字輸入時會先出現 0002 年這類半成品日期，不在範圍內就先不查 */
+  qInput.addEventListener('change',()=>{const v=qInput.value;if(v&&v>=qInput.min&&v<=qInput.max)query()});
+  async function query(){
+    const want=qInput.value;if(!want){qState={error:['請先選擇日期','Pick a date first']};show(rowsShown||SNAP);return}
+    if(!hist){qState={loading:true};show(rowsShown||SNAP);
+      const get=f=>fetch(f,{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null);
+      const [h]=await Promise.all([get('data/stock_history_5903.json'),holReady]);hist=h;
+      if(!Array.isArray(hist)||!hist.length){hist=null;qState={error:['暫時讀不到歷史股價資料','Price history is unavailable right now']};show(rowsShown||SNAP);return}
+      hist.sort((a,b)=>a.date.localeCompare(b.date));qInput.min=hist[0].date;qInput.max=hist.at(-1).date}
+    qState={date:want};show(rowsShown||SNAP);
+  }
+  function queryBox(){
+    const w=document.createElement('div');w.className='stock-query';
+    const f=document.createElement('form');f.onsubmit=e=>{e.preventDefault();query()};
+    const lb=bi('label','查詢日期','Look up a date');lb.htmlFor='stock-date';
+    f.append(lb,qInput,bi('span','點選日期即顯示開盤價與收盤價','Pick a date to see its open and close','home-sub'));w.append(f);
+    if(!qState)return w;
+    if(qState.loading){w.append(bi('p','載入中…','Loading…','stock-qres'));return w}
+    if(qState.error){w.append(bi('p',qState.error[0],qState.error[1],'stock-qres'));return w}
+    const want=qState.date,fmt=v=>typeof v==='number'?v.toFixed(2):'—';
+    if(want<hist[0].date||want>hist.at(-1).date){
+      w.append(bi('p',`目前可查 ${hist[0].date} 到 ${hist.at(-1).date}`,`Data covers ${hist[0].date} to ${hist.at(-1).date}`,'stock-qres'));return w}
+    const r=hist.find(x=>x.date===want);
+    if(!r){  // 沒有成交紀錄：週六、週日標「週末」；平日依證交所公告標「休市日」；公告查不到就照實說沒有成交紀錄
+      const dow=new Date(want+'T00:00:00Z').getUTCDay(),h=hol[want];
+      if(dow===0||dow===6)w.append(bi('p',`${want} 當天為週末，沒有開盤價與收盤價`,`${want} is a weekend; no open or close price`,'stock-qres'));
+      else if(h){const p=bi('p',`${want} 當天為休市日（${h.name}），沒有開盤價與收盤價`,`${want} is a market holiday (${h.name}); no open or close price`,'stock-qres');
+        const a=document.createElement('a');a.href=h.source_url;a.target='_blank';a.rel='noopener';a.className='home-sub';a.append(bi('span',`依據：${h.source}`,'Source: TWSE notice'));
+        w.append(p,a)}
+      else w.append(bi('p',`${want} 沒有全家（5903）的成交紀錄，證交所公告也沒有列為休市日`,`No 5903 trades on ${want}, and TWSE did not list it as a holiday`,'stock-qres'));
+      return w}
+    const res=document.createElement('p');res.className='stock-qres';
+    res.append(bi('span',`${r.date}：`,`${r.date}: `));
+    const c=Number(r.change)||0,mt=r.change==null?'—':c===0?'平盤':(c>0?'▲ ':'▼ ')+Math.abs(c).toFixed(2);
+    const mv=bi('span',`｜漲跌 ${mt}`,` | Change ${c===0&&r.change!=null?'unchanged':mt}`,c>0?'up':c<0?'down':'');
+    const line=bi('span',`開盤價 `,`Open `);line.append(Object.assign(document.createElement('b'),{textContent:fmt(r.open)}));
+    const line2=bi('span',`｜收盤價 `,` | Close `);line2.append(Object.assign(document.createElement('b'),{textContent:fmt(r.close)}));
+    res.append(line,line2,mv,bi('span',`｜高 ${fmt(r.high)}｜低 ${fmt(r.low)}｜量 ${Math.round(r.volume_lots).toLocaleString('en-US')} 張`,` | High ${fmt(r.high)} | Low ${fmt(r.low)} | Volume ${Math.round(r.volume_lots).toLocaleString('en-US')} lots`));
+    w.append(res);return w;
+  }
   /* 備用：使用者發現資料不是今天時，自己按按鈕向 Worker 即時查詢；查不到再重讀網站資料檔 */
   async function refresh(){
     if(busy)return;busy=true;note=['更新中…','Updating…'];show(rowsShown||SNAP);
@@ -518,32 +585,42 @@ html[data-theme="dark"] .stock-card .up{color:#ff8a80}html[data-theme="dark"] .s
       show(Array.isArray(d)&&d.length?d:(rowsShown||SNAP));
     }
   }
-  function show(rows){rowsShown=rows;
+  function show(rows){rowsShown=rows;const focused=document.activeElement===qInput;
     const r=rows.filter(x=>x.date&&typeof x.close==='number').sort((a,b)=>a.date.localeCompare(b.date)).at(-1);
     if(!r){box.replaceChildren(bi('h3','全家（5903）股價','FamilyMart (5903) share price'),bi('p','查無可靠資料','No reliable data'));return}
     const today=r.date===new Date(Date.now()+8*3600e3).toISOString().slice(0,10);
     const c=Number(r.change)||0,move=r.change==null?'漲跌值未提供 / Change n/a':(c>0?'▲ ':c<0?'▼ ':'')+Math.abs(c).toFixed(2),lots=Math.round(r.volume_shares/1000).toLocaleString('en-US');
-    const price=bi('p',r.close.toFixed(2)+' 元','NT$'+r.close.toFixed(2),'home-value'),diff=document.createElement('p');
+    /* 開盤價與收盤價並列，各自標註 */
+    const px=(zl,el,v,cls)=>{const w=document.createElement('p');w.className='stock-px '+cls;const ok=typeof v==='number';
+      w.append(bi('span',zl,el,'stock-px-label'),bi('span',ok?v.toFixed(2)+' 元':'—',ok?'NT$'+v.toFixed(2):'—','stock-px-value'));return w};
+    const price=px('收盤價','Close',r.close,'stock-close'),openP=px('開盤價','Open',r.open,'stock-open'),diff=document.createElement('p');
     diff.textContent=move;diff.className=c>0?'up':c<0?'down':'';
     const head=document.createElement('div');head.className='stock-head';
     const rb=bi('button','重新整理','Refresh','stock-refresh');rb.type='button';rb.disabled=busy;
     rb.title=document.documentElement.lang==='en'?'Fetch the latest close from TPEx':'向櫃買中心查詢最新收盤價';rb.onclick=refresh;
-    head.append(bi('h3',today?'全家（5903）今日收盤價':'全家（5903）最近交易日收盤價',today?'FamilyMart (5903) today\'s close':'FamilyMart (5903) latest close'),rb);
+    const title=bi('h3',today?'全家（5903）今日收盤價':'全家（5903）最近交易日收盤價',today?'FamilyMart (5903) today\'s close':'FamilyMart (5903) latest close');
+    const st=session(r.date);badgeKey=st?st[0]:'';
+    if(st)title.append(bi('span',st[0],st[1],'stock-badge stock-badge-'+st[2]));
+    head.append(title,rb);
     const src={'櫃買中心個股日成交資訊':['櫃買中心個股日成交資訊','TPEx daily trading data'],'證交所基本市況報導':['證交所基本市況報導（成交量不含盤後）','TWSE market info (volume excludes after-hours)']}[r.source]||['櫃買中心開放資料','TPEx open data'];
     const dateLine=bi('p',`資料日期 ${r.date}`,`Data date ${r.date}`,'home-sub');
-    if(!today)dateLine.append(bi('span','不是今天的資料','Not today\'s data','stock-stale'),' ');
     dateLine.append(bi('span',`｜來源：${src[0]}｜不提供買賣建議`,`| Source: ${src[1]} | Not investment advice`));
     box.replaceChildren(
       head,
-      price,diff,
-      bi('p',`開 ${r.open.toFixed(2)}｜高 ${r.high.toFixed(2)}｜低 ${r.low.toFixed(2)}｜量 ${lots} 張`,`Open ${r.open.toFixed(2)} | High ${r.high.toFixed(2)} | Low ${r.low.toFixed(2)} | Volume ${lots} lots`,'home-sub'),
+      openP,price,diff,
+      bi('p',`高 ${r.high.toFixed(2)}｜低 ${r.low.toFixed(2)}｜量 ${lots} 張`,`High ${r.high.toFixed(2)} | Low ${r.low.toFixed(2)} | Volume ${lots} lots`,'home-sub'),
       dateLine);
     if(note)box.append(bi('p',note[0],note[1],'home-sub stock-note'));
+    box.append(queryBox());if(focused)qInput.focus();  // 重畫後保留游標，鍵盤輸入日期不中斷
   }
   show(SNAP);
   const load=()=>fetch('data/auto_stock_5903.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{if(Array.isArray(d)&&d.length)show(d)}).catch(()=>{});
   load();
   setInterval(()=>{if(!document.hidden)load()},600000);
+  holReady.then(()=>{if(rowsShown)show(rowsShown)});  // 休市日資料到了再畫一次，才能標出休市原因
+  /* 每分鐘檢查一次時段，標籤變了才重畫（避免打斷正在選日期的人） */
+  setInterval(()=>{const r=(rowsShown||[]).filter(x=>x.date).sort((a,b)=>a.date.localeCompare(b.date)).at(-1);
+    const st=r&&session(r.date);if(r&&(st?st[0]:'')!==badgeKey)show(rowsShown)},60000);
 })();
 </script><div class="home-grid home-kpis"><article class="card kpi-card"><h3><span lang="zh-Hant" data-language="zh">合併營收</span> <span lang="en" data-language="en">Consolidated revenue</span></h3><p class="home-value"><span lang="zh-Hant" data-language="zh">865.35 億元</span> <span lang="en" data-language="en">NT$86.53B</span></p><p class="home-sub"><span lang="zh-Hant" data-language="zh">2026 前三季 · 年增 6.54%</span> <span lang="en" data-language="en">9M 2026 · up 6.54% YoY</span></p></article><article class="card kpi-card"><h3>EPS</h3><p class="home-value"><span lang="zh-Hant" data-language="zh">6.07 元</span> <span lang="en" data-language="en">NT$6.07</span></p><p class="home-sub"><span lang="zh-Hant" data-language="zh">2026 前三季 · 增加 0.56 元</span> <span lang="en" data-language="en">9M 2026 · up NT$0.56</span></p></article><article class="card kpi-card"><h3><span lang="zh-Hant" data-language="zh">毛利率</span> <span lang="en" data-language="en">Gross margin</span></h3><p class="home-value">35.67%</p><p class="home-sub"><span lang="zh-Hant" data-language="zh">2026 前三季 · 減少 0.91 個百分點</span> <span lang="en" data-language="en">9M 2026 · down 0.91 pp</span></p></article><article class="card kpi-card"><h3><span lang="zh-Hant" data-language="zh">門市數</span> <span lang="en" data-language="en">Stores</span></h3><p class="home-value"><span lang="zh-Hant" data-language="zh">4,504 店</span> <span lang="en" data-language="en">4,504</span></p><p class="home-sub"><span lang="zh-Hant" data-language="zh">2026-06 · 較 2025 年底 +34 店</span> <span lang="en" data-language="en">2026-06 · +34 vs. end of 2025</span></p></article></div><h3 id="insights"><span lang="zh-Hant" data-language="zh">核心商業洞察</span> <span lang="en" data-language="en">Key Business Insights</span></h3><p class="source insight-type"><span lang="zh-Hant" data-language="zh">分析推論</span> <span lang="en" data-language="en">Analytical inference</span></p><p class="section-lead"><span lang="zh-Hant" data-language="zh">全家的長期表現不只看營收成長，更看能否把規模、科技與夥伴轉成效率與獲利。</span> <span lang="en" data-language="en">Long-term success depends on turning scale, technology and partners into efficiency and profit.</span></p><div class="grid three"><article class="card "><h4 style="margin-top:0;font-size:1.1rem"><span lang="zh-Hant" data-language="zh">規模是優勢，下一步是獲利</span> <span lang="en" data-language="en">Scale helps, but profit is the next test</span></h4><p><span lang="zh-Hant" data-language="zh">2025 年零售占外部收入 93.7%。9M 2026 營收年增 6.54%，營業利益率卻由 1.79% 降至 1.72%。下一步要提升門市、商品與日常營運的獲利能力。</span> <span lang="en" data-language="en">Retail was 93.7% of outside revenue in 2025. Revenue grew 6.54% in 9M 2026, but operating margin fell from 1.79% to 1.72%. Stores, products and daily work need to earn more.</span></p><p class="source insight-bmc"><span lang="zh-Hant" data-language="zh">相關 BMC：成本結構、收益流</span> <span lang="en" data-language="en">Related BMC: Cost Structure, Revenue Streams</span></p><p class="source"><a href="#financial-analysis"><span lang="zh-Hant" data-language="zh">查看依據</span> <span lang="en" data-language="en">See evidence</span></a></p></article><article class="card "><h4 style="margin-top:0;font-size:1.1rem"><span lang="zh-Hant" data-language="zh">數位轉型要看效率成果</span> <span lang="en" data-language="en">Digital change must show results</span></h4><p><span lang="zh-Hant" data-language="zh">AI 訂購、庫存管理與自助結帳的成效，應看訂購準確度、報廢量、員工負擔與顧客滿意度，而非導入數量。</span> <span lang="en" data-language="en">Judge AI ordering, stock tools and self-checkout by order accuracy, waste, staff workload and customer satisfaction, not by how many tools are installed.</span></p><p class="source insight-bmc"><span lang="zh-Hant" data-language="zh">相關 BMC：關鍵活動、成本結構</span> <span lang="en" data-language="en">Related BMC: Key Activities, Cost Structure</span></p><p class="source"><a href="#event-automation"><span lang="zh-Hant" data-language="zh">查看依據</span> <span lang="en" data-language="en">See evidence</span></a></p></article><article class="card "><h4 style="margin-top:0;font-size:1.1rem"><span lang="zh-Hant" data-language="zh">核心零售求穩，多元服務找機會</span> <span lang="en" data-language="en">Core retail gives stability; new services give chances</span></h4><p><span lang="zh-Hant" data-language="zh">可善用門市與會員基礎發展新服務，同時依營運成本、資本需求與實際財務貢獻評估投資。</span> <span lang="en" data-language="en">Use stores and members to build new services, and check each one by cost, capital needed and real financial return.</span></p><p class="source insight-bmc"><span lang="zh-Hant" data-language="zh">相關 BMC：關鍵資源、顧客區隔、收益流</span> <span lang="en" data-language="en">Related BMC: Key Resources, Customer Segments, Revenue Streams</span></p><p class="source"><a href="#business-model"><span lang="zh-Hant" data-language="zh">查看依據</span> <span lang="en" data-language="en">See evidence</span></a></p></article></div><p class="source insight-more"><a href="#conclusion"><span lang="zh-Hant" data-language="zh">看結論</span> <span lang="en" data-language="en">See conclusion</span></a></p>
 </section>

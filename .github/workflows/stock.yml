@@ -10,7 +10,7 @@ on:
   workflow_dispatch: {}
   push:                    # 股價程式有修改時立刻跑一次
     branches: [main]
-    paths: ["pipeline/fetch_stock.py", "pipeline/config/stock_field_map.json", ".github/workflows/stock.yml"]
+    paths: ["pipeline/fetch_stock.py", "pipeline/fetch_stock_history.py", "pipeline/fetch_market_holidays.py", "pipeline/config/market_closures_extra.json", "pipeline/config/stock_field_map.json", ".github/workflows/stock.yml"]
 permissions:
   contents: write
   pages: write
@@ -27,6 +27,12 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: "3.11"}
       - run: python pipeline/fetch_stock.py
+      - name: Update price history for the date lookup
+        continue-on-error: true   # 歷史檔更新失敗不影響當日股價
+        run: python pipeline/fetch_stock_history.py
+      - name: Update TWSE market holidays
+        continue-on-error: true
+        run: python pipeline/fetch_market_holidays.py
       - name: Commit data and rebuild site
         env:
           GH_TOKEN: ${{ github.token }}
