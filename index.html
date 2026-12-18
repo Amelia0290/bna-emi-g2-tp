@@ -278,6 +278,12 @@
 .more-note{margin-top:.5rem}.support-panel{margin-top:1rem}
 @media(max-width:900px){.three{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:700px){.three,.fact-list{grid-template-columns:minmax(0,1fr)}}
+#conclusion .grid.three{gap:0;margin-top:1.2rem}
+#conclusion .grid.three>.card{background:none;border:0;border-radius:0;padding:.2rem 1.4rem}
+#conclusion .grid.three>.card:first-child{padding-left:0}
+#conclusion .grid.three>.card:last-child{padding-right:0}
+#conclusion .grid.three>.card+.card{border-left:1px solid var(--line)}
+@media(max-width:900px){#conclusion .grid.three{grid-template-columns:minmax(0,1fr)}#conclusion .grid.three>.card{padding:1rem 0}#conclusion .grid.three>.card+.card{border-left:0;border-top:1px solid var(--line)}}
 
 .trend-chart svg{display:block;width:100%;height:auto;margin:.4rem 0 0;touch-action:pan-y}
 .tc-grid{stroke:var(--line);stroke-width:1}.tc-axis{fill:var(--sub);font-size:11px}
