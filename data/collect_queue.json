@@ -62,5 +62,31 @@
     "done_jobs": [
       "competitor_daily"
     ]
+  },
+  {
+    "url": "https://finance.ettoday.net/news/3291072",
+    "title": "臺灣企銀邀民眾搭上「未來列車」　探索2026台北金融科技展",
+    "media": "ETtoday",
+    "grade": "C",
+    "published_at": null,
+    "scope": "competitor",
+    "companies": [
+      "OK mart"
+    ],
+    "kind": "news_marketing",
+    "collected_at": "2026-12-18T19:16:33+08:00"
+  },
+  {
+    "url": "https://ec.ltn.com.tw/article/breakingnews/5676866",
+    "title": "TikTok遭歐盟重罰19.1億歐元 全因「設計上有成癮性」",
+    "media": "自由時報",
+    "grade": "C",
+    "published_at": "2026-12-18T15:45:37+08:00",
+    "scope": "competitor",
+    "companies": [
+      "OK mart"
+    ],
+    "kind": "news_marketing",
+    "collected_at": "2026-12-18T19:16:33+08:00"
   }
 ]
