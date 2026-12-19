@@ -74,7 +74,10 @@
       "OK mart"
     ],
     "kind": "news_marketing",
-    "collected_at": "2026-12-18T19:16:33+08:00"
+    "collected_at": "2026-12-18T19:16:33+08:00",
+    "done_jobs": [
+      "competitor_daily"
+    ]
   },
   {
     "url": "https://ec.ltn.com.tw/article/breakingnews/5676866",
@@ -87,6 +90,9 @@
       "OK mart"
     ],
     "kind": "news_marketing",
-    "collected_at": "2026-12-18T19:16:33+08:00"
+    "collected_at": "2026-12-18T19:16:33+08:00",
+    "done_jobs": [
+      "competitor_daily"
+    ]
   }
 ]
