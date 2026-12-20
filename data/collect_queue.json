@@ -94,5 +94,21 @@
     "done_jobs": [
       "competitor_daily"
     ]
+  },
+  {
+    "url": "https://ec.ltn.com.tw/article/breakingnews/5678260",
+    "title": "美服飾品牌Good American不當解僱罹癌員工 判賠近3億元",
+    "media": "自由時報",
+    "grade": "C",
+    "published_at": "2026-12-20T10:15:32+08:00",
+    "scope": "competitor",
+    "companies": [
+      "OK mart"
+    ],
+    "kind": "news_marketing",
+    "collected_at": "2026-12-20T10:55:19+08:00",
+    "done_jobs": [
+      "competitor_daily"
+    ]
   }
 ]
