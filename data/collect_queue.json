@@ -110,5 +110,18 @@
     "done_jobs": [
       "competitor_daily"
     ]
+  },
+  {
+    "url": "https://udn.com/news/story/7241/9951945",
+    "title": "經濟選書／物理學無所不在",
+    "media": "聯合新聞網",
+    "grade": "C",
+    "published_at": "2026-12-21T00:20:25+08:00",
+    "scope": "competitor",
+    "companies": [
+      "OK mart"
+    ],
+    "kind": "news_marketing",
+    "collected_at": "2026-12-21T03:17:29+08:00"
   }
 ]
