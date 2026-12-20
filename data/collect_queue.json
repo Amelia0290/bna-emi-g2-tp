@@ -123,5 +123,18 @@
     ],
     "kind": "news_marketing",
     "collected_at": "2026-12-21T03:17:29+08:00"
+  },
+  {
+    "url": "https://ec.ltn.com.tw/article/paper/1783041",
+    "title": "美參議員17問 查黃仁勳復職案",
+    "media": "自由時報",
+    "grade": "C",
+    "published_at": "2026-12-21T05:30:00+08:00",
+    "scope": "competitor",
+    "companies": [
+      "OK mart"
+    ],
+    "kind": "news_marketing",
+    "collected_at": "2026-12-21T07:28:45+08:00"
   }
 ]
