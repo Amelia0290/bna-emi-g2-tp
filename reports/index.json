@@ -2,6 +2,20 @@
   "schema_version": "1.0",
   "runs": [
     {
+      "run_id": "2026-12-21_03",
+      "job": "competitor_weekly",
+      "generated_at": "2026-12-21T16:27:51+08:00",
+      "as_of": "2026-12-21",
+      "covered": {
+        "from": null,
+        "to": "2026-12-21T16:27:51+08:00"
+      },
+      "covered_derived": false,
+      "new_count": 0,
+      "status": "ok",
+      "warnings": 0
+    },
+    {
       "run_id": "2026-12-21_02",
       "job": "competitor_daily",
       "generated_at": "2026-12-21T11:14:20+08:00",

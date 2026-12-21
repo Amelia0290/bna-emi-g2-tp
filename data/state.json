@@ -15,6 +15,9 @@
     },
     "competitor_daily": {
       "last_success_at": "2026-12-21T11:14:20+08:00"
+    },
+    "competitor_weekly": {
+      "last_success_at": "2026-12-21T16:27:51+08:00"
     }
   },
   "familymart_daily_fault_streak": 0,

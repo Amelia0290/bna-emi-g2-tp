@@ -187,5 +187,18 @@
     ],
     "kind": "news_marketing",
     "collected_at": "2026-12-21T13:28:47+08:00"
+  },
+  {
+    "url": "https://finance.ettoday.net/news/3289183",
+    "title": "中信ATM夢幻好禮揭曉！集氣按愛心「加碼抽iPhone Duo」",
+    "media": "ETtoday",
+    "grade": "C",
+    "published_at": null,
+    "scope": "competitor",
+    "companies": [
+      "OK mart"
+    ],
+    "kind": "news_marketing",
+    "collected_at": "2026-12-21T16:27:51+08:00"
   }
 ]
