@@ -122,7 +122,10 @@
       "OK mart"
     ],
     "kind": "news_marketing",
-    "collected_at": "2026-12-21T03:17:29+08:00"
+    "collected_at": "2026-12-21T03:17:29+08:00",
+    "done_jobs": [
+      "competitor_daily"
+    ]
   },
   {
     "url": "https://ec.ltn.com.tw/article/paper/1783041",
@@ -135,6 +138,41 @@
       "OK mart"
     ],
     "kind": "news_marketing",
-    "collected_at": "2026-12-21T07:28:45+08:00"
+    "collected_at": "2026-12-21T07:28:45+08:00",
+    "done_jobs": [
+      "competitor_daily"
+    ]
+  },
+  {
+    "url": "https://udn.com/news/story/7241/9952710",
+    "title": "7-ELEVEN 草莓季開跑！逾百款商品齊發 甘王草莓霜淇淋將登場",
+    "media": "聯合新聞網",
+    "grade": "C",
+    "published_at": "2026-12-21T11:11:14+08:00",
+    "scope": "competitor",
+    "companies": [
+      "統一超商"
+    ],
+    "kind": "news_marketing",
+    "collected_at": "2026-12-21T11:14:20+08:00",
+    "done_jobs": [
+      "competitor_daily"
+    ]
+  },
+  {
+    "url": "https://udn.com/news/story/7240/9952421",
+    "title": "以公益擴大企業影響力 TEL台灣「心願快遞」協助累計5,300名孩童圓夢",
+    "media": "聯合新聞網",
+    "grade": "C",
+    "published_at": "2026-12-21T09:24:07+08:00",
+    "scope": "competitor",
+    "companies": [
+      "OK mart"
+    ],
+    "kind": "news_marketing",
+    "collected_at": "2026-12-21T11:14:20+08:00",
+    "done_jobs": [
+      "competitor_daily"
+    ]
   }
 ]
