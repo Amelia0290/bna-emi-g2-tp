@@ -200,5 +200,18 @@
     ],
     "kind": "news_marketing",
     "collected_at": "2026-12-21T16:27:51+08:00"
+  },
+  {
+    "url": "https://udn.com/news/story/7238/9954712",
+    "title": "流通商戰／新光三越北車樞紐經濟 統一、全家早有經驗",
+    "media": "聯合新聞網",
+    "grade": "C",
+    "published_at": "2026-12-22T10:01:35+08:00",
+    "scope": "familymart",
+    "companies": [
+      "全家便利商店"
+    ],
+    "kind": "news",
+    "collected_at": "2026-12-22T10:56:02+08:00"
   }
 ]
