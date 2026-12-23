@@ -361,5 +361,18 @@
     "done_jobs": [
       "competitor_daily"
     ]
+  },
+  {
+    "url": "https://udn.com/news/story/7241/9957404",
+    "title": "一夜點燃億元跨年商機！7-ELEVEN 千人備戰 門市、外賣攤位全面搶市",
+    "media": "聯合新聞網",
+    "grade": "C",
+    "published_at": "2026-12-23T11:56:11+08:00",
+    "scope": "competitor",
+    "companies": [
+      "統一超商"
+    ],
+    "kind": "news_marketing",
+    "collected_at": "2026-12-23T13:54:02+08:00"
   }
 ]
