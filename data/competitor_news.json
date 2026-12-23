@@ -8297,5 +8297,1471 @@
     "type": "分析推論",
     "added_run_id": "2026-12-21",
     "fact_status": "尚未獨立證實"
+  },
+  {
+    "id": "COMP_0049",
+    "revision_id": "COMP_0049_REV1",
+    "company": "統一超商",
+    "scope": "competitor",
+    "companies": [
+      "統一超商"
+    ],
+    "event_identity": {
+      "action": "調整不動產租賃期間",
+      "object": "新北市土城區龍山二街不動產使用權資產",
+      "event_time": "2026-12-22",
+      "location": "新北市土城區",
+      "merge_basis": "新事件"
+    },
+    "event_status": "reported",
+    "ai_model": "gemini-3.5-flash-lite",
+    "updated_at": "2026-12-23T12:06:45+08:00",
+    "revision_history": [],
+    "published_at": "2026-12-22T15:44:02+08:00",
+    "event_date": "2026-12-22",
+    "quarter": "2026Q4",
+    "title": "代子公司統一精工股份有限公司更正 取得不動產使用權資產(租期調整)",
+    "summary": {
+      "zh": "統一超商與子公司統一精工調整位於新北市土城區的不動產使用權資產租賃期間。",
+      "en": "Uni-President CVS and its subsidiary Uni-President Seiko adjusted the lease period for the right-of-use asset of real estate in Tucheng District, New Taipei City."
+    },
+    "media": "證交所",
+    "url": "https://openapi.twse.com.tw/v1/opendata/t187ap04_L#1814adf92999c563",
+    "url_resolved": true,
+    "citation": "證交所,2026-12-22,代子公司統一精工股份有限公司更正 取得不動產使用權資產(租期調整)",
+    "grade": "A",
+    "topic": "N2",
+    "related_topics": [],
+    "topic_versions": {
+      "search_version": "1.0",
+      "source_grading_version": "1.0",
+      "media_whitelist_version": "1.0",
+      "cross_validation_version": "1.0",
+      "extraction_version": "1.0",
+      "topics_version": "2.0",
+      "event_merge_version": "1.2",
+      "source_verification_version": "1.1",
+      "fact_check_version": "1.1",
+      "exclusion_version": "1.0",
+      "model_config_version": "1.0",
+      "prompt_version": "1.0",
+      "framework_version": "1.0",
+      "trend_version": "1.1",
+      "schema_version": "1.0",
+      "pipeline_version": "1.0",
+      "palette_version": "1.1",
+      "competitor_schedule_version": "1.0",
+      "pending_version": "1.0",
+      "relevance_version": "1.0"
+    },
+    "report_count": 1,
+    "topic_method": "llm",
+    "topic_basis": "涉及不動產使用權資產與租賃店舖空間調整",
+    "sentiment": "positive",
+    "bmc_element": "Channels",
+    "activity_period": {
+      "from": "2027-05-01",
+      "to": "2037-04-30"
+    },
+    "sources": [
+      {
+        "source_id": "SRC_7d8abd3cae0e4caf",
+        "media": "證交所",
+        "url": "https://openapi.twse.com.tw/v1/opendata/t187ap04_L#1814adf92999c563",
+        "title": "代子公司統一精工股份有限公司更正 取得不動產使用權資產(租期調整)",
+        "date": "2026-12-22",
+        "grade": "A",
+        "verification": {
+          "status": "verified",
+          "access": "open",
+          "checks": {
+            "V1": "pass",
+            "V2": "pass",
+            "V3": null,
+            "V4": null,
+            "V5": "pass"
+          }
+        },
+        "processed_at": "2026-12-23T12:06:45+08:00",
+        "ai_model": "gemini-3.5-flash-lite",
+        "kind": "official",
+        "companies": [
+          "統一超商"
+        ],
+        "wire_origin": null,
+        "sketch": null,
+        "origin": "company_announcement",
+        "original_origin_id": "ORIGIN_統一超商_ANNOUNCE_b46901473e935700",
+        "original_origin_note": "內容來自公司公告或新聞稿",
+        "versions_ref": "COMP_0049_REV1"
+      }
+    ],
+    "facts": [
+      {
+        "fact_id": "COMP_0049_F01",
+        "content": {
+          "zh": "取得新北市土城區龍山二街不動產使用權資產總面積為3,660平方公尺。",
+          "en": "The total area of the acquired right-of-use real estate asset on Longshan 2nd Street, Tucheng Dist., New Taipei City is 3,660 square meters."
+        },
+        "topic": "N2",
+        "source_ids": [
+          "SRC_7d8abd3cae0e4caf"
+        ],
+        "independent_origin_ids": [],
+        "fact_status": "已查證",
+        "value": 3660,
+        "unit": "平方公尺",
+        "period": null,
+        "scope": "個體",
+        "is_financial": false,
+        "checks": {
+          "V7": "pass",
+          "V8": "pass",
+          "V9": "pass",
+          "V10": null
+        },
+        "conflicting_claims": [],
+        "checked_at": "2026-12-23T12:06:45+08:00",
+        "versions_ref": "COMP_0049_REV1",
+        "ai_model": "gemini-3.5-flash-lite",
+        "usable_in_calculation": false
+      },
+      {
+        "fact_id": "COMP_0049_F02",
+        "content": {
+          "zh": "使用權資產總金額為14,832,444元。",
+          "en": "The total amount of the right-of-use asset is 14,832,444 NTD."
+        },
+        "topic": "N2",
+        "source_ids": [
+          "SRC_7d8abd3cae0e4caf"
+        ],
+        "independent_origin_ids": [],
+        "fact_status": "尚未獨立證實",
+        "value": 14832444,
+        "unit": "元",
+        "period": null,
+        "scope": "個體",
+        "is_financial": true,
+        "checks": {
+          "V7": "pass",
+          "V8": "fail",
+          "V9": "pass",
+          "V10": null
+        },
+        "conflicting_claims": [],
+        "checked_at": "2026-12-23T12:06:45+08:00",
+        "versions_ref": "COMP_0049_REV1",
+        "ai_model": "gemini-3.5-flash-lite",
+        "usable_in_calculation": false
+      }
+    ],
+    "verification": {
+      "status": "verified",
+      "checks": {
+        "V1": "pass",
+        "V2": "pass",
+        "V3": null,
+        "V4": null,
+        "V5": "pass"
+      },
+      "corroboration": 1,
+      "access": "open"
+    },
+    "fingerprint": "642dbdf53d84c1b4",
+    "status": "tagged",
+    "type": "分析推論",
+    "added_run_id": "2026-12-23",
+    "fact_status": "尚未獨立證實"
+  },
+  {
+    "id": "COMP_0050",
+    "revision_id": "COMP_0050_REV1",
+    "company": "統一超商",
+    "scope": "competitor",
+    "companies": [
+      "統一超商"
+    ],
+    "event_identity": {
+      "action": "跨年活動備戰與外賣攤位設置",
+      "object": "跨年商機、門市備貨與外賣攤位",
+      "event_time": "2026-12-23",
+      "location": "全台跨年熱門據點與信義計畫區",
+      "merge_basis": "新事件"
+    },
+    "event_status": "reported",
+    "ai_model": "gemini-3.5-flash-lite",
+    "updated_at": "2026-12-23T12:06:45+08:00",
+    "revision_history": [],
+    "published_at": "2026-12-23T11:24:13+08:00",
+    "event_date": "2026-12-23",
+    "quarter": "2026Q4",
+    "title": "7-ELEVEN 搶億元跨年商機！近百店、千名人力全面備戰",
+    "summary": {
+      "zh": "統一超商旗下的7-ELEVEN針對跨年活動動員近百家門市與千名人力，設置外賣攤位並提高備貨量以搶攻節慶商機。",
+      "en": "7-ELEVEN mobilized nearly 100 stores and thousands of staff for New Year's Eve events, setting up outdoor stalls and increasing inventory to capture holiday business opportunities."
+    },
+    "media": "聯合新聞網",
+    "url": "https://udn.com/news/story/7241/9957298",
+    "url_resolved": true,
+    "citation": "聯合新聞網,2026-12-23,7-ELEVEN 搶億元跨年商機！近百店、千名人力全面備戰",
+    "grade": "C",
+    "topic": "N2",
+    "related_topics": [
+      "N3"
+    ],
+    "topic_versions": {
+      "search_version": "1.0",
+      "source_grading_version": "1.0",
+      "media_whitelist_version": "1.0",
+      "cross_validation_version": "1.0",
+      "extraction_version": "1.0",
+      "topics_version": "2.0",
+      "event_merge_version": "1.2",
+      "source_verification_version": "1.1",
+      "fact_check_version": "1.1",
+      "exclusion_version": "1.0",
+      "model_config_version": "1.0",
+      "prompt_version": "1.0",
+      "framework_version": "1.0",
+      "trend_version": "1.1",
+      "schema_version": "1.0",
+      "pipeline_version": "1.0",
+      "palette_version": "1.1",
+      "competitor_schedule_version": "1.0",
+      "pending_version": "1.0",
+      "relevance_version": "1.0"
+    },
+    "report_count": 1,
+    "topic_method": "llm",
+    "topic_basis": "鎖定跨年活動與門市外設置補給站及攤位，符合店舖與店型分類。",
+    "sentiment": "positive",
+    "bmc_element": "Channels",
+    "activity_period": {
+      "from": null,
+      "to": null
+    },
+    "sources": [
+      {
+        "source_id": "SRC_098b06aa4679a9c7",
+        "media": "聯合新聞網",
+        "url": "https://udn.com/news/story/7241/9957298",
+        "title": "7-ELEVEN 搶億元跨年商機！近百店、千名人力全面備戰",
+        "date": "2026-12-23",
+        "grade": "C",
+        "verification": {
+          "status": "verified",
+          "access": "open",
+          "checks": {
+            "V1": "pass",
+            "V2": "pass",
+            "V3": "pass",
+            "V4": "pass",
+            "V5": "pass"
+          }
+        },
+        "processed_at": "2026-12-23T12:06:45+08:00",
+        "ai_model": "gemini-3.5-flash-lite",
+        "kind": "rss",
+        "companies": [
+          "統一超商"
+        ],
+        "wire_origin": null,
+        "sketch": [
+          3143484,
+          179342,
+          1511467,
+          4234088,
+          1559054,
+          13615368,
+          1951429,
+          248920,
+          2185162,
+          4544660,
+          8274867,
+          7202,
+          394324,
+          1134243,
+          2722703,
+          1114102,
+          4427214,
+          2590806,
+          7408230,
+          4710637,
+          253700,
+          308911,
+          7739480,
+          1687650,
+          2766239,
+          1266929,
+          1102630,
+          3041356,
+          1230708,
+          990189,
+          6652094,
+          1024504,
+          6366119,
+          303845,
+          670078,
+          1892315,
+          2579492,
+          1577885,
+          1379393,
+          1647484,
+          3119235,
+          79911,
+          10034031,
+          9920091,
+          4409306,
+          400064,
+          702491,
+          968619
+        ],
+        "origin": "own_reporting",
+        "original_origin_id": "ORIGIN_SRC_098b06aa4679a9c7",
+        "original_origin_note": "記者自行採訪",
+        "versions_ref": "COMP_0050_REV1"
+      }
+    ],
+    "facts": [
+      {
+        "fact_id": "COMP_0050_F01",
+        "content": {
+          "zh": "7-ELEVEN鎖定全台逾20場跨年活動動員近百家門市、千名人力。",
+          "en": "7-ELEVEN targeted over 20 New Year's Eve events across Taiwan, mobilizing nearly 100 stores and 1,000 personnel."
+        },
+        "topic": "N2",
+        "source_ids": [
+          "SRC_098b06aa4679a9c7"
+        ],
+        "independent_origin_ids": [
+          "ORIGIN_SRC_098b06aa4679a9c7"
+        ],
+        "fact_status": "尚未獨立證實",
+        "value": 20,
+        "unit": "場",
+        "period": null,
+        "scope": "全台",
+        "is_financial": false,
+        "checks": {
+          "V7": "pass",
+          "V8": "pass",
+          "V9": "pass",
+          "V10": null
+        },
+        "conflicting_claims": [],
+        "checked_at": "2026-12-23T12:06:45+08:00",
+        "versions_ref": "COMP_0050_REV1",
+        "ai_model": "gemini-3.5-flash-lite",
+        "usable_in_calculation": false
+      },
+      {
+        "fact_id": "COMP_0050_F02",
+        "content": {
+          "zh": "鮮食、關東煮、熱飲及禦寒用品等商品備貨量增至平日的二至三倍。",
+          "en": "Inventory for fresh food, oden, hot drinks, and cold-weather supplies increased to two to three times the usual weekday amount."
+        },
+        "topic": "N2",
+        "source_ids": [
+          "SRC_098b06aa4679a9c7"
+        ],
+        "independent_origin_ids": [
+          "ORIGIN_SRC_098b06aa4679a9c7"
+        ],
+        "fact_status": "尚未獨立證實",
+        "value": 3,
+        "unit": "倍",
+        "period": null,
+        "scope": "跨年門市",
+        "is_financial": false,
+        "checks": {
+          "V7": "pass",
+          "V8": "pass",
+          "V9": "pass",
+          "V10": null
+        },
+        "conflicting_claims": [],
+        "checked_at": "2026-12-23T12:06:45+08:00",
+        "versions_ref": "COMP_0050_REV1",
+        "ai_model": "gemini-3.5-flash-lite",
+        "usable_in_calculation": false
+      }
+    ],
+    "verification": {
+      "status": "verified",
+      "checks": {
+        "V1": "pass",
+        "V2": "pass",
+        "V3": "pass",
+        "V4": "pass",
+        "V5": "pass"
+      },
+      "corroboration": 1,
+      "access": "open"
+    },
+    "fingerprint": "fda8ee4eeb357890",
+    "status": "tagged",
+    "type": "分析推論",
+    "added_run_id": "2026-12-23",
+    "fact_status": "尚未獨立證實"
+  },
+  {
+    "id": "COMP_0051",
+    "revision_id": "COMP_0051_REV1",
+    "company": "統一超商",
+    "scope": "competitor",
+    "companies": [
+      "統一超商"
+    ],
+    "event_identity": {
+      "action": "推出星級饗宴法式料理新品",
+      "object": "星級饗宴法式料理",
+      "event_time": "2026-12-23",
+      "location": "全台門市",
+      "merge_basis": "新事件"
+    },
+    "event_status": "reported",
+    "ai_model": "gemini-3.5-flash-lite",
+    "updated_at": "2026-12-23T12:06:45+08:00",
+    "revision_history": [],
+    "published_at": "2026-12-23T11:24:13+08:00",
+    "event_date": "2026-12-23",
+    "quarter": "2026Q4",
+    "title": "7-ELEVEN 搶億元跨年商機！近百店、千名人力全面備戰",
+    "summary": {
+      "zh": "7-ELEVEN的星級饗宴攜手米其林星級主廚推出多道法式料理新品以搶攻居家聚餐商機。",
+      "en": "7-ELEVEN's Star Feast partnered with a Michelin-starred chef to launch a series of French dishes to capture home-dining opportunities."
+    },
+    "media": "聯合新聞網",
+    "url": "https://udn.com/news/story/7241/9957298",
+    "url_resolved": true,
+    "citation": "聯合新聞網,2026-12-23,7-ELEVEN 搶億元跨年商機！近百店、千名人力全面備戰",
+    "grade": "C",
+    "topic": "N3",
+    "related_topics": [],
+    "topic_versions": {
+      "search_version": "1.0",
+      "source_grading_version": "1.0",
+      "media_whitelist_version": "1.0",
+      "cross_validation_version": "1.0",
+      "extraction_version": "1.0",
+      "topics_version": "2.0",
+      "event_merge_version": "1.2",
+      "source_verification_version": "1.1",
+      "fact_check_version": "1.1",
+      "exclusion_version": "1.0",
+      "model_config_version": "1.0",
+      "prompt_version": "1.0",
+      "framework_version": "1.0",
+      "trend_version": "1.1",
+      "schema_version": "1.0",
+      "pipeline_version": "1.0",
+      "palette_version": "1.1",
+      "competitor_schedule_version": "1.0",
+      "pending_version": "1.0",
+      "relevance_version": "1.0"
+    },
+    "report_count": 1,
+    "topic_method": "llm",
+    "topic_basis": "推出鮮食與料理新品，符合產品與行銷分類。",
+    "sentiment": "positive",
+    "bmc_element": "Value Propositions",
+    "activity_period": {
+      "from": null,
+      "to": null
+    },
+    "sources": [
+      {
+        "source_id": "SRC_098b06aa4679a9c7",
+        "media": "聯合新聞網",
+        "url": "https://udn.com/news/story/7241/9957298",
+        "title": "7-ELEVEN 搶億元跨年商機！近百店、千名人力全面備戰",
+        "date": "2026-12-23",
+        "grade": "C",
+        "verification": {
+          "status": "verified",
+          "access": "open",
+          "checks": {
+            "V1": "pass",
+            "V2": "pass",
+            "V3": "pass",
+            "V4": "pass",
+            "V5": "pass"
+          }
+        },
+        "processed_at": "2026-12-23T12:06:45+08:00",
+        "ai_model": "gemini-3.5-flash-lite",
+        "kind": "rss",
+        "companies": [
+          "統一超商"
+        ],
+        "wire_origin": null,
+        "sketch": [
+          3143484,
+          179342,
+          1511467,
+          4234088,
+          1559054,
+          13615368,
+          1951429,
+          248920,
+          2185162,
+          4544660,
+          8274867,
+          7202,
+          394324,
+          1134243,
+          2722703,
+          1114102,
+          4427214,
+          2590806,
+          7408230,
+          4710637,
+          253700,
+          308911,
+          7739480,
+          1687650,
+          2766239,
+          1266929,
+          1102630,
+          3041356,
+          1230708,
+          990189,
+          6652094,
+          1024504,
+          6366119,
+          303845,
+          670078,
+          1892315,
+          2579492,
+          1577885,
+          1379393,
+          1647484,
+          3119235,
+          79911,
+          10034031,
+          9920091,
+          4409306,
+          400064,
+          702491,
+          968619
+        ],
+        "origin": "own_reporting",
+        "original_origin_id": "ORIGIN_SRC_098b06aa4679a9c7",
+        "original_origin_note": "記者自行採訪",
+        "versions_ref": "COMP_0051_REV1"
+      }
+    ],
+    "facts": [
+      {
+        "fact_id": "COMP_0051_F01",
+        "content": {
+          "zh": "星級饗宴攜手米其林星級主廚推出七道法式料理新品。",
+          "en": "The Star Feast partnered with a Michelin-starred chef to launch seven new French dishes."
+        },
+        "topic": "N3",
+        "source_ids": [
+          "SRC_098b06aa4679a9c7"
+        ],
+        "independent_origin_ids": [
+          "ORIGIN_SRC_098b06aa4679a9c7"
+        ],
+        "fact_status": "尚未獨立證實",
+        "value": 7,
+        "unit": "道",
+        "period": null,
+        "scope": "全台門市",
+        "is_financial": false,
+        "checks": {
+          "V7": "pass",
+          "V8": "pass",
+          "V9": "pass",
+          "V10": null
+        },
+        "conflicting_claims": [],
+        "checked_at": "2026-12-23T12:06:45+08:00",
+        "versions_ref": "COMP_0051_REV1",
+        "ai_model": "gemini-3.5-flash-lite",
+        "usable_in_calculation": false
+      }
+    ],
+    "verification": {
+      "status": "verified",
+      "checks": {
+        "V1": "pass",
+        "V2": "pass",
+        "V3": "pass",
+        "V4": "pass",
+        "V5": "pass"
+      },
+      "corroboration": 1,
+      "access": "open"
+    },
+    "fingerprint": "fda8ee4eeb357890",
+    "status": "tagged",
+    "type": "分析推論",
+    "added_run_id": "2026-12-23",
+    "fact_status": "尚未獨立證實"
+  },
+  {
+    "id": "COMP_0052",
+    "revision_id": "COMP_0052_REV2",
+    "company": "統一超商",
+    "scope": "competitor",
+    "companies": [
+      "統一超商"
+    ],
+    "event_identity": {
+      "action": "開設火鍋BAR",
+      "object": "饗喫鍋火鍋BAR",
+      "event_time": "2026-12-22",
+      "location": "台南Fresh康橋門市",
+      "merge_basis": "同一企業、3 天內、事件對象重疊 100%、摘要相近 30%"
+    },
+    "event_status": "reported",
+    "ai_model": "gemini-3.5-flash-lite",
+    "updated_at": "2026-12-23T12:06:45+08:00",
+    "revision_history": [
+      {
+        "revision_id": "COMP_0052_REV2",
+        "change": "add_source",
+        "source_id": "SRC_5e92b2de6cabf7f0",
+        "merge_basis": "同一企業、3 天內、事件對象重疊 100%、摘要相近 30%",
+        "updated_at": "2026-12-23T12:06:45+08:00",
+        "versions": {
+          "search_version": "1.0",
+          "source_grading_version": "1.0",
+          "media_whitelist_version": "1.0",
+          "cross_validation_version": "1.0",
+          "extraction_version": "1.0",
+          "topics_version": "2.0",
+          "event_merge_version": "1.2",
+          "source_verification_version": "1.1",
+          "fact_check_version": "1.1",
+          "exclusion_version": "1.0",
+          "model_config_version": "1.0",
+          "prompt_version": "1.0",
+          "framework_version": "1.0",
+          "trend_version": "1.1",
+          "schema_version": "1.0",
+          "pipeline_version": "1.0",
+          "palette_version": "1.1",
+          "competitor_schedule_version": "1.0",
+          "pending_version": "1.0",
+          "relevance_version": "1.0"
+        },
+        "previous": {
+          "published_at": "2026-12-22T16:19:39+08:00",
+          "quarter": "2026Q4"
+        }
+      }
+    ],
+    "published_at": "2026-12-22T16:04:02+08:00",
+    "event_date": "2026-12-22",
+    "quarter": "2026Q4",
+    "title": "7-ELEVEN也開火鍋店了！ 專屬吧台座位、日本A5宮崎和牛500元有找",
+    "summary": {
+      "zh": "統一超商旗下7-ELEVEN首開超商先例，在台南門市推出饗喫鍋火鍋BAR並提供個人內用套餐。",
+      "en": "President Chain Store's 7-ELEVEN set a convenience store precedent by launching the Xiang Chi Hot Pot Bar in a Tainan store, offering individual dine-in hot pot sets."
+    },
+    "media": "聯合新聞網",
+    "url": "https://udn.com/news/story/7241/9955806",
+    "url_resolved": true,
+    "citation": "聯合新聞網,2026-12-22,7-ELEVEN也開火鍋店了！ 專屬吧台座位、日本A5宮崎和牛500元有找",
+    "grade": "C",
+    "topic": "N2",
+    "related_topics": [
+      "N3"
+    ],
+    "topic_versions": {
+      "search_version": "1.0",
+      "source_grading_version": "1.0",
+      "media_whitelist_version": "1.0",
+      "cross_validation_version": "1.0",
+      "extraction_version": "1.0",
+      "topics_version": "2.0",
+      "event_merge_version": "1.2",
+      "source_verification_version": "1.1",
+      "fact_check_version": "1.1",
+      "exclusion_version": "1.0",
+      "model_config_version": "1.0",
+      "prompt_version": "1.0",
+      "framework_version": "1.0",
+      "trend_version": "1.1",
+      "schema_version": "1.0",
+      "pipeline_version": "1.0",
+      "palette_version": "1.1",
+      "competitor_schedule_version": "1.0",
+      "pending_version": "1.0",
+      "relevance_version": "1.0"
+    },
+    "report_count": 2,
+    "topic_method": "llm",
+    "topic_basis": "門市設置專屬吧台與內用餐飲服務屬於店舖與店型調整",
+    "sentiment": "positive",
+    "bmc_element": "Channels",
+    "activity_period": {
+      "from": "2026-12-22",
+      "to": null
+    },
+    "sources": [
+      {
+        "source_id": "SRC_13c92dd27b6b48c6",
+        "media": "聯合新聞網",
+        "url": "https://udn.com/news/story/7241/9955806",
+        "title": "7-ELEVEN也開火鍋店了！ 專屬吧台座位、日本A5宮崎和牛500元有找",
+        "date": "2026-12-22",
+        "grade": "C",
+        "verification": {
+          "status": "verified",
+          "access": "open",
+          "checks": {
+            "V1": "pass",
+            "V2": "pass",
+            "V3": "pass",
+            "V4": "pass",
+            "V5": "pass"
+          }
+        },
+        "processed_at": "2026-12-23T12:06:45+08:00",
+        "ai_model": "gemini-3.5-flash-lite",
+        "kind": "rss",
+        "companies": [
+          "統一超商"
+        ],
+        "wire_origin": null,
+        "sketch": [
+          347544,
+          1132189,
+          2080600,
+          9809,
+          1559054,
+          11985375,
+          4472432,
+          554290,
+          2185162,
+          11131728,
+          5419395,
+          7202,
+          394324,
+          2087771,
+          2722703,
+          1114102,
+          3747182,
+          2367625,
+          2233716,
+          5555427,
+          2835594,
+          1507199,
+          1228922,
+          1687650,
+          8273069,
+          2584384,
+          1102630,
+          3041356,
+          1230708,
+          990189,
+          1223882,
+          2186306,
+          1817210,
+          529967,
+          2923291,
+          11129554,
+          5632720,
+          3170525,
+          1379393,
+          886453,
+          1468912,
+          79911,
+          2529597,
+          6711148,
+          4409306,
+          1777943,
+          976105,
+          968619
+        ],
+        "origin": "own_reporting",
+        "original_origin_id": "ORIGIN_SRC_13c92dd27b6b48c6",
+        "original_origin_note": "記者自行採訪",
+        "versions_ref": "COMP_0052_REV1"
+      },
+      {
+        "source_id": "SRC_5e92b2de6cabf7f0",
+        "media": "聯合新聞網",
+        "url": "https://udn.com/news/story/7241/9955774",
+        "title": "超商變身火鍋店！ 7-ELEVEN 火鍋BAR開幕、499元享日本A5宮崎和牛",
+        "date": "2026-12-22",
+        "grade": "C",
+        "verification": {
+          "status": "verified",
+          "access": "open",
+          "checks": {
+            "V1": "pass",
+            "V2": "pass",
+            "V3": "pass",
+            "V4": "pass",
+            "V5": "pass"
+          }
+        },
+        "processed_at": "2026-12-23T12:06:45+08:00",
+        "ai_model": "gemini-3.5-flash-lite",
+        "kind": "rss",
+        "companies": [
+          "統一超商"
+        ],
+        "wire_origin": null,
+        "sketch": [
+          535299,
+          1132189,
+          3134336,
+          4234088,
+          1559054,
+          11985375,
+          1837736,
+          554290,
+          2185162,
+          1091035,
+          1918185,
+          7202,
+          394324,
+          3448940,
+          9825,
+          1114102,
+          753475,
+          2590806,
+          8365214,
+          8212286,
+          1910209,
+          3380242,
+          1467352,
+          1008424,
+          8273069,
+          941547,
+          1102630,
+          2174111,
+          1230708,
+          990189,
+          3918600,
+          302918,
+          6726712,
+          6923145,
+          2923291,
+          3911334,
+          6215938,
+          3142293,
+          1379393,
+          1647484,
+          1468912,
+          79911,
+          1517977,
+          4280353,
+          3352902,
+          3007509,
+          347878,
+          968619
+        ],
+        "origin": "own_reporting",
+        "original_origin_id": "ORIGIN_SRC_5e92b2de6cabf7f0",
+        "original_origin_note": "記者自行採訪",
+        "versions_ref": "COMP_0052_REV2"
+      }
+    ],
+    "facts": [
+      {
+        "fact_id": "COMP_0052_F01",
+        "content": {
+          "zh": "饗喫鍋火鍋BAR於22日起試營運，25日正式開幕。",
+          "en": "The hot pot bar started trial operations on the 22nd and officially opened on the 25th."
+        },
+        "topic": "N2",
+        "source_ids": [
+          "SRC_13c92dd27b6b48c6"
+        ],
+        "independent_origin_ids": [
+          "ORIGIN_SRC_13c92dd27b6b48c6"
+        ],
+        "fact_status": "尚未獨立證實",
+        "value": null,
+        "unit": null,
+        "period": null,
+        "scope": null,
+        "is_financial": false,
+        "checks": {
+          "V7": "pass",
+          "V8": null,
+          "V9": "pass",
+          "V10": null
+        },
+        "conflicting_claims": [],
+        "checked_at": "2026-12-23T12:06:45+08:00",
+        "versions_ref": "COMP_0052_REV1",
+        "ai_model": "gemini-3.5-flash-lite",
+        "usable_in_calculation": false
+      },
+      {
+        "fact_id": "COMP_0052_F02",
+        "content": {
+          "zh": "最低309元即可享用個人鍋物套餐。",
+          "en": "Individual hot pot sets are available starting from 309 NTD."
+        },
+        "topic": "N2",
+        "source_ids": [
+          "SRC_13c92dd27b6b48c6"
+        ],
+        "independent_origin_ids": [
+          "ORIGIN_SRC_13c92dd27b6b48c6"
+        ],
+        "fact_status": "尚未獨立證實",
+        "value": 309,
+        "unit": "元",
+        "period": null,
+        "scope": null,
+        "is_financial": false,
+        "checks": {
+          "V7": "pass",
+          "V8": "pass",
+          "V9": "pass",
+          "V10": null
+        },
+        "conflicting_claims": [],
+        "checked_at": "2026-12-23T12:06:45+08:00",
+        "versions_ref": "COMP_0052_REV1",
+        "ai_model": "gemini-3.5-flash-lite",
+        "usable_in_calculation": false
+      },
+      {
+        "fact_id": "COMP_0052_F03",
+        "content": {
+          "zh": "饗喫鍋火鍋BAR於台南Fresh康橋門市設置，吧台區設有6個專屬內用座位。",
+          "en": "The hot pot bar is set up at the Tainan Fresh Kangqiao store with 6 exclusive dine-in seats at the bar area."
+        },
+        "topic": "N2",
+        "source_ids": [
+          "SRC_5e92b2de6cabf7f0"
+        ],
+        "independent_origin_ids": [
+          "ORIGIN_SRC_5e92b2de6cabf7f0"
+        ],
+        "fact_status": "尚未獨立證實",
+        "value": 6,
+        "unit": "個",
+        "period": null,
+        "scope": "單店",
+        "is_financial": false,
+        "checks": {
+          "V7": "pass",
+          "V8": "pass",
+          "V9": "pass",
+          "V10": null
+        },
+        "conflicting_claims": [],
+        "checked_at": "2026-12-23T12:06:45+08:00",
+        "versions_ref": "COMP_0052_REV2",
+        "ai_model": "gemini-3.5-flash-lite",
+        "usable_in_calculation": false
+      },
+      {
+        "fact_id": "COMP_0052_F04",
+        "content": {
+          "zh": "首波火鍋套餐售價分為309元、369元與499元。",
+          "en": "The initial hot pot sets are priced at NT$309, NT$369, and NT$499."
+        },
+        "topic": "N2",
+        "source_ids": [
+          "SRC_5e92b2de6cabf7f0"
+        ],
+        "independent_origin_ids": [
+          "ORIGIN_SRC_5e92b2de6cabf7f0"
+        ],
+        "fact_status": "尚未獨立證實",
+        "value": 499,
+        "unit": "元",
+        "period": null,
+        "scope": "單店",
+        "is_financial": false,
+        "checks": {
+          "V7": "pass",
+          "V8": "pass",
+          "V9": "pass",
+          "V10": null
+        },
+        "conflicting_claims": [],
+        "checked_at": "2026-12-23T12:06:45+08:00",
+        "versions_ref": "COMP_0052_REV2",
+        "ai_model": "gemini-3.5-flash-lite",
+        "usable_in_calculation": false
+      }
+    ],
+    "verification": {
+      "status": "verified",
+      "checks": {
+        "V1": "pass",
+        "V2": "pass",
+        "V3": "pass",
+        "V4": "pass",
+        "V5": "pass"
+      },
+      "corroboration": 2,
+      "access": "open"
+    },
+    "fingerprint": "ef681a3dca3e9eef",
+    "status": "tagged",
+    "type": "分析推論",
+    "added_run_id": "2026-12-23",
+    "fact_status": "尚未獨立證實"
+  },
+  {
+    "id": "COMP_0053",
+    "revision_id": "COMP_0053_REV1",
+    "company": "統一超商",
+    "scope": "competitor",
+    "companies": [
+      "統一超商"
+    ],
+    "event_identity": {
+      "action": "跨年活動備貨",
+      "object": "跨年節慶商機",
+      "event_time": "2026-12-23",
+      "location": "全台跨年活動現場",
+      "merge_basis": "新事件"
+    },
+    "event_status": "reported",
+    "ai_model": "gemini-3.5-flash-lite",
+    "updated_at": "2026-12-23T12:06:45+08:00",
+    "revision_history": [],
+    "published_at": "2026-12-22T16:19:39+08:00",
+    "event_date": "2026-12-22",
+    "quarter": "2026Q4",
+    "title": "7-ELEVEN也開火鍋店了！ 專屬吧台座位、日本A5宮崎和牛500元有找",
+    "summary": {
+      "zh": "統一超商鎖定全台逾20場跨年活動動員百家門市與千名人力，加倍備貨以搶攻節慶商機。",
+      "en": "7-ELEVEN mobilized nearly 100 stores and a thousand staff members for over 20 New Year's Eve events across Taiwan, increasing inventory to capture festive business opportunities."
+    },
+    "media": "聯合新聞網",
+    "url": "https://udn.com/news/story/7241/9955806",
+    "url_resolved": true,
+    "citation": "聯合新聞網,2026-12-22,7-ELEVEN也開火鍋店了！ 專屬吧台座位、日本A5宮崎和牛500元有找",
+    "grade": "C",
+    "topic": "N3",
+    "related_topics": [
+      "N2"
+    ],
+    "topic_versions": {
+      "search_version": "1.0",
+      "source_grading_version": "1.0",
+      "media_whitelist_version": "1.0",
+      "cross_validation_version": "1.0",
+      "extraction_version": "1.0",
+      "topics_version": "2.0",
+      "event_merge_version": "1.2",
+      "source_verification_version": "1.1",
+      "fact_check_version": "1.1",
+      "exclusion_version": "1.0",
+      "model_config_version": "1.0",
+      "prompt_version": "1.0",
+      "framework_version": "1.0",
+      "trend_version": "1.1",
+      "schema_version": "1.0",
+      "pipeline_version": "1.0",
+      "palette_version": "1.1",
+      "competitor_schedule_version": "1.0",
+      "pending_version": "1.0",
+      "relevance_version": "1.0"
+    },
+    "report_count": 1,
+    "topic_method": "llm",
+    "topic_basis": "針對節慶活動進行商品促銷與備貨屬產品與行銷範疇",
+    "sentiment": "positive",
+    "bmc_element": "Value Propositions",
+    "activity_period": {
+      "from": null,
+      "to": null
+    },
+    "sources": [
+      {
+        "source_id": "SRC_13c92dd27b6b48c6",
+        "media": "聯合新聞網",
+        "url": "https://udn.com/news/story/7241/9955806",
+        "title": "7-ELEVEN也開火鍋店了！ 專屬吧台座位、日本A5宮崎和牛500元有找",
+        "date": "2026-12-22",
+        "grade": "C",
+        "verification": {
+          "status": "verified",
+          "access": "open",
+          "checks": {
+            "V1": "pass",
+            "V2": "pass",
+            "V3": "pass",
+            "V4": "pass",
+            "V5": "pass"
+          }
+        },
+        "processed_at": "2026-12-23T12:06:45+08:00",
+        "ai_model": "gemini-3.5-flash-lite",
+        "kind": "rss",
+        "companies": [
+          "統一超商"
+        ],
+        "wire_origin": null,
+        "sketch": [
+          347544,
+          1132189,
+          2080600,
+          9809,
+          1559054,
+          11985375,
+          4472432,
+          554290,
+          2185162,
+          11131728,
+          5419395,
+          7202,
+          394324,
+          2087771,
+          2722703,
+          1114102,
+          3747182,
+          2367625,
+          2233716,
+          5555427,
+          2835594,
+          1507199,
+          1228922,
+          1687650,
+          8273069,
+          2584384,
+          1102630,
+          3041356,
+          1230708,
+          990189,
+          1223882,
+          2186306,
+          1817210,
+          529967,
+          2923291,
+          11129554,
+          5632720,
+          3170525,
+          1379393,
+          886453,
+          1468912,
+          79911,
+          2529597,
+          6711148,
+          4409306,
+          1777943,
+          976105,
+          968619
+        ],
+        "origin": "company_announcement",
+        "original_origin_id": "ORIGIN_統一超商_ANNOUNCE_f9b01cc3eda526c0",
+        "original_origin_note": "內容來自公司公告或新聞稿",
+        "versions_ref": "COMP_0053_REV1"
+      }
+    ],
+    "facts": [
+      {
+        "fact_id": "COMP_0053_F01",
+        "content": {
+          "zh": "7-ELEVEN盤點全台逾20場跨年活動，彈性動員近百家門市與千名人力。",
+          "en": "7-ELEVEN tallied over 20 New Year events island-wide, flexibly mobilizing nearly 100 stores and a thousand personnel."
+        },
+        "topic": "N3",
+        "source_ids": [
+          "SRC_13c92dd27b6b48c6"
+        ],
+        "independent_origin_ids": [],
+        "fact_status": "尚未獨立證實",
+        "value": 20,
+        "unit": "場",
+        "period": null,
+        "scope": "全台",
+        "is_financial": false,
+        "checks": {
+          "V7": "pass",
+          "V8": "pass",
+          "V9": "pass",
+          "V10": null
+        },
+        "conflicting_claims": [],
+        "checked_at": "2026-12-23T12:06:45+08:00",
+        "versions_ref": "COMP_0053_REV1",
+        "ai_model": "gemini-3.5-flash-lite",
+        "usable_in_calculation": false
+      },
+      {
+        "fact_id": "COMP_0053_F02",
+        "content": {
+          "zh": "鮮食、關東煮、熱飲及禦寒用品等商品備貨量增至平日的二至三倍。",
+          "en": "Inventory levels for fresh food, oden, hot drinks, and cold-weather supplies increased to two to three times usual weekdays."
+        },
+        "topic": "N3",
+        "source_ids": [
+          "SRC_13c92dd27b6b48c6"
+        ],
+        "independent_origin_ids": [],
+        "fact_status": "尚未獨立證實",
+        "value": 3,
+        "unit": "倍",
+        "period": null,
+        "scope": "全台",
+        "is_financial": false,
+        "checks": {
+          "V7": "pass",
+          "V8": "pass",
+          "V9": "pass",
+          "V10": null
+        },
+        "conflicting_claims": [],
+        "checked_at": "2026-12-23T12:06:45+08:00",
+        "versions_ref": "COMP_0053_REV1",
+        "ai_model": "gemini-3.5-flash-lite",
+        "usable_in_calculation": false
+      }
+    ],
+    "verification": {
+      "status": "verified",
+      "checks": {
+        "V1": "pass",
+        "V2": "pass",
+        "V3": "pass",
+        "V4": "pass",
+        "V5": "pass"
+      },
+      "corroboration": 1,
+      "access": "open"
+    },
+    "fingerprint": "ef681a3dca3e9eef",
+    "status": "tagged",
+    "type": "分析推論",
+    "added_run_id": "2026-12-23",
+    "fact_status": "尚未獨立證實"
+  },
+  {
+    "id": "COMP_0054",
+    "revision_id": "COMP_0054_REV1",
+    "company": "統一超商",
+    "scope": "competitor",
+    "companies": [
+      "統一超商"
+    ],
+    "event_identity": {
+      "action": "動員",
+      "object": "跨年活動門市補給站",
+      "event_time": "2026-12-23",
+      "location": "全台跨年活動周邊",
+      "merge_basis": "新事件"
+    },
+    "event_status": "reported",
+    "ai_model": "gemini-3.5-flash-lite",
+    "updated_at": "2026-12-23T12:06:45+08:00",
+    "revision_history": [],
+    "published_at": "2026-12-22T16:04:02+08:00",
+    "event_date": "2026-12-22",
+    "quarter": "2026Q4",
+    "title": "超商變身火鍋店！ 7-ELEVEN 火鍋BAR開幕、499元享日本A5宮崎和牛",
+    "summary": {
+      "zh": "統一超商鎖定全台跨年活動，動員近百家門市與千名人力設置十多個門市外即食補給站，增加備貨量以應付跨年商機。",
+      "en": "President Chain Store Corporation targeted New Year's Eve events across Taiwan, mobilizing nearly 100 stores and a thousand staff to set up over ten outdoor food supply stations."
+    },
+    "media": "聯合新聞網",
+    "url": "https://udn.com/news/story/7241/9955774",
+    "url_resolved": true,
+    "citation": "聯合新聞網,2026-12-22,超商變身火鍋店！ 7-ELEVEN 火鍋BAR開幕、499元享日本A5宮崎和牛",
+    "grade": "C",
+    "topic": "N3",
+    "related_topics": [
+      "N2"
+    ],
+    "topic_versions": {
+      "search_version": "1.0",
+      "source_grading_version": "1.0",
+      "media_whitelist_version": "1.0",
+      "cross_validation_version": "1.0",
+      "extraction_version": "1.0",
+      "topics_version": "2.0",
+      "event_merge_version": "1.2",
+      "source_verification_version": "1.1",
+      "fact_check_version": "1.1",
+      "exclusion_version": "1.0",
+      "model_config_version": "1.0",
+      "prompt_version": "1.0",
+      "framework_version": "1.0",
+      "trend_version": "1.1",
+      "schema_version": "1.0",
+      "pipeline_version": "1.0",
+      "palette_version": "1.1",
+      "competitor_schedule_version": "1.0",
+      "pending_version": "1.0",
+      "relevance_version": "1.0"
+    },
+    "report_count": 1,
+    "topic_method": "llm",
+    "topic_basis": "針對節慶活動進行商品備貨、即食補給站與行銷促銷",
+    "sentiment": "positive",
+    "bmc_element": "Value Propositions",
+    "activity_period": {
+      "from": null,
+      "to": null
+    },
+    "sources": [
+      {
+        "source_id": "SRC_5e92b2de6cabf7f0",
+        "media": "聯合新聞網",
+        "url": "https://udn.com/news/story/7241/9955774",
+        "title": "超商變身火鍋店！ 7-ELEVEN 火鍋BAR開幕、499元享日本A5宮崎和牛",
+        "date": "2026-12-22",
+        "grade": "C",
+        "verification": {
+          "status": "verified",
+          "access": "open",
+          "checks": {
+            "V1": "pass",
+            "V2": "pass",
+            "V3": "pass",
+            "V4": "pass",
+            "V5": "pass"
+          }
+        },
+        "processed_at": "2026-12-23T12:06:45+08:00",
+        "ai_model": "gemini-3.5-flash-lite",
+        "kind": "rss",
+        "companies": [
+          "統一超商"
+        ],
+        "wire_origin": null,
+        "sketch": [
+          535299,
+          1132189,
+          3134336,
+          4234088,
+          1559054,
+          11985375,
+          1837736,
+          554290,
+          2185162,
+          1091035,
+          1918185,
+          7202,
+          394324,
+          3448940,
+          9825,
+          1114102,
+          753475,
+          2590806,
+          8365214,
+          8212286,
+          1910209,
+          3380242,
+          1467352,
+          1008424,
+          8273069,
+          941547,
+          1102630,
+          2174111,
+          1230708,
+          990189,
+          3918600,
+          302918,
+          6726712,
+          6923145,
+          2923291,
+          3911334,
+          6215938,
+          3142293,
+          1379393,
+          1647484,
+          1468912,
+          79911,
+          1517977,
+          4280353,
+          3352902,
+          3007509,
+          347878,
+          968619
+        ],
+        "origin": "company_announcement",
+        "original_origin_id": "ORIGIN_統一超商_ANNOUNCE_feb9633402205da3",
+        "original_origin_note": "內容來自公司公告或新聞稿",
+        "versions_ref": "COMP_0054_REV1"
+      }
+    ],
+    "facts": [
+      {
+        "fact_id": "COMP_0054_F01",
+        "content": {
+          "zh": "統一超商盤點全台逾20場跨年活動，動員近百家門市與千名人力。",
+          "en": "The company surveyed over 20 New Year's Eve events across Taiwan, mobilizing nearly 100 stores and a thousand personnel."
+        },
+        "topic": "N3",
+        "source_ids": [
+          "SRC_5e92b2de6cabf7f0"
+        ],
+        "independent_origin_ids": [],
+        "fact_status": "尚未獨立證實",
+        "value": 20,
+        "unit": "場",
+        "period": null,
+        "scope": "全台",
+        "is_financial": false,
+        "checks": {
+          "V7": "pass",
+          "V8": "pass",
+          "V9": "pass",
+          "V10": null
+        },
+        "conflicting_claims": [],
+        "checked_at": "2026-12-23T12:06:45+08:00",
+        "versions_ref": "COMP_0054_REV1",
+        "ai_model": "gemini-3.5-flash-lite",
+        "usable_in_calculation": false
+      },
+      {
+        "fact_id": "COMP_0054_F02",
+        "content": {
+          "zh": "跨年期間相關商品備貨量增至平日的二至三倍。",
+          "en": "Inventory for related goods during the New Year period increased to two to three times that of regular days."
+        },
+        "topic": "N3",
+        "source_ids": [
+          "SRC_5e92b2de6cabf7f0"
+        ],
+        "independent_origin_ids": [],
+        "fact_status": "尚未獨立證實",
+        "value": 3,
+        "unit": "倍",
+        "period": "跨年期間",
+        "scope": "全台相關門市",
+        "is_financial": false,
+        "checks": {
+          "V7": "pass",
+          "V8": "pass",
+          "V9": "pass",
+          "V10": null
+        },
+        "conflicting_claims": [],
+        "checked_at": "2026-12-23T12:06:45+08:00",
+        "versions_ref": "COMP_0054_REV1",
+        "ai_model": "gemini-3.5-flash-lite",
+        "usable_in_calculation": false
+      }
+    ],
+    "verification": {
+      "status": "verified",
+      "checks": {
+        "V1": "pass",
+        "V2": "pass",
+        "V3": "pass",
+        "V4": "pass",
+        "V5": "pass"
+      },
+      "corroboration": 1,
+      "access": "open"
+    },
+    "fingerprint": "7e9134837f60bd85",
+    "status": "tagged",
+    "type": "分析推論",
+    "added_run_id": "2026-12-23",
+    "fact_status": "尚未獨立證實"
   }
 ]
