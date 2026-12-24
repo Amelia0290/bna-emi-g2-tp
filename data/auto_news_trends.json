@@ -1,13 +1,13 @@
 {
-  "as_of": "2026-12-21",
+  "as_of": "2026-12-24",
   "collection_started": null,
   "quarters": [
     {
       "quarter": "2026Q4",
       "status": "in_progress",
-      "total": 40,
+      "total": 41,
       "by_topic": {
-        "N1": 2,
+        "N1": 3,
         "N2": 3,
         "N3": 26,
         "N4": 6,

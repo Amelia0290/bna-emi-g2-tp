@@ -7510,5 +7510,183 @@
     "added_run_id": "2026-12-17",
     "fact_status": "尚未獨立證實",
     "collection": "backfill"
+  },
+  {
+    "id": "NEWS_0044",
+    "revision_id": "NEWS_0044_REV1",
+    "company": "全家便利商店",
+    "scope": "familymart",
+    "companies": [
+      "全家便利商店"
+    ],
+    "event_identity": {
+      "action": "新增背書保證",
+      "object": "全台物流股份有限公司",
+      "event_time": "2026-12-22",
+      "location": null,
+      "merge_basis": "新事件"
+    },
+    "event_status": "reported",
+    "ai_model": "gemini-3.5-flash-lite",
+    "updated_at": "2026-12-24T10:00:18+08:00",
+    "revision_history": [],
+    "published_at": "2026-12-22T18:35:00+08:00",
+    "event_date": "2026-12-22",
+    "quarter": "2026Q4",
+    "title": "本公司董事會通過新增背書保證金額達三千萬以上 且最近期財報淨值百分之五以上",
+    "summary": {
+      "zh": "全家便利商店董事會通過對持股超過五成之子公司全台物流新增六億元之融資背書保證。",
+      "en": "FamilyMart's board of directors approved a new financing endorsement and guarantee amounting to 600 million NTD for its subsidiary, All-Mart Logistics."
+    },
+    "media": "櫃買中心",
+    "url": "https://www.tpex.org.tw/openapi/v1/mopsfin_t187ap04_O#2fa353d288d6757a",
+    "url_resolved": true,
+    "citation": "櫃買中心,2026-12-22,本公司董事會通過新增背書保證金額達三千萬以上 且最近期財報淨值百分之五以上",
+    "grade": "A",
+    "topic": "N1",
+    "related_topics": [
+      "N5"
+    ],
+    "topic_versions": {
+      "search_version": "1.0",
+      "source_grading_version": "1.0",
+      "media_whitelist_version": "1.0",
+      "cross_validation_version": "1.0",
+      "extraction_version": "1.0",
+      "topics_version": "2.0",
+      "event_merge_version": "1.2",
+      "source_verification_version": "1.1",
+      "fact_check_version": "1.1",
+      "exclusion_version": "1.0",
+      "model_config_version": "1.0",
+      "prompt_version": "1.0",
+      "framework_version": "1.0",
+      "trend_version": "1.1",
+      "schema_version": "1.0",
+      "pipeline_version": "1.0",
+      "palette_version": "1.1",
+      "competitor_schedule_version": "1.0",
+      "pending_version": "1.0",
+      "relevance_version": "1.0"
+    },
+    "report_count": 1,
+    "topic_method": "llm",
+    "topic_basis": "涉及公司財務背書與資金調度，歸類於財務表現相關。",
+    "sentiment": "positive",
+    "bmc_element": "Cost Structure",
+    "activity_period": {
+      "from": null,
+      "to": null
+    },
+    "sources": [
+      {
+        "source_id": "SRC_dbe87f712eae09b9",
+        "media": "櫃買中心",
+        "url": "https://www.tpex.org.tw/openapi/v1/mopsfin_t187ap04_O#2fa353d288d6757a",
+        "title": "本公司董事會通過新增背書保證金額達三千萬以上 且最近期財報淨值百分之五以上",
+        "date": "2026-12-22",
+        "grade": "A",
+        "verification": {
+          "status": "verified",
+          "access": "open",
+          "checks": {
+            "V1": "pass",
+            "V2": "pass",
+            "V3": null,
+            "V4": null,
+            "V5": "pass"
+          }
+        },
+        "processed_at": "2026-12-24T10:00:18+08:00",
+        "ai_model": "gemini-3.5-flash-lite",
+        "kind": "official",
+        "companies": [
+          "全家便利商店"
+        ],
+        "wire_origin": null,
+        "sketch": null,
+        "origin": "company_announcement",
+        "original_origin_id": "ORIGIN_全家便利商店_ANNOUNCE_b8a26edb2d1ed6af",
+        "original_origin_note": "內容來自公司公告或新聞稿",
+        "versions_ref": "NEWS_0044_REV1"
+      }
+    ],
+    "facts": [
+      {
+        "fact_id": "NEWS_0044_F01",
+        "content": {
+          "zh": "全家便利商店本次新增背書保證金額為六億元。",
+          "en": "The newly added endorsement and guarantee amount by FamilyMart is 600 million NTD."
+        },
+        "topic": "N1",
+        "source_ids": [
+          "SRC_dbe87f712eae09b9"
+        ],
+        "independent_origin_ids": [],
+        "fact_status": "尚未獨立證實",
+        "value": 600000,
+        "unit": "仟元",
+        "period": null,
+        "scope": null,
+        "is_financial": true,
+        "checks": {
+          "V7": "pass",
+          "V8": "fail",
+          "V9": "pass",
+          "V10": null
+        },
+        "conflicting_claims": [],
+        "checked_at": "2026-12-24T10:00:18+08:00",
+        "versions_ref": "NEWS_0044_REV1",
+        "ai_model": "gemini-3.5-flash-lite",
+        "usable_in_calculation": false
+      },
+      {
+        "fact_id": "NEWS_0044_F02",
+        "content": {
+          "zh": "被背書保證對象為全家持股百分之五十一點七四之子公司全台物流。",
+          "en": "The guaranteed entity is All-Mart Logistics, a subsidiary in which FamilyMart holds a 51.74% stake."
+        },
+        "topic": "N1",
+        "source_ids": [
+          "SRC_dbe87f712eae09b9"
+        ],
+        "independent_origin_ids": [],
+        "fact_status": "已查證",
+        "value": 51.74,
+        "unit": "%",
+        "period": null,
+        "scope": null,
+        "is_financial": false,
+        "checks": {
+          "V7": "pass",
+          "V8": "pass",
+          "V9": "pass",
+          "V10": null
+        },
+        "conflicting_claims": [],
+        "checked_at": "2026-12-24T10:00:18+08:00",
+        "versions_ref": "NEWS_0044_REV1",
+        "ai_model": "gemini-3.5-flash-lite",
+        "usable_in_calculation": false
+      }
+    ],
+    "verification": {
+      "status": "verified",
+      "checks": {
+        "V1": "pass",
+        "V2": "pass",
+        "V3": null,
+        "V4": null,
+        "V5": "pass"
+      },
+      "corroboration": 1,
+      "access": "open"
+    },
+    "fingerprint": "197e732917088baf",
+    "status": "tagged",
+    "type": "分析推論",
+    "added_run_id": "2026-12-24",
+    "fact_status": "尚未獨立證實"
   }
 ]
