@@ -382,7 +382,10 @@
       "統一超商"
     ],
     "kind": "news_marketing",
-    "collected_at": "2026-12-23T13:54:02+08:00"
+    "collected_at": "2026-12-23T13:54:02+08:00",
+    "done_jobs": [
+      "competitor_daily"
+    ]
   },
   {
     "url": "https://www.tpex.org.tw/openapi/v1/mopsfin_t187ap04_O#2fa353d288d6757a",
@@ -429,6 +432,9 @@
       "OK mart"
     ],
     "kind": "news_marketing",
-    "collected_at": "2026-12-24T03:56:08+08:00"
+    "collected_at": "2026-12-24T03:56:08+08:00",
+    "done_jobs": [
+      "competitor_daily"
+    ]
   }
 ]

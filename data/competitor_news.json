@@ -8300,7 +8300,7 @@
   },
   {
     "id": "COMP_0049",
-    "revision_id": "COMP_0049_REV1",
+    "revision_id": "COMP_0049_REV2",
     "company": "統一超商",
     "scope": "competitor",
     "companies": [
@@ -8311,12 +8311,42 @@
       "object": "新北市土城區龍山二街不動產使用權資產",
       "event_time": "2026-12-22",
       "location": "新北市土城區",
-      "merge_basis": "新事件"
+      "merge_basis": "同一企業、標題相近（68%）、事件對象相符 47%"
     },
     "event_status": "reported",
     "ai_model": "gemini-3.5-flash-lite",
-    "updated_at": "2026-12-23T12:06:45+08:00",
-    "revision_history": [],
+    "updated_at": "2026-12-24T12:13:12+08:00",
+    "revision_history": [
+      {
+        "revision_id": "COMP_0049_REV2",
+        "change": "add_source",
+        "source_id": "SRC_6c80435082d29bae",
+        "merge_basis": "同一企業、標題相近（68%）、事件對象相符 47%",
+        "updated_at": "2026-12-24T12:13:12+08:00",
+        "versions": {
+          "search_version": "1.0",
+          "source_grading_version": "1.0",
+          "media_whitelist_version": "1.0",
+          "cross_validation_version": "1.0",
+          "extraction_version": "1.0",
+          "topics_version": "2.0",
+          "event_merge_version": "1.2",
+          "source_verification_version": "1.1",
+          "fact_check_version": "1.1",
+          "exclusion_version": "1.0",
+          "model_config_version": "1.0",
+          "prompt_version": "1.0",
+          "framework_version": "1.0",
+          "trend_version": "1.1",
+          "schema_version": "1.0",
+          "pipeline_version": "1.0",
+          "palette_version": "1.1",
+          "competitor_schedule_version": "1.0",
+          "pending_version": "1.0",
+          "relevance_version": "1.0"
+        }
+      }
+    ],
     "published_at": "2026-12-22T15:44:02+08:00",
     "event_date": "2026-12-22",
     "quarter": "2026Q4",
@@ -8354,7 +8384,7 @@
       "pending_version": "1.0",
       "relevance_version": "1.0"
     },
-    "report_count": 1,
+    "report_count": 2,
     "topic_method": "llm",
     "topic_basis": "涉及不動產使用權資產與租賃店舖空間調整",
     "sentiment": "positive",
@@ -8394,6 +8424,37 @@
         "original_origin_id": "ORIGIN_統一超商_ANNOUNCE_b46901473e935700",
         "original_origin_note": "內容來自公司公告或新聞稿",
         "versions_ref": "COMP_0049_REV1"
+      },
+      {
+        "source_id": "SRC_6c80435082d29bae",
+        "media": "證交所",
+        "url": "https://openapi.twse.com.tw/v1/opendata/t187ap04_L#6055ef61facf0fe6",
+        "title": "代子公司統一精工股份有限公司公告取得不動產使用權資產",
+        "date": "2026-12-22",
+        "grade": "A",
+        "verification": {
+          "status": "verified",
+          "access": "open",
+          "checks": {
+            "V1": "pass",
+            "V2": "pass",
+            "V3": null,
+            "V4": null,
+            "V5": "pass"
+          }
+        },
+        "processed_at": "2026-12-24T12:13:12+08:00",
+        "ai_model": "gemini-3.5-flash-lite",
+        "kind": "official",
+        "companies": [
+          "統一超商"
+        ],
+        "wire_origin": null,
+        "sketch": null,
+        "origin": "company_announcement",
+        "original_origin_id": "ORIGIN_統一超商_ANNOUNCE_c465e9de0e912265",
+        "original_origin_note": "內容來自公司公告或新聞稿",
+        "versions_ref": "COMP_0049_REV2"
       }
     ],
     "facts": [
@@ -8421,7 +8482,7 @@
           "V10": null
         },
         "conflicting_claims": [],
-        "checked_at": "2026-12-23T12:06:45+08:00",
+        "checked_at": "2026-12-24T12:13:12+08:00",
         "versions_ref": "COMP_0049_REV1",
         "ai_model": "gemini-3.5-flash-lite",
         "usable_in_calculation": false
@@ -8450,8 +8511,66 @@
           "V10": null
         },
         "conflicting_claims": [],
-        "checked_at": "2026-12-23T12:06:45+08:00",
+        "checked_at": "2026-12-24T12:13:12+08:00",
         "versions_ref": "COMP_0049_REV1",
+        "ai_model": "gemini-3.5-flash-lite",
+        "usable_in_calculation": false
+      },
+      {
+        "fact_id": "COMP_0049_F03",
+        "content": {
+          "zh": "使用權資產總金額為538,493,797元",
+          "en": "The total amount of right-of-use assets is 538,493,797 NTD."
+        },
+        "topic": "N2",
+        "source_ids": [
+          "SRC_6c80435082d29bae"
+        ],
+        "independent_origin_ids": [],
+        "fact_status": "尚未獨立證實",
+        "value": 538493797,
+        "unit": "元",
+        "period": null,
+        "scope": "子公司統一精工",
+        "is_financial": true,
+        "checks": {
+          "V7": "pass",
+          "V8": "fail",
+          "V9": "pass",
+          "V10": null
+        },
+        "conflicting_claims": [],
+        "checked_at": "2026-12-24T12:13:12+08:00",
+        "versions_ref": "COMP_0049_REV2",
+        "ai_model": "gemini-3.5-flash-lite",
+        "usable_in_calculation": false
+      },
+      {
+        "fact_id": "COMP_0049_F04",
+        "content": {
+          "zh": "總面積8,393平方公尺",
+          "en": "The total area is 8,393 square meters."
+        },
+        "topic": "N2",
+        "source_ids": [
+          "SRC_6c80435082d29bae"
+        ],
+        "independent_origin_ids": [],
+        "fact_status": "已查證",
+        "value": 8393,
+        "unit": "平方公尺",
+        "period": null,
+        "scope": "子公司統一精工",
+        "is_financial": false,
+        "checks": {
+          "V7": "pass",
+          "V8": "pass",
+          "V9": "pass",
+          "V10": null
+        },
+        "conflicting_claims": [],
+        "checked_at": "2026-12-24T12:13:12+08:00",
+        "versions_ref": "COMP_0049_REV2",
         "ai_model": "gemini-3.5-flash-lite",
         "usable_in_calculation": false
       }
@@ -9762,6 +9881,340 @@
     "status": "tagged",
     "type": "分析推論",
     "added_run_id": "2026-12-23",
+    "fact_status": "尚未獨立證實"
+  },
+  {
+    "id": "COMP_0055",
+    "revision_id": "COMP_0055_REV1",
+    "company": "統一超商",
+    "scope": "competitor",
+    "companies": [
+      "統一超商"
+    ],
+    "event_identity": {
+      "action": "跨年活動動員門市與人力",
+      "object": "跨年即食補給站與相關設備",
+      "event_time": "2026-12-31",
+      "location": "台北信義區等逾20場跨年活動",
+      "merge_basis": "新事件"
+    },
+    "event_status": "reported",
+    "ai_model": "gemini-3.5-flash-lite",
+    "updated_at": "2026-12-24T12:13:12+08:00",
+    "revision_history": [],
+    "published_at": "2026-12-23T11:56:11+08:00",
+    "event_date": "2026-12-23",
+    "quarter": "2026Q4",
+    "title": "一夜點燃億元跨年商機！7-ELEVEN 千人備戰 門市、外賣攤位全面搶市",
+    "summary": {
+      "zh": "統一超商動員近百家門市與千名人力，在全台多處跨年熱區設置外賣攤位與補給站，備足鮮食與禦寒用品。",
+      "en": "7-ELEVEN mobilized nearly 100 stores and over a thousand personnel to set up outdoor food stalls and supply stations across New Year's Eve event locations in Taiwan."
+    },
+    "media": "聯合新聞網",
+    "url": "https://udn.com/news/story/7241/9957404",
+    "url_resolved": true,
+    "citation": "聯合新聞網,2026-12-23,一夜點燃億元跨年商機！7-ELEVEN 千人備戰 門市、外賣攤位全面搶市",
+    "grade": "C",
+    "topic": "N2",
+    "related_topics": [
+      "N3"
+    ],
+    "topic_versions": {
+      "search_version": "1.0",
+      "source_grading_version": "1.0",
+      "media_whitelist_version": "1.0",
+      "cross_validation_version": "1.0",
+      "extraction_version": "1.0",
+      "topics_version": "2.0",
+      "event_merge_version": "1.2",
+      "source_verification_version": "1.1",
+      "fact_check_version": "1.1",
+      "exclusion_version": "1.0",
+      "model_config_version": "1.0",
+      "prompt_version": "1.0",
+      "framework_version": "1.0",
+      "trend_version": "1.1",
+      "schema_version": "1.0",
+      "pipeline_version": "1.0",
+      "palette_version": "1.1",
+      "competitor_schedule_version": "1.0",
+      "pending_version": "1.0",
+      "relevance_version": "1.0"
+    },
+    "report_count": 1,
+    "topic_method": "llm",
+    "topic_basis": "跨年活動動員門市人力、設備調撥與設置外賣攤位搶市",
+    "sentiment": "positive",
+    "bmc_element": "Channels",
+    "activity_period": {
+      "from": null,
+      "to": null
+    },
+    "sources": [
+      {
+        "source_id": "SRC_97d63849a571e625",
+        "media": "聯合新聞網",
+        "url": "https://udn.com/news/story/7241/9957404",
+        "title": "一夜點燃億元跨年商機！7-ELEVEN 千人備戰 門市、外賣攤位全面搶市",
+        "date": "2026-12-23",
+        "grade": "C",
+        "verification": {
+          "status": "verified",
+          "access": "open",
+          "checks": {
+            "V1": "pass",
+            "V2": "pass",
+            "V3": "pass",
+            "V4": "pass",
+            "V5": "pass"
+          }
+        },
+        "processed_at": "2026-12-24T12:13:12+08:00",
+        "ai_model": "gemini-3.5-flash-lite",
+        "kind": "rss",
+        "companies": [
+          "統一超商"
+        ],
+        "wire_origin": null,
+        "sketch": [
+          2893411,
+          2430176,
+          2226,
+          2176696,
+          784469,
+          9776179,
+          4472432,
+          776756,
+          1431423,
+          1204717,
+          2448546,
+          687918,
+          1300535,
+          3075486,
+          1121142,
+          1114102,
+          4427214,
+          1088389,
+          1967227,
+          311200,
+          2835594,
+          3642242,
+          6484239,
+          11068546,
+          1654093,
+          1385085,
+          4565013,
+          2395415,
+          1297847,
+          4392931,
+          3960889,
+          1273911,
+          2246251,
+          4302936,
+          2923291,
+          6015015,
+          1492250,
+          763479,
+          2493077,
+          1647484,
+          2459457,
+          8284776,
+          1510977,
+          3132780,
+          3087438,
+          8682868,
+          1339816,
+          15633
+        ],
+        "origin": "own_reporting",
+        "original_origin_id": "ORIGIN_SRC_97d63849a571e625",
+        "original_origin_note": "記者自行採訪",
+        "versions_ref": "COMP_0055_REV1"
+      }
+    ],
+    "facts": [],
+    "verification": {
+      "status": "verified",
+      "checks": {
+        "V1": "pass",
+        "V2": "pass",
+        "V3": "pass",
+        "V4": "pass",
+        "V5": "pass"
+      },
+      "corroboration": 1,
+      "access": "open"
+    },
+    "fingerprint": "b3c5d970c31f55ff",
+    "status": "tagged",
+    "type": "分析推論",
+    "added_run_id": "2026-12-24",
+    "fact_status": "尚未獨立證實"
+  },
+  {
+    "id": "COMP_0056",
+    "revision_id": "COMP_0056_REV1",
+    "company": "統一超商",
+    "scope": "competitor",
+    "companies": [
+      "統一超商"
+    ],
+    "event_identity": {
+      "action": "推出跨年聯名鮮食與節慶商品",
+      "object": "星級饗宴輕奢法餐與跨年轉運好物",
+      "event_time": null,
+      "location": null,
+      "merge_basis": "新事件"
+    },
+    "event_status": "reported",
+    "ai_model": "gemini-3.5-flash-lite",
+    "updated_at": "2026-12-24T12:13:12+08:00",
+    "revision_history": [],
+    "published_at": "2026-12-23T11:56:11+08:00",
+    "event_date": "2026-12-23",
+    "quarter": "2026Q4",
+    "title": "一夜點燃億元跨年商機！7-ELEVEN 千人備戰 門市、外賣攤位全面搶市",
+    "summary": {
+      "zh": "統一超商攜手米其林星級主廚推出法式聖誕餐點，並開賣轉運主題的葡萄與蕎麥麵商品。",
+      "en": "7-ELEVEN collaborated with Michelin-starred chefs to launch French-style holiday meals and introduced themed seasonal products."
+    },
+    "media": "聯合新聞網",
+    "url": "https://udn.com/news/story/7241/9957404",
+    "url_resolved": true,
+    "citation": "聯合新聞網,2026-12-23,一夜點燃億元跨年商機！7-ELEVEN 千人備戰 門市、外賣攤位全面搶市",
+    "grade": "C",
+    "topic": "N3",
+    "related_topics": [],
+    "topic_versions": {
+      "search_version": "1.0",
+      "source_grading_version": "1.0",
+      "media_whitelist_version": "1.0",
+      "cross_validation_version": "1.0",
+      "extraction_version": "1.0",
+      "topics_version": "2.0",
+      "event_merge_version": "1.2",
+      "source_verification_version": "1.1",
+      "fact_check_version": "1.1",
+      "exclusion_version": "1.0",
+      "model_config_version": "1.0",
+      "prompt_version": "1.0",
+      "framework_version": "1.0",
+      "trend_version": "1.1",
+      "schema_version": "1.0",
+      "pipeline_version": "1.0",
+      "palette_version": "1.1",
+      "competitor_schedule_version": "1.0",
+      "pending_version": "1.0",
+      "relevance_version": "1.0"
+    },
+    "report_count": 1,
+    "topic_method": "llm",
+    "topic_basis": "推出新品、聯名系列與節慶餐點商品",
+    "sentiment": "positive",
+    "bmc_element": "Value Propositions",
+    "activity_period": {
+      "from": null,
+      "to": null
+    },
+    "sources": [
+      {
+        "source_id": "SRC_97d63849a571e625",
+        "media": "聯合新聞網",
+        "url": "https://udn.com/news/story/7241/9957404",
+        "title": "一夜點燃億元跨年商機！7-ELEVEN 千人備戰 門市、外賣攤位全面搶市",
+        "date": "2026-12-23",
+        "grade": "C",
+        "verification": {
+          "status": "verified",
+          "access": "open",
+          "checks": {
+            "V1": "pass",
+            "V2": "pass",
+            "V3": "pass",
+            "V4": "pass",
+            "V5": "pass"
+          }
+        },
+        "processed_at": "2026-12-24T12:13:12+08:00",
+        "ai_model": "gemini-3.5-flash-lite",
+        "kind": "rss",
+        "companies": [
+          "統一超商"
+        ],
+        "wire_origin": null,
+        "sketch": [
+          2893411,
+          2430176,
+          2226,
+          2176696,
+          784469,
+          9776179,
+          4472432,
+          776756,
+          1431423,
+          1204717,
+          2448546,
+          687918,
+          1300535,
+          3075486,
+          1121142,
+          1114102,
+          4427214,
+          1088389,
+          1967227,
+          311200,
+          2835594,
+          3642242,
+          6484239,
+          11068546,
+          1654093,
+          1385085,
+          4565013,
+          2395415,
+          1297847,
+          4392931,
+          3960889,
+          1273911,
+          2246251,
+          4302936,
+          2923291,
+          6015015,
+          1492250,
+          763479,
+          2493077,
+          1647484,
+          2459457,
+          8284776,
+          1510977,
+          3132780,
+          3087438,
+          8682868,
+          1339816,
+          15633
+        ],
+        "origin": "own_reporting",
+        "original_origin_id": "ORIGIN_SRC_97d63849a571e625",
+        "original_origin_note": "記者自行採訪",
+        "versions_ref": "COMP_0056_REV1"
+      }
+    ],
+    "facts": [],
+    "verification": {
+      "status": "verified",
+      "checks": {
+        "V1": "pass",
+        "V2": "pass",
+        "V3": "pass",
+        "V4": "pass",
+        "V5": "pass"
+      },
+      "corroboration": 1,
+      "access": "open"
+    },
+    "fingerprint": "b3c5d970c31f55ff",
+    "status": "tagged",
+    "type": "分析推論",
+    "added_run_id": "2026-12-24",
     "fact_status": "尚未獨立證實"
   }
 ]
