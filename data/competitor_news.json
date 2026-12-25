@@ -10216,5 +10216,183 @@
     "type": "分析推論",
     "added_run_id": "2026-12-24",
     "fact_status": "尚未獨立證實"
+  },
+  {
+    "id": "COMP_0057",
+    "revision_id": "COMP_0057_REV1",
+    "company": "統一超商",
+    "scope": "competitor",
+    "companies": [
+      "統一超商"
+    ],
+    "event_identity": {
+      "action": "租地委建",
+      "object": "桃園航空城物流園區新建工程",
+      "event_time": "2026-12-24",
+      "location": "桃園航空城物流園區",
+      "merge_basis": "新事件"
+    },
+    "event_status": "reported",
+    "ai_model": "gemini-3.5-flash-lite",
+    "updated_at": "2026-12-25T11:55:47+08:00",
+    "revision_history": [],
+    "published_at": "2026-12-24T15:39:17+08:00",
+    "event_date": "2026-12-24",
+    "quarter": "2026Q4",
+    "title": "代子公司統一速達股份有限公司公告於桃園航空城物流園區租地委建",
+    "summary": {
+      "zh": "統一超商之子公司統一速達於桃園航空城物流園區辦理租地委建，進行土建及機電空調工程。",
+      "en": "Uni-President Corp's subsidiary, President Transnet, leased land and commissioned construction for a new project in the Taoyuan Aerotropolis Logistics Park."
+    },
+    "media": "證交所",
+    "url": "https://openapi.twse.com.tw/v1/opendata/t187ap04_L#a12c76f89835c252",
+    "url_resolved": true,
+    "citation": "證交所,2026-12-24,代子公司統一速達股份有限公司公告於桃園航空城物流園區租地委建",
+    "grade": "A",
+    "topic": "N5",
+    "related_topics": [
+      "N1"
+    ],
+    "topic_versions": {
+      "search_version": "1.0",
+      "source_grading_version": "1.0",
+      "media_whitelist_version": "1.0",
+      "cross_validation_version": "1.0",
+      "extraction_version": "1.0",
+      "topics_version": "2.0",
+      "event_merge_version": "1.2",
+      "source_verification_version": "1.1",
+      "fact_check_version": "1.1",
+      "exclusion_version": "1.0",
+      "model_config_version": "1.0",
+      "prompt_version": "1.0",
+      "framework_version": "1.0",
+      "trend_version": "1.1",
+      "schema_version": "1.0",
+      "pipeline_version": "1.0",
+      "palette_version": "1.1",
+      "competitor_schedule_version": "1.0",
+      "pending_version": "1.0",
+      "relevance_version": "1.0"
+    },
+    "report_count": 1,
+    "topic_method": "llm",
+    "topic_basis": "涉及物流園區新建工程與設施建置，屬於供應鏈與物流範疇。",
+    "sentiment": "positive",
+    "bmc_element": "Key Activities",
+    "activity_period": {
+      "from": null,
+      "to": null
+    },
+    "sources": [
+      {
+        "source_id": "SRC_8b9c94b72a89f13a",
+        "media": "證交所",
+        "url": "https://openapi.twse.com.tw/v1/opendata/t187ap04_L#a12c76f89835c252",
+        "title": "代子公司統一速達股份有限公司公告於桃園航空城物流園區租地委建",
+        "date": "2026-12-24",
+        "grade": "A",
+        "verification": {
+          "status": "verified",
+          "access": "open",
+          "checks": {
+            "V1": "pass",
+            "V2": "pass",
+            "V3": null,
+            "V4": null,
+            "V5": "pass"
+          }
+        },
+        "processed_at": "2026-12-25T11:55:47+08:00",
+        "ai_model": "gemini-3.5-flash-lite",
+        "kind": "official",
+        "companies": [
+          "統一超商"
+        ],
+        "wire_origin": null,
+        "sketch": null,
+        "origin": "company_announcement",
+        "original_origin_id": "ORIGIN_統一超商_ANNOUNCE_6a26a3c136efedd5",
+        "original_origin_note": "內容來自公司公告或新聞稿",
+        "versions_ref": "COMP_0057_REV1"
+      }
+    ],
+    "facts": [
+      {
+        "fact_id": "COMP_0057_F01",
+        "content": {
+          "zh": "機電空調工程預計交易金額為新台幣459.91佰萬元。",
+          "en": "The expected transaction amount for the mechanical and air conditioning engineering is NT$459.91 million."
+        },
+        "topic": "N5",
+        "source_ids": [
+          "SRC_8b9c94b72a89f13a"
+        ],
+        "independent_origin_ids": [],
+        "fact_status": "已查證",
+        "value": 459.91,
+        "unit": "佰萬元",
+        "period": "115年12月28日至118年06月30日",
+        "scope": "子公司統一速達",
+        "is_financial": true,
+        "checks": {
+          "V7": "pass",
+          "V8": "pass",
+          "V9": "pass",
+          "V10": null
+        },
+        "conflicting_claims": [],
+        "checked_at": "2026-12-25T11:55:47+08:00",
+        "versions_ref": "COMP_0057_REV1",
+        "ai_model": "gemini-3.5-flash-lite",
+        "usable_in_calculation": true
+      },
+      {
+        "fact_id": "COMP_0057_F02",
+        "content": {
+          "zh": "土建工程預計交易金額為新台幣49.60佰萬元。",
+          "en": "The expected transaction amount for the civil construction engineering is NT$49.60 million."
+        },
+        "topic": "N5",
+        "source_ids": [
+          "SRC_8b9c94b72a89f13a"
+        ],
+        "independent_origin_ids": [],
+        "fact_status": "已查證",
+        "value": 49.6,
+        "unit": "佰萬元",
+        "period": "115年12月28日至117年12月31日",
+        "scope": "子公司統一速達",
+        "is_financial": true,
+        "checks": {
+          "V7": "pass",
+          "V8": "pass",
+          "V9": "pass",
+          "V10": null
+        },
+        "conflicting_claims": [],
+        "checked_at": "2026-12-25T11:55:47+08:00",
+        "versions_ref": "COMP_0057_REV1",
+        "ai_model": "gemini-3.5-flash-lite",
+        "usable_in_calculation": true
+      }
+    ],
+    "verification": {
+      "status": "verified",
+      "checks": {
+        "V1": "pass",
+        "V2": "pass",
+        "V3": null,
+        "V4": null,
+        "V5": "pass"
+      },
+      "corroboration": 1,
+      "access": "open"
+    },
+    "fingerprint": "e62e1e271a161b77",
+    "status": "tagged",
+    "type": "分析推論",
+    "added_run_id": "2026-12-25",
+    "fact_status": "已查證"
   }
 ]
