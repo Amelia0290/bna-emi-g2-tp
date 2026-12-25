@@ -7688,5 +7688,299 @@
     "type": "分析推論",
     "added_run_id": "2026-12-24",
     "fact_status": "尚未獨立證實"
+  },
+  {
+    "id": "NEWS_0045",
+    "revision_id": "NEWS_0045_REV1",
+    "company": "全家便利商店",
+    "scope": "familymart",
+    "companies": [
+      "全家便利商店"
+    ],
+    "event_identity": {
+      "action": "公告獨立董事辭任",
+      "object": "翁健",
+      "event_time": "2026-12-23",
+      "location": null,
+      "merge_basis": "新事件"
+    },
+    "event_status": "reported",
+    "ai_model": "gemini-3.5-flash-lite",
+    "updated_at": "2026-12-25T09:57:03+08:00",
+    "revision_history": [],
+    "published_at": "2026-12-23T16:09:49+08:00",
+    "event_date": "2026-12-23",
+    "quarter": "2026Q4",
+    "title": "公告本公司獨立董事辭任",
+    "summary": {
+      "zh": "全家便利商店公告獨立董事翁健因個人因素辭任，辭任生效日為2026年12月23日。",
+      "en": "FamilyMart announced the resignation of independent director Weng Chien due to personal factors, effective December 23, 2026."
+    },
+    "media": "櫃買中心",
+    "url": "https://www.tpex.org.tw/openapi/v1/mopsfin_t187ap04_O#4e9e3cc53d7f0eac",
+    "url_resolved": true,
+    "citation": "櫃買中心,2026-12-23,公告本公司獨立董事辭任",
+    "grade": "A",
+    "topic": "N7",
+    "related_topics": [],
+    "topic_versions": {
+      "search_version": "1.0",
+      "source_grading_version": "1.0",
+      "media_whitelist_version": "1.0",
+      "cross_validation_version": "1.0",
+      "extraction_version": "1.0",
+      "topics_version": "2.0",
+      "event_merge_version": "1.2",
+      "source_verification_version": "1.1",
+      "fact_check_version": "1.1",
+      "exclusion_version": "1.0",
+      "model_config_version": "1.0",
+      "prompt_version": "1.0",
+      "framework_version": "1.0",
+      "trend_version": "1.1",
+      "schema_version": "1.0",
+      "pipeline_version": "1.0",
+      "palette_version": "1.1",
+      "competitor_schedule_version": "1.0",
+      "pending_version": "1.0",
+      "relevance_version": "1.0"
+    },
+    "report_count": 1,
+    "topic_method": "llm",
+    "topic_basis": "涉及公司治理與董事人事異動，歸類於永續與外部環境。",
+    "sentiment": "negative",
+    "bmc_element": null,
+    "activity_period": {
+      "from": null,
+      "to": null
+    },
+    "sources": [
+      {
+        "source_id": "SRC_1e60a3a5c58f8989",
+        "media": "櫃買中心",
+        "url": "https://www.tpex.org.tw/openapi/v1/mopsfin_t187ap04_O#4e9e3cc53d7f0eac",
+        "title": "公告本公司獨立董事辭任",
+        "date": "2026-12-23",
+        "grade": "A",
+        "verification": {
+          "status": "verified",
+          "access": "open",
+          "checks": {
+            "V1": "pass",
+            "V2": "pass",
+            "V3": null,
+            "V4": null,
+            "V5": "pass"
+          }
+        },
+        "processed_at": "2026-12-25T09:57:03+08:00",
+        "ai_model": "gemini-3.5-flash-lite",
+        "kind": "official",
+        "companies": [
+          "全家便利商店"
+        ],
+        "wire_origin": null,
+        "sketch": null,
+        "origin": "company_announcement",
+        "original_origin_id": "ORIGIN_全家便利商店_ANNOUNCE_4025d90166e309ff",
+        "original_origin_note": "內容來自公司公告或新聞稿",
+        "versions_ref": "NEWS_0045_REV1"
+      }
+    ],
+    "facts": [
+      {
+        "fact_id": "NEWS_0045_F01",
+        "content": {
+          "zh": "全家便利商店獨立董事翁健於2026年12月23日辭職。",
+          "en": "FamilyMart independent director Weng Chien resigned on December 23, 2026."
+        },
+        "topic": "N7",
+        "source_ids": [
+          "SRC_1e60a3a5c58f8989"
+        ],
+        "independent_origin_ids": [],
+        "fact_status": "已查證",
+        "value": null,
+        "unit": null,
+        "period": null,
+        "scope": null,
+        "is_financial": false,
+        "checks": {
+          "V7": "pass",
+          "V8": null,
+          "V9": "pass",
+          "V10": null
+        },
+        "conflicting_claims": [],
+        "checked_at": "2026-12-25T09:57:03+08:00",
+        "versions_ref": "NEWS_0045_REV1",
+        "ai_model": "gemini-3.5-flash-lite",
+        "usable_in_calculation": false
+      }
+    ],
+    "verification": {
+      "status": "verified",
+      "checks": {
+        "V1": "pass",
+        "V2": "pass",
+        "V3": null,
+        "V4": null,
+        "V5": "pass"
+      },
+      "corroboration": 1,
+      "access": "open"
+    },
+    "fingerprint": "21f85e5f5821fc1b",
+    "status": "tagged",
+    "type": "分析推論",
+    "added_run_id": "2026-12-25",
+    "fact_status": "已查證"
+  },
+  {
+    "id": "NEWS_0046",
+    "revision_id": "NEWS_0046_REV1",
+    "company": "全家便利商店",
+    "scope": "familymart",
+    "companies": [
+      "全家便利商店"
+    ],
+    "event_identity": {
+      "action": "委員辭任",
+      "object": "審計委員會與薪資報酬委員會委員",
+      "event_time": "2026-12-23",
+      "location": null,
+      "merge_basis": "新事件"
+    },
+    "event_status": "reported",
+    "ai_model": "gemini-3.5-flash-lite",
+    "updated_at": "2026-12-25T09:57:03+08:00",
+    "revision_history": [],
+    "published_at": "2026-12-23T16:10:37+08:00",
+    "event_date": "2026-12-23",
+    "quarter": "2026Q4",
+    "title": "公告本公司審計委員會、薪資報酬委員會委員辭任",
+    "summary": {
+      "zh": "全家便利商店的審計委員會與薪資報酬委員會委員翁健因個人因素辭職，自2026年12月23日起生效。",
+      "en": "Weng Chien resigned from the Audit Committee and Remuneration Committee of FamilyMart due to personal reasons, effective December 23, 2026."
+    },
+    "media": "櫃買中心",
+    "url": "https://www.tpex.org.tw/openapi/v1/mopsfin_t187ap04_O#e208ae8d77f04964",
+    "url_resolved": true,
+    "citation": "櫃買中心,2026-12-23,公告本公司審計委員會、薪資報酬委員會委員辭任",
+    "grade": "A",
+    "topic": "N7",
+    "related_topics": [],
+    "topic_versions": {
+      "search_version": "1.0",
+      "source_grading_version": "1.0",
+      "media_whitelist_version": "1.0",
+      "cross_validation_version": "1.0",
+      "extraction_version": "1.0",
+      "topics_version": "2.0",
+      "event_merge_version": "1.2",
+      "source_verification_version": "1.1",
+      "fact_check_version": "1.1",
+      "exclusion_version": "1.0",
+      "model_config_version": "1.0",
+      "prompt_version": "1.0",
+      "framework_version": "1.0",
+      "trend_version": "1.1",
+      "schema_version": "1.0",
+      "pipeline_version": "1.0",
+      "palette_version": "1.1",
+      "competitor_schedule_version": "1.0",
+      "pending_version": "1.0",
+      "relevance_version": "1.0"
+    },
+    "report_count": 1,
+    "topic_method": "llm",
+    "topic_basis": "屬於公司治理範疇的委員會成員異動",
+    "sentiment": "negative",
+    "bmc_element": null,
+    "activity_period": {
+      "from": null,
+      "to": null
+    },
+    "sources": [
+      {
+        "source_id": "SRC_10218b06cfe2e5e0",
+        "media": "櫃買中心",
+        "url": "https://www.tpex.org.tw/openapi/v1/mopsfin_t187ap04_O#e208ae8d77f04964",
+        "title": "公告本公司審計委員會、薪資報酬委員會委員辭任",
+        "date": "2026-12-23",
+        "grade": "A",
+        "verification": {
+          "status": "verified",
+          "access": "open",
+          "checks": {
+            "V1": "pass",
+            "V2": "pass",
+            "V3": null,
+            "V4": null,
+            "V5": "pass"
+          }
+        },
+        "processed_at": "2026-12-25T09:57:03+08:00",
+        "ai_model": "gemini-3.5-flash-lite",
+        "kind": "official",
+        "companies": [
+          "全家便利商店"
+        ],
+        "wire_origin": null,
+        "sketch": null,
+        "origin": "company_announcement",
+        "original_origin_id": "ORIGIN_全家便利商店_ANNOUNCE_1aeaa1d05c31e1d0",
+        "original_origin_note": "內容來自公司公告或新聞稿",
+        "versions_ref": "NEWS_0046_REV1"
+      }
+    ],
+    "facts": [
+      {
+        "fact_id": "NEWS_0046_F01",
+        "content": {
+          "zh": "翁健辭任全家便利商店審計委員會與薪資報酬委員會委員。",
+          "en": "Weng Chien resigned as a member of the Audit Committee and Remuneration Committee of FamilyMart."
+        },
+        "topic": "N7",
+        "source_ids": [
+          "SRC_10218b06cfe2e5e0"
+        ],
+        "independent_origin_ids": [],
+        "fact_status": "已查證",
+        "value": null,
+        "unit": null,
+        "period": null,
+        "scope": null,
+        "is_financial": false,
+        "checks": {
+          "V7": "pass",
+          "V8": null,
+          "V9": "pass",
+          "V10": null
+        },
+        "conflicting_claims": [],
+        "checked_at": "2026-12-25T09:57:03+08:00",
+        "versions_ref": "NEWS_0046_REV1",
+        "ai_model": "gemini-3.5-flash-lite",
+        "usable_in_calculation": false
+      }
+    ],
+    "verification": {
+      "status": "verified",
+      "checks": {
+        "V1": "pass",
+        "V2": "pass",
+        "V3": null,
+        "V4": null,
+        "V5": "pass"
+      },
+      "corroboration": 1,
+      "access": "open"
+    },
+    "fingerprint": "12582a83b1200f7a",
+    "status": "tagged",
+    "type": "分析推論",
+    "added_run_id": "2026-12-25",
+    "fact_status": "已查證"
   }
 ]
