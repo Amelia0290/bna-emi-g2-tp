@@ -502,6 +502,9 @@
       "全家便利商店"
     ],
     "kind": "news",
-    "collected_at": "2026-12-25T13:53:50+08:00"
+    "collected_at": "2026-12-25T13:53:50+08:00",
+    "done_jobs": [
+      "familymart_daily"
+    ]
   }
 ]
