@@ -506,5 +506,18 @@
     "done_jobs": [
       "familymart_daily"
     ]
+  },
+  {
+    "url": "https://ec.ltn.com.tw/article/breakingnews/5684903",
+    "title": "桃機管制區內首設超商！ 全家進駐預計「明年元旦」營業",
+    "media": "自由時報",
+    "grade": "C",
+    "published_at": "2026-12-27T11:26:20+08:00",
+    "scope": "familymart",
+    "companies": [
+      "全家便利商店"
+    ],
+    "kind": "news",
+    "collected_at": "2026-12-27T11:33:26+08:00"
   }
 ]
