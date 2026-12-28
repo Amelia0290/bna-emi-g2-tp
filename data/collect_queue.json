@@ -567,5 +567,18 @@
     ],
     "kind": "news_marketing",
     "collected_at": "2026-12-28T17:24:33+08:00"
+  },
+  {
+    "url": "https://ec.ltn.com.tw/article/breakingnews/5686247",
+    "title": "台灣世界排名預估滑落51位 世界經濟成長最強前3名曝",
+    "media": "自由時報",
+    "grade": "C",
+    "published_at": "2026-12-28T20:11:28+08:00",
+    "scope": "competitor",
+    "companies": [
+      "OK mart"
+    ],
+    "kind": "news_marketing",
+    "collected_at": "2026-12-29T02:57:41+08:00"
   }
 ]
