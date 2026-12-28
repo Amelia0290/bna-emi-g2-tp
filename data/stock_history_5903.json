@@ -6496,5 +6496,14 @@
   "close": 191.0,
   "change": 2.5,
   "volume_lots": 234.0
+ },
+ {
+  "date": "2026-12-28",
+  "open": 192.5,
+  "high": 194.0,
+  "low": 187.0,
+  "close": 190.5,
+  "change": -0.5,
+  "volume_lots": 131.0
  }
 ]
