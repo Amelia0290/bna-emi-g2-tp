@@ -10394,5 +10394,636 @@
     "type": "分析推論",
     "added_run_id": "2026-12-25",
     "fact_status": "已查證"
+  },
+  {
+    "id": "COMP_0058",
+    "revision_id": "COMP_0058_REV1",
+    "company": "統一超商",
+    "scope": "competitor",
+    "companies": [
+      "統一超商"
+    ],
+    "event_identity": {
+      "action": "擴大導入自助咖啡機",
+      "object": "自助咖啡機",
+      "event_time": "2027",
+      "location": "台灣",
+      "merge_basis": "新事件"
+    },
+    "event_status": "reported",
+    "ai_model": "gemini-3.5-flash-lite",
+    "updated_at": "2026-12-28T11:57:45+08:00",
+    "revision_history": [],
+    "published_at": "2026-12-28T11:06:41+08:00",
+    "event_date": "2026-12-28",
+    "quarter": "2026Q4",
+    "title": "7-ELEVEN 加速布局無人化服務 自助咖啡機明年擴至50店",
+    "summary": {
+      "zh": "統一超商將於明年把自助咖啡機擴大導入至50家門市，藉此優化人力配置並節省工時。",
+      "en": "President Chain Store Corporation plans to expand self-service coffee machines to 50 stores next year to optimize manpower allocation and save working hours."
+    },
+    "media": "聯合新聞網",
+    "url": "https://udn.com/news/story/7241/9965803",
+    "url_resolved": true,
+    "citation": "聯合新聞網,2026-12-28,7-ELEVEN 加速布局無人化服務 自助咖啡機明年擴至50店",
+    "grade": "C",
+    "topic": "N2",
+    "related_topics": [
+      "N3"
+    ],
+    "topic_versions": {
+      "search_version": "1.0",
+      "source_grading_version": "1.0",
+      "media_whitelist_version": "1.0",
+      "cross_validation_version": "1.0",
+      "extraction_version": "1.0",
+      "topics_version": "2.0",
+      "event_merge_version": "1.2",
+      "source_verification_version": "1.1",
+      "fact_check_version": "1.1",
+      "exclusion_version": "1.0",
+      "model_config_version": "1.0",
+      "prompt_version": "1.0",
+      "framework_version": "1.0",
+      "trend_version": "1.1",
+      "schema_version": "1.0",
+      "pipeline_version": "1.0",
+      "palette_version": "1.1",
+      "competitor_schedule_version": "1.0",
+      "pending_version": "1.0",
+      "relevance_version": "1.0"
+    },
+    "report_count": 1,
+    "topic_method": "llm",
+    "topic_basis": "涉及門市設備導入與展店布局",
+    "sentiment": "positive",
+    "bmc_element": "Channels",
+    "activity_period": {
+      "from": null,
+      "to": null
+    },
+    "sources": [
+      {
+        "source_id": "SRC_ac849dc0d575b494",
+        "media": "聯合新聞網",
+        "url": "https://udn.com/news/story/7241/9965803",
+        "title": "7-ELEVEN 加速布局無人化服務 自助咖啡機明年擴至50店",
+        "date": "2026-12-28",
+        "grade": "C",
+        "verification": {
+          "status": "verified",
+          "access": "open",
+          "checks": {
+            "V1": "pass",
+            "V2": "pass",
+            "V3": "pass",
+            "V4": "pass",
+            "V5": "pass"
+          }
+        },
+        "processed_at": "2026-12-28T11:57:45+08:00",
+        "ai_model": "gemini-3.5-flash-lite",
+        "kind": "rss",
+        "companies": [
+          "統一超商"
+        ],
+        "wire_origin": null,
+        "sketch": [
+          360412,
+          2593884,
+          59542,
+          5530978,
+          3251278,
+          8742021,
+          5610445,
+          6834305,
+          738585,
+          4609991,
+          3924916,
+          982516,
+          1690079,
+          3144377,
+          2875617,
+          3920333,
+          5274239,
+          4878215,
+          815452,
+          2105236,
+          2650854,
+          5312847,
+          1929609,
+          1486095,
+          212421,
+          4521712,
+          312856,
+          6529924,
+          5763222,
+          4447702,
+          8572035,
+          1714095,
+          2948796,
+          2650448,
+          2206683,
+          11011761,
+          519233,
+          8592609,
+          4041996,
+          640506,
+          3195789,
+          5790725,
+          6073412,
+          5004163,
+          1686045,
+          8880334,
+          1973734,
+          1893878
+        ],
+        "origin": "own_reporting",
+        "original_origin_id": "ORIGIN_SRC_ac849dc0d575b494",
+        "original_origin_note": "記者自行採訪",
+        "versions_ref": "COMP_0058_REV1"
+      }
+    ],
+    "facts": [
+      {
+        "fact_id": "COMP_0058_F01",
+        "content": {
+          "zh": "自助咖啡機僅三家測試門市每月合計可節省逾700小時工時",
+          "en": "Three test stores for self-service coffee machines save a total of over 700 operating hours per month."
+        },
+        "topic": "N2",
+        "source_ids": [
+          "SRC_ac849dc0d575b494"
+        ],
+        "independent_origin_ids": [
+          "ORIGIN_SRC_ac849dc0d575b494"
+        ],
+        "fact_status": "尚未獨立證實",
+        "value": 700,
+        "unit": "小時",
+        "period": "每月",
+        "scope": "三家測試門市",
+        "is_financial": false,
+        "checks": {
+          "V7": "pass",
+          "V8": "pass",
+          "V9": "pass",
+          "V10": null
+        },
+        "conflicting_claims": [],
+        "checked_at": "2026-12-28T11:57:45+08:00",
+        "versions_ref": "COMP_0058_REV1",
+        "ai_model": "gemini-3.5-flash-lite",
+        "usable_in_calculation": false
+      },
+      {
+        "fact_id": "COMP_0058_F02",
+        "content": {
+          "zh": "預計明年將自助咖啡機擴大導入至50家門市",
+          "en": "It is expected to expand the introduction of self-service coffee machines to 50 stores next year."
+        },
+        "topic": "N2",
+        "source_ids": [
+          "SRC_ac849dc0d575b494"
+        ],
+        "independent_origin_ids": [
+          "ORIGIN_SRC_ac849dc0d575b494"
+        ],
+        "fact_status": "尚未獨立證實",
+        "value": 50,
+        "unit": "家",
+        "period": "明年",
+        "scope": "全台",
+        "is_financial": false,
+        "checks": {
+          "V7": "pass",
+          "V8": "pass",
+          "V9": "pass",
+          "V10": null
+        },
+        "conflicting_claims": [],
+        "checked_at": "2026-12-28T11:57:45+08:00",
+        "versions_ref": "COMP_0058_REV1",
+        "ai_model": "gemini-3.5-flash-lite",
+        "usable_in_calculation": false
+      }
+    ],
+    "verification": {
+      "status": "verified",
+      "checks": {
+        "V1": "pass",
+        "V2": "pass",
+        "V3": "pass",
+        "V4": "pass",
+        "V5": "pass"
+      },
+      "corroboration": 1,
+      "access": "open"
+    },
+    "fingerprint": "4fc9abdbb2657c1b",
+    "status": "tagged",
+    "type": "分析推論",
+    "added_run_id": "2026-12-28",
+    "fact_status": "尚未獨立證實"
+  },
+  {
+    "id": "COMP_0059",
+    "revision_id": "COMP_0059_REV1",
+    "company": "統一超商",
+    "scope": "competitor",
+    "companies": [
+      "統一超商"
+    ],
+    "event_identity": {
+      "action": "拓展咖啡智FUN機",
+      "object": "咖啡智FUN機",
+      "event_time": "2026",
+      "location": "台灣",
+      "merge_basis": "新事件"
+    },
+    "event_status": "reported",
+    "ai_model": "gemini-3.5-flash-lite",
+    "updated_at": "2026-12-28T11:57:45+08:00",
+    "revision_history": [],
+    "published_at": "2026-12-28T11:06:41+08:00",
+    "event_date": "2026-12-28",
+    "quarter": "2026Q4",
+    "title": "7-ELEVEN 加速布局無人化服務 自助咖啡機明年擴至50店",
+    "summary": {
+      "zh": "統一超商的咖啡智FUN機已拓展超過350台，提供消費者快速製作咖啡的自助服務。",
+      "en": "President Chain Store Corporation has expanded its smart coffee machines to over 350 units, offering consumers self-service for quick coffee preparation."
+    },
+    "media": "聯合新聞網",
+    "url": "https://udn.com/news/story/7241/9965803",
+    "url_resolved": true,
+    "citation": "聯合新聞網,2026-12-28,7-ELEVEN 加速布局無人化服務 自助咖啡機明年擴至50店",
+    "grade": "C",
+    "topic": "N2",
+    "related_topics": [
+      "N3"
+    ],
+    "topic_versions": {
+      "search_version": "1.0",
+      "source_grading_version": "1.0",
+      "media_whitelist_version": "1.0",
+      "cross_validation_version": "1.0",
+      "extraction_version": "1.0",
+      "topics_version": "2.0",
+      "event_merge_version": "1.2",
+      "source_verification_version": "1.1",
+      "fact_check_version": "1.1",
+      "exclusion_version": "1.0",
+      "model_config_version": "1.0",
+      "prompt_version": "1.0",
+      "framework_version": "1.0",
+      "trend_version": "1.1",
+      "schema_version": "1.0",
+      "pipeline_version": "1.0",
+      "palette_version": "1.1",
+      "competitor_schedule_version": "1.0",
+      "pending_version": "1.0",
+      "relevance_version": "1.0"
+    },
+    "report_count": 1,
+    "topic_method": "llm",
+    "topic_basis": "門市與自動化機台設備設置",
+    "sentiment": "positive",
+    "bmc_element": "Channels",
+    "activity_period": {
+      "from": null,
+      "to": null
+    },
+    "sources": [
+      {
+        "source_id": "SRC_ac849dc0d575b494",
+        "media": "聯合新聞網",
+        "url": "https://udn.com/news/story/7241/9965803",
+        "title": "7-ELEVEN 加速布局無人化服務 自助咖啡機明年擴至50店",
+        "date": "2026-12-28",
+        "grade": "C",
+        "verification": {
+          "status": "verified",
+          "access": "open",
+          "checks": {
+            "V1": "pass",
+            "V2": "pass",
+            "V3": "pass",
+            "V4": "pass",
+            "V5": "pass"
+          }
+        },
+        "processed_at": "2026-12-28T11:57:45+08:00",
+        "ai_model": "gemini-3.5-flash-lite",
+        "kind": "rss",
+        "companies": [
+          "統一超商"
+        ],
+        "wire_origin": null,
+        "sketch": [
+          360412,
+          2593884,
+          59542,
+          5530978,
+          3251278,
+          8742021,
+          5610445,
+          6834305,
+          738585,
+          4609991,
+          3924916,
+          982516,
+          1690079,
+          3144377,
+          2875617,
+          3920333,
+          5274239,
+          4878215,
+          815452,
+          2105236,
+          2650854,
+          5312847,
+          1929609,
+          1486095,
+          212421,
+          4521712,
+          312856,
+          6529924,
+          5763222,
+          4447702,
+          8572035,
+          1714095,
+          2948796,
+          2650448,
+          2206683,
+          11011761,
+          519233,
+          8592609,
+          4041996,
+          640506,
+          3195789,
+          5790725,
+          6073412,
+          5004163,
+          1686045,
+          8880334,
+          1973734,
+          1893878
+        ],
+        "origin": "own_reporting",
+        "original_origin_id": "ORIGIN_SRC_ac849dc0d575b494",
+        "original_origin_note": "記者自行採訪",
+        "versions_ref": "COMP_0059_REV1"
+      }
+    ],
+    "facts": [
+      {
+        "fact_id": "COMP_0059_F01",
+        "content": {
+          "zh": "咖啡智FUN機已拓展逾350台",
+          "en": "Smart coffee machines have expanded to over 350 units."
+        },
+        "topic": "N2",
+        "source_ids": [
+          "SRC_ac849dc0d575b494"
+        ],
+        "independent_origin_ids": [
+          "ORIGIN_SRC_ac849dc0d575b494"
+        ],
+        "fact_status": "尚未獨立證實",
+        "value": 350,
+        "unit": "台",
+        "period": null,
+        "scope": "全台",
+        "is_financial": false,
+        "checks": {
+          "V7": "pass",
+          "V8": "pass",
+          "V9": "pass",
+          "V10": null
+        },
+        "conflicting_claims": [],
+        "checked_at": "2026-12-28T11:57:45+08:00",
+        "versions_ref": "COMP_0059_REV1",
+        "ai_model": "gemini-3.5-flash-lite",
+        "usable_in_calculation": false
+      }
+    ],
+    "verification": {
+      "status": "verified",
+      "checks": {
+        "V1": "pass",
+        "V2": "pass",
+        "V3": "pass",
+        "V4": "pass",
+        "V5": "pass"
+      },
+      "corroboration": 1,
+      "access": "open"
+    },
+    "fingerprint": "4fc9abdbb2657c1b",
+    "status": "tagged",
+    "type": "分析推論",
+    "added_run_id": "2026-12-28",
+    "fact_status": "尚未獨立證實"
+  },
+  {
+    "id": "COMP_0060",
+    "revision_id": "COMP_0060_REV1",
+    "company": "統一超商",
+    "scope": "competitor",
+    "companies": [
+      "統一超商"
+    ],
+    "event_identity": {
+      "action": "推出智能果昔機新功能",
+      "object": "智能果昔機",
+      "event_time": "2027-01",
+      "location": "台灣",
+      "merge_basis": "新事件"
+    },
+    "event_status": "reported",
+    "ai_model": "gemini-3.5-flash-lite",
+    "updated_at": "2026-12-28T11:57:45+08:00",
+    "revision_history": [],
+    "published_at": "2026-12-28T11:06:41+08:00",
+    "event_date": "2026-12-28",
+    "quarter": "2026Q4",
+    "title": "7-ELEVEN 加速布局無人化服務 自助咖啡機明年擴至50店",
+    "summary": {
+      "zh": "統一超商的手機智能果昔機已拓展至逾100家門市，預計明年1月起測試新功能並跨足熱飲市場。",
+      "en": "President Chain Store Corporation's smart smoothie machines have expanded to over 100 stores and will test new features entering the hot beverage market starting January next year."
+    },
+    "media": "聯合新聞網",
+    "url": "https://udn.com/news/story/7241/9965803",
+    "url_resolved": true,
+    "citation": "聯合新聞網,2026-12-28,7-ELEVEN 加速布局無人化服務 自助咖啡機明年擴至50店",
+    "grade": "C",
+    "topic": "N3",
+    "related_topics": [
+      "N2"
+    ],
+    "topic_versions": {
+      "search_version": "1.0",
+      "source_grading_version": "1.0",
+      "media_whitelist_version": "1.0",
+      "cross_validation_version": "1.0",
+      "extraction_version": "1.0",
+      "topics_version": "2.0",
+      "event_merge_version": "1.2",
+      "source_verification_version": "1.1",
+      "fact_check_version": "1.1",
+      "exclusion_version": "1.0",
+      "model_config_version": "1.0",
+      "prompt_version": "1.0",
+      "framework_version": "1.0",
+      "trend_version": "1.1",
+      "schema_version": "1.0",
+      "pipeline_version": "1.0",
+      "palette_version": "1.1",
+      "competitor_schedule_version": "1.0",
+      "pending_version": "1.0",
+      "relevance_version": "1.0"
+    },
+    "report_count": 1,
+    "topic_method": "llm",
+    "topic_basis": "涉及獨家智能果昔機新品與新功能開發",
+    "sentiment": "positive",
+    "bmc_element": "Value Propositions",
+    "activity_period": {
+      "from": "2027-01-01",
+      "to": null
+    },
+    "sources": [
+      {
+        "source_id": "SRC_ac849dc0d575b494",
+        "media": "聯合新聞網",
+        "url": "https://udn.com/news/story/7241/9965803",
+        "title": "7-ELEVEN 加速布局無人化服務 自助咖啡機明年擴至50店",
+        "date": "2026-12-28",
+        "grade": "C",
+        "verification": {
+          "status": "verified",
+          "access": "open",
+          "checks": {
+            "V1": "pass",
+            "V2": "pass",
+            "V3": "pass",
+            "V4": "pass",
+            "V5": "pass"
+          }
+        },
+        "processed_at": "2026-12-28T11:57:45+08:00",
+        "ai_model": "gemini-3.5-flash-lite",
+        "kind": "rss",
+        "companies": [
+          "統一超商"
+        ],
+        "wire_origin": null,
+        "sketch": [
+          360412,
+          2593884,
+          59542,
+          5530978,
+          3251278,
+          8742021,
+          5610445,
+          6834305,
+          738585,
+          4609991,
+          3924916,
+          982516,
+          1690079,
+          3144377,
+          2875617,
+          3920333,
+          5274239,
+          4878215,
+          815452,
+          2105236,
+          2650854,
+          5312847,
+          1929609,
+          1486095,
+          212421,
+          4521712,
+          312856,
+          6529924,
+          5763222,
+          4447702,
+          8572035,
+          1714095,
+          2948796,
+          2650448,
+          2206683,
+          11011761,
+          519233,
+          8592609,
+          4041996,
+          640506,
+          3195789,
+          5790725,
+          6073412,
+          5004163,
+          1686045,
+          8880334,
+          1973734,
+          1893878
+        ],
+        "origin": "own_reporting",
+        "original_origin_id": "ORIGIN_SRC_ac849dc0d575b494",
+        "original_origin_note": "記者自行採訪",
+        "versions_ref": "COMP_0060_REV1"
+      }
+    ],
+    "facts": [
+      {
+        "fact_id": "COMP_0060_F01",
+        "content": {
+          "zh": "智能果昔機目前已拓展逾100家門市",
+          "en": "Smart smoothie machines have currently expanded to over 100 stores."
+        },
+        "topic": "N3",
+        "source_ids": [
+          "SRC_ac849dc0d575b494"
+        ],
+        "independent_origin_ids": [
+          "ORIGIN_SRC_ac849dc0d575b494"
+        ],
+        "fact_status": "尚未獨立證實",
+        "value": 100,
+        "unit": "家",
+        "period": null,
+        "scope": "全台",
+        "is_financial": false,
+        "checks": {
+          "V7": "pass",
+          "V8": "pass",
+          "V9": "pass",
+          "V10": null
+        },
+        "conflicting_claims": [],
+        "checked_at": "2026-12-28T11:57:45+08:00",
+        "versions_ref": "COMP_0060_REV1",
+        "ai_model": "gemini-3.5-flash-lite",
+        "usable_in_calculation": false
+      }
+    ],
+    "verification": {
+      "status": "verified",
+      "checks": {
+        "V1": "pass",
+        "V2": "pass",
+        "V3": "pass",
+        "V4": "pass",
+        "V5": "pass"
+      },
+      "corroboration": 1,
+      "access": "open"
+    },
+    "fingerprint": "4fc9abdbb2657c1b",
+    "status": "tagged",
+    "type": "分析推論",
+    "added_run_id": "2026-12-28",
+    "fact_status": "尚未獨立證實"
   }
 ]

@@ -522,5 +522,37 @@
     "done_jobs": [
       "familymart_daily"
     ]
+  },
+  {
+    "url": "https://udn.com/news/story/7241/9965803",
+    "title": "7-ELEVEN 加速布局無人化服務 自助咖啡機明年擴至50店",
+    "media": "聯合新聞網",
+    "grade": "C",
+    "published_at": "2026-12-28T11:06:41+08:00",
+    "scope": "competitor",
+    "companies": [
+      "統一超商"
+    ],
+    "kind": "news_marketing",
+    "collected_at": "2026-12-28T11:57:45+08:00",
+    "done_jobs": [
+      "competitor_daily"
+    ]
+  },
+  {
+    "url": "https://ec.ltn.com.tw/article/breakingnews/5685554",
+    "title": "焦點股》Gogolook：詐騙案件暴增 帶量漲停",
+    "media": "自由時報",
+    "grade": "C",
+    "published_at": "2026-12-28T10:47:19+08:00",
+    "scope": "competitor",
+    "companies": [
+      "OK mart"
+    ],
+    "kind": "news_marketing",
+    "collected_at": "2026-12-28T11:57:45+08:00",
+    "done_jobs": [
+      "competitor_daily"
+    ]
   }
 ]
