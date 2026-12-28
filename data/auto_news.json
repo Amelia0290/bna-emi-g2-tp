@@ -7982,5 +7982,203 @@
     "type": "分析推論",
     "added_run_id": "2026-12-25",
     "fact_status": "已查證"
+  },
+  {
+    "id": "NEWS_0047",
+    "revision_id": "NEWS_0047_REV1",
+    "company": "全家便利商店",
+    "scope": "familymart",
+    "companies": [
+      "全家便利商店"
+    ],
+    "event_identity": {
+      "action": "進駐",
+      "object": "桃園機場二航廈管制區內C區",
+      "event_time": "2027-01-01",
+      "location": "桃園機場二航廈管制區C區",
+      "merge_basis": "新事件"
+    },
+    "event_status": "reported",
+    "ai_model": "gemini-3.5-flash-lite",
+    "updated_at": "2026-12-28T09:45:01+08:00",
+    "revision_history": [],
+    "published_at": "2026-12-27T11:26:20+08:00",
+    "event_date": "2026-12-27",
+    "quarter": "2026Q4",
+    "title": "桃機管制區內首設超商！ 全家進駐預計「明年元旦」營業",
+    "summary": {
+      "zh": "全家便利商店進駐桃園機場二航廈管制區內C區，預計於明年元旦開始營業。",
+      "en": "FamilyMart is stationed in zone C of the restricted area of Terminal 2 at Taoyuan Airport, and is scheduled to start business on New Year's Day next year."
+    },
+    "media": "自由時報",
+    "url": "https://ec.ltn.com.tw/article/breakingnews/5684903",
+    "url_resolved": true,
+    "citation": "自由時報,2026-12-27,桃機管制區內首設超商！ 全家進駐預計「明年元旦」營業",
+    "grade": "C",
+    "topic": "N2",
+    "related_topics": [],
+    "topic_versions": {
+      "search_version": "1.0",
+      "source_grading_version": "1.0",
+      "media_whitelist_version": "1.0",
+      "cross_validation_version": "1.0",
+      "extraction_version": "1.0",
+      "topics_version": "2.0",
+      "event_merge_version": "1.2",
+      "source_verification_version": "1.1",
+      "fact_check_version": "1.1",
+      "exclusion_version": "1.0",
+      "model_config_version": "1.0",
+      "prompt_version": "1.0",
+      "framework_version": "1.0",
+      "trend_version": "1.1",
+      "schema_version": "1.0",
+      "pipeline_version": "1.0",
+      "palette_version": "1.1",
+      "competitor_schedule_version": "1.0",
+      "pending_version": "1.0",
+      "relevance_version": "1.0"
+    },
+    "report_count": 1,
+    "topic_method": "llm",
+    "topic_basis": "涉及機場管制區內的新店舖展店與營業安排。",
+    "sentiment": "positive",
+    "bmc_element": "Channels",
+    "activity_period": {
+      "from": null,
+      "to": null
+    },
+    "sources": [
+      {
+        "source_id": "SRC_573e2037cca5a28b",
+        "media": "自由時報",
+        "url": "https://ec.ltn.com.tw/article/breakingnews/5684903",
+        "title": "桃機管制區內首設超商！ 全家進駐預計「明年元旦」營業",
+        "date": "2026-12-27",
+        "grade": "C",
+        "verification": {
+          "status": "verified",
+          "access": "open",
+          "checks": {
+            "V1": "pass",
+            "V2": "pass",
+            "V3": "pass",
+            "V4": "pass",
+            "V5": "pass"
+          }
+        },
+        "processed_at": "2026-12-28T09:45:01+08:00",
+        "ai_model": "gemini-3.5-flash-lite",
+        "kind": "rss",
+        "companies": [
+          "全家便利商店"
+        ],
+        "wire_origin": null,
+        "sketch": [
+          863432,
+          12987108,
+          11413109,
+          7912632,
+          6428446,
+          3732829,
+          4573805,
+          4430665,
+          7792298,
+          16588725,
+          819807,
+          9356202,
+          5219567,
+          16142878,
+          5694753,
+          8205258,
+          16195605,
+          47239010,
+          1254140,
+          7783876,
+          17653376,
+          10311200,
+          1333935,
+          4973747,
+          3992405,
+          278007,
+          2395877,
+          9217912,
+          18777393,
+          9012864,
+          4382594,
+          1926271,
+          5774294,
+          5329866,
+          7937885,
+          8719317,
+          3688205,
+          6514237,
+          527206,
+          24350560,
+          1554867,
+          7923978,
+          2670369,
+          4547115,
+          718863,
+          5637014,
+          3843992,
+          8047952
+        ],
+        "origin": "own_reporting",
+        "original_origin_id": "ORIGIN_SRC_573e2037cca5a28b",
+        "original_origin_note": "記者自行採訪",
+        "versions_ref": "NEWS_0047_REV1"
+      }
+    ],
+    "facts": [
+      {
+        "fact_id": "NEWS_0047_F01",
+        "content": {
+          "zh": "全家將進駐桃園機場二航廈管制區內C區並預計明年元旦營業。",
+          "en": "FamilyMart will enter zone C of the restricted area in Terminal 2 of Taoyuan Airport and is expected to open on New Year's Day next year."
+        },
+        "topic": "N2",
+        "source_ids": [
+          "SRC_573e2037cca5a28b"
+        ],
+        "independent_origin_ids": [
+          "ORIGIN_SRC_573e2037cca5a28b"
+        ],
+        "fact_status": "尚未獨立證實",
+        "value": null,
+        "unit": null,
+        "period": null,
+        "scope": null,
+        "is_financial": false,
+        "checks": {
+          "V7": "pass",
+          "V8": null,
+          "V9": "pass",
+          "V10": null
+        },
+        "conflicting_claims": [],
+        "checked_at": "2026-12-28T09:45:01+08:00",
+        "versions_ref": "NEWS_0047_REV1",
+        "ai_model": "gemini-3.5-flash-lite",
+        "usable_in_calculation": false
+      }
+    ],
+    "verification": {
+      "status": "verified",
+      "checks": {
+        "V1": "pass",
+        "V2": "pass",
+        "V3": "pass",
+        "V4": "pass",
+        "V5": "pass"
+      },
+      "corroboration": 1,
+      "access": "open"
+    },
+    "fingerprint": "cce0739db55b475c",
+    "status": "tagged",
+    "type": "分析推論",
+    "added_run_id": "2026-12-28",
+    "fact_status": "尚未獨立證實"
   }
 ]
