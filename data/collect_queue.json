@@ -554,5 +554,18 @@
     "done_jobs": [
       "competitor_daily"
     ]
+  },
+  {
+    "url": "https://ec.ltn.com.tw/article/breakingnews/5686018",
+    "title": "LINE刪帳倒數4天！沒門號綁Apple或Google能保住帳號？官方回應了",
+    "media": "自由時報",
+    "grade": "C",
+    "published_at": "2026-12-28T17:06:38+08:00",
+    "scope": "competitor",
+    "companies": [
+      "OK mart"
+    ],
+    "kind": "news_marketing",
+    "collected_at": "2026-12-28T17:24:33+08:00"
   }
 ]
