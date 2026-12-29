@@ -593,5 +593,21 @@
     ],
     "kind": "news_marketing",
     "collected_at": "2026-12-29T10:22:02+08:00"
+  },
+  {
+    "url": "https://ec.ltn.com.tw/article/breakingnews/5686229",
+    "title": "最後1週！7-8月千萬發票4張未領  消費地點看這裡",
+    "media": "自由時報",
+    "grade": "C",
+    "published_at": "2026-12-29T10:30:00+08:00",
+    "scope": "familymart",
+    "companies": [
+      "全家便利商店"
+    ],
+    "kind": "news",
+    "collected_at": "2026-12-29T12:03:06+08:00",
+    "done_jobs": [
+      "familymart_daily"
+    ]
   }
 ]
