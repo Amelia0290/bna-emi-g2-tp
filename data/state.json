@@ -3,7 +3,7 @@
   "last_success_at": "2026-12-29T12:03:06+08:00",
   "last_run_id": "2026-12-29_01",
   "next_news_seq": 48,
-  "next_competitor_seq": 61,
+  "next_competitor_seq": 62,
   "next_partnership_seq": 1,
   "last_stock_date": null,
   "no_verified_news_streak": 0,
@@ -14,7 +14,7 @@
       "last_success_at": "2026-12-29T12:03:06+08:00"
     },
     "competitor_daily": {
-      "last_success_at": "2026-12-28T11:57:45+08:00"
+      "last_success_at": "2026-12-29T13:21:19+08:00"
     },
     "competitor_weekly": {
       "last_success_at": "2026-12-28T17:24:33+08:00"

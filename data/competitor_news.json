@@ -11025,5 +11025,173 @@
     "type": "分析推論",
     "added_run_id": "2026-12-28",
     "fact_status": "尚未獨立證實"
+  },
+  {
+    "id": "COMP_0061",
+    "revision_id": "COMP_0061_REV1",
+    "company": "統一超商",
+    "scope": "competitor",
+    "companies": [
+      "統一超商"
+    ],
+    "event_identity": {
+      "action": "導入",
+      "object": "AI智慧門市動線行為偵測系統",
+      "event_time": "2026-12-29",
+      "location": "台中清水綻門市、高雄夢時代一門市",
+      "merge_basis": "新事件"
+    },
+    "event_status": "reported",
+    "ai_model": "gemini-3.5-flash-lite",
+    "updated_at": "2026-12-29T13:21:19+08:00",
+    "revision_history": [],
+    "published_at": "2026-12-29T09:30:50+08:00",
+    "event_date": "2026-12-29",
+    "quarter": "2026Q4",
+    "title": "中保科旗下立保科技攜手統一超商 共同導入AI智慧門市系統",
+    "summary": {
+      "zh": "統一超商與立保科技合作，於旗下門市導入AI智慧門市動線行為偵測系統，以精準掌握空間熱區與防損管理。",
+      "en": "President Chain Store Corp. collaborated with Lipao Security to introduce an AI smart store traffic and behavior detection system in selected convenience stores to optimize spatial heat maps and loss prevention."
+    },
+    "media": "聯合新聞網",
+    "url": "https://udn.com/news/story/7240/9967701",
+    "url_resolved": true,
+    "citation": "聯合新聞網,2026-12-29,中保科旗下立保科技攜手統一超商 共同導入AI智慧門市系統",
+    "grade": "C",
+    "topic": "N2",
+    "related_topics": [
+      "N6"
+    ],
+    "topic_versions": {
+      "search_version": "1.0",
+      "source_grading_version": "1.0",
+      "media_whitelist_version": "1.0",
+      "cross_validation_version": "1.0",
+      "extraction_version": "1.0",
+      "topics_version": "2.0",
+      "event_merge_version": "1.2",
+      "source_verification_version": "1.1",
+      "fact_check_version": "1.1",
+      "exclusion_version": "1.0",
+      "model_config_version": "1.0",
+      "prompt_version": "1.0",
+      "framework_version": "1.0",
+      "trend_version": "1.1",
+      "schema_version": "1.0",
+      "pipeline_version": "1.0",
+      "palette_version": "1.1",
+      "competitor_schedule_version": "1.0",
+      "pending_version": "1.0",
+      "relevance_version": "1.0"
+    },
+    "report_count": 1,
+    "topic_method": "llm",
+    "topic_basis": "在門市導入AI智慧門市系統屬於店舖與店型升級範疇",
+    "sentiment": "positive",
+    "bmc_element": "Channels",
+    "activity_period": {
+      "from": null,
+      "to": null
+    },
+    "sources": [
+      {
+        "source_id": "SRC_9d5d0c30528e4973",
+        "media": "聯合新聞網",
+        "url": "https://udn.com/news/story/7240/9967701",
+        "title": "中保科旗下立保科技攜手統一超商 共同導入AI智慧門市系統",
+        "date": "2026-12-29",
+        "grade": "C",
+        "verification": {
+          "status": "verified",
+          "access": "open",
+          "checks": {
+            "V1": "pass",
+            "V2": "pass",
+            "V3": "pass",
+            "V4": "pass",
+            "V5": "pass"
+          }
+        },
+        "processed_at": "2026-12-29T13:21:19+08:00",
+        "ai_model": "gemini-3.5-flash-lite",
+        "kind": "rss",
+        "companies": [
+          "統一超商"
+        ],
+        "wire_origin": null,
+        "sketch": [
+          1406060,
+          1520631,
+          1362437,
+          1243895,
+          3857366,
+          2883120,
+          473244,
+          2473441,
+          903260,
+          349664,
+          4921866,
+          519279,
+          1427598,
+          3007192,
+          2006555,
+          1020399,
+          4657325,
+          1694971,
+          143076,
+          2245205,
+          328753,
+          1151142,
+          2644417,
+          1101865,
+          421664,
+          885754,
+          3619070,
+          879744,
+          166267,
+          2477119,
+          2363318,
+          438212,
+          2697914,
+          1362396,
+          908911,
+          414529,
+          1737731,
+          2532145,
+          3137128,
+          2214608,
+          2082288,
+          4044420,
+          3830414,
+          1902346,
+          4054949,
+          1245611,
+          1426914,
+          397222
+        ],
+        "origin": "own_reporting",
+        "original_origin_id": "ORIGIN_SRC_9d5d0c30528e4973",
+        "original_origin_note": "記者自行採訪",
+        "versions_ref": "COMP_0061_REV1"
+      }
+    ],
+    "facts": [],
+    "verification": {
+      "status": "verified",
+      "checks": {
+        "V1": "pass",
+        "V2": "pass",
+        "V3": "pass",
+        "V4": "pass",
+        "V5": "pass"
+      },
+      "corroboration": 1,
+      "access": "open"
+    },
+    "fingerprint": "3ad7cbdecdd11551",
+    "status": "tagged",
+    "type": "分析推論",
+    "added_run_id": "2026-12-29",
+    "fact_status": "尚未獨立證實"
   }
 ]
