@@ -580,5 +580,18 @@
     ],
     "kind": "news_marketing",
     "collected_at": "2026-12-29T02:57:41+08:00"
+  },
+  {
+    "url": "https://udn.com/news/story/7240/9967701",
+    "title": "中保科旗下立保科技攜手統一超商 共同導入AI智慧門市系統",
+    "media": "聯合新聞網",
+    "grade": "C",
+    "published_at": "2026-12-29T09:30:50+08:00",
+    "scope": "competitor",
+    "companies": [
+      "統一超商"
+    ],
+    "kind": "news_marketing",
+    "collected_at": "2026-12-29T10:22:02+08:00"
   }
 ]
