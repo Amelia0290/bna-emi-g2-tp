@@ -758,5 +758,18 @@
     "done_jobs": [
       "competitor_daily"
     ]
+  },
+  {
+    "url": "https://www.cna.com.tw/news/aopl/202612310005.aspx",
+    "title": "紐時：SpaceX暗中用Anthropic AI訓練Grok",
+    "media": "中央社",
+    "grade": "B",
+    "published_at": "2026-12-31T01:32:29+08:00",
+    "scope": "competitor",
+    "companies": [
+      "OK mart"
+    ],
+    "kind": "news_marketing",
+    "collected_at": "2026-12-31T06:01:54+08:00"
   }
 ]
