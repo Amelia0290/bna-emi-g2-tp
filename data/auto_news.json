@@ -8180,5 +8180,774 @@
     "type": "分析推論",
     "added_run_id": "2026-12-28",
     "fact_status": "尚未獨立證實"
+  },
+  {
+    "id": "NEWS_0048",
+    "revision_id": "NEWS_0048_REV1",
+    "company": "全家便利商店",
+    "scope": "familymart",
+    "companies": [
+      "全家便利商店"
+    ],
+    "event_identity": {
+      "action": "出租不動產使用權資產給子公司全台物流",
+      "object": "高雄市岡山區聖森路不動產使用權資產",
+      "event_time": "2026-12-28",
+      "location": "高雄市岡山區",
+      "merge_basis": "新事件"
+    },
+    "event_status": "reported",
+    "ai_model": "gemini-3.5-flash-lite",
+    "updated_at": "2026-12-30T10:18:17+08:00",
+    "revision_history": [],
+    "published_at": "2026-12-28T19:22:30+08:00",
+    "event_date": "2026-12-28",
+    "quarter": "2026Q4",
+    "title": "代重要子公司全台物流股份有限公司公告取得不動產使用權資產",
+    "summary": {
+      "zh": "全家便利商店將高雄市岡山區之不動產使用權資產出租予子公司全台物流作為營運使用。",
+      "en": "FamilyMart leased real estate right-of-use assets in Cingshen Road, Kaohsiung to its subsidiary Taiwan Logistics for operational use."
+    },
+    "media": "櫃買中心",
+    "url": "https://www.tpex.org.tw/openapi/v1/mopsfin_t187ap04_O#830f600278f051a1",
+    "url_resolved": true,
+    "citation": "櫃買中心,2026-12-28,代重要子公司全台物流股份有限公司公告取得不動產使用權資產",
+    "grade": "A",
+    "topic": "N5",
+    "related_topics": [
+      "N1"
+    ],
+    "topic_versions": {
+      "search_version": "1.0",
+      "source_grading_version": "1.0",
+      "media_whitelist_version": "1.0",
+      "cross_validation_version": "1.0",
+      "extraction_version": "1.0",
+      "topics_version": "2.0",
+      "event_merge_version": "1.2",
+      "source_verification_version": "1.1",
+      "fact_check_version": "1.1",
+      "exclusion_version": "1.0",
+      "model_config_version": "1.0",
+      "prompt_version": "1.0",
+      "framework_version": "1.0",
+      "trend_version": "1.1",
+      "schema_version": "1.0",
+      "pipeline_version": "1.0",
+      "palette_version": "1.1",
+      "competitor_schedule_version": "1.0",
+      "pending_version": "1.0",
+      "relevance_version": "1.0"
+    },
+    "report_count": 1,
+    "topic_method": "llm",
+    "topic_basis": "涉及物流相關不動產租賃與倉儲營運安排",
+    "sentiment": "positive",
+    "bmc_element": "Key Activities",
+    "activity_period": {
+      "from": "2027-01-01",
+      "to": "2027-12-31"
+    },
+    "sources": [
+      {
+        "source_id": "SRC_f43f8bda51eef7e4",
+        "media": "櫃買中心",
+        "url": "https://www.tpex.org.tw/openapi/v1/mopsfin_t187ap04_O#830f600278f051a1",
+        "title": "代重要子公司全台物流股份有限公司公告取得不動產使用權資產",
+        "date": "2026-12-28",
+        "grade": "A",
+        "verification": {
+          "status": "verified",
+          "access": "open",
+          "checks": {
+            "V1": "pass",
+            "V2": "pass",
+            "V3": null,
+            "V4": null,
+            "V5": "pass"
+          }
+        },
+        "processed_at": "2026-12-30T10:18:17+08:00",
+        "ai_model": "gemini-3.5-flash-lite",
+        "kind": "official",
+        "companies": [
+          "全家便利商店"
+        ],
+        "wire_origin": null,
+        "sketch": null,
+        "origin": "company_announcement",
+        "original_origin_id": "ORIGIN_全家便利商店_ANNOUNCE_6657ce0c97352d89",
+        "original_origin_note": "內容來自公司公告或新聞稿",
+        "versions_ref": "NEWS_0048_REV1"
+      }
+    ],
+    "facts": [
+      {
+        "fact_id": "NEWS_0048_F01",
+        "content": {
+          "zh": "交易單位數量為1,764坪。",
+          "en": "The transaction unit quantity is 1,764 pings."
+        },
+        "topic": "N5",
+        "source_ids": [
+          "SRC_f43f8bda51eef7e4"
+        ],
+        "independent_origin_ids": [],
+        "fact_status": "已查證",
+        "value": 1764,
+        "unit": "坪",
+        "period": "2027.01.01起至2027.12.31止",
+        "scope": "部分面積",
+        "is_financial": false,
+        "checks": {
+          "V7": "pass",
+          "V8": "pass",
+          "V9": "pass",
+          "V10": null
+        },
+        "conflicting_claims": [],
+        "checked_at": "2026-12-30T10:18:17+08:00",
+        "versions_ref": "NEWS_0048_REV1",
+        "ai_model": "gemini-3.5-flash-lite",
+        "usable_in_calculation": false
+      },
+      {
+        "fact_id": "NEWS_0048_F02",
+        "content": {
+          "zh": "每月租賃交易總金額約新台幣2,002,330元（未稅）。",
+          "en": "The total monthly lease transaction amount is approximately NTD 2,002,330 (excluding tax)."
+        },
+        "topic": "N5",
+        "source_ids": [
+          "SRC_f43f8bda51eef7e4"
+        ],
+        "independent_origin_ids": [],
+        "fact_status": "已查證",
+        "value": 2002330,
+        "unit": "元",
+        "period": "每月",
+        "scope": "個體",
+        "is_financial": true,
+        "checks": {
+          "V7": "pass",
+          "V8": "pass",
+          "V9": "pass",
+          "V10": null
+        },
+        "conflicting_claims": [],
+        "checked_at": "2026-12-30T10:18:17+08:00",
+        "versions_ref": "NEWS_0048_REV1",
+        "ai_model": "gemini-3.5-flash-lite",
+        "usable_in_calculation": true
+      },
+      {
+        "fact_id": "NEWS_0048_F03",
+        "content": {
+          "zh": "使用權資產金額合計為新台幣23,759,436元（未稅）。",
+          "en": "The total right-of-use asset amount is NTD 23,759,436 (excluding tax)."
+        },
+        "topic": "N5",
+        "source_ids": [
+          "SRC_f43f8bda51eef7e4"
+        ],
+        "independent_origin_ids": [],
+        "fact_status": "尚未獨立證實",
+        "value": 23759436,
+        "unit": "元",
+        "period": null,
+        "scope": "個體",
+        "is_financial": true,
+        "checks": {
+          "V7": "pass",
+          "V8": "fail",
+          "V9": "pass",
+          "V10": null
+        },
+        "conflicting_claims": [],
+        "checked_at": "2026-12-30T10:18:17+08:00",
+        "versions_ref": "NEWS_0048_REV1",
+        "ai_model": "gemini-3.5-flash-lite",
+        "usable_in_calculation": false
+      }
+    ],
+    "verification": {
+      "status": "verified",
+      "checks": {
+        "V1": "pass",
+        "V2": "pass",
+        "V3": null,
+        "V4": null,
+        "V5": "pass"
+      },
+      "corroboration": 1,
+      "access": "open"
+    },
+    "fingerprint": "156cc6b1d0774ea5",
+    "status": "tagged",
+    "type": "分析推論",
+    "added_run_id": "2026-12-30",
+    "fact_status": "尚未獨立證實"
+  },
+  {
+    "id": "NEWS_0049",
+    "revision_id": "NEWS_0049_REV1",
+    "company": "全家便利商店",
+    "scope": "familymart",
+    "companies": [
+      "全家便利商店"
+    ],
+    "event_identity": {
+      "action": "出租不動產使用權資產給子公司",
+      "object": "桃園市大溪區廠房及增建碼頭不動產使用權資產",
+      "event_time": "2026-12-28",
+      "location": "桃園市大溪區",
+      "merge_basis": "新事件"
+    },
+    "event_status": "reported",
+    "ai_model": "gemini-3.5-flash-lite",
+    "updated_at": "2026-12-30T10:18:17+08:00",
+    "revision_history": [],
+    "published_at": "2026-12-28T19:23:07+08:00",
+    "event_date": "2026-12-28",
+    "quarter": "2026Q4",
+    "title": "代子公司日翊文化行銷股份有限公司公告取得不動產使用權資產",
+    "summary": {
+      "zh": "全家便利商店之子公司日翊文化行銷向全家取得位於桃園市大溪區之廠房與增建碼頭不動產使用權資產，作為辦公及營業場所使用。",
+      "en": "FamilyMart's subsidiary, Jiyi Logistics, acquired the right-of-use assets of a factory and expanded docks in Daxi District, Taoyuan City from FamilyMart for use as an office and business premises."
+    },
+    "media": "櫃買中心",
+    "url": "https://www.tpex.org.tw/openapi/v1/mopsfin_t187ap04_O#9b16d1d2e24b6bf9",
+    "url_resolved": true,
+    "citation": "櫃買中心,2026-12-28,代子公司日翊文化行銷股份有限公司公告取得不動產使用權資產",
+    "grade": "A",
+    "topic": "N5",
+    "related_topics": [
+      "N1"
+    ],
+    "topic_versions": {
+      "search_version": "1.0",
+      "source_grading_version": "1.0",
+      "media_whitelist_version": "1.0",
+      "cross_validation_version": "1.0",
+      "extraction_version": "1.0",
+      "topics_version": "2.0",
+      "event_merge_version": "1.2",
+      "source_verification_version": "1.1",
+      "fact_check_version": "1.1",
+      "exclusion_version": "1.0",
+      "model_config_version": "1.0",
+      "prompt_version": "1.0",
+      "framework_version": "1.0",
+      "trend_version": "1.1",
+      "schema_version": "1.0",
+      "pipeline_version": "1.0",
+      "palette_version": "1.1",
+      "competitor_schedule_version": "1.0",
+      "pending_version": "1.0",
+      "relevance_version": "1.0"
+    },
+    "report_count": 1,
+    "topic_method": "llm",
+    "topic_basis": "涉及物流相關廠房與不動產使用權資產交易",
+    "sentiment": "positive",
+    "bmc_element": "Key Activities",
+    "activity_period": {
+      "from": "2027-01-01",
+      "to": "2031-12-31"
+    },
+    "sources": [
+      {
+        "source_id": "SRC_77ae89a8d226d24e",
+        "media": "櫃買中心",
+        "url": "https://www.tpex.org.tw/openapi/v1/mopsfin_t187ap04_O#9b16d1d2e24b6bf9",
+        "title": "代子公司日翊文化行銷股份有限公司公告取得不動產使用權資產",
+        "date": "2026-12-28",
+        "grade": "A",
+        "verification": {
+          "status": "verified",
+          "access": "open",
+          "checks": {
+            "V1": "pass",
+            "V2": "pass",
+            "V3": null,
+            "V4": null,
+            "V5": "pass"
+          }
+        },
+        "processed_at": "2026-12-30T10:18:17+08:00",
+        "ai_model": "gemini-3.5-flash-lite",
+        "kind": "official",
+        "companies": [
+          "全家便利商店"
+        ],
+        "wire_origin": null,
+        "sketch": null,
+        "origin": "company_announcement",
+        "original_origin_id": "ORIGIN_全家便利商店_ANNOUNCE_24779d128f1dc72e",
+        "original_origin_note": "內容來自公司公告或新聞稿",
+        "versions_ref": "NEWS_0049_REV1"
+      }
+    ],
+    "facts": [
+      {
+        "fact_id": "NEWS_0049_F01",
+        "content": {
+          "zh": "交易單位數量為10,132.47坪。",
+          "en": "The transaction unit quantity is 10,132.47 pings."
+        },
+        "topic": "N5",
+        "source_ids": [
+          "SRC_77ae89a8d226d24e"
+        ],
+        "independent_origin_ids": [],
+        "fact_status": "已查證",
+        "value": 10132.47,
+        "unit": "坪",
+        "period": null,
+        "scope": null,
+        "is_financial": false,
+        "checks": {
+          "V7": "pass",
+          "V8": "pass",
+          "V9": "pass",
+          "V10": null
+        },
+        "conflicting_claims": [],
+        "checked_at": "2026-12-30T10:18:17+08:00",
+        "versions_ref": "NEWS_0049_REV1",
+        "ai_model": "gemini-3.5-flash-lite",
+        "usable_in_calculation": false
+      },
+      {
+        "fact_id": "NEWS_0049_F02",
+        "content": {
+          "zh": "交易總金額每月約新台幣3,035,803元未稅。",
+          "en": "The total monthly transaction amount is approximately NTD 3,035,803 excluding tax."
+        },
+        "topic": "N5",
+        "source_ids": [
+          "SRC_77ae89a8d226d24e"
+        ],
+        "independent_origin_ids": [],
+        "fact_status": "尚未獨立證實",
+        "value": 3035803,
+        "unit": "元",
+        "period": "每月",
+        "scope": null,
+        "is_financial": true,
+        "checks": {
+          "V7": "pass",
+          "V8": "fail",
+          "V9": "pass",
+          "V10": null
+        },
+        "conflicting_claims": [],
+        "checked_at": "2026-12-30T10:18:17+08:00",
+        "versions_ref": "NEWS_0049_REV1",
+        "ai_model": "gemini-3.5-flash-lite",
+        "usable_in_calculation": false
+      },
+      {
+        "fact_id": "NEWS_0049_F03",
+        "content": {
+          "zh": "使用權資產金額合計為新台幣172,059,912元未稅。",
+          "en": "The total amount of right-of-use assets is NTD 172,059,912 excluding tax."
+        },
+        "topic": "N5",
+        "source_ids": [
+          "SRC_77ae89a8d226d24e"
+        ],
+        "independent_origin_ids": [],
+        "fact_status": "尚未獨立證實",
+        "value": 172059912,
+        "unit": "元",
+        "period": null,
+        "scope": null,
+        "is_financial": true,
+        "checks": {
+          "V7": "pass",
+          "V8": "fail",
+          "V9": "pass",
+          "V10": null
+        },
+        "conflicting_claims": [],
+        "checked_at": "2026-12-30T10:18:17+08:00",
+        "versions_ref": "NEWS_0049_REV1",
+        "ai_model": "gemini-3.5-flash-lite",
+        "usable_in_calculation": false
+      },
+      {
+        "fact_id": "NEWS_0049_F04",
+        "content": {
+          "zh": "租賃期間自116年1月1日起至120年12月31日止。",
+          "en": "The lease period is from January 1, 2027 to December 31, 2031."
+        },
+        "topic": "N5",
+        "source_ids": [
+          "SRC_77ae89a8d226d24e"
+        ],
+        "independent_origin_ids": [],
+        "fact_status": "已查證",
+        "value": null,
+        "unit": null,
+        "period": "2027-01-01至2031-12-31",
+        "scope": null,
+        "is_financial": false,
+        "checks": {
+          "V7": "pass",
+          "V8": null,
+          "V9": "pass",
+          "V10": null
+        },
+        "conflicting_claims": [],
+        "checked_at": "2026-12-30T10:18:17+08:00",
+        "versions_ref": "NEWS_0049_REV1",
+        "ai_model": "gemini-3.5-flash-lite",
+        "usable_in_calculation": false
+      }
+    ],
+    "verification": {
+      "status": "verified",
+      "checks": {
+        "V1": "pass",
+        "V2": "pass",
+        "V3": null,
+        "V4": null,
+        "V5": "pass"
+      },
+      "corroboration": 1,
+      "access": "open"
+    },
+    "fingerprint": "932e85b63acb7025",
+    "status": "tagged",
+    "type": "分析推論",
+    "added_run_id": "2026-12-30",
+    "fact_status": "尚未獨立證實"
+  },
+  {
+    "id": "NEWS_0050",
+    "revision_id": "NEWS_0050_REV3",
+    "company": "全家便利商店",
+    "scope": "familymart",
+    "companies": [
+      "全家便利商店"
+    ],
+    "event_identity": {
+      "action": "召開董事會代行股東會職權",
+      "object": "全台物流股份有限公司",
+      "event_time": "2026-12-28",
+      "location": null,
+      "merge_basis": "同一企業、3 天內、事件對象重疊 100%、摘要相近 29%"
+    },
+    "event_status": "reported",
+    "ai_model": "gemini-3.5-flash-lite",
+    "updated_at": "2026-12-30T10:18:17+08:00",
+    "revision_history": [
+      {
+        "revision_id": "NEWS_0050_REV2",
+        "change": "add_source",
+        "source_id": "SRC_4e095c09f1a103a4",
+        "merge_basis": "同一企業、3 天內、事件對象重疊 56%、摘要相近 27%",
+        "updated_at": "2026-12-30T10:18:17+08:00",
+        "versions": {
+          "search_version": "1.0",
+          "source_grading_version": "1.0",
+          "media_whitelist_version": "1.0",
+          "cross_validation_version": "1.0",
+          "extraction_version": "1.0",
+          "topics_version": "2.0",
+          "event_merge_version": "1.2",
+          "source_verification_version": "1.1",
+          "fact_check_version": "1.1",
+          "exclusion_version": "1.0",
+          "model_config_version": "1.0",
+          "prompt_version": "1.0",
+          "framework_version": "1.0",
+          "trend_version": "1.1",
+          "schema_version": "1.0",
+          "pipeline_version": "1.0",
+          "palette_version": "1.1",
+          "competitor_schedule_version": "1.0",
+          "pending_version": "1.0",
+          "relevance_version": "1.0"
+        }
+      },
+      {
+        "revision_id": "NEWS_0050_REV3",
+        "change": "add_source",
+        "source_id": "SRC_597a93621bd02996",
+        "merge_basis": "同一企業、3 天內、事件對象重疊 100%、摘要相近 29%",
+        "updated_at": "2026-12-30T10:18:17+08:00",
+        "versions": {
+          "search_version": "1.0",
+          "source_grading_version": "1.0",
+          "media_whitelist_version": "1.0",
+          "cross_validation_version": "1.0",
+          "extraction_version": "1.0",
+          "topics_version": "2.0",
+          "event_merge_version": "1.2",
+          "source_verification_version": "1.1",
+          "fact_check_version": "1.1",
+          "exclusion_version": "1.0",
+          "model_config_version": "1.0",
+          "prompt_version": "1.0",
+          "framework_version": "1.0",
+          "trend_version": "1.1",
+          "schema_version": "1.0",
+          "pipeline_version": "1.0",
+          "palette_version": "1.1",
+          "competitor_schedule_version": "1.0",
+          "pending_version": "1.0",
+          "relevance_version": "1.0"
+        }
+      }
+    ],
+    "published_at": "2026-12-28T19:23:47+08:00",
+    "event_date": "2026-12-28",
+    "quarter": "2026Q4",
+    "title": "代重要子公司全台物流(股)公司公告董事會 (代行股東會職權)重要決議事項",
+    "summary": {
+      "zh": "全家便利商店的重要子公司全台物流公司公告董事會代行股東會職權的重要決議事項。",
+      "en": "Full Family Convenience Store's important subsidiary, Taiwan Logistics Co., announced the important resolutions of the board of directors acting on behalf of the shareholders' meeting."
+    },
+    "media": "櫃買中心",
+    "url": "https://www.tpex.org.tw/openapi/v1/mopsfin_t187ap04_O#d0aba9eb4f1829ef",
+    "url_resolved": true,
+    "citation": "櫃買中心,2026-12-28,代重要子公司全台物流(股)公司公告董事會 (代行股東會職權)重要決議事項",
+    "grade": "A",
+    "topic": "N5",
+    "related_topics": [],
+    "topic_versions": {
+      "search_version": "1.0",
+      "source_grading_version": "1.0",
+      "media_whitelist_version": "1.0",
+      "cross_validation_version": "1.0",
+      "extraction_version": "1.0",
+      "topics_version": "2.0",
+      "event_merge_version": "1.2",
+      "source_verification_version": "1.1",
+      "fact_check_version": "1.1",
+      "exclusion_version": "1.0",
+      "model_config_version": "1.0",
+      "prompt_version": "1.0",
+      "framework_version": "1.0",
+      "trend_version": "1.1",
+      "schema_version": "1.0",
+      "pipeline_version": "1.0",
+      "palette_version": "1.1",
+      "competitor_schedule_version": "1.0",
+      "pending_version": "1.0",
+      "relevance_version": "1.0"
+    },
+    "report_count": 3,
+    "topic_method": "llm",
+    "topic_basis": "涉及物流子公司全台物流之公司治理決議",
+    "sentiment": "positive",
+    "bmc_element": "Key Activities",
+    "activity_period": {
+      "from": null,
+      "to": null
+    },
+    "sources": [
+      {
+        "source_id": "SRC_54fdb2c8eab31f43",
+        "media": "櫃買中心",
+        "url": "https://www.tpex.org.tw/openapi/v1/mopsfin_t187ap04_O#d0aba9eb4f1829ef",
+        "title": "代重要子公司全台物流(股)公司公告董事會 (代行股東會職權)重要決議事項",
+        "date": "2026-12-28",
+        "grade": "A",
+        "verification": {
+          "status": "verified",
+          "access": "open",
+          "checks": {
+            "V1": "pass",
+            "V2": "pass",
+            "V3": null,
+            "V4": null,
+            "V5": "pass"
+          }
+        },
+        "processed_at": "2026-12-30T10:18:17+08:00",
+        "ai_model": "gemini-3.5-flash-lite",
+        "kind": "official",
+        "companies": [
+          "全家便利商店"
+        ],
+        "wire_origin": null,
+        "sketch": null,
+        "origin": "company_announcement",
+        "original_origin_id": "ORIGIN_全家便利商店_ANNOUNCE_b8a26edb2d1ed6af",
+        "original_origin_note": "內容來自公司公告或新聞稿",
+        "versions_ref": "NEWS_0050_REV1"
+      },
+      {
+        "source_id": "SRC_4e095c09f1a103a4",
+        "media": "櫃買中心",
+        "url": "https://www.tpex.org.tw/openapi/v1/mopsfin_t187ap04_O#98309abfe1e528c4",
+        "title": "代重要子公司全台物流(股)公司公告法人股東重新 指派董監事",
+        "date": "2026-12-28",
+        "grade": "A",
+        "verification": {
+          "status": "verified",
+          "access": "open",
+          "checks": {
+            "V1": "pass",
+            "V2": "pass",
+            "V3": null,
+            "V4": null,
+            "V5": "pass"
+          }
+        },
+        "processed_at": "2026-12-30T10:18:17+08:00",
+        "ai_model": "gemini-3.5-flash-lite",
+        "kind": "official",
+        "companies": [
+          "全家便利商店"
+        ],
+        "wire_origin": null,
+        "sketch": null,
+        "origin": "company_announcement",
+        "original_origin_id": "ORIGIN_全家便利商店_ANNOUNCE_8b9a441a0a2f3890",
+        "original_origin_note": "內容來自公司公告或新聞稿",
+        "versions_ref": "NEWS_0050_REV2"
+      },
+      {
+        "source_id": "SRC_597a93621bd02996",
+        "media": "櫃買中心",
+        "url": "https://www.tpex.org.tw/openapi/v1/mopsfin_t187ap04_O#8fd1f6c87529f14b",
+        "title": "代重要子公司全台物流(股)公司公告推選董事長",
+        "date": "2026-12-28",
+        "grade": "A",
+        "verification": {
+          "status": "verified",
+          "access": "open",
+          "checks": {
+            "V1": "pass",
+            "V2": "pass",
+            "V3": null,
+            "V4": null,
+            "V5": "pass"
+          }
+        },
+        "processed_at": "2026-12-30T10:18:17+08:00",
+        "ai_model": "gemini-3.5-flash-lite",
+        "kind": "official",
+        "companies": [
+          "全家便利商店"
+        ],
+        "wire_origin": null,
+        "sketch": null,
+        "origin": "company_announcement",
+        "original_origin_id": "ORIGIN_全家便利商店_ANNOUNCE_6add050ea67a1e59",
+        "original_origin_note": "內容來自公司公告或新聞稿",
+        "versions_ref": "NEWS_0050_REV3"
+      }
+    ],
+    "facts": [
+      {
+        "fact_id": "NEWS_0050_F01",
+        "content": {
+          "zh": "全台物流公司於115年12月28日召開董事會代行股東會職權。",
+          "en": "Taiwan Logistics held a board meeting acting on behalf of the shareholders' meeting on December 28, 2026."
+        },
+        "topic": "N5",
+        "source_ids": [
+          "SRC_54fdb2c8eab31f43"
+        ],
+        "independent_origin_ids": [],
+        "fact_status": "已查證",
+        "value": null,
+        "unit": null,
+        "period": "115/12/28",
+        "scope": "子公司",
+        "is_financial": false,
+        "checks": {
+          "V7": "pass",
+          "V8": null,
+          "V9": "pass",
+          "V10": null
+        },
+        "conflicting_claims": [],
+        "checked_at": "2026-12-30T10:18:17+08:00",
+        "versions_ref": "NEWS_0050_REV1",
+        "ai_model": "gemini-3.5-flash-lite",
+        "usable_in_calculation": false
+      },
+      {
+        "fact_id": "NEWS_0050_F02",
+        "content": {
+          "zh": "全家便利商店重新指派全台物流董監事，生效日期為2026年12月28日。",
+          "en": "FamilyMart reappointed directors and supervisors of Taiwan Logistics, effective on December 28, 2026."
+        },
+        "topic": "N5",
+        "source_ids": [
+          "SRC_4e095c09f1a103a4"
+        ],
+        "independent_origin_ids": [],
+        "fact_status": "已查證",
+        "value": null,
+        "unit": null,
+        "period": null,
+        "scope": null,
+        "is_financial": false,
+        "checks": {
+          "V7": "pass",
+          "V8": null,
+          "V9": "pass",
+          "V10": null
+        },
+        "conflicting_claims": [],
+        "checked_at": "2026-12-30T10:18:17+08:00",
+        "versions_ref": "NEWS_0050_REV2",
+        "ai_model": "gemini-3.5-flash-lite",
+        "usable_in_calculation": false
+      },
+      {
+        "fact_id": "NEWS_0050_F03",
+        "content": {
+          "zh": "全台物流股份有限公司於2026年12月28日重新推選董事長，由王智正擔任新任董事長。",
+          "en": "All-Taiwan Logistics Co., Ltd. re-elected its chairman on December 28, 2026, with Wang Chih-Cheng assuming the role."
+        },
+        "topic": "N5",
+        "source_ids": [
+          "SRC_597a93621bd02996"
+        ],
+        "independent_origin_ids": [],
+        "fact_status": "已查證",
+        "value": null,
+        "unit": null,
+        "period": null,
+        "scope": "子公司",
+        "is_financial": false,
+        "checks": {
+          "V7": "pass",
+          "V8": null,
+          "V9": "pass",
+          "V10": null
+        },
+        "conflicting_claims": [],
+        "checked_at": "2026-12-30T10:18:17+08:00",
+        "versions_ref": "NEWS_0050_REV3",
+        "ai_model": "gemini-3.5-flash-lite",
+        "usable_in_calculation": false
+      }
+    ],
+    "verification": {
+      "status": "verified",
+      "checks": {
+        "V1": "pass",
+        "V2": "pass",
+        "V3": null,
+        "V4": null,
+        "V5": "pass"
+      },
+      "corroboration": 1,
+      "access": "open"
+    },
+    "fingerprint": "ac99b566890d80fb",
+    "status": "tagged",
+    "type": "分析推論",
+    "added_run_id": "2026-12-30",
+    "fact_status": "已查證"
   }
 ]
