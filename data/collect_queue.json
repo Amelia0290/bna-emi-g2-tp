@@ -770,7 +770,10 @@
       "OK mart"
     ],
     "kind": "news_marketing",
-    "collected_at": "2026-12-31T06:01:54+08:00"
+    "collected_at": "2026-12-31T06:01:54+08:00",
+    "done_jobs": [
+      "competitor_daily"
+    ]
   },
   {
     "url": "https://udn.com/news/story/7240/9971115",
@@ -783,7 +786,10 @@
       "OK mart"
     ],
     "kind": "news_marketing",
-    "collected_at": "2026-12-31T09:59:53+08:00"
+    "collected_at": "2026-12-31T09:59:53+08:00",
+    "done_jobs": [
+      "competitor_daily"
+    ]
   },
   {
     "url": "https://ec.ltn.com.tw/article/breakingnews/5688505",
@@ -796,6 +802,25 @@
       "OK mart"
     ],
     "kind": "news_marketing",
-    "collected_at": "2026-12-31T09:59:53+08:00"
+    "collected_at": "2026-12-31T09:59:53+08:00",
+    "done_jobs": [
+      "competitor_daily"
+    ]
+  },
+  {
+    "url": "https://ec.ltn.com.tw/article/breakingnews/5688736",
+    "title": "航空城3大基地進度曝光 星宇、統一取得建照 逾500億中信榮盛建照申請中",
+    "media": "自由時報",
+    "grade": "C",
+    "published_at": "2026-12-31T11:01:47+08:00",
+    "scope": "competitor",
+    "companies": [
+      "統一超商"
+    ],
+    "kind": "news_marketing",
+    "collected_at": "2026-12-31T12:26:16+08:00",
+    "done_jobs": [
+      "competitor_daily"
+    ]
   }
 ]
