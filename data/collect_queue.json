@@ -771,5 +771,31 @@
     ],
     "kind": "news_marketing",
     "collected_at": "2026-12-31T06:01:54+08:00"
+  },
+  {
+    "url": "https://udn.com/news/story/7240/9971115",
+    "title": "華邦電、南亞科…賺進最厚獲利 股價卻比報價先崩！記憶體6道生死考題 如何不重蹈覆轍？",
+    "media": "聯合新聞網",
+    "grade": "C",
+    "published_at": "2026-12-31T07:27:31+08:00",
+    "scope": "competitor",
+    "companies": [
+      "OK mart"
+    ],
+    "kind": "news_marketing",
+    "collected_at": "2026-12-31T09:59:53+08:00"
+  },
+  {
+    "url": "https://ec.ltn.com.tw/article/breakingnews/5688505",
+    "title": "紐時：SpaceX暗中用Anthropic AI訓練Grok",
+    "media": "自由時報",
+    "grade": "C",
+    "published_at": "2026-12-31T07:25:38+08:00",
+    "scope": "competitor",
+    "companies": [
+      "OK mart"
+    ],
+    "kind": "news_marketing",
+    "collected_at": "2026-12-31T09:59:53+08:00"
   }
 ]
