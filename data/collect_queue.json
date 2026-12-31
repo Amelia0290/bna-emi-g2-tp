@@ -822,5 +822,96 @@
     "done_jobs": [
       "competitor_daily"
     ]
+  },
+  {
+    "url": "https://udn.com/news/story/7241/9973635",
+    "title": "超商搶跨年商機 加派人力備貨、拆門迎客",
+    "media": "聯合新聞網",
+    "grade": "C",
+    "published_at": "2026-12-31T17:55:34+08:00",
+    "scope": "familymart",
+    "companies": [
+      "全家便利商店"
+    ],
+    "kind": "news",
+    "collected_at": "2026-12-31T18:43:06+08:00"
+  },
+  {
+    "url": "https://udn.com/news/story/7241/9973476",
+    "title": "全家600店布局移動經濟、航空版圖再下一城 搶攻桃機旅運市場",
+    "media": "聯合新聞網",
+    "grade": "C",
+    "published_at": "2026-12-31T16:34:00+08:00",
+    "scope": "familymart",
+    "companies": [
+      "全家便利商店"
+    ],
+    "kind": "news",
+    "collected_at": "2026-12-31T18:43:06+08:00"
+  },
+  {
+    "url": "https://udn.com/news/story/7241/9973044",
+    "title": "萊爾富「跨年拆門」迎戰！加派十倍人力、信義兩店業績增五成",
+    "media": "聯合新聞網",
+    "grade": "C",
+    "published_at": "2026-12-31T13:51:47+08:00",
+    "scope": "competitor",
+    "companies": [
+      "萊爾富"
+    ],
+    "kind": "news_marketing",
+    "collected_at": "2026-12-31T18:43:06+08:00"
+  },
+  {
+    "url": "https://udn.com/news/story/7241/9972972",
+    "title": "星宇航空布局桃園航空城 公司現勘三大基地、加速企業投資落地",
+    "media": "聯合新聞網",
+    "grade": "C",
+    "published_at": "2026-12-31T13:24:54+08:00",
+    "scope": "competitor",
+    "companies": [
+      "統一超商"
+    ],
+    "kind": "news_marketing",
+    "collected_at": "2026-12-31T18:43:06+08:00"
+  },
+  {
+    "url": "https://udn.com/news/story/7241/9972969",
+    "title": "跨年夜 7-ELEVEN 延伸上百個店外即食補給站 布局外賣商機",
+    "media": "聯合新聞網",
+    "grade": "C",
+    "published_at": "2026-12-31T13:23:39+08:00",
+    "scope": "competitor",
+    "companies": [
+      "統一超商"
+    ],
+    "kind": "news_marketing",
+    "collected_at": "2026-12-31T18:43:06+08:00"
+  },
+  {
+    "url": "https://ec.ltn.com.tw/article/breakingnews/5689127",
+    "title": "全家超商插旗桃機二航廈出境管制區 打造24小時登機前補給站",
+    "media": "自由時報",
+    "grade": "C",
+    "published_at": "2026-12-31T16:27:43+08:00",
+    "scope": "familymart",
+    "companies": [
+      "全家便利商店"
+    ],
+    "kind": "news",
+    "collected_at": "2026-12-31T18:43:06+08:00"
+  },
+  {
+    "url": "https://www.cna.com.tw/news/ahel/202612310245.aspx",
+    "title": "超商搶跨年商機　加派人力備貨、拆門迎客",
+    "media": "中央社",
+    "grade": "B",
+    "published_at": "2026-12-31T17:32:14+08:00",
+    "scope": "familymart",
+    "companies": [
+      "全家便利商店"
+    ],
+    "kind": "news",
+    "collected_at": "2026-12-31T18:43:06+08:00"
   }
 ]
