@@ -913,5 +913,44 @@
     ],
     "kind": "news",
     "collected_at": "2026-12-31T18:43:06+08:00"
+  },
+  {
+    "url": "https://ec.ltn.com.tw/article/breakingnews/5688647",
+    "title": "超商有點擠》雙雄砸錢跨業態 抱來不一定好養？",
+    "media": "自由時報",
+    "grade": "C",
+    "published_at": "2027-01-01T07:45:00+08:00",
+    "scope": "familymart",
+    "companies": [
+      "全家便利商店"
+    ],
+    "kind": "news",
+    "collected_at": "2027-01-01T08:26:39+08:00"
+  },
+  {
+    "url": "https://ec.ltn.com.tw/article/breakingnews/5688646",
+    "title": "超商有點擠》1.24億白菜價買OK？美廉社輸血逾10億",
+    "media": "自由時報",
+    "grade": "C",
+    "published_at": "2027-01-01T07:10:00+08:00",
+    "scope": "competitor",
+    "companies": [
+      "OK mart"
+    ],
+    "kind": "news_marketing",
+    "collected_at": "2027-01-01T08:26:39+08:00"
+  },
+  {
+    "url": "https://ec.ltn.com.tw/article/breakingnews/5688645",
+    "title": "超商有點擠》全家做吃的比較行 統一超4成獲利靠業外",
+    "media": "自由時報",
+    "grade": "C",
+    "published_at": "2027-01-01T07:05:00+08:00",
+    "scope": "familymart",
+    "companies": [
+      "全家便利商店"
+    ],
+    "kind": "news",
+    "collected_at": "2027-01-01T08:26:39+08:00"
   }
 ]
