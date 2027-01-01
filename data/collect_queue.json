@@ -866,7 +866,10 @@
       "萊爾富"
     ],
     "kind": "news_marketing",
-    "collected_at": "2026-12-31T18:43:06+08:00"
+    "collected_at": "2026-12-31T18:43:06+08:00",
+    "done_jobs": [
+      "competitor_daily"
+    ]
   },
   {
     "url": "https://udn.com/news/story/7241/9972972",
@@ -879,7 +882,10 @@
       "統一超商"
     ],
     "kind": "news_marketing",
-    "collected_at": "2026-12-31T18:43:06+08:00"
+    "collected_at": "2026-12-31T18:43:06+08:00",
+    "done_jobs": [
+      "competitor_daily"
+    ]
   },
   {
     "url": "https://udn.com/news/story/7241/9972969",
@@ -892,7 +898,10 @@
       "統一超商"
     ],
     "kind": "news_marketing",
-    "collected_at": "2026-12-31T18:43:06+08:00"
+    "collected_at": "2026-12-31T18:43:06+08:00",
+    "done_jobs": [
+      "competitor_daily"
+    ]
   },
   {
     "url": "https://ec.ltn.com.tw/article/breakingnews/5689127",
@@ -953,7 +962,10 @@
       "OK mart"
     ],
     "kind": "news_marketing",
-    "collected_at": "2027-01-01T08:26:39+08:00"
+    "collected_at": "2027-01-01T08:26:39+08:00",
+    "done_jobs": [
+      "competitor_daily"
+    ]
   },
   {
     "url": "https://ec.ltn.com.tw/article/breakingnews/5688645",

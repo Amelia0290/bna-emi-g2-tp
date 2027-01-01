@@ -11193,5 +11193,1232 @@
     "type": "分析推論",
     "added_run_id": "2026-12-29",
     "fact_status": "尚未獨立證實"
+  },
+  {
+    "id": "COMP_0062",
+    "revision_id": "COMP_0062_REV1",
+    "company": "OK mart",
+    "scope": "competitor",
+    "companies": [
+      "OK mart"
+    ],
+    "event_identity": {
+      "action": "收購",
+      "object": "100%股權與商標權",
+      "event_time": "2026-03-31",
+      "location": null,
+      "merge_basis": "新事件"
+    },
+    "event_status": "reported",
+    "ai_model": "gemini-3.5-flash-lite",
+    "updated_at": "2027-01-01T12:42:46+08:00",
+    "revision_history": [],
+    "published_at": "2027-01-01T07:10:00+08:00",
+    "event_date": "2027-01-01",
+    "quarter": "2027Q1",
+    "title": "超商有點擠》1.24億白菜價買OK？美廉社輸血逾10億",
+    "summary": {
+      "zh": "三商家購於2026年3月底以約1.24億元收購OK超商100%股權與商標權，後續並進行多次資金挹注與組織重組。",
+      "en": "Three Merchants House acquired 100% equity and trademark rights of OK Mart for approximately NT$124 million at the end of March 2026, followed by subsequent capital injections and organizational restructuring."
+    },
+    "media": "自由時報",
+    "url": "https://ec.ltn.com.tw/article/breakingnews/5688646",
+    "url_resolved": true,
+    "citation": "自由時報,2027-01-01,超商有點擠》1.24億白菜價買OK？美廉社輸血逾10億",
+    "grade": "C",
+    "topic": "N6",
+    "related_topics": [
+      "N1"
+    ],
+    "topic_versions": {
+      "search_version": "1.0",
+      "source_grading_version": "1.0",
+      "media_whitelist_version": "1.0",
+      "cross_validation_version": "1.0",
+      "extraction_version": "1.0",
+      "topics_version": "2.0",
+      "event_merge_version": "1.2",
+      "source_verification_version": "1.1",
+      "fact_check_version": "1.1",
+      "exclusion_version": "1.0",
+      "model_config_version": "1.0",
+      "prompt_version": "1.0",
+      "framework_version": "1.0",
+      "trend_version": "1.1",
+      "schema_version": "1.0",
+      "pipeline_version": "1.0",
+      "palette_version": "1.1",
+      "competitor_schedule_version": "1.0",
+      "pending_version": "1.0",
+      "relevance_version": "1.0"
+    },
+    "report_count": 1,
+    "topic_method": "llm",
+    "topic_basis": "涉及企業收購與股權交易，符合投資與結盟主題。",
+    "sentiment": "negative",
+    "bmc_element": "Key Partnerships",
+    "activity_period": {
+      "from": null,
+      "to": null
+    },
+    "sources": [
+      {
+        "source_id": "SRC_cda5ac99810e2f5d",
+        "media": "自由時報",
+        "url": "https://ec.ltn.com.tw/article/breakingnews/5688646",
+        "title": "超商有點擠》1.24億白菜價買OK？美廉社輸血逾10億",
+        "date": "2027-01-01",
+        "grade": "C",
+        "verification": {
+          "status": "verified",
+          "access": "open",
+          "checks": {
+            "V1": "pass",
+            "V2": "pass",
+            "V3": "pass",
+            "V4": "pass",
+            "V5": "pass"
+          }
+        },
+        "processed_at": "2027-01-01T12:42:46+08:00",
+        "ai_model": "gemini-3.5-flash-lite",
+        "kind": "rss",
+        "companies": [
+          "OK mart"
+        ],
+        "wire_origin": null,
+        "sketch": [
+          863432,
+          3344545,
+          1342141,
+          5878766,
+          3961767,
+          3153843,
+          9022413,
+          6419576,
+          4794798,
+          14483010,
+          1514110,
+          2308238,
+          203914,
+          3864975,
+          5694753,
+          3385640,
+          2528134,
+          3168888,
+          10371698,
+          1379155,
+          3962278,
+          2581129,
+          10602982,
+          5493799,
+          6998306,
+          2112273,
+          3484098,
+          4558902,
+          81590,
+          14847616,
+          768347,
+          2101375,
+          916790,
+          2590906,
+          3089462,
+          3778775,
+          3122988,
+          399155,
+          651954,
+          3547588,
+          5498239,
+          135809,
+          5220588,
+          1038310,
+          588244,
+          655048,
+          5234537,
+          6495065
+        ],
+        "origin": "own_reporting",
+        "original_origin_id": "ORIGIN_SRC_cda5ac99810e2f5d",
+        "original_origin_note": "記者自行採訪",
+        "versions_ref": "COMP_0062_REV1"
+      }
+    ],
+    "facts": [
+      {
+        "fact_id": "COMP_0062_F01",
+        "content": {
+          "zh": "三商家購於2026年3月底以約1.24億元收購OK超商100%股權與商標權。",
+          "en": "Three Merchants House acquired 100% equity and trademark rights of OK Mart for approximately NT$124 million at the end of March 2026."
+        },
+        "topic": "N6",
+        "source_ids": [
+          "SRC_cda5ac99810e2f5d"
+        ],
+        "independent_origin_ids": [
+          "ORIGIN_SRC_cda5ac99810e2f5d"
+        ],
+        "fact_status": "尚未獨立證實",
+        "value": 1.24,
+        "unit": "億元",
+        "period": "2026年3月底",
+        "scope": "個體",
+        "is_financial": true,
+        "checks": {
+          "V7": "pass",
+          "V8": "pass",
+          "V9": "pass",
+          "V10": null
+        },
+        "conflicting_claims": [],
+        "checked_at": "2027-01-01T12:42:46+08:00",
+        "versions_ref": "COMP_0062_REV1",
+        "ai_model": "gemini-3.5-flash-lite",
+        "usable_in_calculation": false
+      },
+      {
+        "fact_id": "COMP_0062_F02",
+        "content": {
+          "zh": "富達零售前3季全期虧損達1.28億元。",
+          "en": "Fidelity Retail's full-period loss for the first 3 quarters reached NT$128 million."
+        },
+        "topic": "N6",
+        "source_ids": [
+          "SRC_cda5ac99810e2f5d"
+        ],
+        "independent_origin_ids": [
+          "ORIGIN_SRC_cda5ac99810e2f5d"
+        ],
+        "fact_status": "尚未獨立證實",
+        "value": 1.28,
+        "unit": "億元",
+        "period": "2026年前3季",
+        "scope": "富達零售",
+        "is_financial": true,
+        "checks": {
+          "V7": "pass",
+          "V8": "pass",
+          "V9": "pass",
+          "V10": null
+        },
+        "conflicting_claims": [],
+        "checked_at": "2027-01-01T12:42:46+08:00",
+        "versions_ref": "COMP_0062_REV1",
+        "ai_model": "gemini-3.5-flash-lite",
+        "usable_in_calculation": false
+      }
+    ],
+    "verification": {
+      "status": "verified",
+      "checks": {
+        "V1": "pass",
+        "V2": "pass",
+        "V3": "pass",
+        "V4": "pass",
+        "V5": "pass"
+      },
+      "corroboration": 1,
+      "access": "open"
+    },
+    "fingerprint": "292d6b7772c6cd06",
+    "status": "tagged",
+    "type": "分析推論",
+    "added_run_id": "2027-01-01",
+    "fact_status": "尚未獨立證實"
+  },
+  {
+    "id": "COMP_0063",
+    "revision_id": "COMP_0063_REV1",
+    "company": "萊爾富",
+    "scope": "competitor",
+    "companies": [
+      "萊爾富"
+    ],
+    "event_identity": {
+      "action": "執行跨年拆門與增設收銀機",
+      "object": "信義市府站店與信義興隆店門市自動門、櫥窗玻璃及冰箱門",
+      "event_time": "2026-12-31T10:00:00+08:00",
+      "location": "台北市信義區",
+      "merge_basis": "新事件"
+    },
+    "event_status": "reported",
+    "ai_model": "gemini-3.5-flash-lite",
+    "updated_at": "2027-01-01T12:42:46+08:00",
+    "revision_history": [],
+    "published_at": "2026-12-31T13:51:47+08:00",
+    "event_date": "2026-12-31",
+    "quarter": "2026Q4",
+    "title": "萊爾富「跨年拆門」迎戰！加派十倍人力、信義兩店業績增五成",
+    "summary": {
+      "zh": "萊爾富在台北跨年一級戰區門市執行拆除自動門與冰箱門作業，並加派十倍人力及增設收銀機以提升結帳與購物動態效率。",
+      "en": "Hi-Life removed automatic doors and refrigerator doors at key Taipei New Year's Eve district stores, while increasing staff and cash registers to improve checkout and shopping efficiency."
+    },
+    "media": "聯合新聞網",
+    "url": "https://udn.com/news/story/7241/9973044",
+    "url_resolved": true,
+    "citation": "聯合新聞網,2026-12-31,萊爾富「跨年拆門」迎戰！加派十倍人力、信義兩店業績增五成",
+    "grade": "C",
+    "topic": "N2",
+    "related_topics": [
+      "N3"
+    ],
+    "topic_versions": {
+      "search_version": "1.0",
+      "source_grading_version": "1.0",
+      "media_whitelist_version": "1.0",
+      "cross_validation_version": "1.0",
+      "extraction_version": "1.0",
+      "topics_version": "2.0",
+      "event_merge_version": "1.2",
+      "source_verification_version": "1.1",
+      "fact_check_version": "1.1",
+      "exclusion_version": "1.0",
+      "model_config_version": "1.0",
+      "prompt_version": "1.0",
+      "framework_version": "1.0",
+      "trend_version": "1.1",
+      "schema_version": "1.0",
+      "pipeline_version": "1.0",
+      "palette_version": "1.1",
+      "competitor_schedule_version": "1.0",
+      "pending_version": "1.0",
+      "relevance_version": "1.0"
+    },
+    "report_count": 1,
+    "topic_method": "llm",
+    "topic_basis": "門市拆門、展店與動線調整屬於店舖與店型範疇",
+    "sentiment": "positive",
+    "bmc_element": "Channels",
+    "activity_period": {
+      "from": "2026-12-31",
+      "to": "2027-01-01"
+    },
+    "sources": [
+      {
+        "source_id": "SRC_fd0d75e2e8d00c1f",
+        "media": "聯合新聞網",
+        "url": "https://udn.com/news/story/7241/9973044",
+        "title": "萊爾富「跨年拆門」迎戰！加派十倍人力、信義兩店業績增五成",
+        "date": "2026-12-31",
+        "grade": "C",
+        "verification": {
+          "status": "verified",
+          "access": "open",
+          "checks": {
+            "V1": "pass",
+            "V2": "pass",
+            "V3": "pass",
+            "V4": "pass",
+            "V5": "pass"
+          }
+        },
+        "processed_at": "2027-01-01T12:42:46+08:00",
+        "ai_model": "gemini-3.5-flash-lite",
+        "kind": "rss",
+        "companies": [
+          "萊爾富"
+        ],
+        "wire_origin": null,
+        "sketch": [
+          2233117,
+          5036972,
+          5037014,
+          830610,
+          2653168,
+          2271555,
+          3139532,
+          816479,
+          6215587,
+          1896842,
+          3991246,
+          2623021,
+          1529184,
+          2560019,
+          2142132,
+          1529847,
+          79772,
+          460983,
+          6238275,
+          6792928,
+          6615010,
+          4136361,
+          705953,
+          5568365,
+          2364495,
+          1071324,
+          2123967,
+          85791,
+          4515233,
+          8181641,
+          2680973,
+          1017622,
+          1833809,
+          2416752,
+          2805446,
+          1481266,
+          7823346,
+          2822276,
+          815878,
+          2781139,
+          5894304,
+          3529521,
+          898433,
+          977265,
+          1343049,
+          2239724,
+          3964570,
+          4006000
+        ],
+        "origin": "own_reporting",
+        "original_origin_id": "ORIGIN_SRC_fd0d75e2e8d00c1f",
+        "original_origin_note": "記者自行採訪",
+        "versions_ref": "COMP_0063_REV1"
+      }
+    ],
+    "facts": [
+      {
+        "fact_id": "COMP_0063_F01",
+        "content": {
+          "zh": "跨年尖峰人潮期間兩家信義區門市總計加派約10倍人力支援並增設5台收銀機。",
+          "en": "During the New Year peak crowds, two Xinyi district stores added about 10 times the support staff and installed 5 additional cash registers."
+        },
+        "topic": "N2",
+        "source_ids": [
+          "SRC_fd0d75e2e8d00c1f"
+        ],
+        "independent_origin_ids": [
+          "ORIGIN_SRC_fd0d75e2e8d00c1f"
+        ],
+        "fact_status": "尚未獨立證實",
+        "value": 10,
+        "unit": "倍",
+        "period": "跨年期間",
+        "scope": "信義市府站店與信義興隆店",
+        "is_financial": false,
+        "checks": {
+          "V7": "pass",
+          "V8": "pass",
+          "V9": "pass",
+          "V10": null
+        },
+        "conflicting_claims": [],
+        "checked_at": "2027-01-01T12:42:46+08:00",
+        "versions_ref": "COMP_0063_REV1",
+        "ai_model": "gemini-3.5-flash-lite",
+        "usable_in_calculation": false
+      }
+    ],
+    "verification": {
+      "status": "verified",
+      "checks": {
+        "V1": "pass",
+        "V2": "pass",
+        "V3": "pass",
+        "V4": "pass",
+        "V5": "pass"
+      },
+      "corroboration": 1,
+      "access": "open"
+    },
+    "fingerprint": "240f7c145763ab05",
+    "status": "tagged",
+    "type": "分析推論",
+    "added_run_id": "2027-01-01",
+    "fact_status": "尚未獨立證實"
+  },
+  {
+    "id": "COMP_0064",
+    "revision_id": "COMP_0064_REV1",
+    "company": "萊爾富",
+    "scope": "competitor",
+    "companies": [
+      "萊爾富"
+    ],
+    "event_identity": {
+      "action": "推出跨年與冬季限定新品",
+      "object": "飯糰、飯捲與鹽可頌系列商品",
+      "event_time": null,
+      "location": "全台門市",
+      "merge_basis": "新事件"
+    },
+    "event_status": "reported",
+    "ai_model": "gemini-3.5-flash-lite",
+    "updated_at": "2027-01-01T12:42:46+08:00",
+    "revision_history": [],
+    "published_at": "2026-12-31T13:51:47+08:00",
+    "event_date": "2026-12-31",
+    "quarter": "2026Q4",
+    "title": "萊爾富「跨年拆門」迎戰！加派十倍人力、信義兩店業績增五成",
+    "summary": {
+      "zh": "萊爾富針對跨年戶外活動需求推出多款飯捲與鹽可頌等便利補給新品，並於全台門市大量補貨。",
+      "en": "Hi-Life launched various convenience food items such as rice rolls and salt croissants for outdoor New Year activities and restocked them across stores island-wide."
+    },
+    "media": "聯合新聞網",
+    "url": "https://udn.com/news/story/7241/9973044",
+    "url_resolved": true,
+    "citation": "聯合新聞網,2026-12-31,萊爾富「跨年拆門」迎戰！加派十倍人力、信義兩店業績增五成",
+    "grade": "C",
+    "topic": "N3",
+    "related_topics": [],
+    "topic_versions": {
+      "search_version": "1.0",
+      "source_grading_version": "1.0",
+      "media_whitelist_version": "1.0",
+      "cross_validation_version": "1.0",
+      "extraction_version": "1.0",
+      "topics_version": "2.0",
+      "event_merge_version": "1.2",
+      "source_verification_version": "1.1",
+      "fact_check_version": "1.1",
+      "exclusion_version": "1.0",
+      "model_config_version": "1.0",
+      "prompt_version": "1.0",
+      "framework_version": "1.0",
+      "trend_version": "1.1",
+      "schema_version": "1.0",
+      "pipeline_version": "1.0",
+      "palette_version": "1.1",
+      "competitor_schedule_version": "1.0",
+      "pending_version": "1.0",
+      "relevance_version": "1.0"
+    },
+    "report_count": 1,
+    "topic_method": "llm",
+    "topic_basis": "推出新品與即食商品屬於產品與行銷範疇",
+    "sentiment": "positive",
+    "bmc_element": "Value Propositions",
+    "activity_period": {
+      "from": "2027-01-04",
+      "to": "2027-01-06"
+    },
+    "sources": [
+      {
+        "source_id": "SRC_fd0d75e2e8d00c1f",
+        "media": "聯合新聞網",
+        "url": "https://udn.com/news/story/7241/9973044",
+        "title": "萊爾富「跨年拆門」迎戰！加派十倍人力、信義兩店業績增五成",
+        "date": "2026-12-31",
+        "grade": "C",
+        "verification": {
+          "status": "verified",
+          "access": "open",
+          "checks": {
+            "V1": "pass",
+            "V2": "pass",
+            "V3": "pass",
+            "V4": "pass",
+            "V5": "pass"
+          }
+        },
+        "processed_at": "2027-01-01T12:42:46+08:00",
+        "ai_model": "gemini-3.5-flash-lite",
+        "kind": "rss",
+        "companies": [
+          "萊爾富"
+        ],
+        "wire_origin": null,
+        "sketch": [
+          2233117,
+          5036972,
+          5037014,
+          830610,
+          2653168,
+          2271555,
+          3139532,
+          816479,
+          6215587,
+          1896842,
+          3991246,
+          2623021,
+          1529184,
+          2560019,
+          2142132,
+          1529847,
+          79772,
+          460983,
+          6238275,
+          6792928,
+          6615010,
+          4136361,
+          705953,
+          5568365,
+          2364495,
+          1071324,
+          2123967,
+          85791,
+          4515233,
+          8181641,
+          2680973,
+          1017622,
+          1833809,
+          2416752,
+          2805446,
+          1481266,
+          7823346,
+          2822276,
+          815878,
+          2781139,
+          5894304,
+          3529521,
+          898433,
+          977265,
+          1343049,
+          2239724,
+          3964570,
+          4006000
+        ],
+        "origin": "own_reporting",
+        "original_origin_id": "ORIGIN_SRC_fd0d75e2e8d00c1f",
+        "original_origin_note": "記者自行採訪",
+        "versions_ref": "COMP_0064_REV1"
+      }
+    ],
+    "facts": [
+      {
+        "fact_id": "COMP_0064_F01",
+        "content": {
+          "zh": "萊爾富推出櫻花蝦雙菇飯糰、台式ㄎ一ㄤㄎ一ㄤ香腸飯捲、客家小炒飯糰及三款售價39元的鹽可頌新品。",
+          "en": "Hi-Life introduced new rice rolls and three types of salt croissants priced at 39 NTD each."
+        },
+        "topic": "N3",
+        "source_ids": [
+          "SRC_fd0d75e2e8d00c1f"
+        ],
+        "independent_origin_ids": [
+          "ORIGIN_SRC_fd0d75e2e8d00c1f"
+        ],
+        "fact_status": "尚未獨立證實",
+        "value": 39,
+        "unit": "元",
+        "period": null,
+        "scope": "全台門市",
+        "is_financial": true,
+        "checks": {
+          "V7": "pass",
+          "V8": "fail",
+          "V9": "pass",
+          "V10": null
+        },
+        "conflicting_claims": [],
+        "checked_at": "2027-01-01T12:42:46+08:00",
+        "versions_ref": "COMP_0064_REV1",
+        "ai_model": "gemini-3.5-flash-lite",
+        "usable_in_calculation": false
+      }
+    ],
+    "verification": {
+      "status": "verified",
+      "checks": {
+        "V1": "pass",
+        "V2": "pass",
+        "V3": "pass",
+        "V4": "pass",
+        "V5": "pass"
+      },
+      "corroboration": 1,
+      "access": "open"
+    },
+    "fingerprint": "240f7c145763ab05",
+    "status": "tagged",
+    "type": "分析推論",
+    "added_run_id": "2027-01-01",
+    "fact_status": "尚未獨立證實"
+  },
+  {
+    "id": "COMP_0065",
+    "revision_id": "COMP_0065_REV1",
+    "company": "統一超商",
+    "scope": "competitor",
+    "companies": [
+      "統一超商"
+    ],
+    "event_identity": {
+      "action": "跨年動員",
+      "object": "店外即食補給站",
+      "event_time": "2026-12-31",
+      "location": "全台",
+      "merge_basis": "新事件"
+    },
+    "event_status": "reported",
+    "ai_model": "gemini-3.5-flash-lite",
+    "updated_at": "2027-01-01T12:42:46+08:00",
+    "revision_history": [],
+    "published_at": "2026-12-31T13:23:39+08:00",
+    "event_date": "2026-12-31",
+    "quarter": "2026Q4",
+    "title": "跨年夜 7-ELEVEN 延伸上百個店外即食補給站 布局外賣商機",
+    "summary": {
+      "zh": "統一超商在跨年夜動員全台近百家門市與千名人力，設置上百個店外即食補給站並以行動購物車進駐信義區，全面布局外賣商機。",
+      "en": "7-ELEVEN deployed nearly 100 stores and over a thousand staff on New Year's Eve, setting up hundreds of outdoor food supply stations and mobile shopping carts to capture delivery business opportunities."
+    },
+    "media": "聯合新聞網",
+    "url": "https://udn.com/news/story/7241/9972969",
+    "url_resolved": true,
+    "citation": "聯合新聞網,2026-12-31,跨年夜 7-ELEVEN 延伸上百個店外即食補給站 布局外賣商機",
+    "grade": "C",
+    "topic": "N2",
+    "related_topics": [
+      "N3"
+    ],
+    "topic_versions": {
+      "search_version": "1.0",
+      "source_grading_version": "1.0",
+      "media_whitelist_version": "1.0",
+      "cross_validation_version": "1.0",
+      "extraction_version": "1.0",
+      "topics_version": "2.0",
+      "event_merge_version": "1.2",
+      "source_verification_version": "1.1",
+      "fact_check_version": "1.1",
+      "exclusion_version": "1.0",
+      "model_config_version": "1.0",
+      "prompt_version": "1.0",
+      "framework_version": "1.0",
+      "trend_version": "1.1",
+      "schema_version": "1.0",
+      "pipeline_version": "1.0",
+      "palette_version": "1.1",
+      "competitor_schedule_version": "1.0",
+      "pending_version": "1.0",
+      "relevance_version": "1.0"
+    },
+    "report_count": 1,
+    "topic_method": "llm",
+    "topic_basis": "跨年活動設置店外補給站與行動購物車拓展門市服務與店型布局",
+    "sentiment": "positive",
+    "bmc_element": "Channels",
+    "activity_period": {
+      "from": "2026-12-31",
+      "to": "2027-01-01"
+    },
+    "sources": [
+      {
+        "source_id": "SRC_c5799c356aea8308",
+        "media": "聯合新聞網",
+        "url": "https://udn.com/news/story/7241/9972969",
+        "title": "跨年夜 7-ELEVEN 延伸上百個店外即食補給站 布局外賣商機",
+        "date": "2026-12-31",
+        "grade": "C",
+        "verification": {
+          "status": "verified",
+          "access": "open",
+          "checks": {
+            "V1": "pass",
+            "V2": "pass",
+            "V3": "pass",
+            "V4": "pass",
+            "V5": "pass"
+          }
+        },
+        "processed_at": "2027-01-01T12:42:46+08:00",
+        "ai_model": "gemini-3.5-flash-lite",
+        "kind": "rss",
+        "companies": [
+          "統一超商"
+        ],
+        "wire_origin": null,
+        "sketch": [
+          511110,
+          3099935,
+          500272,
+          11582,
+          6139800,
+          823600,
+          3139532,
+          816479,
+          3989557,
+          1896842,
+          4329934,
+          1518800,
+          27068,
+          1604189,
+          4032980,
+          3905271,
+          4427214,
+          796225,
+          4053116,
+          1121766,
+          5214317,
+          5312026,
+          705953,
+          5179765,
+          3229540,
+          1803008,
+          2515736,
+          85791,
+          4515233,
+          2935699,
+          4348950,
+          716850,
+          246852,
+          3937702,
+          9246567,
+          1481266,
+          6912480,
+          2822276,
+          2493077,
+          2781139,
+          12442515,
+          3529521,
+          898433,
+          5652595,
+          3903032,
+          1819111,
+          3964570,
+          5993252
+        ],
+        "origin": "own_reporting",
+        "original_origin_id": "ORIGIN_SRC_c5799c356aea8308",
+        "original_origin_note": "記者自行採訪",
+        "versions_ref": "COMP_0065_REV1"
+      }
+    ],
+    "facts": [
+      {
+        "fact_id": "COMP_0065_F01",
+        "content": {
+          "zh": "針對鮮食、關東煮、暖暖包等商品提高備貨量2至3倍。",
+          "en": "Inventory for fresh food, oden, hand warmers, and other items was increased by 2 to 3 times."
+        },
+        "topic": "N2",
+        "source_ids": [
+          "SRC_c5799c356aea8308"
+        ],
+        "independent_origin_ids": [
+          "ORIGIN_SRC_c5799c356aea8308"
+        ],
+        "fact_status": "尚未獨立證實",
+        "value": 2,
+        "unit": "倍",
+        "period": "跨年期間",
+        "scope": "全台指定門市",
+        "is_financial": false,
+        "checks": {
+          "V7": "pass",
+          "V8": "pass",
+          "V9": "pass",
+          "V10": null
+        },
+        "conflicting_claims": [],
+        "checked_at": "2027-01-01T12:42:46+08:00",
+        "versions_ref": "COMP_0065_REV1",
+        "ai_model": "gemini-3.5-flash-lite",
+        "usable_in_calculation": false
+      }
+    ],
+    "verification": {
+      "status": "verified",
+      "checks": {
+        "V1": "pass",
+        "V2": "pass",
+        "V3": "pass",
+        "V4": "pass",
+        "V5": "pass"
+      },
+      "corroboration": 1,
+      "access": "open"
+    },
+    "fingerprint": "5b419bf4a28d076f",
+    "status": "tagged",
+    "type": "分析推論",
+    "added_run_id": "2027-01-01",
+    "fact_status": "尚未獨立證實"
+  },
+  {
+    "id": "COMP_0066",
+    "revision_id": "COMP_0066_REV1",
+    "company": "統一超商",
+    "scope": "competitor",
+    "companies": [
+      "統一超商"
+    ],
+    "event_identity": {
+      "action": "跨年優惠",
+      "object": "鮮食與保暖用品",
+      "event_time": "2026-12-31",
+      "location": "全台",
+      "merge_basis": "新事件"
+    },
+    "event_status": "reported",
+    "ai_model": "gemini-3.5-flash-lite",
+    "updated_at": "2027-01-01T12:42:46+08:00",
+    "revision_history": [],
+    "published_at": "2026-12-31T13:23:39+08:00",
+    "event_date": "2026-12-31",
+    "quarter": "2026Q4",
+    "title": "跨年夜 7-ELEVEN 延伸上百個店外即食補給站 布局外賣商機",
+    "summary": {
+      "zh": "7-ELEVEN推出關東煮任選4件88折、重量級大雞排第2件半價及暖暖包買4送1等跨年體感優惠。",
+      "en": "7-ELEVEN launched New Year's sensory promotions, offering 12% off for any 4 items of oden, 50% off on the second piece of large fried chicken, and buy 4 get 1 free for hand warmers."
+    },
+    "media": "聯合新聞網",
+    "url": "https://udn.com/news/story/7241/9972969",
+    "url_resolved": true,
+    "citation": "聯合新聞網,2026-12-31,跨年夜 7-ELEVEN 延伸上百個店外即食補給站 布局外賣商機",
+    "grade": "C",
+    "topic": "N3",
+    "related_topics": [],
+    "topic_versions": {
+      "search_version": "1.0",
+      "source_grading_version": "1.0",
+      "media_whitelist_version": "1.0",
+      "cross_validation_version": "1.0",
+      "extraction_version": "1.0",
+      "topics_version": "2.0",
+      "event_merge_version": "1.2",
+      "source_verification_version": "1.1",
+      "fact_check_version": "1.1",
+      "exclusion_version": "1.0",
+      "model_config_version": "1.0",
+      "prompt_version": "1.0",
+      "framework_version": "1.0",
+      "trend_version": "1.1",
+      "schema_version": "1.0",
+      "pipeline_version": "1.0",
+      "palette_version": "1.1",
+      "competitor_schedule_version": "1.0",
+      "pending_version": "1.0",
+      "relevance_version": "1.0"
+    },
+    "report_count": 1,
+    "topic_method": "llm",
+    "topic_basis": "推出關東煮、大雞排、暖暖包等商品促銷優惠活動",
+    "sentiment": "positive",
+    "bmc_element": "Value Propositions",
+    "activity_period": {
+      "from": "2026-12-31",
+      "to": "2027-01-01"
+    },
+    "sources": [
+      {
+        "source_id": "SRC_c5799c356aea8308",
+        "media": "聯合新聞網",
+        "url": "https://udn.com/news/story/7241/9972969",
+        "title": "跨年夜 7-ELEVEN 延伸上百個店外即食補給站 布局外賣商機",
+        "date": "2026-12-31",
+        "grade": "C",
+        "verification": {
+          "status": "verified",
+          "access": "open",
+          "checks": {
+            "V1": "pass",
+            "V2": "pass",
+            "V3": "pass",
+            "V4": "pass",
+            "V5": "pass"
+          }
+        },
+        "processed_at": "2027-01-01T12:42:46+08:00",
+        "ai_model": "gemini-3.5-flash-lite",
+        "kind": "rss",
+        "companies": [
+          "統一超商"
+        ],
+        "wire_origin": null,
+        "sketch": [
+          511110,
+          3099935,
+          500272,
+          11582,
+          6139800,
+          823600,
+          3139532,
+          816479,
+          3989557,
+          1896842,
+          4329934,
+          1518800,
+          27068,
+          1604189,
+          4032980,
+          3905271,
+          4427214,
+          796225,
+          4053116,
+          1121766,
+          5214317,
+          5312026,
+          705953,
+          5179765,
+          3229540,
+          1803008,
+          2515736,
+          85791,
+          4515233,
+          2935699,
+          4348950,
+          716850,
+          246852,
+          3937702,
+          9246567,
+          1481266,
+          6912480,
+          2822276,
+          2493077,
+          2781139,
+          12442515,
+          3529521,
+          898433,
+          5652595,
+          3903032,
+          1819111,
+          3964570,
+          5993252
+        ],
+        "origin": "own_reporting",
+        "original_origin_id": "ORIGIN_SRC_c5799c356aea8308",
+        "original_origin_note": "記者自行採訪",
+        "versions_ref": "COMP_0066_REV1"
+      }
+    ],
+    "facts": [
+      {
+        "fact_id": "COMP_0066_F01",
+        "content": {
+          "zh": "關東煮享任選4件88折優惠。",
+          "en": "Oden was offered at 12% off for any 4 pieces selected."
+        },
+        "topic": "N3",
+        "source_ids": [
+          "SRC_c5799c356aea8308"
+        ],
+        "independent_origin_ids": [
+          "ORIGIN_SRC_c5799c356aea8308"
+        ],
+        "fact_status": "尚未獨立證實",
+        "value": 4,
+        "unit": "件",
+        "period": "跨年期間",
+        "scope": "全台門市",
+        "is_financial": false,
+        "checks": {
+          "V7": "pass",
+          "V8": "pass",
+          "V9": "pass",
+          "V10": null
+        },
+        "conflicting_claims": [],
+        "checked_at": "2027-01-01T12:42:46+08:00",
+        "versions_ref": "COMP_0066_REV1",
+        "ai_model": "gemini-3.5-flash-lite",
+        "usable_in_calculation": false
+      }
+    ],
+    "verification": {
+      "status": "verified",
+      "checks": {
+        "V1": "pass",
+        "V2": "pass",
+        "V3": "pass",
+        "V4": "pass",
+        "V5": "pass"
+      },
+      "corroboration": 1,
+      "access": "open"
+    },
+    "fingerprint": "5b419bf4a28d076f",
+    "status": "tagged",
+    "type": "分析推論",
+    "added_run_id": "2027-01-01",
+    "fact_status": "尚未獨立證實"
+  },
+  {
+    "id": "COMP_0067",
+    "revision_id": "COMP_0067_REV1",
+    "company": "統一超商",
+    "scope": "competitor",
+    "companies": [
+      "統一超商"
+    ],
+    "event_identity": {
+      "action": "元旦促銷",
+      "object": "CITY系列飲品",
+      "event_time": "2027-01-01",
+      "location": "台北市中正區",
+      "merge_basis": "新事件"
+    },
+    "event_status": "reported",
+    "ai_model": "gemini-3.5-flash-lite",
+    "updated_at": "2027-01-01T12:42:46+08:00",
+    "revision_history": [],
+    "published_at": "2026-12-31T13:23:39+08:00",
+    "event_date": "2026-12-31",
+    "quarter": "2026Q4",
+    "title": "跨年夜 7-ELEVEN 延伸上百個店外即食補給站 布局外賣商機",
+    "summary": {
+      "zh": "迎接元旦曙光與升旗典禮，7-ELEVEN針對中正區近20家門市的早餐與咖啡加強備貨，並連續3天推出指定人氣飲品買2送2。",
+      "en": "To welcome the New Year's sunrise and flag-raising ceremony, 7-ELEVEN increased breakfast and coffee inventory in nearly 20 stores around Zhongzheng District in Taipei, and offered a buy 2 get 2 free promotion on popular designated drinks for three consecutive days."
+    },
+    "media": "聯合新聞網",
+    "url": "https://udn.com/news/story/7241/9972969",
+    "url_resolved": true,
+    "citation": "聯合新聞網,2026-12-31,跨年夜 7-ELEVEN 延伸上百個店外即食補給站 布局外賣商機",
+    "grade": "C",
+    "topic": "N3",
+    "related_topics": [
+      "N2"
+    ],
+    "topic_versions": {
+      "search_version": "1.0",
+      "source_grading_version": "1.0",
+      "media_whitelist_version": "1.0",
+      "cross_validation_version": "1.0",
+      "extraction_version": "1.0",
+      "topics_version": "2.0",
+      "event_merge_version": "1.2",
+      "source_verification_version": "1.1",
+      "fact_check_version": "1.1",
+      "exclusion_version": "1.0",
+      "model_config_version": "1.0",
+      "prompt_version": "1.0",
+      "framework_version": "1.0",
+      "trend_version": "1.1",
+      "schema_version": "1.0",
+      "pipeline_version": "1.0",
+      "palette_version": "1.1",
+      "competitor_schedule_version": "1.0",
+      "pending_version": "1.0",
+      "relevance_version": "1.0"
+    },
+    "report_count": 1,
+    "topic_method": "llm",
+    "topic_basis": "針對元旦升旗推出咖啡與飲品促銷優惠與增加備貨",
+    "sentiment": "positive",
+    "bmc_element": "Value Propositions",
+    "activity_period": {
+      "from": "2027-01-01",
+      "to": "2027-01-03"
+    },
+    "sources": [
+      {
+        "source_id": "SRC_c5799c356aea8308",
+        "media": "聯合新聞網",
+        "url": "https://udn.com/news/story/7241/9972969",
+        "title": "跨年夜 7-ELEVEN 延伸上百個店外即食補給站 布局外賣商機",
+        "date": "2026-12-31",
+        "grade": "C",
+        "verification": {
+          "status": "verified",
+          "access": "open",
+          "checks": {
+            "V1": "pass",
+            "V2": "pass",
+            "V3": "pass",
+            "V4": "pass",
+            "V5": "pass"
+          }
+        },
+        "processed_at": "2027-01-01T12:42:46+08:00",
+        "ai_model": "gemini-3.5-flash-lite",
+        "kind": "rss",
+        "companies": [
+          "統一超商"
+        ],
+        "wire_origin": null,
+        "sketch": [
+          511110,
+          3099935,
+          500272,
+          11582,
+          6139800,
+          823600,
+          3139532,
+          816479,
+          3989557,
+          1896842,
+          4329934,
+          1518800,
+          27068,
+          1604189,
+          4032980,
+          3905271,
+          4427214,
+          796225,
+          4053116,
+          1121766,
+          5214317,
+          5312026,
+          705953,
+          5179765,
+          3229540,
+          1803008,
+          2515736,
+          85791,
+          4515233,
+          2935699,
+          4348950,
+          716850,
+          246852,
+          3937702,
+          9246567,
+          1481266,
+          6912480,
+          2822276,
+          2493077,
+          2781139,
+          12442515,
+          3529521,
+          898433,
+          5652595,
+          3903032,
+          1819111,
+          3964570,
+          5993252
+        ],
+        "origin": "own_reporting",
+        "original_origin_id": "ORIGIN_SRC_c5799c356aea8308",
+        "original_origin_note": "記者自行採訪",
+        "versions_ref": "COMP_0067_REV1"
+      }
+    ],
+    "facts": [
+      {
+        "fact_id": "COMP_0067_F01",
+        "content": {
+          "zh": "1月1日至3日連續3天推出指定人氣飲品買2送2。",
+          "en": "Buy 2 get 2 free promotions for designated popular drinks were launched for 3 consecutive days from January 1 to 3."
+        },
+        "topic": "N3",
+        "source_ids": [
+          "SRC_c5799c356aea8308"
+        ],
+        "independent_origin_ids": [
+          "ORIGIN_SRC_c5799c356aea8308"
+        ],
+        "fact_status": "尚未獨立證實",
+        "value": 3,
+        "unit": "天",
+        "period": "2027-01-01至2027-01-03",
+        "scope": "全台指定門市",
+        "is_financial": false,
+        "checks": {
+          "V7": "pass",
+          "V8": "pass",
+          "V9": "pass",
+          "V10": null
+        },
+        "conflicting_claims": [],
+        "checked_at": "2027-01-01T12:42:46+08:00",
+        "versions_ref": "COMP_0067_REV1",
+        "ai_model": "gemini-3.5-flash-lite",
+        "usable_in_calculation": false
+      }
+    ],
+    "verification": {
+      "status": "verified",
+      "checks": {
+        "V1": "pass",
+        "V2": "pass",
+        "V3": "pass",
+        "V4": "pass",
+        "V5": "pass"
+      },
+      "corroboration": 1,
+      "access": "open"
+    },
+    "fingerprint": "5b419bf4a28d076f",
+    "status": "tagged",
+    "type": "分析推論",
+    "added_run_id": "2027-01-01",
+    "fact_status": "尚未獨立證實"
   }
 ]
