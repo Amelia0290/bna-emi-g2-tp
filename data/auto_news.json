@@ -9009,5 +9009,638 @@
     "type": "分析推論",
     "added_run_id": "2026-12-30",
     "fact_status": "已查證"
+  },
+  {
+    "id": "NEWS_0051",
+    "revision_id": "NEWS_0051_REV1",
+    "company": "全家便利商店",
+    "scope": "familymart",
+    "companies": [
+      "全家便利商店"
+    ],
+    "event_identity": {
+      "action": "公布2026年前3季財務表現",
+      "object": "財報數據",
+      "event_time": "2026-09-30",
+      "location": "台灣",
+      "merge_basis": "新事件"
+    },
+    "event_status": "reported",
+    "ai_model": "gemini-3.5-flash-lite",
+    "updated_at": "2027-01-01T10:16:15+08:00",
+    "revision_history": [],
+    "published_at": "2027-01-01T07:05:00+08:00",
+    "event_date": "2027-01-01",
+    "quarter": "2027Q1",
+    "title": "超商有點擠》全家做吃的比較行 統一超4成獲利靠業外",
+    "summary": {
+      "zh": "全家2026年前3季零售部門營收占比提升至94.21%，稅後淨利達13.55億元並較去年同期成長10.10%。",
+      "en": "FamilyMart's retail segment revenue share rose to 94.21% in the first three quarters of 2026, with net profit after tax reaching NT$1.355 billion, an annual increase of 10.10%."
+    },
+    "media": "自由時報",
+    "url": "https://ec.ltn.com.tw/article/breakingnews/5688645",
+    "url_resolved": true,
+    "citation": "自由時報,2027-01-01,超商有點擠》全家做吃的比較行 統一超4成獲利靠業外",
+    "grade": "C",
+    "topic": "N1",
+    "related_topics": [],
+    "topic_versions": {
+      "search_version": "1.0",
+      "source_grading_version": "1.0",
+      "media_whitelist_version": "1.0",
+      "cross_validation_version": "1.0",
+      "extraction_version": "1.0",
+      "topics_version": "2.0",
+      "event_merge_version": "1.2",
+      "source_verification_version": "1.1",
+      "fact_check_version": "1.1",
+      "exclusion_version": "1.0",
+      "model_config_version": "1.0",
+      "prompt_version": "1.0",
+      "framework_version": "1.0",
+      "trend_version": "1.1",
+      "schema_version": "1.0",
+      "pipeline_version": "1.0",
+      "palette_version": "1.1",
+      "competitor_schedule_version": "1.0",
+      "pending_version": "1.0",
+      "relevance_version": "1.0"
+    },
+    "report_count": 1,
+    "topic_method": "llm",
+    "topic_basis": "報導提及全家2026年前3季營收佔比與稅後淨利等財報表現。",
+    "sentiment": "positive",
+    "bmc_element": "Revenue Streams",
+    "activity_period": {
+      "from": null,
+      "to": null
+    },
+    "sources": [
+      {
+        "source_id": "SRC_53f995b4f7226d9e",
+        "media": "自由時報",
+        "url": "https://ec.ltn.com.tw/article/breakingnews/5688645",
+        "title": "超商有點擠》全家做吃的比較行 統一超4成獲利靠業外",
+        "date": "2027-01-01",
+        "grade": "C",
+        "verification": {
+          "status": "verified",
+          "access": "open",
+          "checks": {
+            "V1": "pass",
+            "V2": "pass",
+            "V3": "pass",
+            "V4": "pass",
+            "V5": "pass"
+          }
+        },
+        "processed_at": "2027-01-01T10:16:15+08:00",
+        "ai_model": "gemini-3.5-flash-lite",
+        "kind": "rss",
+        "companies": [
+          "全家便利商店"
+        ],
+        "wire_origin": null,
+        "sketch": [
+          863432,
+          685758,
+          10011102,
+          384450,
+          822025,
+          6080524,
+          12586855,
+          2777571,
+          4242895,
+          2659790,
+          533891,
+          1071812,
+          11845026,
+          198273,
+          3862609,
+          1913843,
+          2192813,
+          13667583,
+          9389074,
+          13126452,
+          168462,
+          2363814,
+          926098,
+          3898182,
+          403351,
+          7481083,
+          12358058,
+          3203285,
+          2867774,
+          344096,
+          7618126,
+          99903,
+          3771361,
+          6255888,
+          516765,
+          12045964,
+          7102516,
+          10391170,
+          4309172,
+          7922913,
+          5312295,
+          11906987,
+          8520662,
+          7411226,
+          7895488,
+          5551424,
+          2409206,
+          8549708
+        ],
+        "origin": "own_reporting",
+        "original_origin_id": "ORIGIN_SRC_53f995b4f7226d9e",
+        "original_origin_note": "記者自行採訪",
+        "versions_ref": "NEWS_0051_REV1"
+      }
+    ],
+    "facts": [
+      {
+        "fact_id": "NEWS_0051_F01",
+        "content": {
+          "zh": "全家2026年前3季零售部門營收占比升至94.21%。",
+          "en": "FamilyMart's retail segment revenue share rose to 94.21% in the first three quarters of 2026."
+        },
+        "topic": "N1",
+        "source_ids": [
+          "SRC_53f995b4f7226d9e"
+        ],
+        "independent_origin_ids": [
+          "ORIGIN_SRC_53f995b4f7226d9e"
+        ],
+        "fact_status": "尚未獨立證實",
+        "value": 94.21,
+        "unit": "%",
+        "period": "2026年前3季",
+        "scope": "全台",
+        "is_financial": true,
+        "checks": {
+          "V7": "pass",
+          "V8": "pass",
+          "V9": "pass",
+          "V10": null
+        },
+        "conflicting_claims": [],
+        "checked_at": "2027-01-01T10:16:15+08:00",
+        "versions_ref": "NEWS_0051_REV1",
+        "ai_model": "gemini-3.5-flash-lite",
+        "usable_in_calculation": false
+      },
+      {
+        "fact_id": "NEWS_0051_F02",
+        "content": {
+          "zh": "全家2026年前3季稅後淨利達13.55億元，年增10.10%。",
+          "en": "FamilyMart's net profit after tax reached NT$1.355 billion in the first three quarters of 2026, a year-on-year increase of 10.10%."
+        },
+        "topic": "N1",
+        "source_ids": [
+          "SRC_53f995b4f7226d9e"
+        ],
+        "independent_origin_ids": [
+          "ORIGIN_SRC_53f995b4f7226d9e"
+        ],
+        "fact_status": "尚未獨立證實",
+        "value": 13.55,
+        "unit": "億元",
+        "period": "2026年前3季",
+        "scope": "全台",
+        "is_financial": true,
+        "checks": {
+          "V7": "pass",
+          "V8": "pass",
+          "V9": "pass",
+          "V10": null
+        },
+        "conflicting_claims": [],
+        "checked_at": "2027-01-01T10:16:15+08:00",
+        "versions_ref": "NEWS_0051_REV1",
+        "ai_model": "gemini-3.5-flash-lite",
+        "usable_in_calculation": false
+      }
+    ],
+    "verification": {
+      "status": "verified",
+      "checks": {
+        "V1": "pass",
+        "V2": "pass",
+        "V3": "pass",
+        "V4": "pass",
+        "V5": "pass"
+      },
+      "corroboration": 1,
+      "access": "open"
+    },
+    "fingerprint": "151e7a3ac36b821a",
+    "status": "tagged",
+    "type": "分析推論",
+    "added_run_id": "2027-01-01",
+    "fact_status": "尚未獨立證實"
+  },
+  {
+    "id": "NEWS_0052",
+    "revision_id": "NEWS_0052_REV2",
+    "company": "全家便利商店",
+    "scope": "familymart",
+    "companies": [
+      "全家便利商店"
+    ],
+    "event_identity": {
+      "action": "開出全台首間出境管制區便利商店",
+      "object": "大園航空店",
+      "event_time": "2026-12-31",
+      "location": "桃園國際機場第二航廈",
+      "merge_basis": "同一企業、3 天內、事件對象重疊 100%、摘要相近 36%"
+    },
+    "event_status": "reported",
+    "ai_model": "gemini-3.5-flash-lite",
+    "updated_at": "2027-01-01T10:16:15+08:00",
+    "revision_history": [
+      {
+        "revision_id": "NEWS_0052_REV2",
+        "change": "add_source",
+        "source_id": "SRC_793f1bfbeea11084",
+        "merge_basis": "同一企業、3 天內、事件對象重疊 100%、摘要相近 36%",
+        "updated_at": "2027-01-01T10:16:15+08:00",
+        "versions": {
+          "search_version": "1.0",
+          "source_grading_version": "1.0",
+          "media_whitelist_version": "1.0",
+          "cross_validation_version": "1.0",
+          "extraction_version": "1.0",
+          "topics_version": "2.0",
+          "event_merge_version": "1.2",
+          "source_verification_version": "1.1",
+          "fact_check_version": "1.1",
+          "exclusion_version": "1.0",
+          "model_config_version": "1.0",
+          "prompt_version": "1.0",
+          "framework_version": "1.0",
+          "trend_version": "1.1",
+          "schema_version": "1.0",
+          "pipeline_version": "1.0",
+          "palette_version": "1.1",
+          "competitor_schedule_version": "1.0",
+          "pending_version": "1.0",
+          "relevance_version": "1.0"
+        },
+        "previous": {
+          "published_at": "2026-12-31T16:34:00+08:00",
+          "quarter": "2026Q4"
+        }
+      }
+    ],
+    "published_at": "2026-12-31T16:27:43+08:00",
+    "event_date": "2026-12-31",
+    "quarter": "2026Q4",
+    "title": "全家600店布局移動經濟、航空版圖再下一城 搶攻桃機旅運市場",
+    "summary": {
+      "zh": "全家便利商店於桃園國際機場第二航廈開設全台首間出境管制區的便利商店「大園航空店」，鎖定龐大旅運商機。",
+      "en": "FamilyMart opened its first convenience store in an outbound restricted area at Taiwan Taoyuan International Airport, targeting travel retail business opportunities."
+    },
+    "media": "聯合新聞網",
+    "url": "https://udn.com/news/story/7241/9973476",
+    "url_resolved": true,
+    "citation": "聯合新聞網,2026-12-31,全家600店布局移動經濟、航空版圖再下一城 搶攻桃機旅運市場",
+    "grade": "C",
+    "topic": "N2",
+    "related_topics": [
+      "N3"
+    ],
+    "topic_versions": {
+      "search_version": "1.0",
+      "source_grading_version": "1.0",
+      "media_whitelist_version": "1.0",
+      "cross_validation_version": "1.0",
+      "extraction_version": "1.0",
+      "topics_version": "2.0",
+      "event_merge_version": "1.2",
+      "source_verification_version": "1.1",
+      "fact_check_version": "1.1",
+      "exclusion_version": "1.0",
+      "model_config_version": "1.0",
+      "prompt_version": "1.0",
+      "framework_version": "1.0",
+      "trend_version": "1.1",
+      "schema_version": "1.0",
+      "pipeline_version": "1.0",
+      "palette_version": "1.1",
+      "competitor_schedule_version": "1.0",
+      "pending_version": "1.0",
+      "relevance_version": "1.0"
+    },
+    "report_count": 2,
+    "topic_method": "llm",
+    "topic_basis": "展店與進駐特定場域屬於店舖與店型類別",
+    "sentiment": "positive",
+    "bmc_element": "Channels",
+    "activity_period": {
+      "from": null,
+      "to": null
+    },
+    "sources": [
+      {
+        "source_id": "SRC_8a4d8da64a8f09d2",
+        "media": "聯合新聞網",
+        "url": "https://udn.com/news/story/7241/9973476",
+        "title": "全家600店布局移動經濟、航空版圖再下一城 搶攻桃機旅運市場",
+        "date": "2026-12-31",
+        "grade": "C",
+        "verification": {
+          "status": "verified",
+          "access": "open",
+          "checks": {
+            "V1": "pass",
+            "V2": "pass",
+            "V3": "pass",
+            "V4": "pass",
+            "V5": "pass"
+          }
+        },
+        "processed_at": "2027-01-01T10:16:15+08:00",
+        "ai_model": "gemini-3.5-flash-lite",
+        "kind": "rss",
+        "companies": [
+          "全家便利商店"
+        ],
+        "wire_origin": null,
+        "sketch": [
+          2297166,
+          1624260,
+          4683351,
+          830610,
+          6139800,
+          1439155,
+          1809113,
+          816479,
+          4115420,
+          1896842,
+          5061811,
+          3730976,
+          5304889,
+          9386241,
+          2390111,
+          2002514,
+          2107455,
+          2150489,
+          476721,
+          1493659,
+          6640721,
+          2609066,
+          5543122,
+          2923325,
+          1040845,
+          1803008,
+          2515736,
+          85791,
+          8183880,
+          1567750,
+          332079,
+          1475055,
+          1559020,
+          8588578,
+          11562008,
+          4392188,
+          7497829,
+          2822276,
+          1604495,
+          7657347,
+          5503376,
+          2908585,
+          898433,
+          4226601,
+          1282311,
+          2156193,
+          3964570,
+          994428
+        ],
+        "origin": "own_reporting",
+        "original_origin_id": "ORIGIN_SRC_8a4d8da64a8f09d2",
+        "original_origin_note": "記者自行採訪",
+        "versions_ref": "NEWS_0052_REV1"
+      },
+      {
+        "source_id": "SRC_793f1bfbeea11084",
+        "media": "自由時報",
+        "url": "https://ec.ltn.com.tw/article/breakingnews/5689127",
+        "title": "全家超商插旗桃機二航廈出境管制區 打造24小時登機前補給站",
+        "date": "2026-12-31",
+        "grade": "C",
+        "verification": {
+          "status": "verified",
+          "access": "open",
+          "checks": {
+            "V1": "pass",
+            "V2": "pass",
+            "V3": "pass",
+            "V4": "pass",
+            "V5": "pass"
+          }
+        },
+        "processed_at": "2027-01-01T10:16:15+08:00",
+        "ai_model": "gemini-3.5-flash-lite",
+        "kind": "rss",
+        "companies": [
+          "全家便利商店"
+        ],
+        "wire_origin": null,
+        "sketch": [
+          863432,
+          1624260,
+          4683351,
+          7325807,
+          25994614,
+          3188371,
+          1809113,
+          1118619,
+          4115420,
+          8128860,
+          5105807,
+          3730976,
+          6110988,
+          25438038,
+          2390111,
+          5811217,
+          2107455,
+          7130861,
+          476721,
+          1493659,
+          4048427,
+          2609066,
+          18894501,
+          2923325,
+          3453124,
+          618288,
+          3917851,
+          981451,
+          5850282,
+          1567750,
+          28188478,
+          1475055,
+          1559020,
+          11458285,
+          10275599,
+          4547172,
+          9815326,
+          1427217,
+          1604495,
+          14105883,
+          5498239,
+          8087243,
+          2345650,
+          4226601,
+          1282311,
+          12649811,
+          18826734,
+          994428
+        ],
+        "origin": "company_announcement",
+        "original_origin_id": "ORIGIN_全家便利商店_ANNOUNCE_0a38c75a04187486",
+        "original_origin_note": "內容來自公司公告或新聞稿",
+        "versions_ref": "NEWS_0052_REV2"
+      }
+    ],
+    "facts": [
+      {
+        "fact_id": "NEWS_0052_F02",
+        "content": {
+          "zh": "全家目前全台交通型、景點型及幹道型相關商圈店舖合計近600間。",
+          "en": "FamilyMart currently has nearly 600 transportation, scenic, and main road-type stores across Taiwan."
+        },
+        "topic": "N2",
+        "source_ids": [
+          "SRC_8a4d8da64a8f09d2"
+        ],
+        "independent_origin_ids": [
+          "ORIGIN_SRC_8a4d8da64a8f09d2"
+        ],
+        "fact_status": "尚未獨立證實",
+        "value": 600,
+        "unit": "間",
+        "period": null,
+        "scope": "全台",
+        "is_financial": false,
+        "checks": {
+          "V7": "pass",
+          "V8": "pass",
+          "V9": "pass",
+          "V10": null
+        },
+        "conflicting_claims": [],
+        "checked_at": "2027-01-01T10:16:15+08:00",
+        "versions_ref": "NEWS_0052_REV1",
+        "ai_model": "gemini-3.5-flash-lite",
+        "usable_in_calculation": false
+      },
+      {
+        "fact_id": "NEWS_0052_F03",
+        "content": {
+          "zh": "全家便利商店進駐桃園國際機場第二航廈C8、C9登機門廊道開設大園航空店。",
+          "en": "FamilyMart entered the C8 and C9 boarding gate corridors of Terminal 2 at Taoyuan International Airport to open the Dayuan Airport store."
+        },
+        "topic": "N2",
+        "source_ids": [
+          "SRC_793f1bfbeea11084",
+          "SRC_8a4d8da64a8f09d2"
+        ],
+        "independent_origin_ids": [
+          "ORIGIN_SRC_8a4d8da64a8f09d2"
+        ],
+        "fact_status": "尚未獨立證實",
+        "value": null,
+        "unit": null,
+        "period": null,
+        "scope": null,
+        "is_financial": false,
+        "checks": {
+          "V7": "pass",
+          "V8": null,
+          "V9": "pass",
+          "V10": "pass"
+        },
+        "conflicting_claims": [],
+        "checked_at": "2027-01-01T10:16:15+08:00",
+        "versions_ref": "NEWS_0052_REV2",
+        "ai_model": "gemini-3.5-flash-lite",
+        "usable_in_calculation": false
+      },
+      {
+        "fact_id": "NEWS_0052_F04",
+        "content": {
+          "zh": "大園航空店為15坪賣場，提供超過700款商品。",
+          "en": "The Dayuan Airport store is a 15-ping store offering over 700 products."
+        },
+        "topic": "N2",
+        "source_ids": [
+          "SRC_793f1bfbeea11084"
+        ],
+        "independent_origin_ids": [],
+        "fact_status": "尚未獨立證實",
+        "value": 700,
+        "unit": "款",
+        "period": null,
+        "scope": null,
+        "is_financial": false,
+        "checks": {
+          "V7": "pass",
+          "V8": "pass",
+          "V9": "pass",
+          "V10": null
+        },
+        "conflicting_claims": [],
+        "checked_at": "2027-01-01T10:16:15+08:00",
+        "versions_ref": "NEWS_0052_REV2",
+        "ai_model": "gemini-3.5-flash-lite",
+        "usable_in_calculation": false
+      },
+      {
+        "fact_id": "NEWS_0052_F05",
+        "content": {
+          "zh": "隨著大園航空店開幕，全家航空版圖擴大至全台4座機場。",
+          "en": "With the opening of the Dayuan Airport store, FamilyMart's airport footprint has expanded to 4 airports across Taiwan."
+        },
+        "topic": "N2",
+        "source_ids": [
+          "SRC_793f1bfbeea11084"
+        ],
+        "independent_origin_ids": [],
+        "fact_status": "尚未獨立證實",
+        "value": 4,
+        "unit": "座",
+        "period": null,
+        "scope": "全台",
+        "is_financial": false,
+        "checks": {
+          "V7": "pass",
+          "V8": "pass",
+          "V9": "pass",
+          "V10": null
+        },
+        "conflicting_claims": [],
+        "checked_at": "2027-01-01T10:16:15+08:00",
+        "versions_ref": "NEWS_0052_REV2",
+        "ai_model": "gemini-3.5-flash-lite",
+        "usable_in_calculation": false
+      }
+    ],
+    "verification": {
+      "status": "verified",
+      "checks": {
+        "V1": "pass",
+        "V2": "pass",
+        "V3": "pass",
+        "V4": "pass",
+        "V5": "pass"
+      },
+      "corroboration": 1,
+      "access": "open"
+    },
+    "fingerprint": "3d89806193930546",
+    "status": "tagged",
+    "type": "分析推論",
+    "added_run_id": "2027-01-01",
+    "fact_status": "尚未獨立證實"
   }
 ]

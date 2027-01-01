@@ -834,7 +834,10 @@
       "全家便利商店"
     ],
     "kind": "news",
-    "collected_at": "2026-12-31T18:43:06+08:00"
+    "collected_at": "2026-12-31T18:43:06+08:00",
+    "done_jobs": [
+      "familymart_daily"
+    ]
   },
   {
     "url": "https://udn.com/news/story/7241/9973476",
@@ -847,7 +850,10 @@
       "全家便利商店"
     ],
     "kind": "news",
-    "collected_at": "2026-12-31T18:43:06+08:00"
+    "collected_at": "2026-12-31T18:43:06+08:00",
+    "done_jobs": [
+      "familymart_daily"
+    ]
   },
   {
     "url": "https://udn.com/news/story/7241/9973044",
@@ -899,7 +905,10 @@
       "全家便利商店"
     ],
     "kind": "news",
-    "collected_at": "2026-12-31T18:43:06+08:00"
+    "collected_at": "2026-12-31T18:43:06+08:00",
+    "done_jobs": [
+      "familymart_daily"
+    ]
   },
   {
     "url": "https://www.cna.com.tw/news/ahel/202612310245.aspx",
@@ -912,7 +921,10 @@
       "全家便利商店"
     ],
     "kind": "news",
-    "collected_at": "2026-12-31T18:43:06+08:00"
+    "collected_at": "2026-12-31T18:43:06+08:00",
+    "done_jobs": [
+      "familymart_daily"
+    ]
   },
   {
     "url": "https://ec.ltn.com.tw/article/breakingnews/5688647",
@@ -925,7 +937,10 @@
       "全家便利商店"
     ],
     "kind": "news",
-    "collected_at": "2027-01-01T08:26:39+08:00"
+    "collected_at": "2027-01-01T08:26:39+08:00",
+    "done_jobs": [
+      "familymart_daily"
+    ]
   },
   {
     "url": "https://ec.ltn.com.tw/article/breakingnews/5688646",
@@ -951,6 +966,9 @@
       "全家便利商店"
     ],
     "kind": "news",
-    "collected_at": "2027-01-01T08:26:39+08:00"
+    "collected_at": "2027-01-01T08:26:39+08:00",
+    "done_jobs": [
+      "familymart_daily"
+    ]
   }
 ]
