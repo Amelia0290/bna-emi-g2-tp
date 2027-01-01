@@ -982,5 +982,44 @@
     "done_jobs": [
       "familymart_daily"
     ]
+  },
+  {
+    "url": "https://udn.com/news/story/7241/9975493",
+    "title": "超商四雄出招火併 爭取社區零售商機、擴大市占率",
+    "media": "聯合新聞網",
+    "grade": "C",
+    "published_at": "2027-01-02T02:55:30+08:00",
+    "scope": "familymart",
+    "companies": [
+      "全家便利商店"
+    ],
+    "kind": "news",
+    "collected_at": "2027-01-02T06:41:58+08:00"
+  },
+  {
+    "url": "https://udn.com/news/story/7241/9975494",
+    "title": "超商四雄布局自助服務 提升效率",
+    "media": "聯合新聞網",
+    "grade": "C",
+    "published_at": "2027-01-02T02:52:10+08:00",
+    "scope": "familymart",
+    "companies": [
+      "全家便利商店"
+    ],
+    "kind": "news",
+    "collected_at": "2027-01-02T06:41:58+08:00"
+  },
+  {
+    "url": "https://ec.ltn.com.tw/article/paper/1784597",
+    "title": "統一超4成獲利靠業外 全家做吃的比較行",
+    "media": "自由時報",
+    "grade": "C",
+    "published_at": "2027-01-02T05:30:00+08:00",
+    "scope": "familymart",
+    "companies": [
+      "全家便利商店"
+    ],
+    "kind": "news",
+    "collected_at": "2027-01-02T06:41:58+08:00"
   }
 ]
