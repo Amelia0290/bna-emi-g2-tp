@@ -2,6 +2,20 @@
   "schema_version": "1.0",
   "runs": [
     {
+      "run_id": "2027-01-02_02",
+      "job": "competitor_daily",
+      "generated_at": "2027-01-02T12:09:02+08:00",
+      "as_of": "2027-01-02",
+      "covered": {
+        "from": "2027-01-01T12:42:46+08:00",
+        "to": "2027-01-02T12:09:02+08:00"
+      },
+      "covered_derived": false,
+      "new_count": 0,
+      "status": "ok",
+      "warnings": 0
+    },
+    {
       "run_id": "2027-01-02_01",
       "job": "familymart_daily",
       "generated_at": "2027-01-02T10:17:43+08:00",
