@@ -994,7 +994,10 @@
       "全家便利商店"
     ],
     "kind": "news",
-    "collected_at": "2027-01-02T06:41:58+08:00"
+    "collected_at": "2027-01-02T06:41:58+08:00",
+    "done_jobs": [
+      "familymart_daily"
+    ]
   },
   {
     "url": "https://udn.com/news/story/7241/9975494",
@@ -1007,7 +1010,10 @@
       "全家便利商店"
     ],
     "kind": "news",
-    "collected_at": "2027-01-02T06:41:58+08:00"
+    "collected_at": "2027-01-02T06:41:58+08:00",
+    "done_jobs": [
+      "familymart_daily"
+    ]
   },
   {
     "url": "https://ec.ltn.com.tw/article/paper/1784597",
@@ -1020,6 +1026,9 @@
       "全家便利商店"
     ],
     "kind": "news",
-    "collected_at": "2027-01-02T06:41:58+08:00"
+    "collected_at": "2027-01-02T06:41:58+08:00",
+    "done_jobs": [
+      "familymart_daily"
+    ]
   }
 ]
